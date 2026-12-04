@@ -57,8 +57,10 @@
       width: 100%;
       max-width: 600px;
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
       margin-bottom: 16px;
       padding-bottom: 12px;
       border-bottom: 1px solid var(--surface-border);
@@ -87,6 +89,36 @@
     .brand-sub {
       font-size: 11px;
       color: var(--text-muted);
+    }
+    .exam-selector-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--accent);
+      border-radius: var(--radius-sm);
+      padding: 4px 8px;
+    }
+    .exam-selector-label {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .exam-select-dropdown {
+      background: transparent;
+      color: var(--text);
+      border: none;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      outline: none;
+    }
+    .exam-select-dropdown option {
+      background: var(--surface-elevated);
+      color: var(--text);
     }
     .header-btns {
       display: flex;
@@ -1622,11 +1654,18 @@
 
   <header>
     <div class="brand">
-      <div class="logo-icon">⚡</div>
+      <div class="logo-icon" id="appLogoIcon">⚡</div>
       <div>
-        <div class="brand-title">Flashcards Reti Wireless</div>
-        <div class="brand-sub">PWA & Telegram Ready</div>
+        <div class="brand-title" id="appBrandTitle">Flashcards Reti Wireless</div>
+        <div class="brand-sub" id="appBrandSub">PWA & Telegram Ready</div>
       </div>
+    </div>
+    <div class="exam-selector-box">
+      <span class="exam-selector-label">Corso:</span>
+      <select id="examSelect" class="exam-select-dropdown" onchange="switchExam(this.value)">
+        <option value="reti_wireless">📡 Reti Wireless</option>
+        <option value="virtual_networks">🌐 Virtual Networks</option>
+      </select>
     </div>
     <div class="header-btns">
       <button class="badge-btn" onclick="openSyncModal()" title="Sincronizza con GitHub o Telegram">
@@ -1734,11 +1773,11 @@
       <!-- SEZIONE 3: FORMULARIO COMPLETO D'ESAME -->
       <div id="setupFormulasBox" class="setup-card" style="display: none;">
         <div class="section-header-row" style="margin-bottom: 12px;">
-          <h2 class="setup-title" style="margin-bottom: 4px;">📐 Formulario Completo di Reti Wireless</h2>
-          <p class="setup-desc">Tutte le 31 relazioni analitiche e formule matematiche del corso (Prof. M. Femminella), con definizioni, unità di misura, spiegazione teorica ed esercizi d'esame.</p>
+          <h2 class="setup-title" id="formulasSectionTitle" style="margin-bottom: 4px;">📐 Formulario Completo di Reti Wireless</h2>
+          <p class="setup-desc" id="formulasSectionDesc">Tutte le relazioni analitiche e formule matematiche del corso, con definizioni, unità di misura, spiegazione teorica ed esercizi d'esame.</p>
         </div>
 
-        <input type="text" id="formulaSearchInput" class="formula-search-input" placeholder="🔍 Cerca formula, parametro (es. Friis, Rayleigh, SIR, PRB, ALOHA, Erlang, dBm)..." oninput="filterFormulas()">
+        <input type="text" id="formulaSearchInput" class="formula-search-input" placeholder="🔍 Cerca formula, parametro..." oninput="filterFormulas()">
 
         <div class="filter-chips-row" id="formulaCategoryChips">
           <!-- Popolato dinamicamente da formulas.js -->
@@ -1809,8 +1848,8 @@
       <!-- SEZIONE 5: DOMANDE D'ESAME & RISPOSTE MODELLO -->
       <div id="setupQuestionsBox" class="setup-card" style="display: none;">
         <div class="section-header-row" style="margin-bottom: 12px;">
-          <h2 class="setup-title" style="margin-bottom: 4px;">🎯 Domande d'Esame & Risposte Modello</h2>
-          <p class="setup-desc">Archivio completo per la preparazione della prova orale e scritta: le 14 domande ufficiali del Professore su LTE e le 16 domande cruciali generate dal dimensionamento al 5G.</p>
+          <h2 class="setup-title" id="questionsSectionTitle" style="margin-bottom: 4px;">🎯 Domande d'Esame & Risposte Modello</h2>
+          <p class="setup-desc" id="questionsSectionDesc">Archivio completo per la preparazione della prova orale e scritta.</p>
         </div>
 
         <!-- Sub-switcher per le due categorie richieste -->
@@ -2030,12 +2069,19 @@
     </div>
   </div>
 
-    <!-- Carica database iniziale -->
-  <script src="topics.js?v=18"></script>
-  <script src="exercises.js?v=18"></script>
-  <script src="questions.js?v=18"></script>
-  <script src="formulas.js?v=18"></script>
-  <script src="summaries.js?v=18"></script>
+    <!-- Carica database Reti Wireless -->
+  <script src="topics.js?v=21"></script>
+  <script src="exercises.js?v=21"></script>
+  <script src="questions.js?v=21"></script>
+  <script src="formulas.js?v=21"></script>
+  <script src="summaries.js?v=21"></script>
+
+    <!-- Carica database Virtual Networks -->
+  <script src="topics_vn.js?v=21"></script>
+  <script src="exercises_vn.js?v=21"></script>
+  <script src="questions_vn.js?v=21"></script>
+  <script src="formulas_vn.js?v=21"></script>
+  <script src="summaries_vn.js?v=21"></script>
 
   <script>
     // Inizializzazione Telegram WebApp se presente
@@ -2062,6 +2108,15 @@
       navigator.serviceWorker.register('sw.js').catch(() => {});
     }
 
+    // Registrazione dei riferimenti ai dataset dei due corsi
+    window.RW_TOPICS = window.DEFAULT_TOPICS || [];
+    window.RW_EXERCISES = window.EXAM_EXERCISES || [];
+    window.RW_QUESTIONS = window.EXAM_QUESTIONS || [];
+    window.RW_FORMULAS = window.FORMULAS_DATA || [];
+    window.RW_REVIEWS_DATA = window.REVIEWS_DATA || { summaries: [], maps: [] };
+
+    let currentExam = localStorage.getItem('active_exam') || 'reti_wireless';
+
     let allTopics = [];
     let sessionCards = [];
     let currentIndex = 0;
@@ -2070,23 +2125,159 @@
     let lastReportData = null;
     let isRetrySession = false;
 
-    const STORAGE_KEY_TOPICS = "rw_flashcards_custom_topics";
-    const STORAGE_KEY_REVIEW = "rw_flashcards_da_ripassare";
-    const STORAGE_KEY_DISCARDED = "rw_flashcards_discarded";
-    const STORAGE_KEY_GH_TOKEN = "rw_flashcards_gh_token";
-    const STORAGE_KEY_GH_GIST = "rw_flashcards_gh_gist";
+    let STORAGE_KEY_TOPICS = "rw_flashcards_custom_topics";
+    let STORAGE_KEY_REVIEW = "rw_flashcards_da_ripassare";
+    let STORAGE_KEY_DISCARDED = "rw_flashcards_discarded";
+    let STORAGE_KEY_GH_TOKEN = "rw_flashcards_gh_token";
+    let STORAGE_KEY_GH_GIST = "rw_flashcards_gh_gist";
+
+    function updateStorageKeys() {
+      if (currentExam === 'virtual_networks') {
+        STORAGE_KEY_TOPICS = "vn_flashcards_custom_topics";
+        STORAGE_KEY_REVIEW = "vn_flashcards_da_ripassare";
+        STORAGE_KEY_DISCARDED = "vn_flashcards_discarded";
+        STORAGE_KEY_GH_TOKEN = "vn_flashcards_gh_token";
+        STORAGE_KEY_GH_GIST = "vn_flashcards_gh_gist";
+      } else {
+        STORAGE_KEY_TOPICS = "rw_flashcards_custom_topics";
+        STORAGE_KEY_REVIEW = "rw_flashcards_da_ripassare";
+        STORAGE_KEY_DISCARDED = "rw_flashcards_discarded";
+        STORAGE_KEY_GH_TOKEN = "rw_flashcards_gh_token";
+        STORAGE_KEY_GH_GIST = "rw_flashcards_gh_gist";
+      }
+    }
+
+    function normalizeFormulasDataset(list) {
+      return (list || []).map((f, idx) => {
+        const params = Array.isArray(f.parameters)
+          ? f.parameters
+          : Array.isArray(f.fields)
+            ? f.fields.map(x => `$${x.symbol}$: ${x.meaning}`)
+            : [];
+        return {
+          ...f,
+          code: f.code || `F.${idx + 1}`,
+          category: f.category || 'Generale',
+          math: f.math || f.formula || '',
+          purpose: f.purpose || f.desc || '',
+          parameters: params,
+          theory: f.theory || '',
+          exercises: f.exercises || ''
+        };
+      });
+    }
+
+    function normalizeExercisesDataset(list) {
+      return (list || []).map((ex) => {
+        let steps = ex.steps;
+        if (!Array.isArray(steps) && Array.isArray(ex.solution_steps)) {
+          steps = ex.solution_steps.map((s, idx) => ({
+            step_num: s.step_num || idx + 1,
+            phase: s.phase || s.title || `Passo ${idx + 1}`,
+            front: s.front || `Come si imposta e risolve: ${s.title || `Passo ${idx + 1}`}?`,
+            back: s.back || s.detail || '',
+            formula: s.formula ? (s.formula.trim().startsWith('$') ? s.formula : `$$${s.formula}$$`) : '',
+            tip: s.tip || ''
+          }));
+        }
+        return {
+          ...ex,
+          problem_statement: ex.problem_statement || ex.statement || '',
+          difficulty: ex.difficulty || 2,
+          known_data: ex.known_data || null,
+          unknowns: ex.unknowns || null,
+          steps: Array.isArray(steps) ? steps : []
+        };
+      });
+    }
+
+    function switchExam(examKey) {
+      currentExam = examKey;
+      localStorage.setItem('active_exam', examKey);
+      const selectEl = document.getElementById('examSelect');
+      if (selectEl) selectEl.value = examKey;
+
+      updateStorageKeys();
+
+      // Reset stato filtri e selezioni per evitare ID residui dell'altro corso
+      if (typeof activeMapId !== 'undefined') activeMapId = null;
+      if (typeof activeReviewDocId !== 'undefined') activeReviewDocId = null;
+      if (typeof currentActiveFormulaCategory !== 'undefined') currentActiveFormulaCategory = 'all';
+      if (typeof currentQuestionsCategory !== 'undefined') currentQuestionsCategory = 'prof';
+      if (typeof currentActiveQuestionTopic !== 'undefined') currentActiveQuestionTopic = 'all';
+      if (typeof openedQuestions !== 'undefined' && openedQuestions.clear) openedQuestions.clear();
+      const fSearch = document.getElementById('formulaSearchInput');
+      if (fSearch) fSearch.value = '';
+      const qSearch = document.getElementById('questionSearchInput');
+      if (qSearch) qSearch.value = '';
+      const mapViewer = document.getElementById('mapViewerContainer');
+      if (mapViewer) mapViewer.style.display = 'none';
+
+      const fTitle = document.getElementById('formulasSectionTitle');
+      const fDesc = document.getElementById('formulasSectionDesc');
+      const qDesc = document.getElementById('questionsSectionDesc');
+
+      if (currentExam === 'virtual_networks') {
+        window.DEFAULT_TOPICS = window.VN_TOPICS || [];
+        window.EXAM_QUESTIONS = window.VN_QUESTIONS || [];
+        window.EXAM_EXERCISES = normalizeExercisesDataset(window.VN_EXERCISES || []);
+        window.FORMULAS_DATA = normalizeFormulasDataset(window.VN_FORMULAS || []);
+        window.REVIEWS_DATA = window.VN_REVIEWS_DATA || { summaries: [], maps: [] };
+
+        const titleEl = document.getElementById('appBrandTitle');
+        if (titleEl) titleEl.textContent = "Virtual Networks";
+        const subEl = document.getElementById('appBrandSub');
+        if (subEl) subEl.textContent = "SDN, NFV, MPLS, Cloud, K8s & Code";
+        const iconEl = document.getElementById('appLogoIcon');
+        if (iconEl) iconEl.textContent = "🌐";
+        document.title = "Virtual Networks - Study WebApp";
+
+        if (fTitle) fTitle.textContent = "📐 Formulario Completo di Virtual Networks";
+        if (fDesc) fDesc.textContent = `Tutte le ${window.FORMULAS_DATA.length} formule e relazioni analitiche del corso (Prof. G. Reali): Subnetting, Incapsulamento, Markov e Teoria delle Code.`;
+        if (fSearch) fSearch.placeholder = "🔍 Cerca formula o parametro (es. Little, Erlang-B, M/M/1, Q, VXLAN, MPLS, VLSM)...";
+        if (qDesc) qDesc.textContent = "Domande d'esame svolte e risposte modello per la prova orale di Virtual Networks & Cloud Computing.";
+        if (qSearch) qSearch.placeholder = "🔍 Cerca domanda o parola chiave (es. Docker, VXLAN, MPLS, SRv6, OpenFlow, OpenStack, Kubernetes, Erlang)...";
+      } else {
+        window.DEFAULT_TOPICS = window.RW_TOPICS || [];
+        window.EXAM_QUESTIONS = window.RW_QUESTIONS || [];
+        window.EXAM_EXERCISES = normalizeExercisesDataset(window.RW_EXERCISES || []);
+        window.FORMULAS_DATA = normalizeFormulasDataset(window.RW_FORMULAS || []);
+        window.REVIEWS_DATA = window.RW_REVIEWS_DATA || { summaries: [], maps: [] };
+
+        const titleEl = document.getElementById('appBrandTitle');
+        if (titleEl) titleEl.textContent = "Flashcards Reti Wireless";
+        const subEl = document.getElementById('appBrandSub');
+        if (subEl) subEl.textContent = "PWA & Telegram Ready";
+        const iconEl = document.getElementById('appLogoIcon');
+        if (iconEl) iconEl.textContent = "⚡";
+        document.title = "Flashcards Reti Wireless - WebApp";
+
+        if (fTitle) fTitle.textContent = "📐 Formulario Completo di Reti Wireless";
+        if (fDesc) fDesc.textContent = `Tutte le ${window.FORMULAS_DATA.length} relazioni analitiche e formule matematiche del corso (Prof. M. Femminella), con definizioni, unità di misura ed esercizi.`;
+        if (fSearch) fSearch.placeholder = "🔍 Cerca formula, parametro (es. Friis, Rayleigh, SIR, PRB, ALOHA, Erlang, dBm)...";
+        if (qDesc) qDesc.textContent = "Archivio completo per la preparazione della prova orale e scritta: le 14 domande ufficiali del Professore su LTE e le 16 domande cruciali generate dal dimensionamento al 5G.";
+        if (qSearch) qSearch.placeholder = "🔍 Cerca domanda, argomento o parola chiave (es. Handover, CFO, Erlang, 5G, S1-U, MIMO)...";
+      }
+
+      loadTopics();
+      renderExercisesList();
+      if (typeof initQuestionsSection === 'function') initQuestionsSection();
+      if (typeof initFormulasSection === 'function') initFormulasSection();
+      if (typeof initReviewsSection === 'function') initReviewsSection();
+      updateHeaderBadge();
+      initSyncSettings();
+      triggerHaptic('medium');
+    }
 
     async function init() {
       // Auto-migrazione: azzera la cache di vecchi argomenti di test per evitare sovrapposizioni
-      const DATASET_VERSION = "reticellulari_lte_5g_v15";
+      const DATASET_VERSION = "reticellulari_lte_5g_v16";
       if (localStorage.getItem("rw_dataset_ver") !== DATASET_VERSION) {
         localStorage.removeItem(STORAGE_KEY_TOPICS);
         localStorage.setItem("rw_dataset_ver", DATASET_VERSION);
       }
 
-      loadTopics();
-      renderExercisesList();
-      updateHeaderBadge();
+      switchExam(currentExam);
       setupTouchGestures();
       initSyncSettings();
       // Se avviato da Telegram, esegui auto-pull iniziale da CloudStorage
@@ -2136,10 +2327,18 @@
       }
     }
 
+    function getTelegramSyncKey() {
+      return currentExam === 'virtual_networks' ? 'vn_sync_data' : 'rw_sync_data';
+    }
+
+    function getGitHubSyncFilename() {
+      return currentExam === 'virtual_networks' ? 'vn_flashcards_sync.json' : 'rw_flashcards_sync.json';
+    }
+
     // TELEGRAM CLOUD STORAGE
     async function autoPullTelegramCloud() {
       if (!tg?.CloudStorage || !tg?.isVersionAtLeast || !tg.isVersionAtLeast('6.9')) return;
-      tg.CloudStorage.getItem('rw_sync_data', (err, val) => {
+      tg.CloudStorage.getItem(getTelegramSyncKey(), (err, val) => {
         if (!err && val) {
           try {
             const data = JSON.parse(val);
@@ -2175,7 +2374,7 @@
         last_updated: new Date().toISOString()
       });
 
-      tg.CloudStorage.setItem('rw_sync_data', payload, (err, ok) => {
+      tg.CloudStorage.setItem(getTelegramSyncKey(), payload, (err, ok) => {
         if (!err && ok) {
           if (manual) alert("✅ Sincronizzazione con Telegram Cloud completata!");
         } else if (manual) {
@@ -2206,11 +2405,14 @@
         custom_topics: customTopics
       };
 
+      const syncFile = getGitHubSyncFilename();
       const gistBody = {
-        description: "Flashcards Reti Wireless - Sync Progressi & Note",
+        description: currentExam === 'virtual_networks'
+          ? "Flashcards Virtual Networks - Sync Progressi & Note"
+          : "Flashcards Reti Wireless - Sync Progressi & Note",
         public: false,
         files: {
-          "rw_flashcards_sync.json": {
+          [syncFile]: {
             content: JSON.stringify(syncPayload, null, 2)
           }
         }
@@ -2284,9 +2486,10 @@
         }
 
         const data = await res.json();
-        const fileObj = data.files["rw_flashcards_sync.json"];
+        const syncFile = getGitHubSyncFilename();
+        const fileObj = data.files[syncFile];
         if (!fileObj || !fileObj.content) {
-          throw new Error("File rw_flashcards_sync.json non trovato nel Gist.");
+          throw new Error(`File ${syncFile} non trovato nel Gist.`);
         }
 
         const parsed = JSON.parse(fileObj.content);
@@ -3232,6 +3435,26 @@
     let openedQuestions = new Set();
 
     function initQuestionsSection() {
+      const allQ = window.EXAM_QUESTIONS || [];
+      const profCount = allQ.filter(q => q.category === 'prof').length;
+      const genCount = allQ.filter(q => q.category === 'generated').length;
+      const tabProf = document.getElementById('subTabQuestionsProf');
+      const tabGen = document.getElementById('subTabQuestionsGen');
+      if (tabProf && tabGen) {
+        if (currentExam === 'virtual_networks') {
+          tabProf.textContent = `👨‍🏫 Domande Chiave d'Esame (${profCount})`;
+          tabGen.textContent = `🤖 Approfondimenti & Lab (${genCount})`;
+        } else {
+          tabProf.textContent = `👨‍🏫 Domande del Prof (${profCount} LTE Ufficiali)`;
+          tabGen.textContent = `🤖 Domande Cruciali (${genCount} fino al 5G)`;
+        }
+        tabGen.style.display = genCount > 0 ? '' : 'none';
+        if (currentQuestionsCategory === 'generated' && genCount === 0) {
+          currentQuestionsCategory = 'prof';
+        }
+        tabProf.classList.toggle('active', currentQuestionsCategory === 'prof');
+        tabGen.classList.toggle('active', currentQuestionsCategory === 'generated');
+      }
       renderQuestionTopicChips();
       renderQuestionsList();
     }
@@ -3307,7 +3530,10 @@
       });
 
       if (countLabel) {
-        countLabel.textContent = `${filtered.length} domande ${currentQuestionsCategory === 'prof' ? 'ufficiali del prof' : 'generate fino al 5G'}`;
+        const catText = currentExam === 'virtual_networks'
+          ? (currentQuestionsCategory === 'prof' ? 'domande chiave d\'esame' : 'domande di approfondimento e lab')
+          : (currentQuestionsCategory === 'prof' ? 'domande ufficiali del prof' : 'domande generate fino al 5G');
+        countLabel.textContent = `${filtered.length} ${catText}`;
       }
 
       container.innerHTML = '';
@@ -3512,7 +3738,7 @@
       cats.forEach(c => {
         const chip = document.createElement('button');
         chip.className = `filter-chip ${c === currentActiveFormulaCategory ? 'active' : ''}`;
-        chip.textContent = c === 'all' ? 'Tutte (31)' : c.split('. ')[1] || c;
+        chip.textContent = c === 'all' ? `Tutte (${formulas.length})` : c.split('. ')[1] || c;
         chip.onclick = () => {
           currentActiveFormulaCategory = c;
           renderFormulaCategories();
@@ -3610,6 +3836,17 @@
           });
         } catch(e) {}
       }
+      if (window.renderMathInElement) {
+        try {
+          renderMathInElement(container, {
+            delimiters: [
+              {left: '$$', right: '$$', display: true},
+              {left: '$', right: '$', display: false}
+            ],
+            throwOnError: false
+          });
+        } catch(e) {}
+      }
     }
 
     function copyFormulaLaTeX(fid) {
@@ -3656,24 +3893,38 @@
       const container = document.getElementById('mapsSelectorGrid');
       if (!container) return;
       const maps = window.REVIEWS_DATA?.maps || [];
+      const docs = window.REVIEWS_DATA?.summaries || [];
       const btnMaps = document.getElementById('subTabReviewsMaps');
       if (btnMaps) {
         btnMaps.innerHTML = `🗺️ Mappe Vettoriali Navigabili (${maps.length})`;
       }
+      const btnText = document.getElementById('subTabReviewsText');
+      if (btnText) {
+        btnText.innerHTML = `📑 Testi di Riassunto d'Esame (${docs.length})`;
+      }
       
       container.innerHTML = '';
+      if (maps.length === 0) {
+        container.innerHTML = '<div style="color: var(--text-muted); padding: 16px;">Nessuna mappa vettoriale caricata per questo corso.</div>';
+        const viewer = document.getElementById('mapViewerContainer');
+        if (viewer) viewer.style.display = 'none';
+        return;
+      }
+
       maps.forEach(m => {
         const item = document.createElement('div');
         item.className = `map-card-item ${activeMapId === m.id ? 'active' : ''}`;
         item.onclick = () => openMapViewer(m.id);
-        const badgeLabel = (m.badge && (m.badge.includes('nodi') || m.badge.includes('elementi'))) 
-          ? m.badge 
-          : `${m.badge} (${m.elementsCount} nodi)`;
+        const rawBadge = m.badge || m.topic || 'Mappa';
+        const badgeLabel = (rawBadge.includes('nodi') || rawBadge.includes('elementi') || !m.elementsCount)
+          ? rawBadge
+          : `${rawBadge} (${m.elementsCount} nodi)`;
+        const hasSvg = Boolean(m.svgUrl || m.svgInline);
         item.innerHTML = `
           <span class="map-card-badge">${badgeLabel}</span>
           <div class="map-card-title">${m.title}</div>
-          <div class="map-card-desc">${m.desc}</div>
-          <div class="map-card-action">🔍 Esplora Vettoriale (Zoom & Pan) →</div>
+          <div class="map-card-desc">${m.desc || ''}</div>
+          <div class="map-card-action">${hasSvg ? '🔍 Esplora Vettoriale (Zoom & Pan) →' : '⏳ Mappa SVG da generare →'}</div>
         `;
         container.appendChild(item);
       });
@@ -3699,15 +3950,40 @@
       
       const dlBtn = document.getElementById('btnDownloadMapSvg');
       if (dlBtn) {
-        dlBtn.href = m.svgUrl;
-        dlBtn.download = `${m.id}.svg`;
+        if (m.svgUrl) {
+          dlBtn.style.display = '';
+          dlBtn.href = m.svgUrl;
+          dlBtn.download = `${m.id}.svg`;
+        } else {
+          dlBtn.style.display = 'none';
+        }
       }
 
       const wrapper = document.getElementById('mapContentWrapper');
+      if (m.svgInline) {
+        wrapper.innerHTML = m.svgInline;
+        resetSvgMapZoom();
+        setupMapPanAndZoom();
+        triggerHaptic('light');
+        return;
+      }
+
+      if (!m.svgUrl) {
+        wrapper.innerHTML = `<div style="color: var(--text-muted); padding: 36px 24px; text-align: center; line-height: 1.6;">
+          <div style="font-size: 28px; margin-bottom: 8px;">🗺️</div>
+          <div style="font-weight: 700; color: var(--text); margin-bottom: 6px;">${m.title}</div>
+          <div>Tavola vettoriale SVG non ancora presente per questa mappa.<br>Rigenera i dataset Virtual Networks dal Vault per attivare Zoom &amp; Pan.</div>
+        </div>`;
+        resetSvgMapZoom();
+        triggerHaptic('light');
+        return;
+      }
+
       wrapper.innerHTML = '<div style="color: var(--text-muted); padding: 40px; text-align: center;">Caricamento mappa vettoriale in corso...</div>';
 
       try {
         const res = await fetch(m.svgUrl);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const svgText = await res.text();
         wrapper.innerHTML = svgText;
         resetSvgMapZoom();
@@ -3823,28 +4099,36 @@
       const container = document.getElementById('reviewDocContent');
       if (!d || !container) return;
 
-      container.innerHTML = `
-        <div class="review-action-toolbar">
-          <button class="review-action-btn primary" onclick="openVectorSummary('${d.vectorSvg}', '${d.title}')" title="Apri visualizzatore vettoriale ad altissima definizione">
-            🔍 Esplora Tavola Vettoriale (Zoom & Pan)
-          </button>
-          <a class="review-action-btn" href="${d.downloadMd}" download title="Scarica nota originale Markdown per Obsidian">
-            ⬇️ Scarica Nota (.md)
-          </a>
-          <a class="review-action-btn" href="${d.vectorSvg}" download title="Scarica tavola vettoriale SVG">
-            ⬇️ Scarica Vettoriale (.svg)
-          </a>
-          <button class="review-action-btn" onclick="copyActiveSummaryMd('${d.id}')" title="Copia testo Markdown">
-            📋 Copia Testo
-          </button>
-        </div>
+      const bodyHtml = d.html || d.content || '';
+      const safeTitle = (d.title || '').replace(/'/g, "\\'");
+      const toolbarBtns = [
+        d.vectorSvg ? `<button class="review-action-btn primary" onclick="openVectorSummary('${d.vectorSvg}', '${safeTitle}')" title="Apri visualizzatore vettoriale ad altissima definizione">🔍 Esplora Tavola Vettoriale (Zoom & Pan)</button>` : '',
+        d.downloadMd ? `<a class="review-action-btn" href="${d.downloadMd}" download title="Scarica nota originale Markdown per Obsidian">⬇️ Scarica Nota (.md)</a>` : '',
+        d.vectorSvg ? `<a class="review-action-btn" href="${d.vectorSvg}" download title="Scarica tavola vettoriale SVG">⬇️ Scarica Vettoriale (.svg)</a>` : '',
+        d.rawMd ? `<button class="review-action-btn" onclick="copyActiveSummaryMd('${d.id}')" title="Copia testo Markdown">📋 Copia Testo</button>` : ''
+      ].filter(Boolean).join('\n');
 
-        <div style="font-size: 12px; color: var(--accent); font-weight: 700; text-transform: uppercase; margin-bottom: 4px;">
-          ${d.badge} • ${d.date}
-        </div>
+      const metaLine = [d.badge, d.date].filter(Boolean).join(' • ');
+
+      container.innerHTML = `
+        ${toolbarBtns ? `<div class="review-action-toolbar">${toolbarBtns}</div>` : ''}
+
+        ${metaLine ? `<div style="font-size: 12px; color: var(--accent); font-weight: 700; text-transform: uppercase; margin-bottom: 4px;">${metaLine}</div>` : ''}
         
-        <div class="summary-body">${d.html}</div>
+        <div class="summary-body">${bodyHtml}</div>
       `;
+
+      if (window.renderMathInElement) {
+        try {
+          renderMathInElement(container, {
+            delimiters: [
+              {left: '$$', right: '$$', display: true},
+              {left: '$', right: '$', display: false}
+            ],
+            throwOnError: false
+          });
+        } catch(e) {}
+      }
     }
 
     function openVectorSummary(svgUrl, title) {
@@ -3946,17 +4230,26 @@
           <strong>Testo del Problema:</strong><br>${ex.problem_statement}
         </div>
         
-        <div style="font-size: 13px; font-weight: 700; color: var(--text-muted); margin-bottom: 4px;">Dati Noti del Problema:</div>
-        <table class="problem-known-table">
-          ${knownRows}
-        </table>
+        ${knownRows ? `<div style="font-size: 13px; font-weight: 700; color: var(--text-muted); margin-bottom: 4px;">Dati Noti del Problema:</div><table class="problem-known-table">${knownRows}</table>` : ''}
 
         ${unknownsList ? `<div style="font-size: 13px; font-weight: 700; color: var(--text-muted); margin: 8px 0 4px 0;">Obiettivi da Calcolare:</div><ul style="font-size: 13px; padding-left: 20px; color: #cbd5e1; margin-bottom: 12px;">${unknownsList}</ul>` : ''}
 
         <div style="font-size: 12px; color: var(--text-muted); background: rgba(96, 165, 250, 0.08); padding: 10px; border-radius: 8px; border: 1px solid rgba(96, 165, 250, 0.2);">
-          💡 <em>La risoluzione è strutturata in <strong>${ex.steps.length} flashcard sequenziali</strong> che ti guideranno formulando le domande chiave di ogni passaggio, verificando i calcoli e le formule prima di passare al successivo.</em>
+          💡 <em>La risoluzione è strutturata in <strong>${(ex.steps || []).length} flashcard sequenziali</strong> che ti guideranno formulando le domande chiave di ogni passaggio, verificando i calcoli e le formule prima di passare al successivo.</em>
         </div>
       `;
+
+      if (window.renderMathInElement) {
+        try {
+          renderMathInElement(body, {
+            delimiters: [
+              {left: '$$', right: '$$', display: true},
+              {left: '$', right: '$', display: false}
+            ],
+            throwOnError: false
+          });
+        } catch(e) {}
+      }
 
       const btnLaunch = document.getElementById('btnLaunchExercise');
       btnLaunch.onclick = () => {

@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1644 858" width="100%" height="100%" style="background-color: #0b1120; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
+  <defs>
+    <linearGradient id="rootGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e3a8a" />
+      <stop offset="100%" stop-color="#2563eb" />
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000" flood-opacity="0.45"/>
+    </filter>
+    <filter id="glowRoot" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="0" stdDeviation="10" flood-color="#3b82f6" flood-opacity="0.45"/>
+    </filter>
+    <marker id="arr" markerWidth="9" markerHeight="6" refX="8" refY="3" orient="auto">
+      <polygon points="0 0, 9 3, 0 6" fill="#60a5fa" />
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1644" height="858" fill="#0b1120" />
+  <rect x="552.0" y="32.0" width="540" height="84" rx="14" ry="14" fill="url(#rootGrad)" stroke="#60a5fa" stroke-width="3" filter="url(#glowRoot)" />
+  <text x="822.0" y="66.0" text-anchor="middle" font-size="21" font-weight="700" fill="#ffffff">Processi di Markov (CTMC) &amp;</text>
+  <text x="822.0" y="94.0" text-anchor="middle" font-size="19" font-weight="700" fill="#dbeafe">Teoria delle Code (Erlang / PASTA)</text>
+  <path d="M 822.0 116.0 C 822.0 142.0, 225.0 132.0, 225.0 158.0" fill="none" stroke="#60a5fa" stroke-width="2.2" marker-end="url(#arr)" />
+  <rect x="40" y="158" width="370" height="62" rx="11" ry="11" fill="#1e293b" stroke="#3b82f6" stroke-width="2.5" filter="url(#shadow)" />
+  <text x="225.0" y="185" text-anchor="middle" font-size="15" font-weight="700" fill="#f8fafc">1. Fondamenti &amp; Leggi</text>
+  <text x="225.0" y="205" text-anchor="middle" font-size="15" font-weight="700" fill="#f8fafc">Indipendenti dalla Distribuzione</text>
+  <line x1="225.0" y1="220" x2="225.0" y2="248" stroke="#3b82f6" stroke-width="2" marker-end="url(#arr)" />
+  <rect x="40" y="248" width="370" height="152" rx="9" ry="9" fill="#111827" stroke="#3b82f6" stroke-width="1.8" filter="url(#shadow)" />
+  <rect x="40" y="248" width="370" height="5" rx="3" fill="#3b82f6" />
+  <text x="54" y="273" font-size="14.5" font-weight="700" fill="#ffffff">Modello Generale &amp; Kendall</text>
+  <text x="54" y="293" font-size="14.5" font-weight="700" fill="#ffffff">(A/B/m/L/n)</text>
+  <text x="54" y="318" font-size="12.5" fill="#cbd5e1">• C = m + L; Attesa vs Perdita con Attesa vs</text>
+  <text x="54" y="335" font-size="12.5" fill="#cbd5e1">  Perdita Pura (L=0)</text>
+  <text x="54" y="352" font-size="12.5" fill="#cbd5e1">• x_i = L_i/C, s_i = w_i+x_i, Indipendenza +</text>
+  <text x="54" y="369" font-size="12.5" fill="#cbd5e1">  WSS; M, D, E_i, H_i, G</text>
+  <line x1="225.0" y1="400" x2="225.0" y2="422" stroke="#3b82f6" stroke-width="2" marker-end="url(#arr)" />
+  <rect x="40" y="422" width="370" height="152" rx="9" ry="9" fill="#111827" stroke="#3b82f6" stroke-width="1.8" filter="url(#shadow)" />
+  <rect x="40" y="422" width="370" height="5" rx="3" fill="#3b82f6" />
+  <text x="54" y="447" font-size="14.5" font-weight="700" fill="#ffffff">Legge di Little &amp; Utilizzazione</text>
+  <text x="54" y="467" font-size="14.5" font-weight="700" fill="#ffffff">(Erlang)</text>
+  <text x="54" y="492" font-size="12.5" fill="#cbd5e1">• N̄ = λ·T = N_q + N_s (con perdite: λ&#x27; =</text>
+  <text x="54" y="509" font-size="12.5" fill="#cbd5e1">  λ(1-p))</text>
+  <text x="54" y="526" font-size="12.5" fill="#cbd5e1">• ρ = λ/(mμ) = 1 - p_0 &lt; 1 (G/G/m);</text>
+  <text x="54" y="543" font-size="12.5" fill="#cbd5e1">  Intensità A = λ/μ = mρ [Erlang]</text>
+  <path d="M 822.0 116.0 C 822.0 142.0, 623.0 132.0, 623.0 158.0" fill="none" stroke="#60a5fa" stroke-width="2.2" marker-end="url(#arr)" />
+  <rect x="438" y="158" width="370" height="62" rx="11" ry="11" fill="#1e293b" stroke="#10b981" stroke-width="2.5" filter="url(#shadow)" />
+  <text x="623.0" y="185" text-anchor="middle" font-size="15" font-weight="700" fill="#f8fafc">2. Teoria delle Catene di Markov</text>
+  <text x="623.0" y="205" text-anchor="middle" font-size="15" font-weight="700" fill="#f8fafc">Tempo-Continue (CTMC)</text>
+  <line x1="623.0" y1="220" x2="623.0" y2="248" stroke="#10b981" stroke-width="2" marker-end="url(#arr)" />
+  <rect x="438" y="248" width="370" height="186" rx="9" ry="9" fill="#111827" stroke="#10b981" stroke-width="1.8" filter="url(#shadow)" />
+  <rect x="438" y="248" width="370" height="5" rx="3" fill="#10b981" />
+  <text x="452" y="273" font-size="14.5" font-weight="700" fill="#ffffff">Stato, Memoryless, C-K &amp;</text>
+  <text x="452" y="293" font-size="14.5" font-weight="700" fill="#ffffff">Generatore Q</text>
+  <text x="452" y="318" font-size="12.5" fill="#cbd5e1">• H(s,t)=H(s,u)H(u,t); Q rate matrix</text>
+  <text x="452" y="335" font-size="12.5" fill="#cbd5e1">  (q_{ij}≥0, q_{ii}=-Σ q_{ij}&lt;0, Σ riga=0)</text>
+  <text x="452" y="352" font-size="12.5" fill="#cbd5e1">• Forward ∂H/∂t=HQ | Backward ∂H/∂s=-QH |</text>
+  <text x="452" y="369" font-size="12.5" fill="#cbd5e1">  dπ^T/dt=π^T Q</text>
+  <text x="452" y="386" font-size="12.5" fill="#cbd5e1">• Omogeneità (⇒ WSS) | Ispezione visiva</text>
+  <text x="452" y="403" font-size="12.5" fill="#cbd5e1">  flussi | Irriducibilità &amp; Ergodicità</text>
+  <line x1="623.0" y1="434" x2="623.0" y2="456" stroke="#10b981" stroke-width="2" marker-end="url(#arr)" />
+  <rect x="438" y="456" width="370" height="169" rx="9" ry="9" fill="#111827" stroke="#10b981" stroke-width="1.8" filter="url(#shadow)" />
+  <rect x="438" y="456" width="370" height="5" rx="3" fill="#10b981" />
+  <text x="452" y="481" font-size="14.5" font-weight="700" fill="#ffffff">Transitorio (e^{At}, Laplace) &amp;</text>
+  <text x="452" y="501" font-size="14.5" font-weight="700" fill="#ffffff">Equilibrio Statistico</text>
+  <text x="452" y="526" font-size="12.5" fill="#cbd5e1">• π^T(t) = π^T(0)e^{At}; e^{At} =</text>
+  <text x="452" y="543" font-size="12.5" fill="#cbd5e1">  L^{-1}[(sI-A)^{-1}]</text>
+  <text x="452" y="560" font-size="12.5" fill="#cbd5e1">  (e^{At}e^{Bt}=e^{(A+B)t} solo se AB=BA)</text>
+  <text x="452" y="577" font-size="12.5" fill="#cbd5e1">• Regime: π^T Q = 0 (rango N-1) + Σ π_j = 1</text>
+  <text x="452" y="594" font-size="12.5" fill="#cbd5e1">  (es. catena 3 stati)</text>
+  <path d="M 822.0 116.0 C 822.0 142.0, 1021.0 132.0, 1021.0 158.0" fill="none" stroke="#60a5fa" stroke-width="2.2" marker-end="url(#arr)" />
+  <rect x="836" y="158" width="370" height="62" rx="11" ry="11" fill="#1e293b" stroke="#f59e0b" stroke-width="2.5" filter="url(#shadow)" />
+  <text x="1021.0" y="185" text-anchor="middle" font-size="15" font-weight="700" fill="#f8fafc">3. Nascita-Morte, Poisson &amp;</text>
+  <text x="1021.0" y="205" text-anchor="middle" font-size="15" font-weight="700" fill="#f8fafc">Sistema M/M/1 Completo</text>
+  <line x1="1021.0" y1="220" x2="1021.0" y2="248" stroke="#f59e0b" stroke-width="2" marker-end="url(#arr)" />
+  <rect x="836" y="248" width="370" height="166" rx="9" ry="9" fill="#111827" stroke="#f59e0b" stroke-width="1.8" filter="url(#shadow)" />
+  <rect x="836" y="248" width="370" height="5" rx="3" fill="#f59e0b" />
+  <text x="850" y="273" font-size="14.5" font-weight="700" fill="#ffffff">Nascita-Morte, Poisson &amp; Erlang(k)</text>
+  <text x="850" y="298" font-size="12.5" fill="#cbd5e1">• Equilibrio generale: p_k = p_0 Π (λ_i /</text>
+  <text x="850" y="315" font-size="12.5" fill="#cbd5e1">  μ_{i+1})</text>
+  <text x="850" y="332" font-size="12.5" fill="#cbd5e1">• Poisson: P_k(t)=(λt)^k/k!·e^{-λt},</text>
+  <text x="850" y="349" font-size="12.5" fill="#cbd5e1">  E[k]=Var[k]=λt, Splitting uniforme</text>
+  <text x="850" y="366" font-size="12.5" fill="#cbd5e1">• Triade: λ costante &lt;=&gt; Poisson &lt;=&gt; Exp(λ)</text>
+  <text x="850" y="383" font-size="12.5" fill="#cbd5e1">  memoryless; Erlang(k) = somma k Exp</text>
+  <line x1="1021.0" y1="414" x2="1021.0" y2="436" stroke="#f59e0b" stroke-width="2" marker-end="url(#arr)" />
+  <rect x="836" y="436" width="370" height="220" rx="9" ry="9" fill="#111827" stroke="#f59e0b" stroke-width="1.8" filter="url(#shadow)" />
+  <rect x="836" y="436" width="370" height="5" rx="3" fill="#f59e0b" />
+  <text x="850" y="461" font-size="14.5" font-weight="700" fill="#ffffff">Sistema M/M/1 Completo (ρ = λ/μ &lt;</text>
+  <text x="850" y="481" font-size="14.5" font-weight="700" fill="#ffffff">1)</text>
+  <text x="850" y="506" font-size="12.5" fill="#cbd5e1">• Geometrica p_k=(1-ρ)ρ^k; k̄=ρ/(1-ρ);</text>
+  <text x="850" y="523" font-size="12.5" fill="#cbd5e1">  T=1/(μ-λ); l̄=ρ²/(1-ρ); P_r=h̄=ρ</text>
+  <text x="850" y="540" font-size="12.5" fill="#cbd5e1">• Effetto Asintoto (ρ→1): Mismatch M/M/1 vs</text>
+  <text x="850" y="557" font-size="12.5" fill="#cbd5e1">  D/D/1</text>
+  <text x="850" y="574" font-size="12.5" fill="#cbd5e1">• Coda: w(t)=(1-ρ)δ(t)+λ(1-ρ)e^{-μ(1-ρ)t},</text>
+  <text x="850" y="591" font-size="12.5" fill="#cbd5e1">  F_w(t)=1-ρe^{-μ(1-ρ)t}, percentili w_r</text>
+  <text x="850" y="608" font-size="12.5" fill="#cbd5e1">• Sistema: s(t)=μ(1-ρ)e^{-μ(1-ρ)t} (continua</text>
+  <text x="850" y="625" font-size="12.5" fill="#cbd5e1">  pura!), F_s(t)=1-e^{-μ(1-ρ)t}, s_r</text>
+  <path d="M 822.0 116.0 C 822.0 142.0, 1419.0 132.0, 1419.0 158.0" fill="none" stroke="#60a5fa" stroke-width="2.2" marker-end="url(#arr)" />
+  <rect x="1234" y="158" width="370" height="62" rx="11" ry="11" fill="#1e293b" stroke="#a855f7" stroke-width="2.5" filter="url(#shadow)" />
+  <text x="1419.0" y="185" text-anchor="middle" font-size="15" font-weight="700" fill="#f8fafc">4. Multi-Servente, Perdita Pura</text>
+  <text x="1419.0" y="205" text-anchor="middle" font-size="15" font-weight="700" fill="#f8fafc">(Erlang-B), Reti &amp; PASTA</text>
+  <line x1="1419.0" y1="220" x2="1419.0" y2="248" stroke="#a855f7" stroke-width="2" marker-end="url(#arr)" />
+  <rect x="1234" y="248" width="370" height="152" rx="9" ry="9" fill="#111827" stroke="#a855f7" stroke-width="1.8" filter="url(#shadow)" />
+  <rect x="1234" y="248" width="370" height="5" rx="3" fill="#a855f7" />
+  <text x="1248" y="273" font-size="14.5" font-weight="700" fill="#ffffff">M/M/∞ (Serverless) &amp; M/M/m</text>
+  <text x="1248" y="293" font-size="14.5" font-weight="700" fill="#ffffff">(Erlang-C)</text>
+  <text x="1248" y="318" font-size="12.5" fill="#cbd5e1">• M/M/∞: μ_k=kμ, p_k = Poisson(λ/μ), k̄=λ/μ</text>
+  <text x="1248" y="335" font-size="12.5" fill="#cbd5e1">  (Amazon Lambda, micro-VM)</text>
+  <text x="1248" y="352" font-size="12.5" fill="#cbd5e1">• M/M/m: μ_k=min(k,m)μ, ρ=λ/(mμ)&lt;1, Erlang-C</text>
+  <text x="1248" y="369" font-size="12.5" fill="#cbd5e1">  C(m,λ/μ)=P[coda] (Call Center)</text>
+  <line x1="1419.0" y1="400" x2="1419.0" y2="422" stroke="#a855f7" stroke-width="2" marker-end="url(#arr)" />
+  <rect x="1234" y="422" width="370" height="203" rx="9" ry="9" fill="#111827" stroke="#a855f7" stroke-width="1.8" filter="url(#shadow)" />
+  <rect x="1234" y="422" width="370" height="5" rx="3" fill="#a855f7" />
+  <text x="1248" y="447" font-size="14.5" font-weight="700" fill="#ffffff">M/M/m/m &amp; Formula di Erlang-B</text>
+  <text x="1248" y="467" font-size="14.5" font-weight="700" fill="#ffffff">(Perdita Pura)</text>
+  <text x="1248" y="492" font-size="12.5" fill="#cbd5e1">• B(m,A_0) = (A_0^m/m!)/Σ(A_0^j/j!);</text>
+  <text x="1248" y="509" font-size="12.5" fill="#cbd5e1">  Ricorsiva senza overflow; Insensibilità</text>
+  <text x="1248" y="526" font-size="12.5" fill="#cbd5e1">  M/G/m/m</text>
+  <text x="1248" y="543" font-size="12.5" fill="#cbd5e1">• Rendimento η = A_0(1-B)/m =&gt; Economie di</text>
+  <text x="1248" y="560" font-size="12.5" fill="#cbd5e1">  scala (DHCP: 117 vs 500 IP; Staz. Termini)</text>
+  <text x="1248" y="577" font-size="12.5" fill="#cbd5e1">• Progetto &amp; Monitoraggio PABX (16 Erl -&gt; 28</text>
+  <text x="1248" y="594" font-size="12.5" fill="#cbd5e1">  linee mod 4; degrado 20.42 Erl -&gt; 2.77%)</text>
+  <line x1="1419.0" y1="625" x2="1419.0" y2="647" stroke="#a855f7" stroke-width="2" marker-end="url(#arr)" />
+  <rect x="1234" y="647" width="370" height="149" rx="9" ry="9" fill="#111827" stroke="#a855f7" stroke-width="1.8" filter="url(#shadow)" />
+  <rect x="1234" y="647" width="370" height="5" rx="3" fill="#a855f7" />
+  <text x="1248" y="672" font-size="14.5" font-weight="700" fill="#ffffff">Reti di Code &amp; Teorema PASTA</text>
+  <text x="1248" y="697" font-size="12.5" fill="#cbd5e1">• Reti OpenStack (Nova/RabbitMQ/Keystone) &amp;</text>
+  <text x="1248" y="714" font-size="12.5" fill="#cbd5e1">  NFV (flussi interni ≠ Poisson)</text>
+  <text x="1248" y="731" font-size="12.5" fill="#cbd5e1">• PASTA (sotto LAA): a_n = p_n &lt;=&gt; arrivi</text>
+  <text x="1248" y="748" font-size="12.5" fill="#cbd5e1">  Poisson (Controesempio D/D/1: p_1=0.9,</text>
+  <text x="1248" y="765" font-size="12.5" fill="#cbd5e1">  a_1=0)</text>
+  <text x="1620" y="846" text-anchor="end" font-size="11.5" fill="#64748b">Virtual Networks &amp; Cloud Computing (UniPG - Prof. G. Reali) · Modulo 8 · Markov &amp; Code</text>
+</svg>

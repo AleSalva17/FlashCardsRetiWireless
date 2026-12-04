@@ -1,12 +1,17 @@
-const CACHE_NAME = 'flashcards-rw-v18';
+const CACHE_NAME = 'flashcards-multi-v21';
 const ASSETS = [
   './',
   './index.html',
-  './topics.js?v=18',
-  './exercises.js?v=18',
-  './questions.js?v=18',
-  './formulas.js?v=18',
-  './summaries.js?v=18',
+  './topics.js?v=21',
+  './exercises.js?v=21',
+  './questions.js?v=21',
+  './formulas.js?v=21',
+  './summaries.js?v=21',
+  './topics_vn.js?v=21',
+  './exercises_vn.js?v=21',
+  './questions_vn.js?v=21',
+  './formulas_vn.js?v=21',
+  './summaries_vn.js?v=21',
   './manifest.json',
   './images/maps/DimensionamentoDellaCella.svg',
   './images/maps/RetiCellulari.svg',
@@ -21,7 +26,23 @@ const ASSETS = [
   './notes/Riassunto_WiFi_Lezioni_13_19.md',
   './notes/Riassunto_IoT_Lezioni_20_22.md',
   './notes/Riassunto_Laboratorio_SDR_WiFi_Linux.md',
-  './notes/Formulario_Reti_Wireless.md'
+  './notes/Formulario_Reti_Wireless.md',
+  './images/maps/VN_Mappa_01_Reti_VLAN.svg',
+  './images/maps/VN_Mappa_02_Sicurezza_AAA.svg',
+  './images/maps/VN_Mappa_03_Virtualizzazione_Docker.svg',
+  './images/maps/VN_Mappa_04_DataCenter_VXLAN.svg',
+  './images/maps/VN_Mappa_05_MPLS_SegmentRouting.svg',
+  './images/maps/VN_Mappa_06_SDN_NFV_LabRyu.svg',
+  './images/maps/VN_Mappa_07_Cloud_OpenStack_K8s.svg',
+  './images/maps/VN_Mappa_08_Markov_TeoriaCode.svg',
+  './notes/VN_Riassunto_01_Reti_VLAN.md',
+  './notes/VN_Riassunto_02_Sicurezza_AAA.md',
+  './notes/VN_Riassunto_03_Virtualizzazione_Docker.md',
+  './notes/VN_Riassunto_04_DataCenter_VXLAN.md',
+  './notes/VN_Riassunto_05_MPLS_SegmentRouting.md',
+  './notes/VN_Riassunto_06_SDN_NFV_LabRyu.md',
+  './notes/VN_Riassunto_07_Cloud_OpenStack_K8s.md',
+  './notes/VN_Riassunto_08_Markov_TeoriaCode.md'
 ];
 
 self.addEventListener('install', (e) => {

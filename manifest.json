@@ -1,7 +1,7 @@
 {
-  "name": "Flashcards Reti Wireless",
-  "short_name": "FlashcardsRW",
-  "description": "Flashcards interattive per il ripasso di Reti Wireless - Metodo Active Recall",
+  "name": "Study App — Reti Wireless & Virtual Networks",
+  "short_name": "StudyApp",
+  "description": "WebApp interattiva per il ripasso di Reti Wireless e Virtual Networks - Flashcards, Domande, Formule, Esercizi e Mappe",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#0f141c",

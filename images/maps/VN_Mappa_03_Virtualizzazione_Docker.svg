@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1246 887" width="100%" height="100%" style="background-color: #0b1120; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
+  <defs>
+    <linearGradient id="rootGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e3a8a" />
+      <stop offset="100%" stop-color="#2563eb" />
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000" flood-opacity="0.45"/>
+    </filter>
+    <filter id="glowRoot" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="0" stdDeviation="10" flood-color="#3b82f6" flood-opacity="0.45"/>
+    </filter>
+    <marker id="arr" markerWidth="9" markerHeight="6" refX="8" refY="3" orient="auto">
+      <polygon points="0 0, 9 3, 0 6" fill="#60a5fa" />
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1246" height="887" fill="#0b1120" />
+  <rect x="353.0" y="32.0" width="540" height="84" rx="14" ry="14" fill="url(#rootGrad)" stroke="#60a5fa" stroke-width="3" filter="url(#glowRoot)" />
+  <text x="623.0" y="66.0" text-anchor="middle" font-size="21" font-weight="700" fill="#ffffff">Virtualizzazione Sistemi,</text>
+  <text x="623.0" y="94.0" text-anchor="middle" font-size="19" font-weight="700" fill="#dbeafe">Hypervisor, Container &amp; Docker</text>
+  <path d="M 623.0 116.0 C 623.0 142.0, 225.0 132.0, 225.0 158.0" fill="none" stroke="#60a5fa" stroke-width="2.2" marker-end="url(#arr)" />
+  <rect x="40" y="158" width="370" height="62" rx="11" ry="11" fill="#1e293b" stroke="#3b82f6" stroke-width="2.5" filter="url(#shadow)" />
+  <text x="225.0" y="195" text-anchor="middle" font-size="15.5" font-weight="700" fill="#f8fafc">1. Architettura VMM &amp; Hypervisor</text>
+  <line x1="225.0" y1="220" x2="225.0" y2="248" stroke="#3b82f6" stroke-width="2" marker-end="url(#arr)" />
+  <rect x="40" y="248" width="370" height="132" rx="9" ry="9" fill="#111827" stroke="#3b82f6" stroke-width="1.8" filter="url(#shadow)" />
+  <rect x="40" y="248" width="370" height="5" rx="3" fill="#3b82f6" />
+  <text x="54" y="273" font-size="14.5" font-weight="700" fill="#ffffff">Virtual Machine Monitor (VMM)</text>
+  <text x="54" y="298" font-size="12.5" fill="#cbd5e1">• ISA (Istruzioni Privilegiate) &amp; ABI</text>
+  <text x="54" y="315" font-size="12.5" fill="#cbd5e1">• Dispatcher, Allocator, Interpreter</text>
+  <text x="54" y="332" font-size="12.5" fill="#cbd5e1">• Requisiti: Equivalenza, Efficienza,</text>
+  <text x="54" y="349" font-size="12.5" fill="#cbd5e1">  Controllo</text>
+  <line x1="225.0" y1="380" x2="225.0" y2="402" stroke="#3b82f6" stroke-width="2" marker-end="url(#arr)" />
+  <rect x="40" y="402" width="370" height="115" rx="9" ry="9" fill="#111827" stroke="#3b82f6" stroke-width="1.8" filter="url(#shadow)" />
+  <rect x="40" y="402" width="370" height="5" rx="3" fill="#3b82f6" />
+  <text x="54" y="427" font-size="14.5" font-weight="700" fill="#ffffff">Hypervisor Tipo 1 vs Tipo 2</text>
+  <text x="54" y="452" font-size="12.5" fill="#cbd5e1">• Tipo 1 (Bare-Metal): ESXi, Xen</text>
+  <text x="54" y="469" font-size="12.5" fill="#cbd5e1">• Tipo 2 (Hosted): VirtualBox, VMware WS</text>
+  <text x="54" y="486" font-size="12.5" fill="#cbd5e1">• KVM (modulo kernel Linux) &amp; Vincolo RAM</text>
+  <line x1="225.0" y1="517" x2="225.0" y2="539" stroke="#3b82f6" stroke-width="2" marker-end="url(#arr)" />
+  <rect x="40" y="539" width="370" height="166" rx="9" ry="9" fill="#111827" stroke="#3b82f6" stroke-width="1.8" filter="url(#shadow)" />
+  <rect x="40" y="539" width="370" height="5" rx="3" fill="#3b82f6" />
+  <text x="54" y="564" font-size="14.5" font-weight="700" fill="#ffffff">Evoluzione in 3 Generazioni</text>
+  <text x="54" y="589" font-size="12.5" fill="#cbd5e1">• 1a Gen: Full Virt / Binary Translation</text>
+  <text x="54" y="606" font-size="12.5" fill="#cbd5e1">  (QEMU)</text>
+  <text x="54" y="623" font-size="12.5" fill="#cbd5e1">• 2a Gen: Paravirtualization (Guest</text>
+  <text x="54" y="640" font-size="12.5" fill="#cbd5e1">  modificato)</text>
+  <text x="54" y="657" font-size="12.5" fill="#cbd5e1">• 3a Gen: HW-Assisted (VT-x/AMD-V, &#x27;Ring</text>
+  <text x="54" y="674" font-size="12.5" fill="#cbd5e1">  -1&#x27;)</text>
+  <line x1="225.0" y1="705" x2="225.0" y2="727" stroke="#3b82f6" stroke-width="2" marker-end="url(#arr)" />
+  <rect x="40" y="727" width="370" height="98" rx="9" ry="9" fill="#111827" stroke="#3b82f6" stroke-width="1.8" filter="url(#shadow)" />
+  <rect x="40" y="727" width="370" height="5" rx="3" fill="#3b82f6" />
+  <text x="54" y="752" font-size="14.5" font-weight="700" fill="#ffffff">Sicurezza Isolamento Hardware</text>
+  <text x="54" y="777" font-size="12.5" fill="#cbd5e1">• Vulnerabilità Spectre &amp; Meltdown</text>
+  <text x="54" y="794" font-size="12.5" fill="#cbd5e1">• Esecuzione speculativa + Cache timing</text>
+  <path d="M 623.0 116.0 C 623.0 142.0, 623.0 132.0, 623.0 158.0" fill="none" stroke="#60a5fa" stroke-width="2.2" marker-end="url(#arr)" />
+  <rect x="438" y="158" width="370" height="62" rx="11" ry="11" fill="#1e293b" stroke="#10b981" stroke-width="2.5" filter="url(#shadow)" />
+  <text x="623.0" y="185" text-anchor="middle" font-size="15" font-weight="700" fill="#f8fafc">2. Paradigma Container, Kernel &amp;</text>
+  <text x="623.0" y="205" text-anchor="middle" font-size="15" font-weight="700" fill="#f8fafc">Benchmark</text>
+  <line x1="623.0" y1="220" x2="623.0" y2="248" stroke="#10b981" stroke-width="2" marker-end="url(#arr)" />
+  <rect x="438" y="248" width="370" height="152" rx="9" ry="9" fill="#111827" stroke="#10b981" stroke-width="1.8" filter="url(#shadow)" />
+  <rect x="438" y="248" width="370" height="5" rx="3" fill="#10b981" />
+  <text x="452" y="273" font-size="14.5" font-weight="700" fill="#ffffff">The Matrix from Hell &amp; Shipping</text>
+  <text x="452" y="293" font-size="14.5" font-weight="700" fill="#ffffff">Container</text>
+  <text x="452" y="318" font-size="12.5" fill="#cbd5e1">• M stack applicativi x N hardware</text>
+  <text x="452" y="335" font-size="12.5" fill="#cbd5e1">  eterogenei</text>
+  <text x="452" y="352" font-size="12.5" fill="#cbd5e1">• Separation of Concerns: Dev (dentro) vs</text>
+  <text x="452" y="369" font-size="12.5" fill="#cbd5e1">  Ops (fuori)</text>
+  <line x1="623.0" y1="400" x2="623.0" y2="422" stroke="#10b981" stroke-width="2" marker-end="url(#arr)" />
+  <rect x="438" y="422" width="370" height="115" rx="9" ry="9" fill="#111827" stroke="#10b981" stroke-width="1.8" filter="url(#shadow)" />
+  <rect x="438" y="422" width="370" height="5" rx="3" fill="#10b981" />
+  <text x="452" y="447" font-size="14.5" font-weight="700" fill="#ffffff">Primitive Kernel Linux</text>
+  <text x="452" y="472" font-size="12.5" fill="#cbd5e1">• Namespaces (PID, NET, USER, MNT)</text>
+  <text x="452" y="489" font-size="12.5" fill="#cbd5e1">• cgroups (limiti CPU, RAM, I/O, Rete)</text>
+  <text x="452" y="506" font-size="12.5" fill="#cbd5e1">• libcontainer, LXC, Netfilter / iptables</text>
+  <line x1="623.0" y1="537" x2="623.0" y2="559" stroke="#10b981" stroke-width="2" marker-end="url(#arr)" />
+  <rect x="438" y="559" width="370" height="135" rx="9" ry="9" fill="#111827" stroke="#10b981" stroke-width="1.8" filter="url(#shadow)" />
+  <rect x="438" y="559" width="370" height="5" rx="3" fill="#10b981" />
+  <text x="452" y="584" font-size="14.5" font-weight="700" fill="#ffffff">Benchmark IBM (Host vs Docker vs</text>
+  <text x="452" y="604" font-size="14.5" font-weight="700" fill="#ffffff">KVM)</text>
+  <text x="452" y="629" font-size="12.5" fill="#cbd5e1">• Latenza Cyclictest: Docker &lt;25µs vs KVM</text>
+  <text x="452" y="646" font-size="12.5" fill="#cbd5e1">  9000µs</text>
+  <text x="452" y="663" font-size="12.5" fill="#cbd5e1">• I/O &amp; Math GFLOPS: Docker ~Nativo</text>
+  <path d="M 623.0 116.0 C 623.0 142.0, 1021.0 132.0, 1021.0 158.0" fill="none" stroke="#60a5fa" stroke-width="2.2" marker-end="url(#arr)" />
+  <rect x="836" y="158" width="370" height="62" rx="11" ry="11" fill="#1e293b" stroke="#f59e0b" stroke-width="2.5" filter="url(#shadow)" />
+  <text x="1021.0" y="185" text-anchor="middle" font-size="15" font-weight="700" fill="#f8fafc">3. Docker Engine, Compose,</text>
+  <text x="1021.0" y="205" text-anchor="middle" font-size="15" font-weight="700" fill="#f8fafc">Storage &amp; Networking</text>
+  <line x1="1021.0" y1="220" x2="1021.0" y2="248" stroke="#f59e0b" stroke-width="2" marker-end="url(#arr)" />
+  <rect x="836" y="248" width="370" height="115" rx="9" ry="9" fill="#111827" stroke="#f59e0b" stroke-width="1.8" filter="url(#shadow)" />
+  <rect x="836" y="248" width="370" height="5" rx="3" fill="#f59e0b" />
+  <text x="850" y="273" font-size="14.5" font-weight="700" fill="#ffffff">Architettura Client-Server REST</text>
+  <text x="850" y="298" font-size="12.5" fill="#cbd5e1">• Client (CLI/Compose) &lt;-&gt; dockerd &lt;-&gt; Hub</text>
+  <text x="850" y="315" font-size="12.5" fill="#cbd5e1">• Oggetti: Images (layer R/O), Containers</text>
+  <text x="850" y="332" font-size="12.5" fill="#cbd5e1">  (R/W)</text>
+  <line x1="1021.0" y1="363" x2="1021.0" y2="385" stroke="#f59e0b" stroke-width="2" marker-end="url(#arr)" />
+  <rect x="836" y="385" width="370" height="115" rx="9" ry="9" fill="#111827" stroke="#f59e0b" stroke-width="1.8" filter="url(#shadow)" />
+  <rect x="836" y="385" width="370" height="5" rx="3" fill="#f59e0b" />
+  <text x="850" y="410" font-size="14.5" font-weight="700" fill="#ffffff">Dockerfile &amp; Build</text>
+  <text x="850" y="435" font-size="12.5" fill="#cbd5e1">• FROM, RUN (exec/shell), COPY, EXPOSE</text>
+  <text x="850" y="452" font-size="12.5" fill="#cbd5e1">• CMD (sovrascrivibile) vs ENTRYPOINT</text>
+  <text x="850" y="469" font-size="12.5" fill="#cbd5e1">  (accoda)</text>
+  <line x1="1021.0" y1="500" x2="1021.0" y2="522" stroke="#f59e0b" stroke-width="2" marker-end="url(#arr)" />
+  <rect x="836" y="522" width="370" height="132" rx="9" ry="9" fill="#111827" stroke="#f59e0b" stroke-width="1.8" filter="url(#shadow)" />
+  <rect x="836" y="522" width="370" height="5" rx="3" fill="#f59e0b" />
+  <text x="850" y="547" font-size="14.5" font-weight="700" fill="#ffffff">Docker Compose, Storage &amp; Rete</text>
+  <text x="850" y="572" font-size="12.5" fill="#cbd5e1">• YAML multi-container (depends_on, up/down)</text>
+  <text x="850" y="589" font-size="12.5" fill="#cbd5e1">• Storage: tmpfs vs Bind Mount vs Volumes</text>
+  <text x="850" y="606" font-size="12.5" fill="#cbd5e1">• Driver: bridge (-p Host:Cont), host,</text>
+  <text x="850" y="623" font-size="12.5" fill="#cbd5e1">  overlay, macvlan</text>
+  <line x1="1021.0" y1="654" x2="1021.0" y2="676" stroke="#f59e0b" stroke-width="2" marker-end="url(#arr)" />
+  <rect x="836" y="676" width="370" height="132" rx="9" ry="9" fill="#111827" stroke="#f59e0b" stroke-width="1.8" filter="url(#shadow)" />
+  <rect x="836" y="676" width="370" height="5" rx="3" fill="#f59e0b" />
+  <text x="850" y="701" font-size="14.5" font-weight="700" fill="#ffffff">Orchestrazione &amp; Caso Studio</text>
+  <text x="850" y="726" font-size="12.5" fill="#cbd5e1">• Docker Swarm vs Kubernetes (Pod, self-</text>
+  <text x="850" y="743" font-size="12.5" fill="#cbd5e1">  healing)</text>
+  <text x="850" y="760" font-size="12.5" fill="#cbd5e1">• Caso Studio: Flask :5000 + Neo4j</text>
+  <text x="850" y="777" font-size="12.5" fill="#cbd5e1">  :7474/:7687 + Jupyter :8888</text>
+  <text x="1222" y="875" text-anchor="end" font-size="11.5" fill="#64748b">Virtual Networks &amp; Cloud Computing (UniPG - Prof. G. Reali) · Modulo 3 · VM &amp; Docker</text>
+</svg>
