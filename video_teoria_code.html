@@ -174,7 +174,7 @@
 <body>
   <div class="player-shell">
     <div class="top-bar">
-      <div class="top-title">🎬 Video-Lezione Animata · Teoria delle Code & Nascita-Morte (4 Scene · 96s)</div>
+      <div class="top-title">🎬 Video-Lezione Animata · Teoria delle Code & Nascita-Morte (Voce Neurale IT)</div>
       <div class="scene-tabs">
         <button class="scene-pill active" onclick="jumpScene(0)">1. Little & Nascita-Morte</button>
         <button class="scene-pill" onclick="jumpScene(1)">2. M/M/1 vs D/D/1 & SLA</button>
@@ -189,7 +189,7 @@
 
     <div class="controls">
       <div class="timeline-row">
-        <span class="time-label" id="timeLabel">0:00 / 1:36</span>
+        <span class="time-label" id="timeLabel">0:00 / 3:23</span>
         <div class="scrub-bar" id="scrubBar" onclick="scrubClick(event)">
           <div class="scrub-fill" id="scrubFill"></div>
         </div>
@@ -198,7 +198,8 @@
         <div class="btn-group">
           <button class="ctrl-btn primary" id="btnPlay" onclick="togglePlay()">▶ Avvia Video</button>
           <button class="ctrl-btn" onclick="restartVideo()">↺ Riparti</button>
-          <button class="ctrl-btn" id="btnVoice" onclick="toggleVoice()">🔇 Voce Narrante IT: OFF</button>
+          <button class="ctrl-btn voice-on" id="btnVoice" onclick="toggleVoice()">🔊 Audio Neurale IT: ON</button>
+          <button class="ctrl-btn" id="btnSpeed" onclick="cycleSpeed()">⏩ 1.0x</button>
         </div>
         <div class="btn-group">
           <span class="status-hint" id="recStatus">Clicca sul video per Play/Pausa</span>
@@ -212,55 +213,103 @@
     const canvas = document.getElementById('stage');
     const ctx = canvas.getContext('2d');
     const W = 1280, H = 720;
-    const TOTAL_DUR = 96.0;
+
+    // 4 scene tarate esattamente sulle durate reali degli MP3 neurali (it-IT-DiegoNeural)
+    const SCENES = [
+      {
+        audio: 'audio/code_s1.mp3',
+        dur: 49.0,
+        subs: [
+          { p: 0.00, text: "Ogni coda si classifica con Kendall e rispetta sempre la Legge di Little: k̄ = λ · s̄." },
+          { p: 0.25, text: "Sotto lavorano le Catene di Markov CTMC (esponenziali senza memoria) e l'equilibrio π·Q = 0." },
+          { p: 0.52, text: "Nel processo di Nascita e Morte ci si sposta solo di 1 stato alla volta (arrivi λ, servizi μ)." },
+          { p: 0.74, text: "Unica regola d'oro: flusso che sale = flusso che scende (λ_{k-1} p_{k-1} = μ_k p_k)!" }
+        ]
+      },
+      {
+        audio: 'audio/code_s2.mp3',
+        dur: 48.5,
+        subs: [
+          { p: 0.00, text: "Perche' M/M/1 esplode vicino alla saturazione? Confrontiamola dal vivo con D/D/1!" },
+          { p: 0.22, text: "In D/D/1 (arrivi e servizi a metronomo) la coda resta ZERO anche al 100% di carico (ρ = 1)." },
+          { p: 0.46, text: "In M/M/1 la casualita' crea il MISMATCH: i buchi vuoti sprecano capacita' irrecuperabile -> asintoto!" },
+          { p: 0.74, text: "Tempo totale s(t) esponenziale puro: il 95° percentile e' quasi 3× la media -> ecco perche' gli SLA!" }
+        ]
+      },
+      {
+        audio: 'audio/code_s3.mp3',
+        dur: 50.5,
+        subs: [
+          { p: 0.00, text: "Con piu' serventi non cambi teoria: cambia solo come cresce il tasso di servizio μ_k!" },
+          { p: 0.20, text: "M/M/∞ (infiniti server): niente coda ne' perdite -> distribuzione di Poisson (Cloud Serverless)." },
+          { p: 0.46, text: "M/M/m con coda infinita -> Formula di Erlang-C (probabilita' di attesa, es. Call Center)." },
+          { p: 0.70, text: "M/M/m/m senza coda -> Erlang-B ricorsiva (no overflow) + Teorema di Insensibilita' (conta solo la media!)." }
+        ]
+      },
+      {
+        audio: 'audio/code_s4.mp3',
+        dur: 55.5,
+        subs: [
+          { p: 0.00, text: "Economie di scala DHCP (100 Erl, B ≤ 1%): 100 subnet = 500 IP (19,9%) vs 1 LAN = 117 IP (84,5%)!" },
+          { p: 0.30, text: "Risparmio del 76,6% di indirizzi IP! E nel centralino PABX (28 linee = 7 moduli da 4) il blocco e' non lineare." },
+          { p: 0.56, text: "Teorema PASTA: con arrivi Poissoniani (M/M/1) i clienti vedono la stessa media temporale (50% vs 50%)." },
+          { p: 0.78, text: "Controesempio D/D/1: server occupato al 50%, ma ogni arrivo lo trova appena libero -> 0% occupato!" }
+        ]
+      }
+    ];
+
+    const SCENE_STARTS = [];
+    let accDur = 0;
+    for (const sc of SCENES) { SCENE_STARTS.push(accDur); accDur += sc.dur; }
+    const TOTAL_DUR = accDur;
 
     let playing = false;
     let curTime = 0.0;
     let lastTs = null;
-    let voiceEnabled = false;
-    let lastCueIndex = -1;
+    let voiceEnabled = true;
+    let speedIdx = 0;
+    const SPEEDS = [1.0, 1.25, 1.5];
 
-    const CUES = [
-      // SCENA 1 (0 - 24s)
-      { t: 0.0,  text: "Scena 1: Ogni sistema a coda si descrive con Kendall (A/B/m/L/n) e rispetta la Legge di Little: k = lambda per s." },
-      { t: 6.0,  text: "Sotto il cofano ci sono le Catene di Markov CTMC (tempi esponenziali senza memoria) e l'equilibrio pi*Q = 0." },
-      { t: 12.0, text: "Nei processi di Nascita e Morte ti sposti solo di 1 stato alla volta: arrivi (lambda) salgono, servizi (mu) scendono." },
-      { t: 18.0, text: "Regola d'oro unica da ricordare: flusso che sale = flusso che scende (lambda_{k-1} p_{k-1} = mu_k p_k)!" },
+    const audioEl = new Audio();
+    audioEl.preload = 'auto';
+    let loadedSceneIdx = -1;
 
-      // SCENA 2 (24 - 48s)
-      { t: 24.0, text: "Scena 2: Perche' la coda M/M/1 esplode vicino a rho = 1? Confrontiamola dal vivo con la coda regolare D/D/1!" },
-      { t: 30.0, text: "In D/D/1 (arrivi e servizi fissi) la coda resta ZERO persino a rho = 1! Ogni cliente arriva appena il server si libera." },
-      { t: 36.0, text: "In M/M/1 la casualita' crea il MISMATCH: nei buchi vuoti il server spreca tempo irrecuperabile, poi le raffiche si accumulano." },
-      { t: 42.0, text: "Il tempo totale s(t) e' un'esponenziale pura: il 95° percentile e' quasi 3 volte la media! Ecco perche' gli SLA usano i percentili." },
-
-      // SCENA 3 (48 - 72s)
-      { t: 48.0, text: "Scena 3: Con piu' serventi non cambi teoria: cambia SOLO come cresce il tasso di servizio mu_k!" },
-      { t: 54.0, text: "M/M/infinito (mu_k = k*mu): niente coda ne' perdite -> distribuzione di Poisson (modella Cloud Serverless / Lambda)." },
-      { t: 60.0, text: "M/M/m con coda infinita -> Formula di Erlang-C (probabilita' di attendere). M/M/m/m senza coda -> perdita pura!" },
-      { t: 66.0, text: "In M/M/m/m vale Erlang-B (usata in forma ricorsiva contro l'overflow) e il Teorema di Insensibilita': conta SOLO la media!" },
-
-      // SCENA 4 (72 - 96s)
-      { t: 72.0, text: "Scena 4: Economie di scala! Con 100 pool DHCP separati servono 500 IP (efficienza 19,9%); in 1 sola LAN bastano 117 IP (84,5%)!" },
-      { t: 78.0, text: "Risparmio del 76,6% di indirizzi IP! E nel centralino PABX da 28 linee (7 moduli da 4), un piccolo picco fa impennare il blocco." },
-      { t: 84.0, text: "Infine il Teorema PASTA: gli arrivi Poissoniani vedono la stessa occupazione media nel tempo (in M/M/1: 50% vs 50%)." },
-      { t: 90.0, text: "Controesempio D/D/1: il server lavora il 50% del tempo, ma ogni cliente arriva quando e' appena libero -> 0% trova occupato!" }
-    ];
-
-    function speakCue(text) {
-      if (!voiceEnabled || !('speechSynthesis' in window)) return;
-      try {
-        window.speechSynthesis.cancel();
-        const u = new SpeechSynthesisUtterance(text);
-        u.lang = 'it-IT';
-        u.rate = 1.06;
-        window.speechSynthesis.speak(u);
-      } catch (e) {}
+    function getSceneInfo(t) {
+      let idx = 0;
+      for (let i = 0; i < SCENES.length; i++) if (t >= SCENE_STARTS[i]) idx = i;
+      const localT = Math.max(0, Math.min(SCENES[idx].dur, t - SCENE_STARTS[idx]));
+      return { idx, localT, dur: SCENES[idx].dur };
     }
 
-    function getCurrentCueIndex(t) {
-      let idx = 0;
-      for (let i = 0; i < CUES.length; i++) if (t >= CUES[i].t) idx = i;
-      return idx;
+    function syncAudio(forceSeek = false) {
+      const { idx, localT } = getSceneInfo(curTime);
+      if (!playing || !voiceEnabled) {
+        audioEl.pause();
+        return;
+      }
+      if (loadedSceneIdx !== idx) {
+        loadedSceneIdx = idx;
+        audioEl.src = SCENES[idx].audio;
+        audioEl.playbackRate = SPEEDS[speedIdx];
+        audioEl.currentTime = localT;
+        audioEl.play().catch(() => {});
+      } else {
+        audioEl.playbackRate = SPEEDS[speedIdx];
+        if (forceSeek || Math.abs(audioEl.currentTime - localT) > 0.45) {
+          if (isFinite(audioEl.duration) && localT < audioEl.duration) audioEl.currentTime = localT;
+        }
+        if (audioEl.paused && (!isFinite(audioEl.duration) || localT < audioEl.duration - 0.15)) {
+          audioEl.play().catch(() => {});
+        }
+      }
+    }
+
+    function getSubtitle(idx, localT) {
+      const sc = SCENES[idx];
+      const frac = localT / sc.dur;
+      let txt = sc.subs[0].text;
+      for (const s of sc.subs) if (frac >= s.p) txt = s.text;
+      return txt;
     }
 
     function roundRect(x, y, w, h, r, fill, stroke, lw = 2) {
@@ -667,21 +716,17 @@
     }
 
     function drawFrame() {
-      const sceneIdx = Math.min(3, Math.floor(curTime / 24));
-      const localT = curTime - sceneIdx * 24;
+      const { idx: sceneIdx, localT, dur } = getSceneInfo(curTime);
+      const normT = (localT / dur) * 24.0;
 
-      if (sceneIdx === 0) renderScene1(localT);
-      else if (sceneIdx === 1) renderScene2(localT);
-      else if (sceneIdx === 2) renderScene3(localT);
-      else renderScene4(localT);
+      if (sceneIdx === 0) renderScene1(normT);
+      else if (sceneIdx === 1) renderScene2(normT);
+      else if (sceneIdx === 2) renderScene3(normT);
+      else renderScene4(normT);
 
-      const cueIdx = getCurrentCueIndex(curTime);
-      drawSubtitleBar(CUES[cueIdx].text);
+      drawSubtitleBar(getSubtitle(sceneIdx, localT));
 
-      if (playing && cueIdx !== lastCueIndex) {
-        lastCueIndex = cueIdx;
-        speakCue(CUES[cueIdx].text);
-      }
+      if (playing) syncAudio(false);
 
       document.getElementById('scrubFill').style.width = `${(curTime / TOTAL_DUR) * 100}%`;
       const fmt = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
@@ -707,9 +752,9 @@
     function tick(ts) {
       if (playing) {
         if (lastTs !== null) {
-          curTime += (ts - lastTs) / 1000.0;
+          curTime += ((ts - lastTs) / 1000.0) * SPEEDS[speedIdx];
           if (curTime >= TOTAL_DUR) {
-            curTime = TOTAL_DUR; playing = false; updatePlayBtn();
+            curTime = TOTAL_DUR; playing = false; audioEl.pause(); updatePlayBtn();
             if (isRecording) stopRecordWebm();
           }
         }
@@ -725,32 +770,33 @@
       document.getElementById('btnPlay').textContent = playing ? '⏸ Pausa' : '▶ Avvia Video';
     }
     function togglePlay() {
-      if (curTime >= TOTAL_DUR) curTime = 0;
+      if (curTime >= TOTAL_DUR) { curTime = 0; loadedSceneIdx = -1; }
       playing = !playing;
-      if (!playing && 'speechSynthesis' in window) window.speechSynthesis.cancel();
-      else { lastCueIndex = getCurrentCueIndex(curTime); speakCue(CUES[lastCueIndex].text); }
+      syncAudio(true);
       updatePlayBtn();
     }
     function restartVideo() {
-      curTime = 0; lastCueIndex = -1; playing = true; updatePlayBtn();
+      curTime = 0; loadedSceneIdx = -1; playing = true; syncAudio(true); updatePlayBtn();
     }
     function jumpScene(idx) {
-      curTime = idx * 24.0; lastCueIndex = -1;
-      if (!playing) { playing = true; updatePlayBtn(); }
+      curTime = SCENE_STARTS[idx]; loadedSceneIdx = -1; playing = true; syncAudio(true); updatePlayBtn();
     }
     function scrubClick(e) {
       const rect = document.getElementById('scrubBar').getBoundingClientRect();
       curTime = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width)) * TOTAL_DUR;
-      lastCueIndex = -1;
-      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      syncAudio(true);
     }
     function toggleVoice() {
       voiceEnabled = !voiceEnabled;
       const btn = document.getElementById('btnVoice');
       btn.classList.toggle('voice-on', voiceEnabled);
-      btn.textContent = voiceEnabled ? '🔊 Voce Narrante IT: ON' : '🔇 Voce Narrante IT: OFF';
-      if (!voiceEnabled && 'speechSynthesis' in window) window.speechSynthesis.cancel();
-      else if (playing) speakCue(CUES[getCurrentCueIndex(curTime)].text);
+      btn.textContent = voiceEnabled ? '🔊 Audio Neurale IT: ON' : '🔇 Audio Neurale IT: MUTO';
+      syncAudio(true);
+    }
+    function cycleSpeed() {
+      speedIdx = (speedIdx + 1) % SPEEDS.length;
+      document.getElementById('btnSpeed').textContent = `⏩ ${SPEEDS[speedIdx].toFixed(2).replace(/\.00$/, '.0')}x`;
+      audioEl.playbackRate = SPEEDS[speedIdx];
     }
 
     let mediaRecorder = null, recordedChunks = [], isRecording = false;
@@ -772,7 +818,7 @@
         URL.revokeObjectURL(url);
       };
       isRecording = true;
-      curTime = 0; lastCueIndex = -1; playing = true; updatePlayBtn();
+      curTime = 0; loadedSceneIdx = -1; playing = true; syncAudio(true); updatePlayBtn();
       mediaRecorder.start();
       const btn = document.getElementById('btnRecord');
       btn.classList.add('rec-on'); btn.textContent = '⏹ Ferma & Salva .webm';

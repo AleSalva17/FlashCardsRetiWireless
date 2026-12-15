@@ -174,7 +174,7 @@
 <body>
   <div class="player-shell">
     <div class="top-bar">
-      <div class="top-title">🎬 Video-Lezione Animata · Kubernetes (4 Scene · 96s)</div>
+      <div class="top-title">🎬 Video-Lezione Animata · Kubernetes (4 Scene · Voce Neurale IT)</div>
       <div class="scene-tabs">
         <button class="scene-pill active" onclick="jumpScene(0)">1. kubectl apply</button>
         <button class="scene-pill" onclick="jumpScene(1)">2. Ingress & 3 Porte</button>
@@ -189,7 +189,7 @@
 
     <div class="controls">
       <div class="timeline-row">
-        <span class="time-label" id="timeLabel">0:00 / 1:36</span>
+        <span class="time-label" id="timeLabel">0:00 / 3:10</span>
         <div class="scrub-bar" id="scrubBar" onclick="scrubClick(event)">
           <div class="scrub-fill" id="scrubFill"></div>
         </div>
@@ -198,7 +198,8 @@
         <div class="btn-group">
           <button class="ctrl-btn primary" id="btnPlay" onclick="togglePlay()">▶ Avvia Video</button>
           <button class="ctrl-btn" onclick="restartVideo()">↺ Riparti</button>
-          <button class="ctrl-btn" id="btnVoice" onclick="toggleVoice()">🔇 Voce Narrante IT: OFF</button>
+          <button class="ctrl-btn voice-on" id="btnVoice" onclick="toggleVoice()">🔊 Audio Neurale IT: ON</button>
+          <button class="ctrl-btn" id="btnSpeed" onclick="cycleSpeed()">⏩ 1.0x</button>
         </div>
         <div class="btn-group">
           <span class="status-hint" id="recStatus">Clicca sul video per Play/Pausa</span>
@@ -212,58 +213,107 @@
     const canvas = document.getElementById('stage');
     const ctx = canvas.getContext('2d');
     const W = 1280, H = 720;
-    const TOTAL_DUR = 96.0; // 4 scene da 24 secondi
+
+    // 4 scene tarate esattamente sulle durate reali degli MP3 neurali (it-IT-DiegoNeural)
+    const SCENES = [
+      {
+        audio: 'audio/k8s_s1.mp3',
+        dur: 41.0,
+        subs: [
+          { p: 0.00, text: "Lanci il file YAML: lo stato desiderato arriva al kube-apiserver, unica porta d'ingresso del Master." },
+          { p: 0.24, text: "L'apiserver lo salva su etcd, il database che ricorda tutto il cluster (obbligo backup periodico!)." },
+          { p: 0.50, text: "Controller-manager (self-healing) e kube-scheduler creano il Pod e scelgono il Worker migliore." },
+          { p: 0.74, text: "Sul Worker, kubelet avvia il container 'pause' (IP + veth) e Nginx; kube-proxy aggiorna iptables." }
+        ]
+      },
+      {
+        audio: 'audio/k8s_s2.mp3',
+        dur: 48.0,
+        subs: [
+          { p: 0.00, text: "Traffico HTTPS dal browser: passa dall'Ingress (Layer 7) che smista '/bar' e termina TLS." },
+          { p: 0.25, text: "I certificati TLS stanno in un Secret (Base64). Attenzione: serve sempre un Ingress Controller!" },
+          { p: 0.52, text: "Sotto l'Ingress opera il Service (Layer 4), che offre un IP stabile davanti ai Pod effimeri." },
+          { p: 0.74, text: "Catena delle 3 porte: nodePort 30007 (sui nodi) -> port 8080 (Service) -> targetPort 80 (container)." }
+        ]
+      },
+      {
+        audio: 'audio/k8s_s3.mp3',
+        dur: 49.5,
+        subs: [
+          { p: 0.00, text: "Connettivita' Pod-to-Pod senza NAT tra Worker diversi: confronto tra Flannel e Calico (CNI)." },
+          { p: 0.24, text: "Flannel crea un overlay VXLAN semplice (flanneld + TUN): leggero, ma senza NetworkPolicy." },
+          { p: 0.52, text: "Calico usa routing L3 puro BGP (BIRD, come negli IXP italiani) + agente Felix per la sicurezza." },
+          { p: 0.76, text: "Modello Zero Trust Default Deny: blocca il traffico verso il DB e apre solo cio' che serve (DNS UDP 53)." }
+        ]
+      },
+      {
+        audio: 'audio/k8s_s4.mp3',
+        dur: 52.0,
+        subs: [
+          { p: 0.00, text: "Demo live Edge k3s su 4 Raspberry Pi 4: a riposo 1 Pod hello-go consuma appena 3m di CPU." },
+          { p: 0.22, text: "Stress test Apache JMeter (30.000 richieste): CPU a 147m, ben oltre il target 30% di 50m (= 15m)!" },
+          { p: 0.52, text: "Metric Server (ogni 15s) avvisa l'HPA -> scale-out 1 -> 10 Pod: 30.000 richieste con 0 errori!" },
+          { p: 0.78, text: "Finito il picco, il Cooldown (5 min default, 1 min demo) evita flapping prima di tornare a 1 Pod." }
+        ]
+      }
+    ];
+
+    const SCENE_STARTS = [];
+    let accDur = 0;
+    for (const sc of SCENES) { SCENE_STARTS.push(accDur); accDur += sc.dur; }
+    const TOTAL_DUR = accDur;
 
     let playing = false;
     let curTime = 0.0;
     let lastTs = null;
-    let voiceEnabled = false;
-    let lastCueIndex = -1;
+    let voiceEnabled = true;
+    let speedIdx = 0;
+    const SPEEDS = [1.0, 1.25, 1.5];
 
-    // Script sottotitoli + voce narrante sincronizzati
-    const CUES = [
-      // SCENA 1 (0 - 24s)
-      { t: 0.0,  text: "Scena 1: Lanci 'kubectl apply -f deployment.yaml'. Lo stato desiderato arriva via REST al kube-apiserver." },
-      { t: 6.0,  text: "Il kube-apiserver salva tutto su etcd (la memoria del cluster, da salvare sempre con backup!)." },
-      { t: 12.0, text: "Controller-manager e kube-scheduler creano il Pod e scelgono il Worker Node migliore." },
-      { t: 17.5, text: "Sul Worker, kubelet avvia il container invisibile 'pause' (IP + veth) e Nginx; kube-proxy aggiorna iptables." },
+    const audioEl = new Audio();
+    audioEl.preload = 'auto';
+    let loadedSceneIdx = -1;
 
-      // SCENA 2 (24 - 48s)
-      { t: 24.0, text: "Scena 2: Una richiesta HTTPS arriva all'Ingress (Layer 7), che termina TLS usando un Secret in Base64." },
-      { t: 30.5, text: "Ricorda: un Ingress YAML da solo non fa nulla! Serve un Ingress Controller (es. NGINX o Traefik)." },
-      { t: 36.5, text: "L'Ingress inoltra al Service (Layer 4): guarda le 3 porte! nodePort 30007 -> port 8080 -> targetPort 80." },
-      { t: 42.5, text: "Il Service bilancia il traffico verso tutti i Pod sani che hanno la label 'app: proxy'." },
-
-      // SCENA 3 (48 - 72s)
-      { t: 48.0, text: "Scena 3: Rete No-NAT tra nodi Worker diversi tramite plugin CNI. Confrontiamo Flannel e Calico!" },
-      { t: 54.0, text: "Flannel usa un semplice tunnel overlay VXLAN (flanneld + TUN): facile, ma nessuna NetworkPolicy." },
-      { t: 60.0, text: "Calico usa routing Layer 3 puro con BGP (BIRD) e l'agente Felix con sicurezza Zero Trust Default Deny." },
-      { t: 66.0, text: "Con Calico il traffico non autorizzato viene bloccato, mentre passa solo cio' che apri (es. DNS UDP 53)." },
-
-      // SCENA 4 (72 - 96s)
-      { t: 72.0, text: "Scena 4: Auto-Scaling HPA su cluster Edge k3s (4 Raspberry Pi). A riposo 1 Pod hello-go usa solo 3m CPU." },
-      { t: 77.5, text: "Apache JMeter spara 30.000 richieste HTTP: la CPU schizza a 147m, ben oltre il target HPA del 30% di 50m (15m)!" },
-      { t: 83.0, text: "Il Metric Server (ogni 15s) avvisa l'HPA che scala subito da 1 a 10 repliche: 30.000 richieste servite con 0 errori!" },
-      { t: 89.5, text: "Finito il picco, scatta il Cooldown (5 min default, 1 min in demo) per evitare flapping, poi torna a 1 replica." }
-    ];
-
-    function speakCue(text) {
-      if (!voiceEnabled || !('speechSynthesis' in window)) return;
-      try {
-        window.speechSynthesis.cancel();
-        const u = new SpeechSynthesisUtterance(text);
-        u.lang = 'it-IT';
-        u.rate = 1.08;
-        window.speechSynthesis.speak(u);
-      } catch (e) {}
+    function getSceneInfo(t) {
+      let idx = 0;
+      for (let i = 0; i < SCENES.length; i++) {
+        if (t >= SCENE_STARTS[i]) idx = i;
+      }
+      const localT = Math.max(0, Math.min(SCENES[idx].dur, t - SCENE_STARTS[idx]));
+      return { idx, localT, dur: SCENES[idx].dur };
     }
 
-    function getCurrentCueIndex(t) {
-      let idx = 0;
-      for (let i = 0; i < CUES.length; i++) {
-        if (t >= CUES[i].t) idx = i;
+    function syncAudio(forceSeek = false) {
+      const { idx, localT } = getSceneInfo(curTime);
+      if (!playing || !voiceEnabled) {
+        audioEl.pause();
+        return;
       }
-      return idx;
+      if (loadedSceneIdx !== idx) {
+        loadedSceneIdx = idx;
+        audioEl.src = SCENES[idx].audio;
+        audioEl.playbackRate = SPEEDS[speedIdx];
+        audioEl.currentTime = localT;
+        audioEl.play().catch(() => {});
+      } else {
+        audioEl.playbackRate = SPEEDS[speedIdx];
+        if (forceSeek || Math.abs(audioEl.currentTime - localT) > 0.45) {
+          if (isFinite(audioEl.duration) && localT < audioEl.duration) {
+            audioEl.currentTime = localT;
+          }
+        }
+        if (audioEl.paused && (!isFinite(audioEl.duration) || localT < audioEl.duration - 0.15)) {
+          audioEl.play().catch(() => {});
+        }
+      }
+    }
+
+    function getSubtitle(idx, localT) {
+      const sc = SCENES[idx];
+      const frac = localT / sc.dur;
+      let txt = sc.subs[0].text;
+      for (const s of sc.subs) if (frac >= s.p) txt = s.text;
+      return txt;
     }
 
     // Helper grafici
@@ -725,22 +775,17 @@
     }
 
     function drawFrame() {
-      const sceneIdx = Math.min(3, Math.floor(curTime / 24));
-      const localT = curTime - sceneIdx * 24;
+      const { idx: sceneIdx, localT, dur } = getSceneInfo(curTime);
+      const normT = (localT / dur) * 24.0;
 
-      if (sceneIdx === 0) renderScene1(localT);
-      else if (sceneIdx === 1) renderScene2(localT);
-      else if (sceneIdx === 2) renderScene3(localT);
-      else renderScene4(localT);
+      if (sceneIdx === 0) renderScene1(normT);
+      else if (sceneIdx === 1) renderScene2(normT);
+      else if (sceneIdx === 2) renderScene3(normT);
+      else renderScene4(normT);
 
-      const cueIdx = getCurrentCueIndex(curTime);
-      drawSubtitleBar(CUES[cueIdx].text);
+      drawSubtitleBar(getSubtitle(sceneIdx, localT));
 
-      // Se stiamo riproducendo e cambia cue, attiva voce se abilitata
-      if (playing && cueIdx !== lastCueIndex) {
-        lastCueIndex = cueIdx;
-        speakCue(CUES[cueIdx].text);
-      }
+      if (playing) syncAudio(false);
 
       // Aggiorna UI
       document.getElementById('scrubFill').style.width = `${(curTime / TOTAL_DUR) * 100}%`;
@@ -748,7 +793,7 @@
       document.getElementById('timeLabel').textContent = `${fmt(curTime)} / ${fmt(TOTAL_DUR)}`;
       document.querySelectorAll('.scene-pill').forEach((el, i) => el.classList.toggle('active', i === sceneIdx));
 
-      // Overlay Play se fermo all'inizio
+      // Overlay Play se fermo
       if (!playing) {
         ctx.save();
         ctx.fillStyle = 'rgba(7, 12, 23, 0.35)';
@@ -774,10 +819,11 @@
     function tick(ts) {
       if (playing) {
         if (lastTs !== null) {
-          curTime += (ts - lastTs) / 1000.0;
+          curTime += ((ts - lastTs) / 1000.0) * SPEEDS[speedIdx];
           if (curTime >= TOTAL_DUR) {
             curTime = TOTAL_DUR;
             playing = false;
+            audioEl.pause();
             updatePlayBtn();
             if (isRecording) stopRecordWebm();
           }
@@ -795,44 +841,47 @@
     }
 
     function togglePlay() {
-      if (curTime >= TOTAL_DUR) curTime = 0;
+      if (curTime >= TOTAL_DUR) { curTime = 0; loadedSceneIdx = -1; }
       playing = !playing;
-      if (!playing && 'speechSynthesis' in window) window.speechSynthesis.cancel();
-      else {
-        lastCueIndex = getCurrentCueIndex(curTime);
-        speakCue(CUES[lastCueIndex].text);
-      }
+      syncAudio(true);
       updatePlayBtn();
     }
 
     function restartVideo() {
       curTime = 0;
-      lastCueIndex = -1;
+      loadedSceneIdx = -1;
       playing = true;
+      syncAudio(true);
       updatePlayBtn();
     }
 
     function jumpScene(idx) {
-      curTime = idx * 24.0;
-      lastCueIndex = -1;
-      if (!playing) { playing = true; updatePlayBtn(); }
+      curTime = SCENE_STARTS[idx];
+      loadedSceneIdx = -1;
+      playing = true;
+      syncAudio(true);
+      updatePlayBtn();
     }
 
     function scrubClick(e) {
       const rect = document.getElementById('scrubBar').getBoundingClientRect();
       const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
       curTime = ratio * TOTAL_DUR;
-      lastCueIndex = -1;
-      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      syncAudio(true);
     }
 
     function toggleVoice() {
       voiceEnabled = !voiceEnabled;
       const btn = document.getElementById('btnVoice');
       btn.classList.toggle('voice-on', voiceEnabled);
-      btn.textContent = voiceEnabled ? '🔊 Voce Narrante IT: ON' : '🔇 Voce Narrante IT: OFF';
-      if (!voiceEnabled && 'speechSynthesis' in window) window.speechSynthesis.cancel();
-      else if (playing) speakCue(CUES[getCurrentCueIndex(curTime)].text);
+      btn.textContent = voiceEnabled ? '🔊 Audio Neurale IT: ON' : '🔇 Audio Neurale IT: MUTO';
+      syncAudio(true);
+    }
+
+    function cycleSpeed() {
+      speedIdx = (speedIdx + 1) % SPEEDS.length;
+      document.getElementById('btnSpeed').textContent = `⏩ ${SPEEDS[speedIdx].toFixed(2).replace(/\.00$/, '.0')}x`;
+      audioEl.playbackRate = SPEEDS[speedIdx];
     }
 
     // Esportazione opzionale in file video .webm reale direttamente dal browser
@@ -857,7 +906,7 @@
         URL.revokeObjectURL(url);
       };
       isRecording = true;
-      curTime = 0; lastCueIndex = -1; playing = true; updatePlayBtn();
+      curTime = 0; loadedSceneIdx = -1; playing = true; syncAudio(true); updatePlayBtn();
       mediaRecorder.start();
       const btn = document.getElementById('btnRecord');
       btn.classList.add('rec-on');

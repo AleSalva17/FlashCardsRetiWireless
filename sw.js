@@ -1,17 +1,17 @@
-const CACHE_NAME = 'flashcards-multi-v28';
+const CACHE_NAME = 'flashcards-multi-v29';
 const ASSETS = [
   './',
   './index.html',
-  './topics.js?v=28',
-  './exercises.js?v=28',
-  './questions.js?v=28',
-  './formulas.js?v=28',
-  './summaries.js?v=28',
-  './topics_vn.js?v=28',
-  './exercises_vn.js?v=28',
-  './questions_vn.js?v=28',
-  './formulas_vn.js?v=28',
-  './summaries_vn.js?v=28',
+  './topics.js?v=29',
+  './exercises.js?v=29',
+  './questions.js?v=29',
+  './formulas.js?v=29',
+  './summaries.js?v=29',
+  './topics_vn.js?v=29',
+  './exercises_vn.js?v=29',
+  './questions_vn.js?v=29',
+  './formulas_vn.js?v=29',
+  './summaries_vn.js?v=29',
   './manifest.json',
   './images/maps/DimensionamentoDellaCella.svg',
   './images/maps/RetiCellulari.svg',
@@ -83,7 +83,15 @@ const ASSETS = [
   './images/k8s/k8s_architecture_control_plane_worker.png',
   './images/k8s/k8s_services_ingress_secret_flow.png',
   './images/k8s/k8s_networking_cni_flannel_calico.png',
-  './images/k8s/k8s_hpa_k3s_autoscaling_lab.png'
+  './images/k8s/k8s_hpa_k3s_autoscaling_lab.png',
+  './audio/k8s_s1.mp3',
+  './audio/k8s_s2.mp3',
+  './audio/k8s_s3.mp3',
+  './audio/k8s_s4.mp3',
+  './audio/code_s1.mp3',
+  './audio/code_s2.mp3',
+  './audio/code_s3.mp3',
+  './audio/code_s4.mp3'
 ];
 
 self.addEventListener('install', (e) => {
