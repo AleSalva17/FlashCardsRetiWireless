@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Video-Lezione Animata — Kubernetes Spiegato Visivamente (UniPG)</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --panel: #131c31;
+      --border: #24324a;
+      --accent: #38bdf8;
+      --accent2: #818cf8;
+      --green: #34d399;
+      --amber: #fbbf24;
+      --red: #f87171;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 12px;
+      min-height: 100vh;
+    }
+    .player-shell {
+      width: 100%;
+      max-width: 1040px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
+    }
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 14px;
+      background: #0f172a;
+      border-bottom: 1px solid var(--border);
+    }
+    .top-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .scene-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .scene-pill {
+      background: #1e293b;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .scene-pill:hover { color: #fff; border-color: var(--accent); }
+    .scene-pill.active {
+      background: rgba(56, 189, 248, 0.2);
+      color: #7dd3fc;
+      border-color: var(--accent);
+    }
+    .canvas-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #070c17;
+      cursor: pointer;
+    }
+    canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .controls {
+      padding: 10px 14px 12px;
+      background: #0f172a;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .timeline-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .time-label {
+      font-family: Consolas, monospace;
+      font-size: 12px;
+      color: var(--muted);
+      min-width: 78px;
+    }
+    .scrub-bar {
+      flex: 1;
+      height: 8px;
+      background: #1e293b;
+      border-radius: 999px;
+      position: relative;
+      cursor: pointer;
+      overflow: hidden;
+    }
+    .scrub-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #38bdf8, #818cf8, #34d399);
+      border-radius: 999px;
+      pointer-events: none;
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .ctrl-btn {
+      background: #1e293b;
+      color: #e2e8f0;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 13px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .ctrl-btn:hover { border-color: var(--accent); color: #fff; }
+    .ctrl-btn.primary {
+      background: #2563eb;
+      border-color: #3b82f6;
+      color: #fff;
+    }
+    .ctrl-btn.primary:hover { background: #1d4ed8; }
+    .ctrl-btn.voice-on {
+      background: rgba(52, 211, 153, 0.2);
+      border-color: #34d399;
+      color: #6ee7b7;
+    }
+    .ctrl-btn.rec-on {
+      background: rgba(248, 113, 113, 0.25);
+      border-color: #f87171;
+      color: #fca5a5;
+    }
+    .status-hint {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="player-shell">
+    <div class="top-bar">
+      <div class="top-title">🎬 Video-Lezione Animata · Kubernetes (4 Scene · 96s)</div>
+      <div class="scene-tabs">
+        <button class="scene-pill active" onclick="jumpScene(0)">1. kubectl apply</button>
+        <button class="scene-pill" onclick="jumpScene(1)">2. Ingress & 3 Porte</button>
+        <button class="scene-pill" onclick="jumpScene(2)">3. Flannel vs Calico</button>
+        <button class="scene-pill" onclick="jumpScene(3)">4. HPA k3s & JMeter</button>
+      </div>
+    </div>
+
+    <div class="canvas-wrap" onclick="togglePlay()">
+      <canvas id="stage" width="1280" height="720"></canvas>
+    </div>
+
+    <div class="controls">
+      <div class="timeline-row">
+        <span class="time-label" id="timeLabel">0:00 / 1:36</span>
+        <div class="scrub-bar" id="scrubBar" onclick="scrubClick(event)">
+          <div class="scrub-fill" id="scrubFill"></div>
+        </div>
+      </div>
+      <div class="btn-row">
+        <div class="btn-group">
+          <button class="ctrl-btn primary" id="btnPlay" onclick="togglePlay()">▶ Avvia Video</button>
+          <button class="ctrl-btn" onclick="restartVideo()">↺ Riparti</button>
+          <button class="ctrl-btn" id="btnVoice" onclick="toggleVoice()">🔇 Voce Narrante IT: OFF</button>
+        </div>
+        <div class="btn-group">
+          <span class="status-hint" id="recStatus">Clicca sul video per Play/Pausa</span>
+          <button class="ctrl-btn" id="btnRecord" onclick="toggleRecordWebm()">⬇️ Esporta Video (.webm)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const canvas = document.getElementById('stage');
+    const ctx = canvas.getContext('2d');
+    const W = 1280, H = 720;
+    const TOTAL_DUR = 96.0; // 4 scene da 24 secondi
+
+    let playing = false;
+    let curTime = 0.0;
+    let lastTs = null;
+    let voiceEnabled = false;
+    let lastCueIndex = -1;
+
+    // Script sottotitoli + voce narrante sincronizzati
+    const CUES = [
+      // SCENA 1 (0 - 24s)
+      { t: 0.0,  text: "Scena 1: Lanci 'kubectl apply -f deployment.yaml'. Lo stato desiderato arriva via REST al kube-apiserver." },
+      { t: 6.0,  text: "Il kube-apiserver salva tutto su etcd (la memoria del cluster, da salvare sempre con backup!)." },
+      { t: 12.0, text: "Controller-manager e kube-scheduler creano il Pod e scelgono il Worker Node migliore." },
+      { t: 17.5, text: "Sul Worker, kubelet avvia il container invisibile 'pause' (IP + veth) e Nginx; kube-proxy aggiorna iptables." },
+
+      // SCENA 2 (24 - 48s)
+      { t: 24.0, text: "Scena 2: Una richiesta HTTPS arriva all'Ingress (Layer 7), che termina TLS usando un Secret in Base64." },
+      { t: 30.5, text: "Ricorda: un Ingress YAML da solo non fa nulla! Serve un Ingress Controller (es. NGINX o Traefik)." },
+      { t: 36.5, text: "L'Ingress inoltra al Service (Layer 4): guarda le 3 porte! nodePort 30007 -> port 8080 -> targetPort 80." },
+      { t: 42.5, text: "Il Service bilancia il traffico verso tutti i Pod sani che hanno la label 'app: proxy'." },
+
+      // SCENA 3 (48 - 72s)
+      { t: 48.0, text: "Scena 3: Rete No-NAT tra nodi Worker diversi tramite plugin CNI. Confrontiamo Flannel e Calico!" },
+      { t: 54.0, text: "Flannel usa un semplice tunnel overlay VXLAN (flanneld + TUN): facile, ma nessuna NetworkPolicy." },
+      { t: 60.0, text: "Calico usa routing Layer 3 puro con BGP (BIRD) e l'agente Felix con sicurezza Zero Trust Default Deny." },
+      { t: 66.0, text: "Con Calico il traffico non autorizzato viene bloccato, mentre passa solo cio' che apri (es. DNS UDP 53)." },
+
+      // SCENA 4 (72 - 96s)
+      { t: 72.0, text: "Scena 4: Auto-Scaling HPA su cluster Edge k3s (4 Raspberry Pi). A riposo 1 Pod hello-go usa solo 3m CPU." },
+      { t: 77.5, text: "Apache JMeter spara 30.000 richieste HTTP: la CPU schizza a 147m, ben oltre il target HPA del 30% di 50m (15m)!" },
+      { t: 83.0, text: "Il Metric Server (ogni 15s) avvisa l'HPA che scala subito da 1 a 10 repliche: 30.000 richieste servite con 0 errori!" },
+      { t: 89.5, text: "Finito il picco, scatta il Cooldown (5 min default, 1 min in demo) per evitare flapping, poi torna a 1 replica." }
+    ];
+
+    function speakCue(text) {
+      if (!voiceEnabled || !('speechSynthesis' in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = 'it-IT';
+        u.rate = 1.08;
+        window.speechSynthesis.speak(u);
+      } catch (e) {}
+    }
+
+    function getCurrentCueIndex(t) {
+      let idx = 0;
+      for (let i = 0; i < CUES.length; i++) {
+        if (t >= CUES[i].t) idx = i;
+      }
+      return idx;
+    }
+
+    // Helper grafici
+    function roundRect(x, y, w, h, r, fill, stroke, lw = 2) {
+      ctx.beginPath();
+      ctx.roundRect(x, y, w, h, r);
+      if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+      if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw; ctx.stroke(); }
+    }
+
+    function drawText(txt, x, y, size = 16, color = '#e2e8f0', align = 'left', weight = '600') {
+      ctx.font = `${weight} ${size}px "Segoe UI", system-ui, sans-serif`;
+      ctx.fillStyle = color;
+      ctx.textAlign = align;
+      ctx.textBaseline = 'middle';
+      ctx.fillText(txt, x, y);
+    }
+
+    function drawArrow(x1, y1, x2, y2, color = '#475569', lw = 3, dashed = false) {
+      ctx.save();
+      ctx.strokeStyle = color;
+      ctx.fillStyle = color;
+      ctx.lineWidth = lw;
+      if (dashed) ctx.setLineDash([8, 6]);
+      ctx.beginPath();
+      ctx.moveTo(x1, y1);
+      ctx.lineTo(x2, y2);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      const ang = Math.atan2(y2 - y1, x2 - x1);
+      const head = 11;
+      ctx.beginPath();
+      ctx.moveTo(x2, y2);
+      ctx.lineTo(x2 - head * Math.cos(ang - 0.42), y2 - head * Math.sin(ang - 0.42));
+      ctx.lineTo(x2 - head * Math.cos(ang + 0.42), y2 - head * Math.sin(ang + 0.42));
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function drawPacket(x, y, label, bg = '#38bdf8', textCol = '#0b1120') {
+      ctx.save();
+      ctx.shadowColor = bg;
+      ctx.shadowBlur = 14;
+      const w = Math.max(54, label.length * 8.5 + 18);
+      roundRect(x - w / 2, y - 15, w, 30, 15, bg, '#ffffff', 1.5);
+      ctx.shadowBlur = 0;
+      drawText(label, x, y, 12.5, textCol, 'center', '800');
+      ctx.restore();
+    }
+
+    function lerp(a, b, p) {
+      const c = Math.max(0, Math.min(1, p));
+      return a + (b - a) * c;
+    }
+
+    function drawHeader(sceneNum, title, subtitle) {
+      // Sfondo griglia tech sottile
+      ctx.fillStyle = '#070c17';
+      ctx.fillRect(0, 0, W, H);
+      ctx.strokeStyle = 'rgba(56, 189, 248, 0.04)';
+      ctx.lineWidth = 1;
+      for (let gx = 0; gx < W; gx += 40) { ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, H); ctx.stroke(); }
+      for (let gy = 0; gy < H; gy += 40) { ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke(); }
+
+      // Header bar
+      roundRect(24, 18, W - 48, 66, 12, '#0f172a', '#1e3a5f', 1.5);
+      roundRect(40, 33, 108, 36, 18, 'rgba(56,189,248,0.18)', '#38bdf8', 1.5);
+      drawText(`SCENA ${sceneNum} / 4`, 94, 51, 13, '#7dd3fc', 'center', '800');
+      drawText(title, 168, 42, 22, '#ffffff', 'left', '800');
+      drawText(subtitle, 168, 66, 13.5, '#94a3b8', 'left', '500');
+    }
+
+    function drawSubtitleBar(text) {
+      roundRect(32, H - 78, W - 64, 58, 12, 'rgba(15, 23, 42, 0.94)', '#334155', 1.5);
+      drawText(text, W / 2, H - 49, 17, '#f8fafc', 'center', '600');
+    }
+
+    // ==================== SCENA 1: kubectl apply ====================
+    function renderScene1(lt) {
+      drawHeader(1, "Architettura Kubernetes: cosa succede con 'kubectl apply'", "Control Plane (Master) -> Worker Node -> Container Pause + veth + kube-proxy");
+
+      // Laptop Admin
+      roundRect(40, 210, 185, 175, 14, '#131c31', lt < 5 ? '#38bdf8' : '#334155', lt < 5 ? 3 : 2);
+      drawText("💻 Admin / Terminale", 132, 242, 15, '#7dd3fc', 'center', '700');
+      roundRect(56, 266, 153, 98, 8, '#090d16', '#1e293b', 1);
+      drawText("kubectl apply -f", 66, 288, 12.5, '#34d399', 'left', '700');
+      drawText("deployment.yaml", 66, 308, 12.5, '#38bdf8', 'left', '700');
+      drawText("kind: Deployment", 66, 330, 11.5, '#94a3b8', 'left', '500');
+      drawText("image: nginx", 66, 348, 11.5, '#94a3b8', 'left', '500');
+
+      // CONTROL PLANE BOX
+      roundRect(275, 108, 520, 500, 16, 'rgba(30, 58, 138, 0.16)', '#3b82f6', 2);
+      drawText("CONTROL PLANE (Nodo Master — il Cervello)", 535, 135, 16, '#60a5fa', 'center', '800');
+
+      // kube-apiserver
+      const apiGlow = lt >= 3 && lt < 9;
+      roundRect(305, 165, 215, 110, 12, '#131c31', apiGlow ? '#38bdf8' : '#334155', apiGlow ? 3 : 2);
+      drawText("kube-apiserver", 412, 195, 16, '#ffffff', 'center', '800');
+      drawText("Unica porta REST", 412, 222, 13, '#94a3b8', 'center', '500');
+      drawText("Valida YAML & Auth", 412, 244, 13, '#7dd3fc', 'center', '600');
+
+      // etcd
+      const etcdGlow = lt >= 6 && lt < 12;
+      roundRect(555, 165, 215, 110, 12, '#131c31', etcdGlow ? '#fbbf24' : '#334155', etcdGlow ? 3 : 2);
+      drawText("etcd (Key-Value DB)", 662, 195, 16, '#fbbf24', 'center', '800');
+      drawText("Stato del cluster", 662, 222, 13, '#e2e8f0', 'center', '500');
+      drawText("⚠ BACKUP OBBLIGATORIO!", 662, 248, 12.5, etcdGlow ? '#fde68a' : '#f59e0b', 'center', '800');
+
+      // controller-manager
+      const ctrlGlow = lt >= 11 && lt < 17;
+      roundRect(305, 325, 215, 120, 12, '#131c31', ctrlGlow ? '#a78bfa' : '#334155', ctrlGlow ? 3 : 2);
+      drawText("controller-manager", 412, 355, 15.5, '#c4b5fd', 'center', '800');
+      drawText("Loop Self-Healing", 412, 382, 13, '#e2e8f0', 'center', '500');
+      drawText("Crea ReplicaSet + Pod", 412, 405, 12.5, '#94a3b8', 'center', '600');
+
+      // scheduler
+      const schGlow = lt >= 13 && lt < 18;
+      roundRect(555, 325, 215, 120, 12, '#131c31', schGlow ? '#34d399' : '#334155', schGlow ? 3 : 2);
+      drawText("kube-scheduler", 662, 355, 16, '#6ee7b7', 'center', '800');
+      drawText("Sceglie il Worker Node", 662, 382, 13, '#e2e8f0', 'center', '500');
+      drawText("(CPU, RAM, Affinity)", 662, 405, 12.5, '#94a3b8', 'center', '600');
+
+      // Nota cloud-controller-manager
+      roundRect(305, 478, 465, 98, 10, '#0f172a', '#334155', 1.5);
+      drawText("cloud-controller-manager: presente SOLO su AWS/Azure/GCP (assente in lab!)", 537, 506, 13, '#94a3b8', 'center', '600');
+      drawText("Add-on in kube-system: CoreDNS · Metric Server · CNI Plugin", 537, 538, 13.5, '#7dd3fc', 'center', '700');
+
+      // WORKER NODE BOX
+      const workerGlow = lt >= 17;
+      roundRect(845, 108, 395, 500, 16, 'rgba(6, 95, 70, 0.16)', workerGlow ? '#34d399' : '#10b981', workerGlow ? 3 : 2);
+      drawText("WORKER NODE 1 (es. VM / RPi 4)", 1042, 135, 16, '#6ee7b7', 'center', '800');
+
+      // kubelet
+      roundRect(872, 165, 165, 95, 12, '#131c31', lt >= 17.5 ? '#34d399' : '#334155', lt >= 17.5 ? 3 : 2);
+      drawText("kubelet", 954, 195, 16, '#34d399', 'center', '800');
+      drawText("Agente di nodo", 954, 222, 12.5, '#cbd5e1', 'center', '500');
+      drawText("Avvia container", 954, 240, 12, '#94a3b8', 'center', '500');
+
+      // kube-proxy
+      roundRect(1052, 165, 165, 95, 12, '#131c31', lt >= 20 ? '#38bdf8' : '#334155', lt >= 20 ? 3 : 2);
+      drawText("kube-proxy", 1134, 195, 16, '#38bdf8', 'center', '800');
+      drawText("Regole iptables", 1134, 222, 12.5, '#cbd5e1', 'center', '500');
+      drawText("per i Service L4", 1134, 240, 12, '#94a3b8', 'center', '500');
+
+      // Pod spawn animation
+      const podAlpha = Math.max(0, Math.min(1, (lt - 18.2) / 1.5));
+      ctx.save();
+      ctx.globalAlpha = 0.2 + 0.8 * podAlpha;
+      roundRect(872, 295, 345, 220, 14, '#0f172a', podAlpha > 0.5 ? '#38bdf8' : '#334155', 2.5);
+      drawText("📦 POD: nginx  [IP: 10.244.1.14]", 1044, 323, 15, '#7dd3fc', 'center', '800');
+
+      roundRect(892, 346, 305, 62, 10, 'rgba(251, 191, 36, 0.14)', '#fbbf24', 1.8);
+      drawText("pause container (PID 1)", 1044, 368, 14, '#fde68a', 'center', '800');
+      drawText("Crea Linux Network Namespace + eth0", 1044, 390, 12, '#e2e8f0', 'center', '500');
+
+      roundRect(892, 422, 305, 72, 10, 'rgba(52, 211, 153, 0.16)', '#34d399', 2);
+      drawText("App Container: nginx:latest (:80)", 1044, 448, 14.5, '#6ee7b7', 'center', '800');
+      drawText(podAlpha > 0.7 ? "● STATUS: RUNNING (label app=proxy)" : "○ Creating...", 1044, 474, 12.5, '#e2e8f0', 'center', '600');
+      ctx.restore();
+
+      // Bridge & veth
+      roundRect(872, 534, 345, 52, 10, '#131c31', '#475569', 1.5);
+      drawText("veth pair  ↔  Bridge software (cbr0 / docker0)", 1044, 560, 13.5, '#cbd5e1', 'center', '700');
+
+      // Frecce statiche
+      drawArrow(225, 290, 305, 220, '#38bdf8');
+      drawArrow(520, 220, 555, 220, '#fbbf24');
+      drawArrow(412, 275, 412, 325, '#a78bfa');
+      drawArrow(520, 385, 555, 385, '#34d399');
+      drawArrow(770, 365, 872, 225, '#34d399');
+
+      // Pacchetti animati in movimento
+      if (lt < 5.5) {
+        const p = lt / 5.0;
+        drawPacket(lerp(215, 340, p), lerp(290, 220, p), "YAML REST", '#38bdf8');
+      } else if (lt < 11.0) {
+        const p = (lt - 5.5) / 4.5;
+        drawPacket(lerp(490, 620, p), 220, "SAVE etcd", '#fbbf24');
+      } else if (lt < 16.5) {
+        const p = (lt - 11.0) / 5.0;
+        drawPacket(lerp(412, 650, p), lerp(320, 385, p), "SCHEDULE", '#a78bfa', '#ffffff');
+      } else {
+        const p = Math.min(1, (lt - 16.5) / 3.0);
+        drawPacket(lerp(750, 930, p), lerp(355, 225, p), "PodSpec", '#34d399');
+      }
+    }
+
+    // ==================== SCENA 2: Ingress, Service & 3 Porte ====================
+    function renderScene2(lt) {
+      drawHeader(2, "Il Viaggio del Pacchetto: Ingress (L7), Secret e le 3 Porte del Service (L4)", "Browser -> Ingress Controller (TLS) -> Service (nodePort -> port -> targetPort) -> Pod effimeri");
+
+      // Browser Client
+      roundRect(38, 250, 180, 175, 14, '#131c31', '#38bdf8', 2.5);
+      drawText("🌍 Browser / Client", 128, 282, 15.5, '#7dd3fc', 'center', '800');
+      drawText("HTTPS :443", 128, 318, 13.5, '#34d399', 'center', '700');
+      drawText("foo.bar.com/bar", 128, 346, 13.5, '#ffffff', 'center', '700');
+      drawText("(oppure :30007)", 128, 376, 12.5, '#fbbf24', 'center', '600');
+
+      // Secret (Base64)
+      const secGlow = lt >= 2 && lt < 9;
+      roundRect(265, 118, 235, 86, 12, 'rgba(248, 113, 113, 0.14)', secGlow ? '#f87171' : '#991b1b', secGlow ? 3 : 2);
+      drawText("🔑 kind: Secret (Base64)", 382, 145, 14.5, '#fca5a5', 'center', '800');
+      drawText("Certificato TLS + Chiave Privata", 382, 173, 12.5, '#e2e8f0', 'center', '500');
+
+      // Ingress L7
+      const ingGlow = lt < 12;
+      roundRect(265, 240, 235, 210, 14, 'rgba(129, 140, 248, 0.16)', ingGlow ? '#a78bfa' : '#4f46e5', ingGlow ? 3 : 2);
+      drawText("INGRESS (Layer 7)", 382, 270, 16.5, '#c4b5fd', 'center', '800');
+      drawText("Router HTTP / HTTPS", 382, 298, 13.5, '#e2e8f0', 'center', '600');
+      drawText("/bar  ->  nginx-service", 382, 330, 13, '#7dd3fc', 'center', '700');
+      roundRect(282, 355, 201, 76, 8, '#0f172a', '#fbbf24', 1.5);
+      drawText("⚠ Serve Ingress Controller!", 382, 380, 12.5, '#fbbf24', 'center', '800');
+      drawText("(NGINX o Traefik in k3s)", 382, 405, 12, '#cbd5e1', 'center', '500');
+
+      // SERVICE L4 + 3 PORTE
+      const svcGlow = lt >= 11 && lt < 20;
+      roundRect(555, 125, 345, 455, 16, 'rgba(37, 99, 235, 0.14)', svcGlow ? '#38bdf8' : '#2563eb', svcGlow ? 3 : 2);
+      drawText("SERVICE (Layer 4 · IP Stabile)", 727, 155, 16.5, '#60a5fa', 'center', '800');
+      drawText("kube-proxy (iptables) + CoreDNS", 727, 180, 12.5, '#94a3b8', 'center', '600');
+
+      // 3 Port Cards
+      const p1 = lt >= 12 && lt < 15.5;
+      roundRect(580, 206, 295, 96, 12, '#131c31', p1 ? '#fbbf24' : '#334155', p1 ? 3 : 1.8);
+      drawText("1. nodePort: 30007", 727, 234, 16, '#fbbf24', 'center', '800');
+      drawText("Range obbligatorio: 30000 – 32767", 727, 260, 12.5, '#e2e8f0', 'center', '600');
+      drawText("Aperta su TUTTI i nodi Worker", 727, 282, 12, '#94a3b8', 'center', '500');
+
+      const p2 = lt >= 15.5 && lt < 18.5;
+      roundRect(580, 326, 295, 96, 12, '#131c31', p2 ? '#38bdf8' : '#334155', p2 ? 3 : 1.8);
+      drawText("2. port: 8080", 727, 354, 16, '#38bdf8', 'center', '800');
+      drawText("Porta logica del Service (ClusterIP)", 727, 380, 12.5, '#e2e8f0', 'center', '600');
+      drawText("Usata internamente nel cluster", 727, 402, 12, '#94a3b8', 'center', '500');
+
+      const p3 = lt >= 18.5;
+      roundRect(580, 446, 295, 108, 12, '#131c31', p3 ? '#34d399' : '#334155', p3 ? 3 : 1.8);
+      drawText("3. targetPort: http-web-svc", 727, 474, 15.5, '#34d399', 'center', '800');
+      drawText("Risolve alla containerPort: 80", 727, 500, 12.5, '#e2e8f0', 'center', '600');
+      drawText("Selector: { app: proxy }", 727, 526, 13, '#7dd3fc', 'center', '700');
+
+      // Pod Backends
+      const pod1Hit = lt >= 18.5 && Math.floor(lt * 2) % 2 === 0;
+      const pod2Hit = lt >= 18.5 && Math.floor(lt * 2) % 2 === 1;
+      roundRect(960, 185, 275, 155, 14, 'rgba(6, 95, 70, 0.2)', pod1Hit ? '#34d399' : '#10b981', pod1Hit ? 3.5 : 2);
+      drawText("📦 Pod 1 (Effimero)", 1097, 215, 16, '#6ee7b7', 'center', '800');
+      drawText("IP: 10.244.1.14", 1097, 246, 13.5, '#ffffff', 'center', '700');
+      drawText("label: app=proxy", 1097, 274, 13, '#7dd3fc', 'center', '700');
+      drawText("Nginx ascolta su :80", 1097, 304, 13, '#cbd5e1', 'center', '500');
+
+      roundRect(960, 385, 275, 155, 14, 'rgba(6, 95, 70, 0.2)', pod2Hit ? '#34d399' : '#10b981', pod2Hit ? 3.5 : 2);
+      drawText("📦 Pod 2 (Effimero)", 1097, 415, 16, '#6ee7b7', 'center', '800');
+      drawText("IP: 10.244.2.09", 1097, 246 + 200, 13.5, '#ffffff', 'center', '700');
+      drawText("label: app=proxy", 1097, 274 + 200, 13, '#7dd3fc', 'center', '700');
+      drawText("Nginx ascolta su :80", 1097, 304 + 200, 13, '#cbd5e1', 'center', '500');
+
+      // Frecce
+      drawArrow(382, 204, 382, 240, '#f87171');
+      drawArrow(218, 338, 265, 338, '#a78bfa');
+      drawArrow(500, 338, 580, 260, '#38bdf8');
+      drawArrow(727, 302, 727, 326, '#fbbf24');
+      drawArrow(727, 422, 727, 446, '#38bdf8');
+      drawArrow(875, 490, 960, 270, '#34d399');
+      drawArrow(875, 490, 960, 460, '#34d399');
+
+      // Pacchetto animato lungo tutta la catena
+      const cyc = (lt % 6) / 6;
+      if (cyc < 0.25) {
+        const p = cyc / 0.25;
+        drawPacket(lerp(180, 340, p), 338, "HTTPS /bar", '#a78bfa', '#ffffff');
+      } else if (cyc < 0.5) {
+        const p = (cyc - 0.25) / 0.25;
+        drawPacket(lerp(420, 727, p), lerp(338, 254, p), ":30007", '#fbbf24');
+      } else if (cyc < 0.75) {
+        const p = (cyc - 0.5) / 0.25;
+        drawPacket(727, lerp(254, 490, p), ":8080 -> :80", '#38bdf8');
+      } else {
+        const p = (cyc - 0.75) / 0.25;
+        const goTop = Math.floor(lt / 6) % 2 === 0;
+        drawPacket(lerp(860, 1020, p), lerp(490, goTop ? 270 : 460, p), "HTTP :80", '#34d399');
+      }
+    }
+
+    // ==================== SCENA 3: Flannel vs Calico ====================
+    function renderScene3(lt) {
+      drawHeader(3, "Plugin CNI tra Nodi Worker Diversi: Flannel (VXLAN) vs Calico (BGP + Zero Trust)", "Modello No-NAT: ogni Pod raggiunge qualsiasi altro Pod con il proprio IP reale");
+
+      // TOP LANE: FLANNEL
+      roundRect(36, 106, W - 72, 240, 16, 'rgba(14, 116, 144, 0.14)', '#06b6d4', 2);
+      drawText("1. FLANNEL — Overlay Semplice Layer 3 (Incapsulamento VXLAN)", 62, 134, 17, '#22d3ee', 'left', '800');
+      drawText("Zero DB esterni (usa etcd) · flanneld + TUN + veth · ❌ NESSUNA NetworkPolicy", 62, 159, 13, '#94a3b8', 'left', '600');
+
+      roundRect(62, 182, 235, 138, 12, '#131c31', '#06b6d4', 2);
+      drawText("Worker Node 1", 179, 206, 14.5, '#67e8f9', 'center', '800');
+      roundRect(82, 224, 195, 44, 8, '#0f172a', '#38bdf8', 1.5);
+      drawText("Pod A  (10.244.1.5)", 179, 246, 13, '#ffffff', 'center', '700');
+      drawText("flanneld + TUN (VTEP)", 179, 294, 12.5, '#94a3b8', 'center', '600');
+
+      roundRect(982, 182, 235, 138, 12, '#131c31', '#06b6d4', 2);
+      drawText("Worker Node 2", 1099, 206, 14.5, '#67e8f9', 'center', '800');
+      roundRect(1002, 224, 195, 44, 8, '#0f172a', '#38bdf8', 1.5);
+      drawText("Pod B  (10.244.2.9)", 1099, 246, 13, '#ffffff', 'center', '700');
+      drawText("flanneld + decapsula", 1099, 294, 12.5, '#94a3b8', 'center', '600');
+
+      // Tunnel VXLAN
+      roundRect(350, 212, 578, 76, 38, 'rgba(6, 182, 212, 0.14)', '#22d3ee', 2);
+      drawText("TUNNEL OVERLAY VXLAN (UDP :8472 / :4789)", 639, 238, 14, '#67e8f9', 'center', '800');
+      drawText("Incapsula il frame del Pod dentro un pacchetto IP dell'host", 639, 264, 12.5, '#cbd5e1', 'center', '500');
+
+      const fp = (lt % 4.5) / 4.5;
+      drawPacket(lerp(295, 980, fp), 250, "VXLAN [PodA->PodB]", '#22d3ee');
+
+      // BOTTOM LANE: CALICO
+      roundRect(36, 370, W - 72, 250, 16, 'rgba(180, 83, 9, 0.14)', '#f59e0b', 2);
+      drawText("2. CALICO — Routing L3 Puro via BGP (BIRD) + Sicurezza Zero Trust (Default Deny)", 62, 398, 17, '#fbbf24', 'left', '800');
+      drawText("Router BIRD (usato negli IXP MIX/Namex) + agente Felix + NetworkPolicy YAML (anche OpenStack Neutron!)", 62, 423, 13, '#94a3b8', 'left', '600');
+
+      roundRect(62, 446, 235, 152, 12, '#131c31', '#f59e0b', 2);
+      drawText("Worker Node 1", 179, 470, 14.5, '#fde68a', 'center', '800');
+      roundRect(82, 488, 195, 44, 8, '#0f172a', '#fbbf24', 1.5);
+      drawText("Pod Proxy (app=proxy)", 179, 510, 13, '#ffffff', 'center', '700');
+      drawText("BIRD (BGP) + Felix ACL", 179, 566, 12.5, '#fbbf24', 'center', '700');
+
+      // Firewall Felix Shield al centro
+      roundRect(530, 446, 230, 152, 14, 'rgba(248, 113, 113, 0.14)', '#f87171', 2.5);
+      drawText("🛡️ Felix · Default Deny", 645, 474, 15, '#fca5a5', 'center', '800');
+      drawText("1. Blocca TUTTO di default", 645, 508, 12.5, '#f87171', 'center', '700');
+      drawText("2. Consenti SOLO:", 645, 536, 12.5, '#e2e8f0', 'center', '600');
+      drawText("✓ UDP :53 -> kube-dns", 645, 564, 13, '#34d399', 'center', '800');
+
+      // Destinazioni Worker 2
+      roundRect(960, 442, 260, 72, 10, '#131c31', '#34d399', 2);
+      drawText("kube-dns / CoreDNS", 1090, 468, 14, '#6ee7b7', 'center', '800');
+      drawText("UDP porta 53  ->  ALLOW ✓", 1090, 494, 12.5, '#34d399', 'center', '700');
+
+      roundRect(960, 526, 260, 72, 10, '#131c31', '#f87171', 2);
+      drawText("Pod Database Sensibile", 1090, 552, 14, '#fca5a5', 'center', '800');
+      drawText("Traffico diretto -> DROP ✖", 1090, 578, 12.5, '#f87171', 'center', '700');
+
+      drawArrow(297, 495, 530, 495, '#34d399');
+      drawArrow(760, 480, 960, 478, '#34d399');
+      drawArrow(297, 555, 530, 555, '#f87171', 3, true);
+
+      // Pacchetto verde DNS che passa
+      const gp = (lt % 4.0) / 4.0;
+      drawPacket(lerp(295, 960, gp), lerp(495, 478, gp), "DNS UDP:53 ✓", '#34d399');
+
+      // Pacchetto rosso bloccato sullo scudo Felix
+      const rp = (lt % 3.2) / 3.2;
+      if (rp < 0.72) {
+        drawPacket(lerp(295, 525, rp / 0.72), 555, "TCP -> DB", '#f87171', '#ffffff');
+      } else {
+        drawPacket(525, 555, "BLOCKED ✖", '#ef4444', '#ffffff');
+      }
+    }
+
+    // ==================== SCENA 4: HPA su Edge k3s + JMeter ====================
+    function renderScene4(lt) {
+      drawHeader(4, "Demo Live Auto-Scaling HPA su Edge k3s (4 Raspberry Pi 4) + Apache JMeter", "Metric Server (polling 15s) -> HPA target 30% di requests.cpu (50m) = 15m -> Cooldown");
+
+      // Fasi della simulazione nel tempo locale lt (0..24s):
+      // 0..5s: Idle (1 Pod, 3m CPU)
+      // 5..15s: JMeter Attack (CPU 147m, Pods 1 -> 10, req 0 -> 30.000)
+      // 15..24s: Cooldown & Scale-down (CPU -> 3m, Pods 10 -> 1)
+      let cpuM = 3, pods = 1, reqs = 0, phaseTxt = "STATO A RIPOSO (IDLE)", phaseCol = '#38bdf8', cooldownSec = 0;
+      if (lt < 5.0) {
+        cpuM = 3; pods = 1; reqs = 0;
+      } else if (lt < 15.0) {
+        const p = (lt - 5.0) / 10.0;
+        phaseTxt = "⚡ STRESS TEST APACHE JMETER IN CORSO";
+        phaseCol = '#f87171';
+        reqs = Math.floor(30000 * p);
+        if (p < 0.25) {
+          cpuM = Math.round(lerp(3, 147, p / 0.25));
+          pods = 1;
+        } else if (p < 0.7) {
+          const sp = (p - 0.25) / 0.45;
+          pods = Math.min(10, 1 + Math.floor(sp * 10));
+          cpuM = Math.round(lerp(147, 42, sp));
+        } else {
+          pods = 10;
+          cpuM = Math.round(lerp(42, 14, (p - 0.7) / 0.3));
+        }
+      } else {
+        const p = (lt - 15.0) / 9.0;
+        reqs = 30000;
+        cpuM = 3;
+        if (p < 0.55) {
+          phaseTxt = "⏳ FINESTRA DI COOLDOWN (evita flapping!)";
+          phaseCol = '#fbbf24';
+          pods = 10;
+          cooldownSec = Math.ceil(60 * (1 - p / 0.55));
+        } else {
+          phaseTxt = "⬇ SCALE-DOWN ORDINATO (10 -> 1 replica)";
+          phaseCol = '#34d399';
+          pods = Math.max(1, 10 - Math.floor(((p - 0.55) / 0.45) * 10));
+        }
+      }
+
+      // Banner stato live
+      roundRect(40, 104, W - 80, 44, 10, '#0f172a', phaseCol, 2);
+      drawText(phaseTxt, 64, 126, 15.5, phaseCol, 'left', '800');
+      drawText(`Richieste JMeter: ${reqs.toLocaleString('it-IT')} / 30.000   |   Errori HTTP: 0 (100% OK)`, W - 64, 126, 14, '#34d399', 'right', '700');
+
+      // BOX SINISTRA: JMeter + Metric Server + HPA
+      roundRect(40, 168, 370, 200, 14, '#131c31', lt >= 5 && lt < 15 ? '#f87171' : '#334155', 2);
+      drawText("🚀 Apache JMeter (30 thread)", 225, 198, 15.5, '#fca5a5', 'center', '800');
+      drawText("1.000 req/thread · Ramp-up 30s", 225, 224, 13, '#94a3b8', 'center', '500');
+      drawText("Target: /function/hello-go", 225, 250, 13, '#7dd3fc', 'center', '600');
+      // CPU Meter bar
+      drawText(`CPU media Pod: ${cpuM}m  (soglia 30% di 50m = 15m)`, 225, 292, 13, '#e2e8f0', 'center', '700');
+      roundRect(65, 312, 320, 28, 8, '#090d16', '#334155', 1.5);
+      const fillW = Math.min(316, (cpuM / 150) * 316);
+      roundRect(67, 314, Math.max(8, fillW), 24, 6, cpuM > 15 ? '#f87171' : '#34d399', null);
+      // Linea soglia 15m
+      const threshX = 67 + (15 / 150) * 316;
+      ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.moveTo(threshX, 306); ctx.lineTo(threshX, 346); ctx.stroke();
+
+      // BOX HPA & Metric Server
+      roundRect(40, 390, 370, 225, 14, '#131c31', '#a78bfa', 2);
+      drawText("⚖️ Metric Server + HPA", 225, 420, 16, '#c4b5fd', 'center', '800');
+      drawText("• Metric Server: polling ogni 15s (JSON)", 62, 456, 13, '#e2e8f0', 'left', '600');
+      drawText("• Deployment requests.cpu: 50m", 62, 484, 13, '#7dd3fc', 'left', '700');
+      drawText("• Target HPA: 30% di 50m = 15m", 62, 512, 13, '#fbbf24', 'left', '700');
+      drawText("• Range repliche: min=1 · max=10", 62, 540, 13, '#34d399', 'left', '700');
+      drawText(
+        cooldownSec > 0 ? `• ⏳ Cooldown attivo: ${cooldownSec}s rimasti` : "• Cooldown: 5 min default (1 min demo)",
+        62, 574, 13.5, cooldownSec > 0 ? '#fbbf24' : '#94a3b8', 'left', '800'
+      );
+
+      // BOX DESTRA: Cluster Edge k3s (4 Raspberry Pi 4)
+      roundRect(450, 168, 790, 447, 16, 'rgba(6, 95, 70, 0.14)', '#10b981', 2.5);
+      drawText(`🍓 Cluster Edge k3s — 4 Raspberry Pi 4  |  Repliche attive: ${pods} / 10`, 845, 198, 16.5, '#6ee7b7', 'center', '800');
+      drawText("Namespace: openfaas-fn   ·   Traefik LB integrato   ·   1 server + 3 agent", 845, 224, 13, '#94a3b8', 'center', '600');
+
+      // Griglia 10 slot Pod
+      for (let i = 0; i < 10; i++) {
+        const col = i % 5;
+        const row = Math.floor(i / 5);
+        const px = 480 + col * 148;
+        const py = 256 + row * 165;
+        const active = i < pods;
+        roundRect(px, py, 132, 140, 12, active ? '#131c31' : 'rgba(15,23,42,0.45)', active ? '#34d399' : '#1e293b', active ? 2.5 : 1.5);
+        drawText(`Pod #${i + 1}`, px + 66, py + 28, 14, active ? '#ffffff' : '#475569', 'center', '800');
+        drawText("hello-go", px + 66, py + 54, 12.5, active ? '#7dd3fc' : '#334155', 'center', '600');
+        drawText(`RPi Worker ${(i % 3) + 1}`, px + 66, py + 80, 11.5, active ? '#94a3b8' : '#334155', 'center', '500');
+        roundRect(px + 18, py + 100, 96, 24, 12, active ? 'rgba(52,211,153,0.18)' : 'transparent', active ? '#34d399' : '#1e293b', 1);
+        drawText(active ? `● ${cpuM}m` : "spento", px + 66, py + 112, 11.5, active ? '#6ee7b7' : '#475569', 'center', '700');
+      }
+
+      // Pacchetti HTTP volanti durante lo stress test
+      if (lt >= 5 && lt < 15) {
+        for (let k = 0; k < 3; k++) {
+          const bp = ((lt * 1.4 + k * 0.33) % 1);
+          drawPacket(lerp(385, 510, bp), 230 + k * 34, "HTTP", '#38bdf8');
+        }
+      }
+      drawArrow(410, 490, 450, 490, '#a78bfa');
+    }
+
+    function drawFrame() {
+      const sceneIdx = Math.min(3, Math.floor(curTime / 24));
+      const localT = curTime - sceneIdx * 24;
+
+      if (sceneIdx === 0) renderScene1(localT);
+      else if (sceneIdx === 1) renderScene2(localT);
+      else if (sceneIdx === 2) renderScene3(localT);
+      else renderScene4(localT);
+
+      const cueIdx = getCurrentCueIndex(curTime);
+      drawSubtitleBar(CUES[cueIdx].text);
+
+      // Se stiamo riproducendo e cambia cue, attiva voce se abilitata
+      if (playing && cueIdx !== lastCueIndex) {
+        lastCueIndex = cueIdx;
+        speakCue(CUES[cueIdx].text);
+      }
+
+      // Aggiorna UI
+      document.getElementById('scrubFill').style.width = `${(curTime / TOTAL_DUR) * 100}%`;
+      const fmt = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+      document.getElementById('timeLabel').textContent = `${fmt(curTime)} / ${fmt(TOTAL_DUR)}`;
+      document.querySelectorAll('.scene-pill').forEach((el, i) => el.classList.toggle('active', i === sceneIdx));
+
+      // Overlay Play se fermo all'inizio
+      if (!playing) {
+        ctx.save();
+        ctx.fillStyle = 'rgba(7, 12, 23, 0.35)';
+        ctx.fillRect(0, 0, W, H);
+        ctx.beginPath();
+        ctx.arc(W / 2, H / 2 - 20, 46, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(37, 99, 235, 0.92)';
+        ctx.fill();
+        ctx.strokeStyle = '#93c5fd';
+        ctx.lineWidth = 3;
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(W / 2 - 14, H / 2 - 40);
+        ctx.lineTo(W / 2 + 22, H / 2 - 20);
+        ctx.lineTo(W / 2 - 14, H / 2);
+        ctx.closePath();
+        ctx.fillStyle = '#ffffff';
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    function tick(ts) {
+      if (playing) {
+        if (lastTs !== null) {
+          curTime += (ts - lastTs) / 1000.0;
+          if (curTime >= TOTAL_DUR) {
+            curTime = TOTAL_DUR;
+            playing = false;
+            updatePlayBtn();
+            if (isRecording) stopRecordWebm();
+          }
+        }
+        lastTs = ts;
+      } else {
+        lastTs = null;
+      }
+      drawFrame();
+      requestAnimationFrame(tick);
+    }
+
+    function updatePlayBtn() {
+      document.getElementById('btnPlay').textContent = playing ? '⏸ Pausa' : '▶ Avvia Video';
+    }
+
+    function togglePlay() {
+      if (curTime >= TOTAL_DUR) curTime = 0;
+      playing = !playing;
+      if (!playing && 'speechSynthesis' in window) window.speechSynthesis.cancel();
+      else {
+        lastCueIndex = getCurrentCueIndex(curTime);
+        speakCue(CUES[lastCueIndex].text);
+      }
+      updatePlayBtn();
+    }
+
+    function restartVideo() {
+      curTime = 0;
+      lastCueIndex = -1;
+      playing = true;
+      updatePlayBtn();
+    }
+
+    function jumpScene(idx) {
+      curTime = idx * 24.0;
+      lastCueIndex = -1;
+      if (!playing) { playing = true; updatePlayBtn(); }
+    }
+
+    function scrubClick(e) {
+      const rect = document.getElementById('scrubBar').getBoundingClientRect();
+      const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+      curTime = ratio * TOTAL_DUR;
+      lastCueIndex = -1;
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    }
+
+    function toggleVoice() {
+      voiceEnabled = !voiceEnabled;
+      const btn = document.getElementById('btnVoice');
+      btn.classList.toggle('voice-on', voiceEnabled);
+      btn.textContent = voiceEnabled ? '🔊 Voce Narrante IT: ON' : '🔇 Voce Narrante IT: OFF';
+      if (!voiceEnabled && 'speechSynthesis' in window) window.speechSynthesis.cancel();
+      else if (playing) speakCue(CUES[getCurrentCueIndex(curTime)].text);
+    }
+
+    // Esportazione opzionale in file video .webm reale direttamente dal browser
+    let mediaRecorder = null, recordedChunks = [], isRecording = false;
+    function toggleRecordWebm() {
+      if (isRecording) { stopRecordWebm(); return; }
+      if (!canvas.captureStream || typeof MediaRecorder === 'undefined') {
+        alert('Il browser corrente non supporta la registrazione diretta .webm.');
+        return;
+      }
+      recordedChunks = [];
+      const stream = canvas.captureStream(30);
+      mediaRecorder = new MediaRecorder(stream, { mimeType: 'video/webm' });
+      mediaRecorder.ondataavailable = e => { if (e.data.size > 0) recordedChunks.push(e.data); };
+      mediaRecorder.onstop = () => {
+        const blob = new Blob(recordedChunks, { type: 'video/webm' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'Video_Lezione_Kubernetes_UniPG.webm';
+        a.click();
+        URL.revokeObjectURL(url);
+      };
+      isRecording = true;
+      curTime = 0; lastCueIndex = -1; playing = true; updatePlayBtn();
+      mediaRecorder.start();
+      const btn = document.getElementById('btnRecord');
+      btn.classList.add('rec-on');
+      btn.textContent = '⏹ Ferma & Salva .webm';
+      document.getElementById('recStatus').textContent = '🔴 Registrazione .webm in corso...';
+    }
+    function stopRecordWebm() {
+      isRecording = false;
+      if (mediaRecorder && mediaRecorder.state !== 'inactive') mediaRecorder.stop();
+      const btn = document.getElementById('btnRecord');
+      btn.classList.remove('rec-on');
+      btn.textContent = '⬇️ Esporta Video (.webm)';
+      document.getElementById('recStatus').textContent = '✅ File Video_Lezione_Kubernetes_UniPG.webm salvato!';
+    }
+
+    requestAnimationFrame(tick);
+  </script>
+</body>
+</html>

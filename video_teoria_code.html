@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Video-Lezione Animata — Teoria delle Code & Processi di Nascita e Morte (UniPG)</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --panel: #131c31;
+      --border: #24324a;
+      --accent: #38bdf8;
+      --accent2: #a78bfa;
+      --green: #34d399;
+      --amber: #fbbf24;
+      --red: #f87171;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 12px;
+      min-height: 100vh;
+    }
+    .player-shell {
+      width: 100%;
+      max-width: 1040px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
+    }
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 14px;
+      background: #0f172a;
+      border-bottom: 1px solid var(--border);
+    }
+    .top-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .scene-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .scene-pill {
+      background: #1e293b;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .scene-pill:hover { color: #fff; border-color: var(--accent); }
+    .scene-pill.active {
+      background: rgba(56, 189, 248, 0.2);
+      color: #7dd3fc;
+      border-color: var(--accent);
+    }
+    .canvas-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #070c17;
+      cursor: pointer;
+    }
+    canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .controls {
+      padding: 10px 14px 12px;
+      background: #0f172a;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .timeline-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .time-label {
+      font-family: Consolas, monospace;
+      font-size: 12px;
+      color: var(--muted);
+      min-width: 78px;
+    }
+    .scrub-bar {
+      flex: 1;
+      height: 8px;
+      background: #1e293b;
+      border-radius: 999px;
+      position: relative;
+      cursor: pointer;
+      overflow: hidden;
+    }
+    .scrub-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #38bdf8, #a78bfa, #34d399);
+      border-radius: 999px;
+      pointer-events: none;
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .ctrl-btn {
+      background: #1e293b;
+      color: #e2e8f0;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 13px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .ctrl-btn:hover { border-color: var(--accent); color: #fff; }
+    .ctrl-btn.primary {
+      background: #2563eb;
+      border-color: #3b82f6;
+      color: #fff;
+    }
+    .ctrl-btn.primary:hover { background: #1d4ed8; }
+    .ctrl-btn.voice-on {
+      background: rgba(52, 211, 153, 0.2);
+      border-color: #34d399;
+      color: #6ee7b7;
+    }
+    .ctrl-btn.rec-on {
+      background: rgba(248, 113, 113, 0.25);
+      border-color: #f87171;
+      color: #fca5a5;
+    }
+    .status-hint {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="player-shell">
+    <div class="top-bar">
+      <div class="top-title">🎬 Video-Lezione Animata · Teoria delle Code & Nascita-Morte (4 Scene · 96s)</div>
+      <div class="scene-tabs">
+        <button class="scene-pill active" onclick="jumpScene(0)">1. Little & Nascita-Morte</button>
+        <button class="scene-pill" onclick="jumpScene(1)">2. M/M/1 vs D/D/1 & SLA</button>
+        <button class="scene-pill" onclick="jumpScene(2)">3. Multi-Servente & Erlang-B</button>
+        <button class="scene-pill" onclick="jumpScene(3)">4. DHCP & Paradosso PASTA</button>
+      </div>
+    </div>
+
+    <div class="canvas-wrap" onclick="togglePlay()">
+      <canvas id="stage" width="1280" height="720"></canvas>
+    </div>
+
+    <div class="controls">
+      <div class="timeline-row">
+        <span class="time-label" id="timeLabel">0:00 / 1:36</span>
+        <div class="scrub-bar" id="scrubBar" onclick="scrubClick(event)">
+          <div class="scrub-fill" id="scrubFill"></div>
+        </div>
+      </div>
+      <div class="btn-row">
+        <div class="btn-group">
+          <button class="ctrl-btn primary" id="btnPlay" onclick="togglePlay()">▶ Avvia Video</button>
+          <button class="ctrl-btn" onclick="restartVideo()">↺ Riparti</button>
+          <button class="ctrl-btn" id="btnVoice" onclick="toggleVoice()">🔇 Voce Narrante IT: OFF</button>
+        </div>
+        <div class="btn-group">
+          <span class="status-hint" id="recStatus">Clicca sul video per Play/Pausa</span>
+          <button class="ctrl-btn" id="btnRecord" onclick="toggleRecordWebm()">⬇️ Esporta Video (.webm)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const canvas = document.getElementById('stage');
+    const ctx = canvas.getContext('2d');
+    const W = 1280, H = 720;
+    const TOTAL_DUR = 96.0;
+
+    let playing = false;
+    let curTime = 0.0;
+    let lastTs = null;
+    let voiceEnabled = false;
+    let lastCueIndex = -1;
+
+    const CUES = [
+      // SCENA 1 (0 - 24s)
+      { t: 0.0,  text: "Scena 1: Ogni sistema a coda si descrive con Kendall (A/B/m/L/n) e rispetta la Legge di Little: k = lambda per s." },
+      { t: 6.0,  text: "Sotto il cofano ci sono le Catene di Markov CTMC (tempi esponenziali senza memoria) e l'equilibrio pi*Q = 0." },
+      { t: 12.0, text: "Nei processi di Nascita e Morte ti sposti solo di 1 stato alla volta: arrivi (lambda) salgono, servizi (mu) scendono." },
+      { t: 18.0, text: "Regola d'oro unica da ricordare: flusso che sale = flusso che scende (lambda_{k-1} p_{k-1} = mu_k p_k)!" },
+
+      // SCENA 2 (24 - 48s)
+      { t: 24.0, text: "Scena 2: Perche' la coda M/M/1 esplode vicino a rho = 1? Confrontiamola dal vivo con la coda regolare D/D/1!" },
+      { t: 30.0, text: "In D/D/1 (arrivi e servizi fissi) la coda resta ZERO persino a rho = 1! Ogni cliente arriva appena il server si libera." },
+      { t: 36.0, text: "In M/M/1 la casualita' crea il MISMATCH: nei buchi vuoti il server spreca tempo irrecuperabile, poi le raffiche si accumulano." },
+      { t: 42.0, text: "Il tempo totale s(t) e' un'esponenziale pura: il 95° percentile e' quasi 3 volte la media! Ecco perche' gli SLA usano i percentili." },
+
+      // SCENA 3 (48 - 72s)
+      { t: 48.0, text: "Scena 3: Con piu' serventi non cambi teoria: cambia SOLO come cresce il tasso di servizio mu_k!" },
+      { t: 54.0, text: "M/M/infinito (mu_k = k*mu): niente coda ne' perdite -> distribuzione di Poisson (modella Cloud Serverless / Lambda)." },
+      { t: 60.0, text: "M/M/m con coda infinita -> Formula di Erlang-C (probabilita' di attendere). M/M/m/m senza coda -> perdita pura!" },
+      { t: 66.0, text: "In M/M/m/m vale Erlang-B (usata in forma ricorsiva contro l'overflow) e il Teorema di Insensibilita': conta SOLO la media!" },
+
+      // SCENA 4 (72 - 96s)
+      { t: 72.0, text: "Scena 4: Economie di scala! Con 100 pool DHCP separati servono 500 IP (efficienza 19,9%); in 1 sola LAN bastano 117 IP (84,5%)!" },
+      { t: 78.0, text: "Risparmio del 76,6% di indirizzi IP! E nel centralino PABX da 28 linee (7 moduli da 4), un piccolo picco fa impennare il blocco." },
+      { t: 84.0, text: "Infine il Teorema PASTA: gli arrivi Poissoniani vedono la stessa occupazione media nel tempo (in M/M/1: 50% vs 50%)." },
+      { t: 90.0, text: "Controesempio D/D/1: il server lavora il 50% del tempo, ma ogni cliente arriva quando e' appena libero -> 0% trova occupato!" }
+    ];
+
+    function speakCue(text) {
+      if (!voiceEnabled || !('speechSynthesis' in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = 'it-IT';
+        u.rate = 1.06;
+        window.speechSynthesis.speak(u);
+      } catch (e) {}
+    }
+
+    function getCurrentCueIndex(t) {
+      let idx = 0;
+      for (let i = 0; i < CUES.length; i++) if (t >= CUES[i].t) idx = i;
+      return idx;
+    }
+
+    function roundRect(x, y, w, h, r, fill, stroke, lw = 2) {
+      ctx.beginPath();
+      ctx.roundRect(x, y, w, h, r);
+      if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+      if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw; ctx.stroke(); }
+    }
+
+    function drawText(txt, x, y, size = 16, color = '#e2e8f0', align = 'left', weight = '600') {
+      ctx.font = `${weight} ${size}px "Segoe UI", system-ui, sans-serif`;
+      ctx.fillStyle = color;
+      ctx.textAlign = align;
+      ctx.textBaseline = 'middle';
+      ctx.fillText(txt, x, y);
+    }
+
+    function drawArrow(x1, y1, x2, y2, color = '#475569', lw = 3, dashed = false) {
+      ctx.save();
+      ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = lw;
+      if (dashed) ctx.setLineDash([8, 6]);
+      ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+      ctx.setLineDash([]);
+      const ang = Math.atan2(y2 - y1, x2 - x1), head = 10;
+      ctx.beginPath();
+      ctx.moveTo(x2, y2);
+      ctx.lineTo(x2 - head * Math.cos(ang - 0.42), y2 - head * Math.sin(ang - 0.42));
+      ctx.lineTo(x2 - head * Math.cos(ang + 0.42), y2 - head * Math.sin(ang + 0.42));
+      ctx.closePath(); ctx.fill();
+      ctx.restore();
+    }
+
+    function drawBall(x, y, r, fill, stroke = '#fff', label = '') {
+      ctx.save();
+      ctx.shadowColor = fill; ctx.shadowBlur = 10;
+      ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2);
+      ctx.fillStyle = fill; ctx.fill();
+      ctx.strokeStyle = stroke; ctx.lineWidth = 1.8; ctx.stroke();
+      ctx.shadowBlur = 0;
+      if (label) drawText(label, x, y, 11.5, '#0b1120', 'center', '800');
+      ctx.restore();
+    }
+
+    function lerp(a, b, p) { const c = Math.max(0, Math.min(1, p)); return a + (b - a) * c; }
+
+    function drawHeader(sceneNum, title, subtitle) {
+      ctx.fillStyle = '#070c17';
+      ctx.fillRect(0, 0, W, H);
+      ctx.strokeStyle = 'rgba(56, 189, 248, 0.04)';
+      ctx.lineWidth = 1;
+      for (let gx = 0; gx < W; gx += 40) { ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, H); ctx.stroke(); }
+      for (let gy = 0; gy < H; gy += 40) { ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke(); }
+
+      roundRect(24, 18, W - 48, 66, 12, '#0f172a', '#1e3a5f', 1.5);
+      roundRect(40, 33, 108, 36, 18, 'rgba(56,189,248,0.18)', '#38bdf8', 1.5);
+      drawText(`SCENA ${sceneNum} / 4`, 94, 51, 13, '#7dd3fc', 'center', '800');
+      drawText(title, 168, 42, 22, '#ffffff', 'left', '800');
+      drawText(subtitle, 168, 66, 13.5, '#94a3b8', 'left', '500');
+    }
+
+    function drawSubtitleBar(text) {
+      roundRect(32, H - 78, W - 64, 58, 12, 'rgba(15, 23, 42, 0.94)', '#334155', 1.5);
+      drawText(text, W / 2, H - 49, 16.8, '#f8fafc', 'center', '600');
+    }
+
+    // ==================== SCENA 1: Little & Nascita-Morte ====================
+    function renderScene1(lt) {
+      drawHeader(1, "Fondamenti: Notazione di Kendall, Legge di Little e Processi di Nascita e Morte", "La regola unica (flusso che sale = flusso che scende) da cui nascono tutti i modelli del corso");
+
+      // TOP BOX: Sistema a Coda + Legge di Little
+      roundRect(40, 106, 760, 195, 14, 'rgba(30, 58, 138, 0.14)', '#3b82f6', 2);
+      drawText("Sistema a Coda — Notazione di Kendall:  A / B / m / L / n", 66, 134, 16, '#7dd3fc', 'left', '800');
+
+      // Freccia ingresso lambda
+      drawArrow(66, 212, 190, 212, '#34d399', 3.5);
+      drawText("Arrivi  λ", 125, 188, 15, '#34d399', 'center', '800');
+
+      // Coda (buffer)
+      roundRect(202, 174, 240, 76, 10, '#131c31', '#38bdf8', 2);
+      drawText("Coda (attesa w̄)", 322, 266, 13, '#94a3b8', 'center', '600');
+      for (let i = 0; i < 4; i++) {
+        const bx = 240 + i * 52 + ((lt * 22) % 16) - 8;
+        drawBall(bx, 212, 16, '#38bdf8', '#fff', '');
+      }
+
+      // Servente mu
+      ctx.beginPath(); ctx.arc(540, 212, 42, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(251, 191, 36, 0.18)'; ctx.fill();
+      ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 3; ctx.stroke();
+      drawText("Server", 540, 202, 14, '#fde68a', 'center', '800');
+      drawText("tasso μ", 540, 224, 14, '#fbbf24', 'center', '800');
+      drawArrow(442, 212, 496, 212, '#fbbf24', 3);
+
+      // Freccia uscita
+      drawArrow(584, 212, 735, 212, '#a78bfa', 3.5);
+      const outP = (lt % 1.8) / 1.8;
+      drawBall(lerp(592, 725, outP), 212, 13, '#a78bfa');
+      drawText("Uscite", 660, 188, 14, '#c4b5fd', 'center', '700');
+
+      // BOX DESTRA: Legge di Little + CTMC
+      roundRect(830, 106, 410, 195, 14, '#131c31', lt < 12 ? '#34d399' : '#334155', lt < 12 ? 3 : 2);
+      drawText("📏 Legge di Little (universale!)", 1035, 136, 16, '#6ee7b7', 'center', '800');
+      roundRect(885, 158, 300, 50, 10, '#090d16', '#34d399', 2);
+      drawText("k̄  =  λ · s̄      (s̄ = w̄ + 1/μ)", 1035, 183, 18, '#ffffff', 'center', '800');
+      drawText("• Vale per QUALUNQUE coda stabile (error < 0,03%)", 855, 232, 12.5, '#cbd5e1', 'left', '600');
+      drawText("• CTMC: tempi esponenziali senza memoria", 855, 256, 12.5, '#94a3b8', 'left', '600');
+      drawText("• Equilibrio globale:  π · Q = 0   (righe Q a somma 0)", 855, 280, 12.5, '#fbbf24', 'left', '700');
+
+      // BOTTOM BOX: Catena di Nascita e Morte animata
+      const bdGlow = lt >= 11;
+      roundRect(40, 326, W - 80, 294, 16, 'rgba(15, 23, 42, 0.9)', bdGlow ? '#a78bfa' : '#334155', bdGlow ? 3 : 2);
+      drawText("Processo di Nascita e Morte (stati k = numero di utenti nel sistema)", 68, 356, 17, '#c4b5fd', 'left', '800');
+      drawText("Si salta SOLO tra stati adiacenti:  +1 arrivo (Nascita λ)  |  -1 partenza (Morte μ)", 68, 381, 13, '#94a3b8', 'left', '600');
+
+      const stateX = [170, 390, 610, 830, 1050];
+      const stateY = 472;
+      const activeIdx = Math.floor((lt * 0.9) % 5);
+
+      for (let i = 0; i < 5; i++) {
+        // Archi superiori (Nascite lambda) e inferiori (Morti mu)
+        if (i < 4) {
+          const x1 = stateX[i] + 34, x2 = stateX[i + 1] - 34;
+          const midX = (x1 + x2) / 2;
+          // Arco su (verde)
+          ctx.strokeStyle = '#34d399'; ctx.lineWidth = 3;
+          ctx.beginPath(); ctx.moveTo(x1, stateY - 18); ctx.quadraticCurveTo(midX, stateY - 76, x2, stateY - 18); ctx.stroke();
+          drawText(`λ${i}`, midX, stateY - 62, 15, '#6ee7b7', 'center', '800');
+          // Arco giu (arancio)
+          ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 3;
+          ctx.beginPath(); ctx.moveTo(x2, stateY + 18); ctx.quadraticCurveTo(midX, stateY + 76, x1, stateY + 18); ctx.stroke();
+          drawText(`μ${i + 1}`, midX, stateY + 64, 15, '#fde68a', 'center', '800');
+
+          // Pallina che salta sull'arco
+          const hop = (lt * 0.7 + i * 0.25) % 1;
+          const bxUp = lerp(x1, x2, hop);
+          const byUp = stateY - 18 - Math.sin(hop * Math.PI) * 32;
+          drawBall(bxUp, byUp, 7, '#34d399', '#fff');
+
+          const bxDn = lerp(x2, x1, hop);
+          const byDn = stateY + 18 + Math.sin(hop * Math.PI) * 32;
+          drawBall(bxDn, byDn, 7, '#fbbf24', '#fff');
+        }
+        // Cerchio stato
+        const isAct = i === activeIdx;
+        ctx.beginPath(); ctx.arc(stateX[i], stateY, 34, 0, Math.PI * 2);
+        ctx.fillStyle = isAct ? 'rgba(56,189,248,0.28)' : '#131c31';
+        ctx.fill();
+        ctx.strokeStyle = isAct ? '#38bdf8' : '#64748b';
+        ctx.lineWidth = isAct ? 3.5 : 2;
+        ctx.stroke();
+        drawText(i < 4 ? `${i}` : `k`, stateX[i], stateY, 20, '#ffffff', 'center', '800');
+      }
+
+      // Linea di taglio equilibrio locale tra stato 1 e 2
+      if (lt >= 14) {
+        const cutX = 500;
+        ctx.save();
+        ctx.strokeStyle = '#f87171'; ctx.lineWidth = 3; ctx.setLineDash([8, 6]);
+        ctx.beginPath(); ctx.moveTo(cutX, 396); ctx.lineTo(cutX, 550); ctx.stroke();
+        ctx.restore();
+        roundRect(275, 560, 730, 46, 10, 'rgba(248, 113, 113, 0.16)', '#f87171', 2);
+        drawText("TAGLIO DI EQUILIBRIO:   Flusso che sale = Flusso che scende   ⇒   λ_{k-1} · p_{k-1}  =  μ_k · p_k", 640, 583, 15.5, '#fecaca', 'center', '800');
+      }
+    }
+
+    // ==================== SCENA 2: M/M/1 vs D/D/1 & SLA ====================
+    function renderScene2(lt) {
+      drawHeader(2, "M/M/1 vs D/D/1: il Mismatch Aleatorio, l'Effetto Asintoto e i Percentili SLA", "Perche' la variabilita' distrugge le prestazioni vicino a rho = 1 e perche' la media non basta");
+
+      // SINISTRA: Split-screen D/D/1 vs M/M/1
+      // D/D/1 (sopra)
+      roundRect(38, 108, 610, 232, 14, 'rgba(6, 95, 70, 0.14)', '#34d399', 2);
+      drawText("1. Sistema Deterministico D/D/1   (anche a ρ = 1,00!)", 62, 136, 16, '#6ee7b7', 'left', '800');
+      drawText("Arrivi perfettamente regolari (metronomo) -> NESSUN buco, NESSUNA coda!", 62, 160, 12.5, '#94a3b8', 'left', '600');
+
+      roundRect(62, 188, 360, 68, 10, '#0f172a', '#10b981', 1.8);
+      drawText("Coda: SEMPRE VUOTA (w̄ = 0,000 s)", 242, 222, 14, '#34d399', 'center', '700');
+      // Palline metronomo regolari in arrivo e uscita
+      for (let i = 0; i < 3; i++) {
+        const p = ((lt * 0.55 + i / 3) % 1);
+        drawBall(lerp(66, 615, p), 296, 12, '#34d399');
+      }
+      ctx.beginPath(); ctx.arc(485, 222, 34, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(52, 211, 153, 0.25)'; ctx.fill();
+      ctx.strokeStyle = '#34d399'; ctx.lineWidth = 3; ctx.stroke();
+      drawText("100%", 485, 222, 14, '#fff', 'center', '800');
+      drawText("s̄ = 1,000 s", 580, 222, 15, '#6ee7b7', 'center', '800');
+
+      // M/M/1 (sotto)
+      roundRect(38, 364, 610, 256, 14, 'rgba(153, 27, 27, 0.16)', '#f87171', 2.5);
+      drawText("2. Sistema Aleatorio M/M/1   (ρ = 0,90 -> 0,95)", 62, 392, 16, '#fca5a5', 'left', '800');
+      drawText("MISMATCH: nei buchi vuoti il server spreca capacita' che NON si recupera mai!", 62, 416, 12.5, '#fbbf24', 'left', '700');
+
+      const inGap = (lt % 6) < 1.8;
+      roundRect(62, 444, 360, 74, 10, '#0f172a', inGap ? '#fbbf24' : '#f87171', 2);
+      if (inGap) {
+        drawText("⚠ BUCO VUOTO -> Server fermo (capacita' PERSA!)", 242, 481, 13, '#fbbf24', 'center', '800');
+      } else {
+        const qCount = Math.min(8, 2 + Math.floor(((lt % 6) - 1.8) * 1.8));
+        for (let i = 0; i < qCount; i++) {
+          drawBall(396 - i * 38, 481, 14, '#f87171', '#fff');
+        }
+      }
+      ctx.beginPath(); ctx.arc(485, 481, 34, 0, Math.PI * 2);
+      ctx.fillStyle = inGap ? 'rgba(251, 191, 36, 0.18)' : 'rgba(248, 113, 113, 0.28)'; ctx.fill();
+      ctx.strokeStyle = inGap ? '#fbbf24' : '#f87171'; ctx.lineWidth = 3; ctx.stroke();
+      drawText(inGap ? "IDLE" : "BUSY", 485, 481, 13.5, '#fff', 'center', '800');
+      drawText(inGap ? "Spreco!" : "Coda esplode!", 580, 481, 14, inGap ? '#fbbf24' : '#fca5a5', 'center', '800');
+
+      roundRect(62, 540, 562, 60, 10, '#090d16', '#334155', 1.5);
+      drawText("Distribuzione geometrica:  p_k = (1 - ρ) ρ^k    |    k̄ = ρ / (1 - ρ)    |    s̄ = 1 / (μ - λ)", 343, 570, 14, '#7dd3fc', 'center', '700');
+
+      // DESTRA: Curva Asintoto s̄(ρ) + Box SLA Percentili
+      roundRect(674, 108, 568, 330, 14, '#131c31', '#38bdf8', 2);
+      drawText("Effetto Asintoto: Tempo medio s̄(ρ) al crescere di ρ", 958, 136, 15.5, '#7dd3fc', 'center', '800');
+
+      // Assi grafico
+      const ox = 735, oy = 395, gw = 460, gh = 225;
+      drawArrow(ox, oy, ox + gw, oy, '#64748b', 2);
+      drawArrow(ox, oy, ox, oy - gh, '#64748b', 2);
+      drawText("ρ = λ/μ", ox + gw - 16, oy + 20, 12.5, '#94a3b8', 'right', '700');
+      drawText("s̄ [s]", ox - 12, oy - gh + 8, 12.5, '#94a3b8', 'right', '700');
+
+      // Asintoto rosso rho=1
+      const ax1 = ox + gw * 0.92;
+      ctx.save(); ctx.strokeStyle = '#f87171'; ctx.lineWidth = 2; ctx.setLineDash([6, 5]);
+      ctx.beginPath(); ctx.moveTo(ax1, oy); ctx.lineTo(ax1, oy - gh + 10); ctx.stroke(); ctx.restore();
+      drawText("ρ = 1 (Asintoto ∞)", ax1 - 6, oy - gh + 22, 12, '#fca5a5', 'right', '800');
+
+      // Linea D/D/1 piatta a s=1
+      const y1 = oy - (1 / 20) * (gh - 20);
+      ctx.strokeStyle = '#34d399'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(ox, y1); ctx.lineTo(ax1, y1); ctx.stroke();
+      drawText("D/D/1 = 1 s", ox + 170, y1 - 14, 12.5, '#34d399', 'left', '800');
+
+      // Curva M/M/1 animata progressivamente
+      const maxRho = lerp(0.15, 0.95, Math.min(1, lt / 14));
+      ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 3.5;
+      ctx.beginPath();
+      let lastPx = ox, lastPy = y1;
+      for (let r = 0.02; r <= maxRho; r += 0.01) {
+        const sVal = Math.min(20, 1 / (1 - r));
+        const px = ox + r * (gw * 0.92);
+        const py = oy - (sVal / 20) * (gh - 20);
+        if (r === 0.02) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        lastPx = px; lastPy = py;
+      }
+      ctx.stroke();
+      drawBall(lastPx, lastPy, 7, '#fbbf24');
+      drawText(`ρ=${maxRho.toFixed(2)} -> s̄=${(1 / (1 - maxRho)).toFixed(1)}s`, Math.min(lastPx - 14, ax1 - 16), Math.max(lastPy - 16, oy - gh + 44), 13, '#fde68a', 'right', '800');
+
+      // BOX SLA Percentili (in basso a destra)
+      const slaGlow = lt >= 16;
+      roundRect(674, 456, 568, 164, 14, 'rgba(129, 140, 248, 0.14)', slaGlow ? '#a78bfa' : '#4f46e5', slaGlow ? 3 : 2);
+      drawText("🎯 Contratti SLA: Perche' la media NON basta!", 958, 484, 15.5, '#c4b5fd', 'center', '800');
+      drawText("Tempo totale s(t) = μ(1-ρ)·e^{-μ(1-ρ)t}  (esponenziale pura, ZERO impulso in t=0!)", 958, 514, 13, '#e2e8f0', 'center', '600');
+      drawText("r-esimo percentile:   s_r  =  s̄ · ln( 100 / (100 - r) )", 958, 546, 15, '#7dd3fc', 'center', '800');
+      drawText("Dalla tua tesina (ρ=0,70):  Media = 3,3 s  |  s90 = 7,7 s  |  s95 = 10,0 s (≈ 3× la media!)", 958, 584, 13, '#fbbf24', 'center', '800');
+    }
+
+    // ==================== SCENA 3: Multi-Servente & Erlang-B ====================
+    function renderScene3(lt) {
+      drawHeader(3, "I 3 Sistemi Multi-Servente (M/M/∞, M/M/m, M/M/m/m) e Teorema di Insensibilita'", "Stessa equazione di Nascita e Morte: cambia SOLO come scala il tasso di servizio μ_k!");
+
+      // 1. M/M/infinito
+      const g1 = lt >= 4 && lt < 11;
+      roundRect(38, 104, W - 76, 152, 14, 'rgba(6, 95, 70, 0.14)', g1 ? '#34d399' : '#10b981', g1 ? 3 : 2);
+      drawText("1. M/M/∞  (Infiniti serventi · μ_k = k·μ)", 64, 134, 17, '#6ee7b7', 'left', '800');
+      drawText("• ZERO coda, ZERO perdite, SEMPRE stabile", 64, 166, 13.5, '#e2e8f0', 'left', '600');
+      drawText("• Stati: distribuzione di POISSON  (k̄ = λ/μ)", 64, 194, 13.5, '#7dd3fc', 'left', '700');
+      drawText("• Applicazione: Cloud Serverless (AWS Lambda)", 64, 222, 13.5, '#fbbf24', 'left', '700');
+
+      for (let i = 0; i < 4; i++) {
+        const y = 128 + i * 31;
+        drawArrow(560, y, 1190, y, '#10b981', 2);
+        const p = ((lt * 0.45 + i * 0.23) % 1);
+        drawBall(lerp(570, 1175, p), y, 9, '#34d399');
+      }
+      drawText("Ogni richiesta trova subito 1 server!", 880, 240, 12.5, '#6ee7b7', 'center', '700');
+
+      // 2. M/M/m (Erlang-C)
+      const g2 = lt >= 11 && lt < 17;
+      roundRect(38, 272, W - 76, 152, 14, 'rgba(37, 99, 235, 0.14)', g2 ? '#38bdf8' : '#2563eb', g2 ? 3 : 2);
+      drawText("2. M/M/m  (m serventi, CODA INFINITA -> Erlang-C)", 64, 302, 17, '#7dd3fc', 'left', '800');
+      drawText("• Fino a m utenti: μ_k = k·μ  |  Oltre m: μ_k = m·μ (coda!)", 64, 334, 13.5, '#e2e8f0', 'left', '600');
+      drawText("• Stabilita': ρ = λ / (m·μ) < 1", 64, 362, 13.5, '#fbbf24', 'left', '700');
+      drawText("• Erlang-C = probabilita' di fare attesa (Call Center)", 64, 390, 13.5, '#c4b5fd', 'left', '700');
+
+      roundRect(580, 314, 240, 64, 10, '#0f172a', '#38bdf8', 2);
+      drawText("Coda di attesa", 700, 396, 12, '#94a3b8', 'center', '600');
+      for (let i = 0; i < 4; i++) drawBall(620 + i * 48, 346, 13, '#38bdf8');
+      for (let i = 0; i < 3; i++) {
+        ctx.beginPath(); ctx.arc(920, 306 + i * 40, 16, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(56,189,248,0.28)'; ctx.fill();
+        ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2; ctx.stroke();
+        drawText(`S${i + 1}`, 920, 306 + i * 40, 11, '#fff', 'center', '800');
+        drawArrow(820, 346, 902, 306 + i * 40, '#38bdf8', 2);
+      }
+      drawText("Prob. attesa = C(m, A0)", 1090, 346, 14, '#7dd3fc', 'center', '800');
+
+      // 3. M/M/m/m (Erlang-B + Insensibilita')
+      const g3 = lt >= 16;
+      roundRect(38, 440, W - 76, 182, 14, 'rgba(180, 83, 9, 0.16)', g3 ? '#fbbf24' : '#d97706', g3 ? 3 : 2);
+      drawText("3. M/M/m/m  (m serventi, ZERO CODA = Perdita Pura -> Erlang-B)", 64, 470, 17, '#fde68a', 'left', '800');
+      drawText("• Stati finiti (0..m) -> SEMPRE stabile! Traffico offerto A0 = λ/μ [Erlang]", 64, 500, 13.5, '#e2e8f0', 'left', '600');
+      drawText("• Forma RICORSIVA:  B_k = (A0·B_{k-1}) / (k + A0·B_{k-1})   (evita overflow di m!)", 64, 528, 13.5, '#7dd3fc', 'left', '700');
+      drawText("• TEOREMA DI INSENSIBILITA' (M/G/m/m): Det / Unif / Exp / LogNorm -> STESSA B!", 64, 558, 13.5, '#34d399', 'left', '800');
+      drawText("  (Nella tua tesina per m=10, A0=10 Erl: tutte e 4 le distribuzioni danno B ≈ 21,46%!)", 64, 586, 12.5, '#cbd5e1', 'left', '600');
+
+      // Animazione rimbalzo blocco
+      for (let i = 0; i < 3; i++) {
+        ctx.beginPath(); ctx.arc(920, 480 + i * 44, 16, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(248,113,113,0.35)'; ctx.fill();
+        ctx.strokeStyle = '#f87171'; ctx.lineWidth = 2; ctx.stroke();
+        drawText("FULL", 920, 480 + i * 44, 9.5, '#fff', 'center', '800');
+      }
+      const bp = (lt % 2.4) / 2.4;
+      if (bp < 0.55) {
+        drawBall(lerp(760, 880, bp / 0.55), 524, 12, '#fbbf24');
+      } else {
+        const b2 = (bp - 0.55) / 0.45;
+        drawBall(lerp(880, 1080, b2), lerp(524, 590, b2), 12, '#f87171');
+      }
+      roundRect(1025, 488, 185, 62, 10, 'rgba(248, 113, 113, 0.2)', '#f87171', 2);
+      drawText("RIFIUTATO!", 1117, 509, 14, '#fca5a5', 'center', '800');
+      drawText("Prob. Blocco B", 1117, 532, 12.5, '#fff', 'center', '700');
+    }
+
+    // ==================== SCENA 4: Economie di Scala DHCP & PASTA ====================
+    function renderScene4(lt) {
+      drawHeader(4, "Casi Studio della Tesina: Economie di Scala (DHCP / PABX) & Paradosso PASTA", "Accorpare risorse moltiplica l'efficienza η | PASTA vale SOLO per arrivi Poissoniani!");
+
+      // SINISTRA: Economie di Scala DHCP + PABX
+      const eGlow = lt < 12;
+      roundRect(38, 108, 600, 512, 16, 'rgba(30, 58, 138, 0.14)', eGlow ? '#38bdf8' : '#2563eb', eGlow ? 3 : 2);
+      drawText("💰 Economie di Scala DHCP  (100 Erlang, B ≤ 1%)", 338, 138, 16.5, '#7dd3fc', 'center', '800');
+
+      // Caso A: 100 subnet separate
+      roundRect(62, 166, 552, 152, 12, '#131c31', '#f87171', 2);
+      drawText("A) 100 Subnet Separate (1 Erl ciascuna -> 5 IP/subnet)", 84, 192, 14, '#fca5a5', 'left', '800');
+      for (let i = 0; i < 6; i++) {
+        const sx = 86 + i * 86;
+        const full = i === 1 || i === 4;
+        roundRect(sx, 212, 74, 48, 8, full ? 'rgba(248,113,113,0.22)' : '#0f172a', full ? '#f87171' : '#334155', 1.5);
+        drawText(full ? "5/5 FULL!" : "1/5 vuoto", sx + 37, 236, 11, full ? '#fca5a5' : '#64748b', 'center', '700');
+      }
+      drawText("Totale: 500 indirizzi IP   |   Efficienza η = 19,9%  (enorme spreco!)", 338, 290, 14, '#fbbf24', 'center', '800');
+
+      // Caso B: 1 LAN centralizzata
+      roundRect(62, 336, 552, 150, 12, '#131c31', '#34d399', 2.5);
+      drawText("B) 1 Sola LAN Centralizzata (Pool Unico da 100 Erlang)", 84, 362, 14, '#6ee7b7', 'left', '800');
+      roundRect(84, 384, 508, 46, 10, '#090d16', '#34d399', 2);
+      const barW = 500 * (0.82 + 0.04 * Math.sin(lt * 2.5));
+      roundRect(88, 388, barW, 38, 8, 'rgba(52, 211, 153, 0.35)', null);
+      drawText("Pool condiviso: 117 IP totali  (η = 84,5%!)", 338, 407, 14.5, '#ffffff', 'center', '800');
+      drawText("✅ RISPARMIO DEL 76,6% DI INDIRIZZI IP!  (Logica del Cloud Pooling)", 338, 458, 14.5, '#34d399', 'center', '800');
+
+      // Mini box PABX
+      roundRect(62, 504, 552, 96, 12, '#0f172a', '#a78bfa', 1.8);
+      drawText("📞 Centralino PABX/RTN (Lezione 12 Maggio)", 338, 528, 14, '#c4b5fd', 'center', '800');
+      drawText("16 Erl (B ≤ 1%) -> min 25 linee -> 7 moduli da 4 = 28 linee (regge fino a 373 ch/ora)", 338, 556, 12.2, '#e2e8f0', 'center', '600');
+      drawText("Picco +9,5% (20,42 Erl) -> blocco raddoppia al 2,22%  |  A 28 Erl -> blocco 13,54%!", 338, 580, 12.2, '#fbbf24', 'center', '700');
+
+      // DESTRA: Paradosso PASTA (M/M/1 vs D/D/1 a rho=0.50)
+      const pGlow = lt >= 12;
+      roundRect(664, 108, 578, 512, 16, 'rgba(129, 140, 248, 0.14)', pGlow ? '#a78bfa' : '#4f46e5', pGlow ? 3 : 2);
+      drawText("👁️ Teorema PASTA  (Poisson Arrivals See Time Averages)", 953, 138, 16, '#c4b5fd', 'center', '800');
+      drawText("Test a ρ = 0,50  (λ = 0,5 s⁻¹ · servizio 1 s · server occupato metà del tempo)", 953, 166, 12.5, '#94a3b8', 'center', '600');
+
+      // M/M/1 PASTA OK
+      roundRect(690, 192, 526, 175, 12, '#131c31', '#34d399', 2);
+      drawText("1. M/M/1 (Arrivi Poissoniani casuali -> PASTA VALE ✓)", 712, 220, 14.5, '#6ee7b7', 'left', '800');
+      // Barre temporali irregolari
+      const mmBlocks = [[0, 62], [115, 198], [240, 315], [380, 445]];
+      roundRect(712, 244, 480, 42, 6, '#090d16', '#334155', 1.5);
+      mmBlocks.forEach(([a, b]) => roundRect(712 + a, 246, b - a, 38, 4, 'rgba(56,189,248,0.45)', '#38bdf8', 1));
+      // Frecce arrivo casuali (metà sul blu, metà sul vuoto)
+      const mmArr = [30, 88, 160, 222, 285, 350, 410, 465];
+      mmArr.forEach((ax, idx) => {
+        const hit = idx % 2 === 0;
+        drawArrow(712 + ax, 316, 712 + ax, 288, hit ? '#f87171' : '#34d399', 2.5);
+      });
+      drawText("Media nel tempo: 49,87%   ≈   Visto dagli arrivi: 49,83%  ✅", 953, 344, 14, '#34d399', 'center', '800');
+
+      // D/D/1 PASTA FALLISCE
+      roundRect(690, 388, 526, 212, 12, '#131c31', '#f87171', 2.5);
+      drawText("2. D/D/1 (Arrivi fissi ogni 2s -> CONTROESEMPIO PASTA ✖)", 712, 416, 14.5, '#fca5a5', 'left', '800');
+      roundRect(712, 444, 480, 46, 6, '#090d16', '#334155', 1.5);
+      // Blocchi perfettamente regolari [0..1s BUSY][1..2s FREE]...
+      const shift = (lt * 32) % 120;
+      ctx.save();
+      ctx.beginPath(); ctx.rect(712, 444, 480, 46); ctx.clip();
+      for (let k = -1; k < 5; k++) {
+        const bx = 712 + k * 120 + shift;
+        roundRect(bx, 446, 60, 42, 4, 'rgba(251,191,36,0.48)', '#fbbf24', 1.5);
+        drawText("BUSY", bx + 30, 467, 11, '#fff', 'center', '800');
+        drawText("FREE", bx + 90, 467, 11, '#64748b', 'center', '700');
+        // Freccia arrivo esatto sul bordo di inizio -> trova SEMPRE vuoto!
+        drawArrow(bx, 524, bx, 492, '#34d399', 3);
+      }
+      ctx.restore();
+      drawText("↑ Arrivo ogni 2 s (sempre 1 s dopo la fine del precedente!)", 953, 536, 12.5, '#6ee7b7', 'center', '700');
+      drawText("Media nel tempo: 50,00%   ≠   Visto dagli arrivi: 0,00%!  ✖", 953, 574, 15, '#f87171', 'center', '800');
+    }
+
+    function drawFrame() {
+      const sceneIdx = Math.min(3, Math.floor(curTime / 24));
+      const localT = curTime - sceneIdx * 24;
+
+      if (sceneIdx === 0) renderScene1(localT);
+      else if (sceneIdx === 1) renderScene2(localT);
+      else if (sceneIdx === 2) renderScene3(localT);
+      else renderScene4(localT);
+
+      const cueIdx = getCurrentCueIndex(curTime);
+      drawSubtitleBar(CUES[cueIdx].text);
+
+      if (playing && cueIdx !== lastCueIndex) {
+        lastCueIndex = cueIdx;
+        speakCue(CUES[cueIdx].text);
+      }
+
+      document.getElementById('scrubFill').style.width = `${(curTime / TOTAL_DUR) * 100}%`;
+      const fmt = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+      document.getElementById('timeLabel').textContent = `${fmt(curTime)} / ${fmt(TOTAL_DUR)}`;
+      document.querySelectorAll('.scene-pill').forEach((el, i) => el.classList.toggle('active', i === sceneIdx));
+
+      if (!playing) {
+        ctx.save();
+        ctx.fillStyle = 'rgba(7, 12, 23, 0.35)';
+        ctx.fillRect(0, 0, W, H);
+        ctx.beginPath(); ctx.arc(W / 2, H / 2 - 20, 46, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(37, 99, 235, 0.92)'; ctx.fill();
+        ctx.strokeStyle = '#93c5fd'; ctx.lineWidth = 3; ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(W / 2 - 14, H / 2 - 40);
+        ctx.lineTo(W / 2 + 22, H / 2 - 20);
+        ctx.lineTo(W / 2 - 14, H / 2);
+        ctx.closePath(); ctx.fillStyle = '#ffffff'; ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    function tick(ts) {
+      if (playing) {
+        if (lastTs !== null) {
+          curTime += (ts - lastTs) / 1000.0;
+          if (curTime >= TOTAL_DUR) {
+            curTime = TOTAL_DUR; playing = false; updatePlayBtn();
+            if (isRecording) stopRecordWebm();
+          }
+        }
+        lastTs = ts;
+      } else {
+        lastTs = null;
+      }
+      drawFrame();
+      requestAnimationFrame(tick);
+    }
+
+    function updatePlayBtn() {
+      document.getElementById('btnPlay').textContent = playing ? '⏸ Pausa' : '▶ Avvia Video';
+    }
+    function togglePlay() {
+      if (curTime >= TOTAL_DUR) curTime = 0;
+      playing = !playing;
+      if (!playing && 'speechSynthesis' in window) window.speechSynthesis.cancel();
+      else { lastCueIndex = getCurrentCueIndex(curTime); speakCue(CUES[lastCueIndex].text); }
+      updatePlayBtn();
+    }
+    function restartVideo() {
+      curTime = 0; lastCueIndex = -1; playing = true; updatePlayBtn();
+    }
+    function jumpScene(idx) {
+      curTime = idx * 24.0; lastCueIndex = -1;
+      if (!playing) { playing = true; updatePlayBtn(); }
+    }
+    function scrubClick(e) {
+      const rect = document.getElementById('scrubBar').getBoundingClientRect();
+      curTime = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width)) * TOTAL_DUR;
+      lastCueIndex = -1;
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    }
+    function toggleVoice() {
+      voiceEnabled = !voiceEnabled;
+      const btn = document.getElementById('btnVoice');
+      btn.classList.toggle('voice-on', voiceEnabled);
+      btn.textContent = voiceEnabled ? '🔊 Voce Narrante IT: ON' : '🔇 Voce Narrante IT: OFF';
+      if (!voiceEnabled && 'speechSynthesis' in window) window.speechSynthesis.cancel();
+      else if (playing) speakCue(CUES[getCurrentCueIndex(curTime)].text);
+    }
+
+    let mediaRecorder = null, recordedChunks = [], isRecording = false;
+    function toggleRecordWebm() {
+      if (isRecording) { stopRecordWebm(); return; }
+      if (!canvas.captureStream || typeof MediaRecorder === 'undefined') {
+        alert('Il browser corrente non supporta la registrazione diretta .webm.');
+        return;
+      }
+      recordedChunks = [];
+      const stream = canvas.captureStream(30);
+      mediaRecorder = new MediaRecorder(stream, { mimeType: 'video/webm' });
+      mediaRecorder.ondataavailable = e => { if (e.data.size > 0) recordedChunks.push(e.data); };
+      mediaRecorder.onstop = () => {
+        const blob = new Blob(recordedChunks, { type: 'video/webm' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url; a.download = 'Video_Lezione_Teoria_delle_Code_UniPG.webm'; a.click();
+        URL.revokeObjectURL(url);
+      };
+      isRecording = true;
+      curTime = 0; lastCueIndex = -1; playing = true; updatePlayBtn();
+      mediaRecorder.start();
+      const btn = document.getElementById('btnRecord');
+      btn.classList.add('rec-on'); btn.textContent = '⏹ Ferma & Salva .webm';
+      document.getElementById('recStatus').textContent = '🔴 Registrazione .webm in corso...';
+    }
+    function stopRecordWebm() {
+      isRecording = false;
+      if (mediaRecorder && mediaRecorder.state !== 'inactive') mediaRecorder.stop();
+      const btn = document.getElementById('btnRecord');
+      btn.classList.remove('rec-on'); btn.textContent = '⬇️ Esporta Video (.webm)';
+      document.getElementById('recStatus').textContent = '✅ File Video_Lezione_Teoria_delle_Code_UniPG.webm salvato!';
+    }
+
+    requestAnimationFrame(tick);
+  </script>
+</body>
+</html>

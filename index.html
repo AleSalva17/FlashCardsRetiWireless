@@ -1417,6 +1417,49 @@
       font-family: monospace;
     }
 
+    /* Modalità Ripetizione Orale "Senza Fogli" (Active Recall) */
+    .review-action-btn.recall-active {
+      background: rgba(16, 185, 129, 0.22);
+      border-color: #10b981;
+      color: #6ee7b7;
+    }
+    .summary-body.oral-recall-mode .doc-section-card {
+      cursor: pointer;
+      transition: border-color 0.2s ease;
+    }
+    .summary-body.oral-recall-mode .doc-section-card:not(.revealed) .doc-section-header::after {
+      content: "👆 Ripeti a voce, poi clicca per svelare";
+      margin-left: auto;
+      font-size: 11px;
+      font-weight: 600;
+      color: #fbbf24;
+      background: rgba(251, 191, 36, 0.12);
+      border: 1px solid rgba(251, 191, 36, 0.3);
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .summary-body.oral-recall-mode .doc-section-card:not(.revealed) .doc-section-body {
+      filter: blur(8px);
+      opacity: 0.28;
+      user-select: none;
+      transition: filter 0.22s ease, opacity 0.22s ease;
+    }
+    .summary-body.oral-recall-mode .doc-section-card.revealed {
+      border-color: #10b981;
+    }
+    .summary-body.oral-recall-mode .doc-section-card.revealed .doc-section-header::after {
+      content: "✅ Svelata (clicca per ricoprire)";
+      margin-left: auto;
+      font-size: 11px;
+      font-weight: 600;
+      color: #6ee7b7;
+      background: rgba(16, 185, 129, 0.14);
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
   
     /* KaTeX Styling per Flashcards ed Esercizi (v9) */
     .card-text .katex {
@@ -1684,6 +1727,7 @@
         <span>🔄</span>
         <span>Aggiorna</span>
       </button>
+      <span id="appVersionBadge" style="display:inline-flex;align-items:center;padding:5px 10px;border-radius:999px;background:rgba(56,189,248,0.15);border:1px solid rgba(56,189,248,0.4);color:#7dd3fc;font-size:11.5px;font-weight:800;letter-spacing:0.4px;font-family:monospace;" title="Versione Web-App attualmente caricata">v27</span>
     </div>
   </header>
 
@@ -1797,13 +1841,16 @@
           <p class="setup-desc">Consulta i testi di riassunto completi per la ripetizione orale ed esplora le mappe concettuali vettoriali navigabili con zoom.</p>
         </div>
 
-        <!-- Sub-switcher: Mappe vs Riassunti -->
+        <!-- Sub-switcher: Mappe vs Riassunti vs Video Riassuntivi -->
         <div class="sub-tab-switcher">
           <button class="sub-tab-btn active" id="subTabReviewsMaps" onclick="selectReviewSubTab('maps')">
             🗺️ Mappe Vettoriali Navigabili (8)
           </button>
           <button class="sub-tab-btn" id="subTabReviewsText" onclick="selectReviewSubTab('text')">
-            📑 Testi di Riassunto d'Esame (5)
+            📑 Testi di Riassunto d'Esame (20)
+          </button>
+          <button class="sub-tab-btn" id="subTabReviewsVideos" onclick="selectReviewSubTab('videos')">
+            🎬 Video Riassuntivi (2)
           </button>
         </div>
 
@@ -1841,6 +1888,16 @@
           </div>
           <div class="review-doc-card" id="reviewDocContent">
             <!-- Contenuto del riassunto renderizzato -->
+          </div>
+        </div>
+
+        <!-- Pannello 3: Video Riassuntivi Animati -->
+        <div id="reviewsVideosPanel" style="display: none;">
+          <div class="review-selector-chips" id="reviewVideoChips">
+            <!-- Bottoni di selezione video riassuntivo -->
+          </div>
+          <div class="review-doc-card" id="reviewVideoContent">
+            <!-- Player video animato interattivo -->
           </div>
         </div>
       </div>
@@ -2070,18 +2127,18 @@
   </div>
 
     <!-- Carica database Reti Wireless -->
-  <script src="topics.js?v=21"></script>
-  <script src="exercises.js?v=21"></script>
-  <script src="questions.js?v=21"></script>
-  <script src="formulas.js?v=21"></script>
-  <script src="summaries.js?v=21"></script>
+  <script src="topics.js?v=27"></script>
+  <script src="exercises.js?v=27"></script>
+  <script src="questions.js?v=27"></script>
+  <script src="formulas.js?v=27"></script>
+  <script src="summaries.js?v=27"></script>
 
     <!-- Carica database Virtual Networks -->
-  <script src="topics_vn.js?v=21"></script>
-  <script src="exercises_vn.js?v=21"></script>
-  <script src="questions_vn.js?v=21"></script>
-  <script src="formulas_vn.js?v=21"></script>
-  <script src="summaries_vn.js?v=21"></script>
+  <script src="topics_vn.js?v=27"></script>
+  <script src="exercises_vn.js?v=27"></script>
+  <script src="questions_vn.js?v=27"></script>
+  <script src="formulas_vn.js?v=27"></script>
+  <script src="summaries_vn.js?v=27"></script>
 
   <script>
     // Inizializzazione Telegram WebApp se presente
@@ -2202,6 +2259,7 @@
       // Reset stato filtri e selezioni per evitare ID residui dell'altro corso
       if (typeof activeMapId !== 'undefined') activeMapId = null;
       if (typeof activeReviewDocId !== 'undefined') activeReviewDocId = null;
+      if (typeof activeReviewVideoId !== 'undefined') activeReviewVideoId = null;
       if (typeof currentActiveFormulaCategory !== 'undefined') currentActiveFormulaCategory = 'all';
       if (typeof currentQuestionsCategory !== 'undefined') currentQuestionsCategory = 'prof';
       if (typeof currentActiveQuestionTopic !== 'undefined') currentActiveQuestionTopic = 'all';
@@ -3381,6 +3439,7 @@
        ============================================================ */
     let currentActiveFormulaCategory = "all";
     let activeReviewDocId = "summary_5g";
+    let activeReviewVideoId = null;
     let activeMapId = null;
     let mapTransform = { scale: 1, x: 0, y: 0 };
     let isPanningMap = false;
@@ -3869,20 +3928,24 @@
     function selectReviewSubTab(tab) {
       const btnMaps = document.getElementById('subTabReviewsMaps');
       const btnText = document.getElementById('subTabReviewsText');
+      const btnVideos = document.getElementById('subTabReviewsVideos');
       const panelMaps = document.getElementById('reviewsMapsPanel');
       const panelText = document.getElementById('reviewsTextPanel');
+      const panelVideos = document.getElementById('reviewsVideosPanel');
+
+      if (btnMaps) btnMaps.classList.toggle('active', tab === 'maps');
+      if (btnText) btnText.classList.toggle('active', tab === 'text');
+      if (btnVideos) btnVideos.classList.toggle('active', tab === 'videos');
+
+      if (panelMaps) panelMaps.style.display = tab === 'maps' ? 'block' : 'none';
+      if (panelText) panelText.style.display = tab === 'text' ? 'block' : 'none';
+      if (panelVideos) panelVideos.style.display = tab === 'videos' ? 'block' : 'none';
 
       if (tab === 'maps') {
-        btnMaps.classList.add('active');
-        btnText.classList.remove('active');
-        panelMaps.style.display = 'block';
-        panelText.style.display = 'none';
         renderMapsList();
+      } else if (tab === 'videos') {
+        renderReviewVideos();
       } else {
-        btnMaps.classList.remove('active');
-        btnText.classList.add('active');
-        panelMaps.style.display = 'none';
-        panelText.style.display = 'block';
         renderReviewDocs();
       }
       triggerHaptic('light');
@@ -3894,6 +3957,7 @@
       if (!container) return;
       const maps = window.REVIEWS_DATA?.maps || [];
       const docs = window.REVIEWS_DATA?.summaries || [];
+      const videos = window.REVIEWS_DATA?.videos || [];
       const btnMaps = document.getElementById('subTabReviewsMaps');
       if (btnMaps) {
         btnMaps.innerHTML = `🗺️ Mappe Vettoriali Navigabili (${maps.length})`;
@@ -3901,6 +3965,10 @@
       const btnText = document.getElementById('subTabReviewsText');
       if (btnText) {
         btnText.innerHTML = `📑 Testi di Riassunto d'Esame (${docs.length})`;
+      }
+      const btnVideos = document.getElementById('subTabReviewsVideos');
+      if (btnVideos) {
+        btnVideos.innerHTML = `🎬 Video Riassuntivi (${videos.length})`;
       }
       
       container.innerHTML = '';
@@ -4067,6 +4135,71 @@
       }
     }
 
+    // VIDEO RIASSUNTIVI ANIMATI
+    function renderReviewVideos() {
+      const chipContainer = document.getElementById('reviewVideoChips');
+      const content = document.getElementById('reviewVideoContent');
+      if (!chipContainer || !content) return;
+      const videos = window.REVIEWS_DATA?.videos || [];
+
+      const btnVideos = document.getElementById('subTabReviewsVideos');
+      if (btnVideos) btnVideos.innerHTML = `🎬 Video Riassuntivi (${videos.length})`;
+
+      chipContainer.innerHTML = '';
+      if (videos.length === 0) {
+        content.innerHTML = '<div style="color: var(--text-muted); padding: 24px; text-align: center;">🎬 Nessun video riassuntivo disponibile per questo corso. Seleziona <strong>Virtual Networks</strong> per accedere ai video animati!</div>';
+        return;
+      }
+
+      if (!activeReviewVideoId || !videos.some(v => v.id === activeReviewVideoId)) {
+        activeReviewVideoId = videos[0].id;
+      }
+
+      videos.forEach(v => {
+        const btn = document.createElement('button');
+        btn.className = `review-doc-btn ${activeReviewVideoId === v.id ? 'active' : ''}`;
+        btn.textContent = v.badge;
+        btn.onclick = () => {
+          activeReviewVideoId = v.id;
+          renderReviewVideos();
+          triggerHaptic('light');
+        };
+        chipContainer.appendChild(btn);
+      });
+
+      loadReviewVideo(activeReviewVideoId);
+    }
+
+    function loadReviewVideo(vidId) {
+      const videos = window.REVIEWS_DATA?.videos || [];
+      const v = videos.find(x => x.id === vidId);
+      const container = document.getElementById('reviewVideoContent');
+      if (!v || !container) return;
+
+      const scenesHtml = (v.scenes || [])
+        .map(sc => `<li>${sc}</li>`)
+        .join('');
+
+      container.innerHTML = `
+        <div class="review-action-toolbar">
+          <a class="review-action-btn primary" href="${v.url}" target="_blank" style="text-decoration:none;">⛶ Apri Video a Tutto Schermo</a>
+          ${v.relatedGuideId ? `<button class="review-action-btn" onclick="activeReviewDocId='${v.relatedGuideId}'; selectReviewSubTab('text');">📑 Apri Guida Testuale Collegata</button>` : ''}
+        </div>
+        <div style="font-size: 12px; color: var(--accent); font-weight: 700; text-transform: uppercase; margin-bottom: 4px;">${v.badge} • ${v.duration || '96s'}</div>
+        <div class="doc-main-header"><h1 class="doc-title">${v.title}</h1></div>
+        <p class="doc-paragraph">${v.desc || ''}</p>
+        <div style="position:relative;width:100%;border-radius:12px;overflow:hidden;border:1px solid #243247;background:#070c17;margin:14px 0 18px 0;">
+          <iframe src="${v.url}" style="width:100%;height:620px;border:none;display:block;" allowfullscreen></iframe>
+        </div>
+        ${scenesHtml ? `
+          <div class="doc-section-card">
+            <div class="doc-section-header"><span class="doc-sec-icon">🧠</span><h2 class="doc-sec-title">Ancore Mnemoniche delle 4 Scene (cosa ricordare a fine video)</h2></div>
+            <div class="doc-section-body"><ul class="doc-list">${scenesHtml}</ul></div>
+          </div>
+        ` : ''}
+      `;
+    }
+
     // TESTI DI RIASSUNTO
     function renderReviewDocs() {
       const chipContainer = document.getElementById('reviewDocChips');
@@ -4093,6 +4226,25 @@
       loadReviewDoc(activeReviewDocId);
     }
 
+    let oralRecallMode = false;
+
+    function toggleOralRecallMode() {
+      oralRecallMode = !oralRecallMode;
+      const body = document.querySelector('#reviewDocContent .summary-body');
+      const btn = document.getElementById('btnOralRecallToggle');
+      if (body) {
+        body.classList.toggle('oral-recall-mode', oralRecallMode);
+        if (oralRecallMode) {
+          body.querySelectorAll('.doc-section-card').forEach(c => c.classList.remove('revealed'));
+        }
+      }
+      if (btn) {
+        btn.classList.toggle('recall-active', oralRecallMode);
+        btn.textContent = oralRecallMode ? '👁️ Mostra Tutto il Testo' : '🗣️ Ripetizione Senza Fogli (Copri Testo)';
+      }
+      triggerHaptic('medium');
+    }
+
     function loadReviewDoc(docId) {
       const docs = window.REVIEWS_DATA?.summaries || [];
       const d = docs.find(x => x.id === docId);
@@ -4102,6 +4254,7 @@
       const bodyHtml = d.html || d.content || '';
       const safeTitle = (d.title || '').replace(/'/g, "\\'");
       const toolbarBtns = [
+        `<button id="btnOralRecallToggle" class="review-action-btn ${oralRecallMode ? 'recall-active' : ''}" onclick="toggleOralRecallMode()" title="Copre il testo delle sezioni per ripetere ad alta voce guardando solo i titoli">${oralRecallMode ? '👁️ Mostra Tutto il Testo' : '🗣️ Ripetizione Senza Fogli (Copri Testo)'}</button>`,
         d.vectorSvg ? `<button class="review-action-btn primary" onclick="openVectorSummary('${d.vectorSvg}', '${safeTitle}')" title="Apri visualizzatore vettoriale ad altissima definizione">🔍 Esplora Tavola Vettoriale (Zoom & Pan)</button>` : '',
         d.downloadMd ? `<a class="review-action-btn" href="${d.downloadMd}" download title="Scarica nota originale Markdown per Obsidian">⬇️ Scarica Nota (.md)</a>` : '',
         d.vectorSvg ? `<a class="review-action-btn" href="${d.vectorSvg}" download title="Scarica tavola vettoriale SVG">⬇️ Scarica Vettoriale (.svg)</a>` : '',
@@ -4115,8 +4268,16 @@
 
         ${metaLine ? `<div style="font-size: 12px; color: var(--accent); font-weight: 700; text-transform: uppercase; margin-bottom: 4px;">${metaLine}</div>` : ''}
         
-        <div class="summary-body">${bodyHtml}</div>
+        <div class="summary-body ${oralRecallMode ? 'oral-recall-mode' : ''}">${bodyHtml}</div>
       `;
+
+      container.querySelectorAll('.doc-section-card').forEach(card => {
+        card.addEventListener('click', () => {
+          if (!oralRecallMode) return;
+          card.classList.toggle('revealed');
+          triggerHaptic('light');
+        });
+      });
 
       if (window.renderMathInElement) {
         try {
