@@ -1,17 +1,17 @@
-const CACHE_NAME = 'flashcards-multi-v29';
+const CACHE_NAME = 'flashcards-multi-v30';
 const ASSETS = [
   './',
   './index.html',
-  './topics.js?v=29',
-  './exercises.js?v=29',
-  './questions.js?v=29',
-  './formulas.js?v=29',
-  './summaries.js?v=29',
-  './topics_vn.js?v=29',
-  './exercises_vn.js?v=29',
-  './questions_vn.js?v=29',
-  './formulas_vn.js?v=29',
-  './summaries_vn.js?v=29',
+  './topics.js?v=30',
+  './exercises.js?v=30',
+  './questions.js?v=30',
+  './formulas.js?v=30',
+  './summaries.js?v=30',
+  './topics_vn.js?v=30',
+  './exercises_vn.js?v=30',
+  './questions_vn.js?v=30',
+  './formulas_vn.js?v=30',
+  './summaries_vn.js?v=30',
   './manifest.json',
   './images/maps/DimensionamentoDellaCella.svg',
   './images/maps/RetiCellulari.svg',
@@ -78,6 +78,8 @@ const ASSETS = [
   './notes/VN_Guida_17_Kubernetes.md',
   './notes/VN_Guida_18_Lab_Kubernetes_Spiegato_Facile.md',
   './notes/VN_Guida_00_Panoramica_Lezioni_12_e_19_Maggio.md',
+  './podcast_player.html',
+  './podcast_data.js?v=30',
   './video_kubernetes.html',
   './video_teoria_code.html',
   './images/k8s/k8s_architecture_control_plane_worker.png',
@@ -91,7 +93,16 @@ const ASSETS = [
   './audio/code_s1.mp3',
   './audio/code_s2.mp3',
   './audio/code_s3.mp3',
-  './audio/code_s4.mp3'
+  './audio/code_s4.mp3',
+  './audio/podcast_ep01.mp3',
+  './audio/podcast_ep02.mp3',
+  './audio/podcast_ep03.mp3',
+  './audio/podcast_ep04.mp3',
+  './audio/podcast_ep05.mp3',
+  './audio/podcast_ep06.mp3',
+  './audio/podcast_ep07.mp3',
+  './audio/podcast_ep08.mp3',
+  './audio/podcast_ep09.mp3'
 ];
 
 self.addEventListener('install', (e) => {

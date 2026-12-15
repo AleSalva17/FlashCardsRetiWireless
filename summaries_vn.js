@@ -1,5 +1,5 @@
-// Dati Riassunti (20 Guide), Mappe Vettoriali (8) e Video Riassuntivi Animati (2) - Virtual Networks (UniPG - Prof. G. Reali)
-// Totale Schede: 20 | Mappe SVG: 8 | Video Animati: 2
+// Dati Riassunti (20 Guide), Mappe Vettoriali (8) e Podcast/Video Riassuntivi (11) - Virtual Networks (UniPG - Prof. G. Reali)
+// Totale Schede: 20 | Mappe SVG: 8 | Video & Podcast: 11
 
 window.VN_REVIEWS_DATA = {
   "summaries": [
@@ -300,33 +300,168 @@ window.VN_REVIEWS_DATA = {
   ],
   "videos": [
     {
+      "id": "pod_ep01_reti_vlan",
+      "badge": "🎙️ Ep. 01 · Reti IP, Routing, OSPF, TCP & VLAN",
+      "title": "Episodio 01 — NAT, ICMP/ARP, Routing & Null0, OSPF, TCP e VLAN",
+      "duration": "Podcast 2 Voci · 4:21 · Guide 01, 02, 03 e 06 · 1x/1.5x",
+      "url": "podcast_player.html?ep=pod_ep01_reti_vlan",
+      "relatedGuideId": "sum_vn_guida_01",
+      "desc": "Marco e Giulia ripassano le fondamenta di rete: come il NAPT salva IPv4, perché la rotta Null0 evita i loop nella summarization, le 7 fasi di OSPF, il dente di sega di TCP Reno e le porte Access/Trunk/Hybrid delle VLAN.",
+      "scenes": [
+        "<strong>1. NAT &amp; Subnetting:</strong> <code>Esaurimento IPv4</code> · <code>NAT Dinamico (1:1)</code> · <code>NAPT / PAT (N:1)</code> · <code>Easy IP</code> · <code>NAT Statico 1:1</code> — <em>IPv6 elimina il broadcast e introduce Anycast; nella Wildcard 0 confronta, 1 ignora.</em>",
+        "<strong>2. ICMP, ARP &amp; Null0:</strong> <code>ICMP 8B (8/0, 3, 11)</code> · <code>Covert Tunnel</code> · <code>ARP Broadcast/Unicast</code> · <code>Gratuitous ARP</code> · <code>LPM (prefisso più lungo)</code> — <em>Senza Null0, un &#x27;buco&#x27; nella summarization rimbalza con la default route creando un loop!</em>",
+        "<strong>3. OSPF &amp; TCP Reno:</strong> <code>LSDB + Dijkstra</code> · <code>5 Pacchetti OSPF</code> · <code>7 Stati (Down-&gt;Full)</code> · <code>DR/BDR: 2(N-2)+1</code> · <code>3-Way Handshake</code> — <em>Flow Control protegge il buffer del ricevitore; Congestion Control protegge la rete!</em>",
+        "<strong>4. VLAN 802.1Q:</strong> <code>IEEE 802.1Q (4B, 12 bit)</code> · <code>Max 4094 VLAN</code> · <code>Access / Trunk / Hybrid</code> · <code>Trunk ≠ Eth-Trunk!</code> — <em>Il limite di 4094 VLAN è il ponte perfetto per introdurre VXLAN nei Data Center!</em>"
+      ]
+    },
+    {
+      "id": "pod_ep02_sicurezza",
+      "badge": "🎙️ Ep. 02 · Sicurezza, Zero Trust, PKI, ACL & AAA",
+      "title": "Episodio 02 — Zero Trust, Crittografia/RSA, ap1.0→CA, Secure Mail, ACL e AAA",
+      "duration": "Podcast 2 Voci · 3:17 · Guide 04 e 05 · 1x/1.5x",
+      "url": "podcast_player.html?ep=pod_ep02_sicurezza",
+      "relatedGuideId": "sum_vn_guida_04",
+      "desc": "Dal tramonto del 'castello medievale' allo Zero Trust, la storia completa dei protocolli ap1.0→ap5.0 che spiega perché servono le CA, la Secure Mail e il controllo accessi con ACL (step 5) e AAA/RADIUS.",
+      "scenes": [
+        "<strong>1. Zero Trust &amp; Cloud:</strong> <code>Triade CIA</code> · <code>Zero Trust (3 principi)</code> · <code>Shared Responsibility</code> · <code>Defense in Depth</code> · <code>Verify Explicitly</code> — <em>Azure AD aggiunge Risk Detection (viaggi impossibili, IP anonimi) rispetto ad AD DS on-premise.</em>",
+        "<strong>2. AES, RSA &amp; ap1→ap5:</strong> <code>DES 56b -&gt; 3DES -&gt; AES</code> · <code>RSA (n=p·q)</code> · <code>ap1.0 -&gt; ap5.0</code> · <code>Nonce &amp; MITM</code> · <code>ap3: Replay attack</code> — <em>Il Nonce blocca il Replay Attack, ma senza una CA ap5.0 resta vulnerabile al Man-in-the-Middle!</em>",
+        "<strong>3. Hash, CA &amp; Secure Mail:</strong> <code>Hash (MD5/SHA-1)</code> · <code>Firma Digitale K-(H(m))</code> · <code>Certification Authority</code> · <code>Secure Mail (3 modi)</code> — <em>Nella Secure Mail combinata la firma sta DENTRO la cifratura con chiave di sessione simmetrica Ks.</em>",
+        "<strong>4. ACL &amp; AAA/RADIUS:</strong> <code>Basic / Advanced / L2</code> · <code>First-Match &amp; step=5</code> · <code>config vs auto</code> · <code>Wildcard 0.0.0.1</code> · <code>Authentication</code> — <em>Dettaglio d&#x27;oro all&#x27;orale: l&#x27;Accounting in AAA funziona SOLO in modalità remota su server!</em>"
+      ]
+    },
+    {
+      "id": "pod_ep03_docker",
+      "badge": "🎙️ Ep. 03 · Virtualizzazione, Hypervisor & Docker",
+      "title": "Episodio 03 — VMM, Hypervisor Tipo 1/2, Container Linux, Cyclictest e Docker",
+      "duration": "Podcast 2 Voci · 2:32 · Guida 07 · 1x/1.5x",
+      "url": "podcast_player.html?ep=pod_ep03_docker",
+      "relatedGuideId": "sum_vn_guida_07",
+      "desc": "Perché siamo passati dalle VM pesanti ai Container: VMM/ISA, le 3 generazioni di virtualizzazione, il benchmark Cyclictest (<25µs vs 9000µs), Namespaces & cgroups, Dockerfile e Docker Compose.",
+      "scenes": [
+        "<strong>1. VMM &amp; 3 Generazioni:</strong> <code>VMM / Hypervisor</code> · <code>Dispatcher / Allocator</code> · <code>Tipo 1 vs Tipo 2</code> · <code>3 Generazioni x86</code> · <code>ISA privilegiata</code> — <em>Le 3 generazioni risolvono la lentezza della traduzione software delle istruzioni privilegiate.</em>",
+        "<strong>2. VM vs Container:</strong> <code>Kernel Condiviso</code> · <code>Namespaces (isolamento)</code> · <code>cgroups (limiti CPU/RAM)</code> · <code>Cyclictest &lt;25µs vs 9000µs</code> — <em>Cita sempre il benchmark IBM Cyclictest: Container &lt; 25 µs vs VM fino a 9000 µs!</em>",
+        "<strong>3. Architettura Docker:</strong> <code>Matrix from Hell</code> · <code>Client-Server REST</code> · <code>Immagini / Container / Volumi</code> · <code>Dockerfile</code> — <em>L&#x27;immagine è un template immutabile a layer; il container è l&#x27;istanza viva in esecuzione!</em>",
+        "<strong>4. Compose &amp; Rete:</strong> <code>Docker Compose YAML</code> · <code>Bridge / Host / Overlay</code> · <code>Single-host vs Cluster</code> · <code>Swarm -&gt; Kubernetes</code> — <em>Compose orchestra più container su UN solo host; per tanti server serve Kubernetes!</em>"
+      ]
+    },
+    {
+      "id": "pod_ep04_vxlan",
+      "badge": "🎙️ Ep. 04 · Data Center, VXLAN & BGP EVPN",
+      "title": "Episodio 04 — VXLAN (RFC 7348), Overhead 50B, BUM, BGP EVPN e Spine-Leaf",
+      "duration": "Podcast 2 Voci · 2:24 · Guida 08 · 1x/1.5x",
+      "url": "podcast_player.html?ep=pod_ep04_vxlan",
+      "relatedGuideId": "sum_vn_guida_08",
+      "desc": "Perché 4094 VLAN non bastano nei Data Center: modello Overlay su Underlay, VNI a 24 bit (16M reti), incapsulamento MAC-in-UDP porta 4789, traffico BUM e salto di qualità con BGP EVPN.",
+      "scenes": [
+        "<strong>1. Limiti VLAN &amp; DC:</strong> <code>Limite 4094 VLAN</code> · <code>Live Migration VM</code> · <code>Tabella MAC switch</code> · <code>STP blocca link</code> · <code>Underlay L3 (ECMP)</code> — <em>VXLAN porta una rete L2 virtuale (Overlay) sopra una rete fisica IP L3 (Underlay) con ECMP attivo!</em>",
+        "<strong>2. Overlay &amp; VNI 24 bit:</strong> <code>MAC-in-UDP</code> · <code>Porta dest. 4789</code> · <code>Source Port Hash ECMP</code> · <code>Overhead 50 Byte</code> — <em>Ricorda l&#x27;overhead esatto: 50 Byte (MTU &gt;= 1550 B) e Source Port calcolata via hash per bilanciare su ECMP!</em>",
+        "<strong>3. Pacchetto 50B &amp; BUM:</strong> <code>Known Unicast</code> · <code>BUM: Head-End Replication</code> · <code>Multicast Underlay</code> · <code>Data-Plane Flooding</code> — <em>La porta sorgente variabile permette ai router L3 dell&#x27;Underlay di spalmare i flussi su più cammini ECMP!</em>",
+        "<strong>4. BGP EVPN &amp; Gateway:</strong> <code>BGP EVPN (Control Plane)</code> · <code>ARP Suppression</code> · <code>GW Centralizzato (Spine)</code> · <code>GW Distribuito (Leaf)</code> — <em>Con Gateway Distribuito sui Leaf eviti il traffico a tromba (hairpinning) verso gli Spine!</em>"
+      ]
+    },
+    {
+      "id": "pod_ep05_mpls_sr",
+      "badge": "🎙️ Ep. 05 · MPLS & Segment Routing (SRv6)",
+      "title": "Episodio 05 — MPLS (Shim 32b, PHP, LDP, TTL/QoS) e Segment Routing (SR-MPLS & SRv6)",
+      "duration": "Podcast 2 Voci · 2:49 · Guide 09 e 11 · 1x/1.5x",
+      "url": "podcast_player.html?ep=pod_ep05_mpls_sr",
+      "relatedGuideId": "sum_vn_guida_09",
+      "desc": "Tutto su MPLS (PUSH/SWAP/POP, Penultimate Hop Popping Label 3, LDP, TTL Uniform vs Pipe, QoS E-LSP/L-LSP) e perché Segment Routing elimina gli stati nel core fino alla rivoluzione SRv6 senza POP!",
+      "scenes": [
+        "<strong>1. MPLS &amp; Shim 32 bit:</strong> <code>Livello 2.5 (Shim 32b)</code> · <code>Label 20b · EXP 3b · S · TTL 8b</code> · <code>LER vs LSR</code> · <code>PUSH / SWAP / POP</code> · <code>FEC (classe pacchetti)</code> — <em>PHP (Label 3) fa togliere l&#x27;etichetta al penultimo router così l&#x27;Egress LER fa 1 sola lookup invece di 2!</em>",
+        "<strong>2. PHP, LDP &amp; TTL/QoS:</strong> <code>LDP (DU / Ordered / Liberal)</code> · <code>TTL Uniform vs Pipe</code> · <code>QoS E-LSP vs L-LSP</code> · <code>Limiti LDP / RSVP-TE</code> — <em>TTL Pipe nasconde la topologia interna MPLS a traceroute; in LDP si usa DU + Ordered + Liberal.</em>",
+        "<strong>3. SR-MPLS &amp; SRGB:</strong> <code>SDN Incrementale</code> · <code>No LDP / No RSVP-TE</code> · <code>Prefix / Node / Adj SID</code> · <code>SRGB &amp; SR-BE / SR-TE</code> — <em>SR mette TUTTA la lista di istruzioni (SID) nell&#x27;header alla sorgente: zero stati sui nodi di transito!</em>",
+        "<strong>4. SRv6 &amp; SRH (No POP!):</strong> <code>SRv6 (IPv6 nativo)</code> · <code>SRH &amp; Segments Left</code> · <code>NO POP in transito!</code> · <code>Locator : Function : Args</code> — <em>Domanda cult del prof: in SRv6 NON si fa mai POP in transito — si decrementa solo Segments Left!</em>"
+      ]
+    },
+    {
+      "id": "pod_ep06_sdn_nfv",
+      "badge": "🎙️ Ep. 06 · SDN, OpenFlow, NFV & Lab Ryu",
+      "title": "Episodio 06 — SDN/OpenFlow, NFV (ETSI MANO), SD-WAN e Lab Mininet/Ryu",
+      "duration": "Podcast 2 Voci · 2:28 · Guida 10 · 1x/1.5x",
+      "url": "podcast_player.html?ep=pod_ep06_sdn_nfv",
+      "relatedGuideId": "sum_vn_guida_10",
+      "desc": "Come SDN separa Control e Data Plane (OpenFlow, Flow/Group/Meter Tables), come NFV virtualizza le funzioni di rete (ETSI MANO + OpenStack VIM), SD-WAN e il trucco di prova.py nel Lab Ryu!",
+      "scenes": [
+        "<strong>1. SDN &amp; Astrazioni:</strong> <code>Network Ossification</code> · <code>Control vs Data Plane</code> · <code>NBI (REST) / SBI (OpenFlow)</code> · <code>3 Astrazioni SDN</code> · <code>SDN = controllo software</code> — <em>SDN e NFV sono complementari: puoi usare uno senza l&#x27;altro, ma insieme si potenziano!</em>",
+        "<strong>2. OpenFlow &amp; Pipeline:</strong> <code>Flow / Group / Meter Tables</code> · <code>Match + Priority + Actions</code> · <code>Reattivo vs Proattivo</code> · <code>Fast-Failover</code> — <em>Packet-In (reattivo) contatta il controller su table-miss; le regole proattive azzerano la latenza iniziale!</em>",
+        "<strong>3. NFV MANO &amp; SD-WAN:</strong> <code>NFVI (HW + Virt)</code> · <code>VNF (software di rete)</code> · <code>MANO: NFVO / VNFM / VIM</code> · <code>SD-WAN Overlay</code> — <em>Nel blocco ETSI MANO, il VIM (Virtualized Infrastructure Manager) è quasi sempre OpenStack!</em>",
+        "<strong>4. Lab Mininet &amp; Ryu:</strong> <code>Mininet + Ryu (Dual VM)</code> · <code>Postman REST (add/delete_strict)</code> · <code>simple_switch_13</code> · <code>prova.py: L3 vs ARP!</code> — <em>In prova.py le regole L3 con IP non catturano i pacchetti ARP (L2) -&gt; ecco perché serve gestirli a parte!</em>"
+      ]
+    },
+    {
+      "id": "pod_ep07_openstack",
+      "badge": "🎙️ Ep. 07 · Cloud Computing, OpenStack & Heat",
+      "title": "Episodio 07 — Cloud/Edge, OpenStack Core (Keystone Fernet) e Auto-Scaling Heat",
+      "duration": "Podcast 2 Voci · 2:46 · Guide 12, 13 e 14 · 1x/1.5x",
+      "url": "podcast_player.html?ep=pod_ep07_openstack",
+      "relatedGuideId": "sum_vn_guida_13",
+      "desc": "Modelli NIST/Serverless/Edge, architettura OpenStack (RabbitMQ, Keystone UUID→PKI→Fernet, Nova/Neutron/Cinder/Swift CAP AP) e il lab reale di Auto-Scaling con Heat (3 file, isteresi 60%/15% e trust+http).",
+      "scenes": [
+        "<strong>1. Cloud, Serverless &amp; Edge:</strong> <code>IaaS / PaaS / SaaS</code> · <code>Serverless (FaaS)</code> · <code>CapEx vs OpEx</code> · <code>Edge / Fog / MEC</code> · <code>Carico piatto H24</code> — <em>Nell&#x27;Edge sposti calcolo vicino ai dispositivi IoT/utenti per abbattere latenza e banda verso il Cloud centrale.</em>",
+        "<strong>2. Keystone &amp; Token Fernet:</strong> <code>AMQP / RabbitMQ</code> · <code>Keystone (6 sotto-servizi)</code> · <code>UUID -&gt; PKI -&gt; Fernet (&lt;250B)</code> · <code>RAM overcommit 1:1!</code> — <em>Fernet risolve sia il DB stateful di UUID sia i 1700B giganti di PKI: MessagePack + AES, &lt;250 Byte!</em>",
+        "<strong>3. Nova, Neutron &amp; Storage:</strong> <code>Glance (Immagini)</code> · <code>Nova Scheduler</code> · <code>Neutron ML2 &amp; Floating IP</code> · <code>Cinder vs Swift (CAP AP)</code> — <em>Nel Lab 1 CirrOS: Create New Volume = No perché il nodo block1 (Cinder) era spento!</em>",
+        "<strong>4. Telemetria &amp; Heat Lab:</strong> <code>Ceilometer -&gt; Gnocchi -&gt; Aodh</code> · <code>Heat Nested Stack (3 YAML)</code> · <code>Isteresi 60%/15% + Cooldown 180s</code> · <code>Keystone Trust (trust+http:)</code> — <em>Keystone Trust (trust+http:) permette ad Aodh di chiamare Heat anche dopo che il token utente è scaduto!</em>"
+      ]
+    },
+    {
+      "id": "pod_ep08_kubernetes",
+      "badge": "🎙️ Ep. 08 · Kubernetes, Rete No-NAT & HPA k3s",
+      "title": "Episodio 08 — Kubernetes: Master/Worker, Ingress & 3 Porte, Flannel/Calico e HPA",
+      "duration": "Podcast 2 Voci · 3:03 · Guida 17 + Lab K8s · 1x/1.5x",
+      "url": "podcast_player.html?ep=pod_ep08_kubernetes",
+      "relatedGuideId": "sum_vn_lab_k8s",
+      "desc": "Podcast a due voci su tutto Kubernetes: cosa fa kubectl apply, Pod effimeri e container pause, Service L4 vs Ingress L7, Flannel VXLAN vs Calico BGP/Default Deny e la demo k3s su 4 Raspberry Pi 4.",
+      "scenes": [
+        "<strong>1. Master, Worker &amp; Pod:</strong> <code>Dichiarativo YAML</code> · <code>apiserver &amp; etcd (BACKUP!)</code> · <code>scheduler &amp; controller</code> · <code>kubelet &amp; pause (PID 1)</code> · <code>Deployment / ReplicaSet</code> — <em>I Pod sono effimeri per design: se un Pod muore rinasce con un IP diverso -&gt; per questo si usano le Label!</em>",
+        "<strong>2. Service, 3 Porte &amp; Ingress:</strong> <code>ClusterIP / NodePort / LB</code> · <code>ExternalName &amp; Headless</code> · <code>nodePort -&gt; port -&gt; targetPort</code> · <code>Ingress + Controller + Secret</code> — <em>Trappole d&#x27;esame: `kubectl get all` NON mostra gli Ingress, e un Ingress YAML senza Controller non instrada nulla!</em>",
+        "<strong>3. Rete No-NAT &amp; CNI:</strong> <code>Modello No-NAT (4 livelli)</code> · <code>veth pair + bridge cbr0</code> · <code>Flannel (VXLAN, no policy)</code> · <code>Calico (BGP BIRD + Default Deny)</code> — <em>Calico usa il router software BIRD (come negli IXP MIX/Namex) + Felix e si integra anche con OpenStack Neutron!</em>",
+        "<strong>4. Volumi &amp; Demo k3s HPA:</strong> <code>PV/PVC (espandi sì, riduci no!)</code> · <code>k3s (server/agent + Traefik)</code> · <code>Metric Server (15s) vs Prometheus</code> · <code>HPA 30% di 50m = 15m + Cooldown</code> — <em>La soglia --cpu-percent=30 dell&#x27;HPA è calcolata su resources.requests.cpu (50m -&gt; 15m), NON sulla CPU del Raspberry!</em>"
+      ]
+    },
+    {
+      "id": "pod_ep09_code",
+      "badge": "🎙️ Ep. 09 · Teoria delle Code, Markov & Erlang-B",
+      "title": "Episodio 09 — Markov CTMC, Nascita-Morte, M/M/1 vs D/D/1, Erlang-B, DHCP/PABX & PASTA",
+      "duration": "Podcast 2 Voci · 2:52 · Guide 15 e 16 + Tesina · 1x/1.5x",
+      "url": "podcast_player.html?ep=pod_ep09_code",
+      "relatedGuideId": "sum_vn_guida_16",
+      "desc": "Il podcast finale sull'intero modulo di Valutazione delle Prestazioni collegato alla tua tesina: Little, generatore Q, taglio Nascita-Morte, mismatch M/M/1, Erlang-B ricorsiva, Insensibilità, DHCP 500→117 IP, PABX 28 linee e PASTA!",
+      "scenes": [
+        "<strong>1. Kendall, Little &amp; CTMC:</strong> <code>Kendall A/B/m/L/n</code> · <code>Legge di Little (k̄ = λ·s̄)</code> · <code>CTMC (senza memoria)</code> · <code>Matrice Q &amp; πQ = 0</code> · <code>Generatore Q (righe somma 0)</code> — <em>In Nascita-Morte basta 1 principio fisico: flusso che sale = flusso che scende!</em>",
+        "<strong>2. Nascita-Morte &amp; M/M/1:</strong> <code>M/M/1 geometrica</code> · <code>Mismatch vs D/D/1</code> · <code>Effetto Asintoto (ρ-&gt;1-)</code> · <code>SLA: s(t) &amp; s95 ≈ 3·s̄</code> — <em>s(t) è esponenziale pura (ZERO impulso in t=0, a differenza di w(t)!): per questo s95 ≈ 3× la media!</em>",
+        "<strong>3. M/M/∞, Erlang-C &amp; B:</strong> <code>M/M/∞ -&gt; Poisson (Serverless)</code> · <code>M/M/m -&gt; Erlang-C</code> · <code>M/M/m/m -&gt; Erlang-B ricorsiva</code> · <code>Insensibilità M/G/m/m</code> — <em>La forma ricorsiva di Erlang-B evita l&#x27;overflow di m!; per Insensibilità conta SOLO la media 1/μ!</em>",
+        "<strong>4. DHCP, PABX &amp; PASTA:</strong> <code>DHCP: 500 -&gt; 117 IP (-76,6%)</code> · <code>Efficienza η: 19,9% -&gt; 84,5%</code> · <code>PABX 28 linee (7 mod. da 4)</code> · <code>PASTA: M/M/1 ✓ vs D/D/1 ✖</code> — <em>PASTA vale SOLO con arrivi Poissoniani (LAA): in D/D/1 il server lavora al 50% ma 0% degli arrivi lo trova occupato!</em>"
+      ]
+    },
+    {
       "id": "vid_vn_code",
-      "badge": "📊 Video 1 · Teoria delle Code & Nascita-Morte",
-      "title": "Teoria delle Code & Processi di Nascita e Morte — 4 Scene Animate",
-      "duration": "4 Scene · 3:23 · Audio Neurale IT + 1x/1.5x",
+      "badge": "🎬 Animazione · Teoria delle Code (60 FPS)",
+      "title": "Teoria delle Code & Nascita-Morte — Animazione Pacchetti & Grafici",
+      "duration": "4 Scene Animate · 3:23 · Audio Neurale IT + 1x/1.5x",
       "url": "video_teoria_code.html",
       "relatedGuideId": "sum_vn_guida_16",
-      "desc": "Visualizza e ascolta con voce neurale naturale l'intera scala della Teoria delle Code: Legge di Little, taglio di equilibrio Nascita-Morte, mismatch M/M/1 vs D/D/1, multi-servente (M/M/∞, Erlang-C, Erlang-B & Insensibilità), economie di scala DHCP/PABX e controesempio PASTA.",
+      "desc": "Animazione dedicata con code vive M/M/1 vs D/D/1, curva asintoto animata, rimbalzo Erlang-B e timeline scorrevole del paradosso PASTA.",
       "scenes": [
-        "<strong>Scena 1 (0:00–0:24) — Little & Nascita-Morte:</strong> Kendall <code>A/B/m/L/n</code>, Legge di Little (<code>k̄ = λ·s̄</code>) e l'unica regola che genera tutte le formule: <em>flusso che sale = flusso che scende</em> (<code>λ_{k-1} p_{k-1} = μ_k p_k</code>).",
-        "<strong>Scena 2 (0:24–0:48) — M/M/1 vs D/D/1 & SLA:</strong> in <code>D/D/1</code> zero coda fino a <code>ρ = 1</code>; in <code>M/M/1</code> i buchi vuoti creano capacità persa (<em>mismatch</em>) → effetto asintoto; <code>s(t)</code> esponenziale pura → 95° percentile quasi 3× la media!",
-        "<strong>Scena 3 (0:48–1:12) — Multi-Servente & Erlang-B:</strong> cambia solo <code>μ_k</code>! <code>M/M/∞</code> → Poisson (Serverless); <code>M/M/m</code> → Erlang-C (attesa); <code>M/M/m/m</code> → Erlang-B ricorsiva (blocco) + Teorema di Insensibilità (conta solo la media!).",
-        "<strong>Scena 4 (1:12–1:36) — DHCP, PABX & Paradosso PASTA:</strong> centralizzare DHCP taglia da 500 a 117 IP (−76,6%, η 19,9% → 84,5%); PABX 28 linee (7 moduli da 4); PASTA vale in <code>M/M/1</code> (50% vs 50%) ma crolla in <code>D/D/1</code> (50% vs 0%!)."
+        "<strong>Scena 1 — Little & Nascita-Morte:</strong> Kendall <code>A/B/m/L/n</code>, Legge di Little (<code>k̄ = λ·s̄</code>) e taglio di equilibrio (<code>λ_{k-1} p_{k-1} = μ_k p_k</code>).",
+        "<strong>Scena 2 — M/M/1 vs D/D/1 & SLA:</strong> mismatch aleatorio nei buchi vuoti → asintoto <code>ρ → 1⁻</code>; <code>s95 ≈ 3×</code> la media.",
+        "<strong>Scena 3 — Multi-Servente & Erlang-B:</strong> <code>M/M/∞</code> (Serverless), <code>M/M/m</code> (Erlang-C), <code>M/M/m/m</code> (Erlang-B ricorsiva + Insensibilità).",
+        "<strong>Scena 4 — DHCP, PABX & PASTA:</strong> DHCP 500→117 IP (−76,6%), PABX 28 linee, PASTA <code>M/M/1</code> (50% vs 50%) vs <code>D/D/1</code> (50% vs 0%!)."
       ]
     },
     {
       "id": "vid_vn_k8s",
-      "badge": "☸️ Video 2 · Kubernetes & Auto-Scaling HPA",
-      "title": "Kubernetes Spiegato Visivamente — Architettura, Rete, CNI & HPA",
-      "duration": "4 Scene · 3:10 · Audio Neurale IT + 1x/1.5x",
+      "badge": "🎬 Animazione · Kubernetes & HPA (60 FPS)",
+      "title": "Kubernetes Spiegato con Pacchetti Animati — Control Plane, CNI & HPA",
+      "duration": "4 Scene Animate · 3:10 · Audio Neurale IT + 1x/1.5x",
       "url": "video_kubernetes.html",
       "relatedGuideId": "sum_vn_lab_k8s",
-      "desc": "Segui dal vivo con voce neurale naturale i pacchetti dentro Kubernetes: dal comando kubectl apply al Pod con container pause, il viaggio attraverso Ingress L7 e le 3 porte del Service, Flannel VXLAN vs Calico BGP/Default Deny e lo stress test JMeter da 30.000 richieste su k3s.",
+      "desc": "Animazione dedicata con pacchetti in movimento da kubectl apply a etcd/kubelet, Ingress & 3 porte, Flannel vs Calico e stress test JMeter 1→10 Pod su 4 Raspberry Pi 4.",
       "scenes": [
-        "<strong>Scena 1 (0:00–0:24) — kubectl apply:</strong> <code>kube-apiserver</code> → <code>etcd</code> (backup obbligatorio!) → <code>controller-manager</code> + <code>scheduler</code> → Worker <code>kubelet</code> (<code>pause PID 1</code> + <code>veth</code> + Nginx) + <code>kube-proxy</code> (<code>iptables</code>).",
-        "<strong>Scena 2 (0:24–0:48) — Ingress & le 3 Porte:</strong> <code>Ingress</code> L7 + <code>Secret</code> (Base64, serve Ingress Controller!) → <code>Service</code> L4 con catena <code>nodePort (30007) → port (8080) → targetPort (80)</code> verso Pod <code>app: proxy</code>.",
-        "<strong>Scena 3 (0:48–1:12) — Flannel vs Calico:</strong> Flannel = overlay VXLAN semplice (nessuna policy); Calico = BGP nativo (<code>BIRD</code>) + <code>Felix</code> <em>Default Deny</em> (blocca DB, consente DNS UDP 53).",
-        "<strong>Scena 4 (1:12–1:36) — HPA su k3s + JMeter:</strong> 4 Raspberry Pi 4, 30.000 req (0 errori), CPU da 3m a 147m oltre il target 30% di <code>requests.cpu: 50m</code> (15m) → scale-out 1→10 Pod → Cooldown (5 min / 1 min) → ritorno a 1."
+        "<strong>Scena 1 — kubectl apply:</strong> <code>kube-apiserver</code> → <code>etcd</code> (backup!) → <code>scheduler</code> → <code>kubelet</code> (<code>pause PID 1</code>) + <code>kube-proxy</code>.",
+        "<strong>Scena 2 — Ingress & 3 Porte:</strong> <code>Ingress</code> L7 + <code>Secret</code> (Base64) → <code>nodePort (30007) → port (8080) → targetPort (80)</code>.",
+        "<strong>Scena 3 — Flannel vs Calico:</strong> Flannel VXLAN vs Calico BGP (<code>BIRD</code>) + <code>Felix</code> <em>Default Deny</em> (DNS UDP 53).",
+        "<strong>Scena 4 — HPA k3s + JMeter:</strong> 30.000 req (0 errori), 147m oltre 15m (30% di 50m) → scale-out 1→10 → Cooldown → 1."
       ]
     }
   ]
