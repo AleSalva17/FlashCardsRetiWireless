@@ -36,6 +36,21 @@
       border-radius: 14px;
       overflow: hidden;
       box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-direction: column;
+    }
+    .player-shell:fullscreen,
+    .player-shell:-webkit-full-screen {
+      max-width: none; width: 100vw; height: 100vh; border: none; border-radius: 0;
+      background: #050912; justify-content: space-between;
+    }
+    .player-shell:fullscreen .canvas-wrap,
+    .player-shell:-webkit-full-screen .canvas-wrap {
+      flex: 1; aspect-ratio: auto; display: flex; align-items: center; justify-content: center; min-height: 0;
+    }
+    .player-shell:fullscreen canvas,
+    .player-shell:-webkit-full-screen canvas {
+      max-width: 100%; max-height: 100%; width: auto; height: auto; aspect-ratio: 16 / 9; object-fit: contain;
     }
     .top-bar {
       display: flex;
@@ -172,7 +187,7 @@
   </style>
 </head>
 <body>
-  <div class="player-shell">
+  <div class="player-shell" id="playerShell">
     <div class="top-bar">
       <div class="top-title">🎬 Video-Lezione Animata · Teoria delle Code & Nascita-Morte (Voce Neurale IT)</div>
       <div class="scene-tabs">
@@ -203,7 +218,8 @@
         </div>
         <div class="btn-group">
           <span class="status-hint" id="recStatus">Clicca sul video per Play/Pausa</span>
-          <button class="ctrl-btn" id="btnRecord" onclick="toggleRecordWebm()">⬇️ Esporta Video (.webm)</button>
+          <button class="ctrl-btn" id="btnRecord" onclick="toggleRecordWebm()">⬇️ .webm</button>
+          <button class="ctrl-btn primary" id="btnFullscreen" onclick="toggleFullscreen()" title="Espandi solo il riproduttore a schermo intero">⛶ Schermo Intero</button>
         </div>
       </div>
     </div>
@@ -214,11 +230,11 @@
     const ctx = canvas.getContext('2d');
     const W = 1280, H = 720;
 
-    // 4 scene tarate esattamente sulle durate reali degli MP3 neurali (it-IT-DiegoNeural)
+    // 4 scene tarate esattamente sulle durate reali degli MP3 neurali HD (it-IT-GiuseppeMultilingualNeural)
     const SCENES = [
       {
         audio: 'audio/code_s1.mp3',
-        dur: 49.0,
+        dur: 48.30,
         subs: [
           { p: 0.00, text: "Ogni coda si classifica con Kendall e rispetta sempre la Legge di Little: k̄ = λ · s̄." },
           { p: 0.25, text: "Sotto lavorano le Catene di Markov CTMC (esponenziali senza memoria) e l'equilibrio π·Q = 0." },
@@ -228,7 +244,7 @@
       },
       {
         audio: 'audio/code_s2.mp3',
-        dur: 48.5,
+        dur: 51.20,
         subs: [
           { p: 0.00, text: "Perche' M/M/1 esplode vicino alla saturazione? Confrontiamola dal vivo con D/D/1!" },
           { p: 0.22, text: "In D/D/1 (arrivi e servizi a metronomo) la coda resta ZERO anche al 100% di carico (ρ = 1)." },
@@ -238,7 +254,7 @@
       },
       {
         audio: 'audio/code_s3.mp3',
-        dur: 50.5,
+        dur: 50.50,
         subs: [
           { p: 0.00, text: "Con piu' serventi non cambi teoria: cambia solo come cresce il tasso di servizio μ_k!" },
           { p: 0.20, text: "M/M/∞ (infiniti server): niente coda ne' perdite -> distribuzione di Poisson (Cloud Serverless)." },
@@ -248,7 +264,7 @@
       },
       {
         audio: 'audio/code_s4.mp3',
-        dur: 55.5,
+        dur: 57.34,
         subs: [
           { p: 0.00, text: "Economie di scala DHCP (100 Erl, B ≤ 1%): 100 subnet = 500 IP (19,9%) vs 1 LAN = 117 IP (84,5%)!" },
           { p: 0.30, text: "Risparmio del 76,6% di indirizzi IP! E nel centralino PABX (28 linee = 7 moduli da 4) il blocco e' non lineare." },
@@ -798,6 +814,25 @@
       document.getElementById('btnSpeed').textContent = `⏩ ${SPEEDS[speedIdx].toFixed(2).replace(/\.00$/, '.0')}x`;
       audioEl.playbackRate = SPEEDS[speedIdx];
     }
+
+    function toggleFullscreen() {
+      const sh = document.getElementById('playerShell');
+      const fsEl = document.fullscreenElement || document.webkitFullscreenElement;
+      if (!fsEl) {
+        if (sh.requestFullscreen) sh.requestFullscreen();
+        else if (sh.webkitRequestFullscreen) sh.webkitRequestFullscreen();
+      } else {
+        if (document.exitFullscreen) document.exitFullscreen();
+        else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+      }
+    }
+    function onFsChange() {
+      const active = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+      const btn = document.getElementById('btnFullscreen');
+      if (btn) btn.textContent = active ? '✕ Esci Schermo Intero' : '⛶ Schermo Intero';
+    }
+    document.addEventListener('fullscreenchange', onFsChange);
+    document.addEventListener('webkitfullscreenchange', onFsChange);
 
     let mediaRecorder = null, recordedChunks = [], isRecording = false;
     function toggleRecordWebm() {

@@ -36,6 +36,21 @@
       border-radius: 14px;
       overflow: hidden;
       box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-direction: column;
+    }
+    .player-shell:fullscreen,
+    .player-shell:-webkit-full-screen {
+      max-width: none; width: 100vw; height: 100vh; border: none; border-radius: 0;
+      background: #050912; justify-content: space-between;
+    }
+    .player-shell:fullscreen .canvas-wrap,
+    .player-shell:-webkit-full-screen .canvas-wrap {
+      flex: 1; aspect-ratio: auto; display: flex; align-items: center; justify-content: center; min-height: 0;
+    }
+    .player-shell:fullscreen canvas,
+    .player-shell:-webkit-full-screen canvas {
+      max-width: 100%; max-height: 100%; width: auto; height: auto; aspect-ratio: 16 / 9; object-fit: contain;
     }
     .top-bar {
       display: flex;
@@ -172,7 +187,7 @@
   </style>
 </head>
 <body>
-  <div class="player-shell">
+  <div class="player-shell" id="playerShell">
     <div class="top-bar">
       <div class="top-title">🎬 Video-Lezione Animata · Kubernetes (4 Scene · Voce Neurale IT)</div>
       <div class="scene-tabs">
@@ -203,7 +218,8 @@
         </div>
         <div class="btn-group">
           <span class="status-hint" id="recStatus">Clicca sul video per Play/Pausa</span>
-          <button class="ctrl-btn" id="btnRecord" onclick="toggleRecordWebm()">⬇️ Esporta Video (.webm)</button>
+          <button class="ctrl-btn" id="btnRecord" onclick="toggleRecordWebm()">⬇️ .webm</button>
+          <button class="ctrl-btn primary" id="btnFullscreen" onclick="toggleFullscreen()" title="Espandi solo il riproduttore a schermo intero">⛶ Schermo Intero</button>
         </div>
       </div>
     </div>
@@ -214,11 +230,11 @@
     const ctx = canvas.getContext('2d');
     const W = 1280, H = 720;
 
-    // 4 scene tarate esattamente sulle durate reali degli MP3 neurali (it-IT-DiegoNeural)
+    // 4 scene tarate esattamente sulle durate reali degli MP3 neurali HD (it-IT-GiuseppeMultilingualNeural)
     const SCENES = [
       {
         audio: 'audio/k8s_s1.mp3',
-        dur: 41.0,
+        dur: 48.34,
         subs: [
           { p: 0.00, text: "Lanci il file YAML: lo stato desiderato arriva al kube-apiserver, unica porta d'ingresso del Master." },
           { p: 0.24, text: "L'apiserver lo salva su etcd, il database che ricorda tutto il cluster (obbligo backup periodico!)." },
@@ -228,7 +244,7 @@
       },
       {
         audio: 'audio/k8s_s2.mp3',
-        dur: 48.0,
+        dur: 51.34,
         subs: [
           { p: 0.00, text: "Traffico HTTPS dal browser: passa dall'Ingress (Layer 7) che smista '/bar' e termina TLS." },
           { p: 0.25, text: "I certificati TLS stanno in un Secret (Base64). Attenzione: serve sempre un Ingress Controller!" },
@@ -238,7 +254,7 @@
       },
       {
         audio: 'audio/k8s_s3.mp3',
-        dur: 49.5,
+        dur: 50.58,
         subs: [
           { p: 0.00, text: "Connettivita' Pod-to-Pod senza NAT tra Worker diversi: confronto tra Flannel e Calico (CNI)." },
           { p: 0.24, text: "Flannel crea un overlay VXLAN semplice (flanneld + TUN): leggero, ma senza NetworkPolicy." },
@@ -248,7 +264,7 @@
       },
       {
         audio: 'audio/k8s_s4.mp3',
-        dur: 52.0,
+        dur: 51.06,
         subs: [
           { p: 0.00, text: "Demo live Edge k3s su 4 Raspberry Pi 4: a riposo 1 Pod hello-go consuma appena 3m di CPU." },
           { p: 0.22, text: "Stress test Apache JMeter (30.000 richieste): CPU a 147m, ben oltre il target 30% di 50m (= 15m)!" },
@@ -883,6 +899,25 @@
       document.getElementById('btnSpeed').textContent = `⏩ ${SPEEDS[speedIdx].toFixed(2).replace(/\.00$/, '.0')}x`;
       audioEl.playbackRate = SPEEDS[speedIdx];
     }
+
+    function toggleFullscreen() {
+      const sh = document.getElementById('playerShell');
+      const fsEl = document.fullscreenElement || document.webkitFullscreenElement;
+      if (!fsEl) {
+        if (sh.requestFullscreen) sh.requestFullscreen();
+        else if (sh.webkitRequestFullscreen) sh.webkitRequestFullscreen();
+      } else {
+        if (document.exitFullscreen) document.exitFullscreen();
+        else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+      }
+    }
+    function onFsChange() {
+      const active = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+      const btn = document.getElementById('btnFullscreen');
+      if (btn) btn.textContent = active ? '✕ Esci Schermo Intero' : '⛶ Schermo Intero';
+    }
+    document.addEventListener('fullscreenchange', onFsChange);
+    document.addEventListener('webkitfullscreenchange', onFsChange);
 
     // Esportazione opzionale in file video .webm reale direttamente dal browser
     let mediaRecorder = null, recordedChunks = [], isRecording = false;
