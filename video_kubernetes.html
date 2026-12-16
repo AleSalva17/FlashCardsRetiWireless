@@ -230,11 +230,11 @@
     const ctx = canvas.getContext('2d');
     const W = 1280, H = 720;
 
-    // 4 scene tarate esattamente sulle durate reali degli MP3 neurali HD (it-IT-GiuseppeMultilingualNeural)
+    // 4 scene tarate esattamente sulle durate reali degli MP3 Gemini TTS (Sulafat)
     const SCENES = [
       {
         audio: 'audio/k8s_s1.mp3',
-        dur: 48.34,
+        dur: 46.77,
         subs: [
           { p: 0.00, text: "Lanci il file YAML: lo stato desiderato arriva al kube-apiserver, unica porta d'ingresso del Master." },
           { p: 0.24, text: "L'apiserver lo salva su etcd, il database che ricorda tutto il cluster (obbligo backup periodico!)." },
@@ -244,7 +244,7 @@
       },
       {
         audio: 'audio/k8s_s2.mp3',
-        dur: 51.34,
+        dur: 54.53,
         subs: [
           { p: 0.00, text: "Traffico HTTPS dal browser: passa dall'Ingress (Layer 7) che smista '/bar' e termina TLS." },
           { p: 0.25, text: "I certificati TLS stanno in un Secret (Base64). Attenzione: serve sempre un Ingress Controller!" },
@@ -254,7 +254,7 @@
       },
       {
         audio: 'audio/k8s_s3.mp3',
-        dur: 50.58,
+        dur: 54.69,
         subs: [
           { p: 0.00, text: "Connettivita' Pod-to-Pod senza NAT tra Worker diversi: confronto tra Flannel e Calico (CNI)." },
           { p: 0.24, text: "Flannel crea un overlay VXLAN semplice (flanneld + TUN): leggero, ma senza NetworkPolicy." },
@@ -264,7 +264,7 @@
       },
       {
         audio: 'audio/k8s_s4.mp3',
-        dur: 51.06,
+        dur: 49.17,
         subs: [
           { p: 0.00, text: "Demo live Edge k3s su 4 Raspberry Pi 4: a riposo 1 Pod hello-go consuma appena 3m di CPU." },
           { p: 0.22, text: "Stress test Apache JMeter (30.000 richieste): CPU a 147m, ben oltre il target 30% di 50m (= 15m)!" },
