@@ -27,7 +27,7 @@ window.VN_PODCAST_EPISODES = [
         "speaker": "Sulafat",
         "speakerCode": "F",
         "scene": 0,
-        "image": "images/vn/cap01_napt_porte.jpg",
+        "image": "images/slides/slide_01_t0_nat5.png",
         "keywords": [
           "Esaurimento IPv4",
           "NAT Statico (1:1)",
@@ -59,7 +59,7 @@ window.VN_PODCAST_EPISODES = [
         "speaker": "Sulafat",
         "speakerCode": "F",
         "scene": 1,
-        "image": "images/vn/cap01_ipv4_vs_ipv6.jpg",
+        "image": "images/slides/slide_01_t2_ipv4_ipv6.png",
         "keywords": [
           "0.0.0.0/0 (Default Route)",
           "127.0.0.0/8 (Loopback)",
@@ -75,7 +75,7 @@ window.VN_PODCAST_EPISODES = [
         "speaker": "Sulafat",
         "speakerCode": "F",
         "scene": 2,
-        "image": "images/vn/cap01_ipv4_vs_ipv6.jpg",
+        "image": "images/slides/slide_01_t3_subnetting_vlsm.png",
         "keywords": [
           "Rete Piatta (Broadcast)",
           "Network ID (AND)",
@@ -91,7 +91,7 @@ window.VN_PODCAST_EPISODES = [
         "speaker": "Sulafat",
         "speakerCode": "F",
         "scene": 3,
-        "image": "images/vn/cap01_napt_porte.jpg",
+        "image": "images/slides/slide_01_t4_cidr_wildcard.png",
         "keywords": [
           "CIDR (/n classless)",
           "Wildcard Mask",
@@ -132,7 +132,7 @@ window.VN_PODCAST_EPISODES = [
         "speaker": "Sulafat",
         "speakerCode": "F",
         "scene": 0,
-        "image": "images/vn/cap01_arp.jpg",
+        "image": "images/slides/slide_02_t0_icmp.png",
         "keywords": [
           "ICMP L3 (Header 8B)",
           "Type 8/0 (Ping) · 11 (Traceroute)",
@@ -164,7 +164,7 @@ window.VN_PODCAST_EPISODES = [
         "speaker": "Sulafat",
         "speakerCode": "F",
         "scene": 2,
-        "image": "images/vn/cap01_autonomous_system.jpg",
+        "image": "images/slides/slide_02_t2_routing_decision.png",
         "keywords": [
           "LPM (prefisso più lungo)",
           "Direct 0 · OSPF 10 · Static 60",
@@ -237,7 +237,7 @@ window.VN_PODCAST_EPISODES = [
         "speaker": "Sulafat",
         "speakerCode": "F",
         "scene": 1,
-        "image": "images/vn/cap01_ospf_router_types.jpg",
+        "image": "images/slides/slide_03_t1_ospf_dr_aree.png",
         "keywords": [
           "DR/BDR: O(N²) -> 2(N-2)+1",
           "DROther resta in 2-Way!",
@@ -310,7 +310,7 @@ window.VN_PODCAST_EPISODES = [
         "speaker": "Sulafat",
         "speakerCode": "F",
         "scene": 0,
-        "image": "images/vn/cap02_crittografia.jpg",
+        "image": "images/slides/slide_04_t0_cia_zerotrust.png",
         "keywords": [
           "Triade CIA",
           "IdP / SSO / Federation",
@@ -326,7 +326,7 @@ window.VN_PODCAST_EPISODES = [
         "speaker": "Sulafat",
         "speakerCode": "F",
         "scene": 1,
-        "image": "images/vn/cap02_crittografia.jpg",
+        "image": "images/slides/slide_04_t1_simm_rsa.png",
         "keywords": [
           "DES 56b/16r · 3DES",
           "AES 128/192/256 bit",
@@ -342,7 +342,7 @@ window.VN_PODCAST_EPISODES = [
         "speaker": "Sulafat",
         "speakerCode": "F",
         "scene": 2,
-        "image": "images/vn/cap02_crittografia.jpg",
+        "image": "images/slides/slide_04_t2_ap1_ap5_mitm.png",
         "keywords": [
           "ap1/ap2: Spoofing & IP",
           "ap3: Replay Attack",
@@ -415,7 +415,7 @@ window.VN_PODCAST_EPISODES = [
         "speaker": "Sulafat",
         "speakerCode": "F",
         "scene": 1,
-        "image": "images/vn/cap02_acl.jpg",
+        "image": "images/slides/slide_05_t1_acl_eval_wildcard.png",
         "keywords": [
           "First-Match (ordine critico)",
           "Step = 5 (5, 10, 15...)",
@@ -431,7 +431,7 @@ window.VN_PODCAST_EPISODES = [
         "speaker": "Sulafat",
         "speakerCode": "F",
         "scene": 2,
-        "image": "images/vn/cap02_aaa_radius.jpg",
+        "image": "images/slides/slide_05_t2_aaa_pillars.png",
         "keywords": [
           "Authentication (Chi sei?)",
           "Authorization (Privilegi 0–15)",
@@ -504,7 +504,7 @@ window.VN_PODCAST_EPISODES = [
         "speaker": "Sulafat",
         "speakerCode": "F",
         "scene": 1,
-        "image": "images/vn/cap03_vlan_8021q.jpg",
+        "image": "images/slides/slide_06_t1_pvid_assign.png",
         "keywords": [
           "PVID in ingresso",
           "Interface-based (statica)",
@@ -593,7 +593,7 @@ window.VN_PODCAST_EPISODES = [
         "speaker": "Sulafat",
         "speakerCode": "F",
         "scene": 1,
-        "image": "images/vn/cap04_virtualizzazione.jpg",
+        "image": "images/slides/slide_07_t1_3gen_virt.png",
         "keywords": [
           "1ª Gen: Full (QEMU)",
           "2ª Gen: Paravirtualizzazione",
@@ -666,7 +666,7 @@ window.VN_PODCAST_EPISODES = [
         "speaker": "Sulafat",
         "speakerCode": "F",
         "scene": 0,
-        "image": "images/vn/cap05_vxlan_modello.jpg",
+        "image": "images/slides/slide_08_t0_vlan_crisis.png",
         "keywords": [
           "Limite 4094 VLAN",
           "Esplosione tabelle MAC",
@@ -714,7 +714,7 @@ window.VN_PODCAST_EPISODES = [
         "speaker": "Sulafat",
         "speakerCode": "F",
         "scene": 3,
-        "image": "images/vn/cap05_vxlan_modello.jpg",
+        "image": "images/slides/slide_08_t3_evpn_gw.png",
         "keywords": [
           "BGP EVPN (Control Plane)",
           "ARP Suppression",
@@ -844,7 +844,7 @@ window.VN_PODCAST_EPISODES = [
         "speaker": "Sulafat",
         "speakerCode": "F",
         "scene": 0,
-        "image": "images/vn/cap07_openflow.jpg",
+        "image": "images/slides/slide_10_t0_sdn_arch.png",
         "keywords": [
           "Ossificazione della rete",
           "Control vs Data Plane",
@@ -892,7 +892,7 @@ window.VN_PODCAST_EPISODES = [
         "speaker": "Sulafat",
         "speakerCode": "F",
         "scene": 3,
-        "image": "images/vn/cap07_sdwan.jpg",
+        "image": "images/slides/slide_10_t3_lab_ryu.png",
         "keywords": [
           "Dual-VM Mininet + Ryu",
           "Postman REST (add/delete_strict)",
@@ -933,7 +933,7 @@ window.VN_PODCAST_EPISODES = [
         "speaker": "Sulafat",
         "speakerCode": "F",
         "scene": 0,
-        "image": "images/vn/cap08_sr_segmenti.jpg",
+        "image": "images/slides/slide_11_t0_sr_srgb.png",
         "keywords": [
           "Limiti LDP & RSVP-TE",
           "SDN Incrementale",
@@ -1022,7 +1022,7 @@ window.VN_PODCAST_EPISODES = [
         "speaker": "Sulafat",
         "speakerCode": "F",
         "scene": 0,
-        "image": "images/vn/cap09_edge_computing.jpg",
+        "image": "images/slides/slide_12_t0_cloud_pros_cons.png",
         "keywords": [
           "Multi-Tenancy & Pay-per-Use",
           "Scalabilità & Disaster Recovery",
@@ -1038,7 +1038,7 @@ window.VN_PODCAST_EPISODES = [
         "speaker": "Sulafat",
         "speakerCode": "F",
         "scene": 1,
-        "image": "images/vn/cap09_edge_computing.jpg",
+        "image": "images/slides/slide_12_t1_iaas_paas_saas.png",
         "keywords": [
           "IaaS / PaaS / SaaS",
           "Serverless (~20 ms)",
@@ -1054,7 +1054,7 @@ window.VN_PODCAST_EPISODES = [
         "speaker": "Sulafat",
         "speakerCode": "F",
         "scene": 2,
-        "image": "images/vn/cap09_edge_computing.jpg",
+        "image": "images/slides/slide_12_t2_aws_security.png",
         "keywords": [
           "Snapshot: 'virus preistoria'!",
           "Spear Phishing & CVE",
@@ -1127,7 +1127,7 @@ window.VN_PODCAST_EPISODES = [
         "speaker": "Sulafat",
         "speakerCode": "F",
         "scene": 1,
-        "image": "images/vn/cap10_fernet_validation.jpg",
+        "image": "images/slides/slide_13_t1_keystone_tokens.png",
         "keywords": [
           "6 Sotto-servizi Keystone",
           "UUID (16B, DB bottleneck)",
@@ -1200,7 +1200,7 @@ window.VN_PODCAST_EPISODES = [
         "speaker": "Sulafat",
         "speakerCode": "F",
         "scene": 0,
-        "image": "images/vn/cap10_heat_autoscaling.jpg",
+        "image": "images/slides/slide_14_t0_telemetry.png",
         "keywords": [
           "Ceilometer (3 Agenti)",
           "Gnocchi (Pre-aggregazione!)",
@@ -1216,7 +1216,7 @@ window.VN_PODCAST_EPISODES = [
         "speaker": "Sulafat",
         "speakerCode": "F",
         "scene": 1,
-        "image": "images/vn/cap10_heat_autoscaling.jpg",
+        "image": "images/slides/slide_14_t1_hot_yaml.png",
         "keywords": [
           "heat_template_version",
           "resources (obbligatorie!)",
@@ -1232,7 +1232,7 @@ window.VN_PODCAST_EPISODES = [
         "speaker": "Sulafat",
         "speakerCode": "F",
         "scene": 2,
-        "image": "images/vn/cap10_heat_autoscaling.jpg",
+        "image": "images/slides/slide_14_t2_nested_hysteresis.png",
         "keywords": [
           "env.yaml",
           "basic-server-template.yaml",
@@ -1248,7 +1248,7 @@ window.VN_PODCAST_EPISODES = [
         "speaker": "Sulafat",
         "speakerCode": "F",
         "scene": 3,
-        "image": "images/vn/cap10_heat_autoscaling.jpg",
+        "image": "images/slides/slide_14_t3_trust_live.png",
         "keywords": [
           "metering.server_group",
           "Keystone Trust (trust+http:)",
@@ -1289,7 +1289,7 @@ window.VN_PODCAST_EPISODES = [
         "speaker": "Sulafat",
         "speakerCode": "F",
         "scene": 0,
-        "image": "images/vn/cap11_modello_code.jpg",
+        "image": "images/slides/slide_15_t0_queue_basics.png",
         "keywords": [
           "C = m + L · s = w + x",
           "Attesa vs Perdita Pura",
@@ -1305,7 +1305,7 @@ window.VN_PODCAST_EPISODES = [
         "speaker": "Sulafat",
         "speakerCode": "F",
         "scene": 1,
-        "image": "images/vn/cap11_little.jpg",
+        "image": "images/slides/slide_15_t1_kendall_little.png",
         "keywords": [
           "Kendall A/B/m/L/n",
           "Legge di Little (N̄ = λ·T̄)",
@@ -1321,7 +1321,7 @@ window.VN_PODCAST_EPISODES = [
         "speaker": "Sulafat",
         "speakerCode": "F",
         "scene": 2,
-        "image": "images/vn/cap11_markov_class.jpg",
+        "image": "images/slides/slide_15_t2_markov_memoryless.png",
         "keywords": [
           "Stato = traccia del passato",
           "Proprietà di Markov",
@@ -1337,7 +1337,7 @@ window.VN_PODCAST_EPISODES = [
         "speaker": "Sulafat",
         "speakerCode": "F",
         "scene": 3,
-        "image": "images/vn/cap11_generatore_q.jpg",
+        "image": "images/slides/slide_15_t3_ck_generator_q.png",
         "keywords": [
           "Chapman-Kolmogorov",
           "Generatore Q (righe somma 0)",
@@ -1378,7 +1378,7 @@ window.VN_PODCAST_EPISODES = [
         "speaker": "Sulafat",
         "speakerCode": "F",
         "scene": 0,
-        "image": "images/vn/cap11_q_tridiagonale.jpg",
+        "image": "images/slides/slide_16_t0_bd_poisson.png",
         "keywords": [
           "Q tridiagonale",
           "λ_{k-1} p_{k-1} = μ_k p_k",
@@ -1394,7 +1394,7 @@ window.VN_PODCAST_EPISODES = [
         "speaker": "Sulafat",
         "speakerCode": "F",
         "scene": 1,
-        "image": "images/vn/cap11_triade_poisson.jpg",
+        "image": "images/slides/slide_16_t1_mm1_sla.png",
         "keywords": [
           "Blocco vs Rifiuto (DHCP 10 IP)",
           "M/M/1: p_k = (1-ρ)ρ^k",
@@ -1410,7 +1410,7 @@ window.VN_PODCAST_EPISODES = [
         "speaker": "Sulafat",
         "speakerCode": "F",
         "scene": 2,
-        "image": "images/vn/cap11_nascita_morte.jpg",
+        "image": "images/slides/slide_16_t2_multiserver_erlang.png",
         "keywords": [
           "M/M/∞ -> Poisson (Serverless)",
           "M/M/m -> Erlang-C",
@@ -1426,7 +1426,7 @@ window.VN_PODCAST_EPISODES = [
         "speaker": "Sulafat",
         "speakerCode": "F",
         "scene": 3,
-        "image": "images/vn/cap11_diagramma_temporale.jpg",
+        "image": "images/slides/slide_16_t3_dhcp_pabx_pasta.png",
         "keywords": [
           "DHCP: 500 -> 117 IP (-76,6%)",
           "PABX 28 linee (373 ch/h)",

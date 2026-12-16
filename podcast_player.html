@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Video-Lezione Orale — Virtual Networks (UniPG)</title>
-  <script src="podcast_data.js?v=33"></script>
+  <script src="podcast_data.js?v=34"></script>
   <style>
     :root {
       --bg: #0b1120;
@@ -359,7 +359,8 @@
         ctx.beginPath();
         ctx.roundRect(sx + 10, sy + 10, sw - 20, sh - 20, 10);
         ctx.clip();
-        ctx.fillStyle = '#ffffff';
+        const isDarkSlide = tr.image.includes('images/slides/') || tr.image.includes('images/k8s/');
+        ctx.fillStyle = isDarkSlide ? '#0b1222' : '#ffffff';
         ctx.fillRect(sx + 10, sy + 10, sw - 20, sh - 20);
         const boxW = sw - 24, boxH = sh - 24;
         const scaleBase = Math.min(boxW / im.naturalWidth, boxH / im.naturalHeight);

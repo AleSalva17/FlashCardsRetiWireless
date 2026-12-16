@@ -237,9 +237,9 @@
         dur: 46.73,
         subs: [
           { p: 0.00, text: "Ogni coda si classifica con Kendall e rispetta sempre la Legge di Little: k̄ = λ · s̄." },
-          { p: 0.25, text: "Sotto lavorano le Catene di Markov CTMC (esponenziali senza memoria) e l'equilibrio π·Q = 0." },
+          { p: 0.25, text: "Sotto lavorano le Catene di Markov CTMC (esponenziali senza memoria) e l'equilibrio πᵀ · Q = 0." },
           { p: 0.52, text: "Nel processo di Nascita e Morte ci si sposta solo di 1 stato alla volta (arrivi λ, servizi μ)." },
-          { p: 0.74, text: "Unica regola d'oro: flusso che sale = flusso che scende (λ_{k-1} p_{k-1} = μ_k p_k)!" }
+          { p: 0.74, text: "Unica regola d'oro: flusso che sale = flusso che scende (λₖ₋₁ · pₖ₋₁ = μₖ · pₖ)!" }
         ]
       },
       {
@@ -256,7 +256,7 @@
         audio: 'audio/code_s3.mp3',
         dur: 43.10,
         subs: [
-          { p: 0.00, text: "Con piu' serventi non cambi teoria: cambia solo come cresce il tasso di servizio μ_k!" },
+          { p: 0.00, text: "Con piu' serventi non cambi teoria: cambia solo come cresce il tasso di servizio μₖ!" },
           { p: 0.20, text: "M/M/∞ (infiniti server): niente coda ne' perdite -> distribuzione di Poisson (Cloud Serverless)." },
           { p: 0.46, text: "M/M/m con coda infinita -> Formula di Erlang-C (probabilita' di attesa, es. Call Center)." },
           { p: 0.70, text: "M/M/m/m senza coda -> Erlang-B ricorsiva (no overflow) + Teorema di Insensibilita' (conta solo la media!)." }
@@ -425,17 +425,18 @@
       drawBall(lerp(592, 725, outP), 212, 13, '#a78bfa');
       drawText("Uscite", 660, 188, 14, '#c4b5fd', 'center', '700');
 
-      // BOX DESTRA: Legge di Little + CTMC
-      roundRect(830, 106, 410, 195, 14, '#131c31', lt < 12 ? '#34d399' : '#334155', lt < 12 ? 3 : 2);
-      drawText("📏 Legge di Little (universale!)", 1035, 136, 16, '#6ee7b7', 'center', '800');
-      roundRect(885, 158, 300, 50, 10, '#090d16', '#34d399', 2);
-      drawText("k̄  =  λ · s̄      (s̄ = w̄ + 1/μ)", 1035, 183, 18, '#ffffff', 'center', '800');
-      drawText("• Vale per QUALUNQUE coda stabile (error < 0,03%)", 855, 232, 12.5, '#cbd5e1', 'left', '600');
-      drawText("• CTMC: tempi esponenziali senza memoria", 855, 256, 12.5, '#94a3b8', 'left', '600');
-      drawText("• Equilibrio globale:  π · Q = 0   (righe Q a somma 0)", 855, 280, 12.5, '#fbbf24', 'left', '700');
+      // BOX DESTRA: Legge di Little + CTMC + Matrice Q
+      roundRect(830, 106, 410, 195, 14, '#131c31', lt < 8 ? '#34d399' : (lt < 15 ? '#fbbf24' : '#334155'), lt < 15 ? 3 : 2);
+      drawText("📏 Legge di Little & Catene CTMC", 1035, 132, 15.5, '#6ee7b7', 'center', '800');
+      roundRect(855, 150, 360, 44, 10, '#090d16', '#34d399', 2);
+      drawText("k̄ = λ · s̄    (s̄ = w̄ + 1/μ  ·  A₀ = λ/μ)", 1035, 172, 15.5, '#ffffff', 'center', '800');
+      drawText("• CTMC: tempi esponenziali senza memoria", 850, 212, 12.2, '#94a3b8', 'left', '600');
+      drawText("• Q = [[-λ₀, λ₀, 0], [μ₁, -(λ₁+μ₁), λ₁]]   (Σ qᵢⱼ = 0)", 850, 236, 12.0, '#7dd3fc', 'left', '700');
+      drawText("• Regime stazionario:  πᵀ · Q = 0   e   Σ πᵢ = 1", 850, 260, 12.2, '#fbbf24', 'left', '800');
+      drawText("• Vale per qualunque coda stabile (errore < 0,03%)", 850, 283, 11.8, '#cbd5e1', 'left', '500');
 
       // BOTTOM BOX: Catena di Nascita e Morte animata
-      const bdGlow = lt >= 11;
+      const bdGlow = lt >= 13;
       roundRect(40, 326, W - 80, 294, 16, 'rgba(15, 23, 42, 0.9)', bdGlow ? '#a78bfa' : '#334155', bdGlow ? 3 : 2);
       drawText("Processo di Nascita e Morte (stati k = numero di utenti nel sistema)", 68, 356, 17, '#c4b5fd', 'left', '800');
       drawText("Si salta SOLO tra stati adiacenti:  +1 arrivo (Nascita λ)  |  -1 partenza (Morte μ)", 68, 381, 13, '#94a3b8', 'left', '600');
@@ -487,7 +488,7 @@
         ctx.beginPath(); ctx.moveTo(cutX, 396); ctx.lineTo(cutX, 550); ctx.stroke();
         ctx.restore();
         roundRect(275, 560, 730, 46, 10, 'rgba(248, 113, 113, 0.16)', '#f87171', 2);
-        drawText("TAGLIO DI EQUILIBRIO:   Flusso che sale = Flusso che scende   ⇒   λ_{k-1} · p_{k-1}  =  μ_k · p_k", 640, 583, 15.5, '#fecaca', 'center', '800');
+        drawText("TAGLIO DI EQUILIBRIO:   Flusso che sale = Flusso che scende   ⇒   λₖ₋₁ · pₖ₋₁  =  μₖ · pₖ", 640, 583, 15.5, '#fecaca', 'center', '800');
       }
     }
 
@@ -536,7 +537,7 @@
       drawText(inGap ? "Spreco!" : "Coda esplode!", 580, 481, 14, inGap ? '#fbbf24' : '#fca5a5', 'center', '800');
 
       roundRect(62, 540, 562, 60, 10, '#090d16', '#334155', 1.5);
-      drawText("Distribuzione geometrica:  p_k = (1 - ρ) ρ^k    |    k̄ = ρ / (1 - ρ)    |    s̄ = 1 / (μ - λ)", 343, 570, 14, '#7dd3fc', 'center', '700');
+      drawText("Geometrica:  pₖ = (1 − ρ)·ρᵏ    |    k̄ = ρ / (1 − ρ)    |    s̄ = 1 / (μ − λ)", 343, 570, 14, '#7dd3fc', 'center', '700');
 
       // DESTRA: Curva Asintoto s̄(ρ) + Box SLA Percentili
       roundRect(674, 108, 568, 330, 14, '#131c31', '#38bdf8', 2);
@@ -581,21 +582,21 @@
       const slaGlow = lt >= 16;
       roundRect(674, 456, 568, 164, 14, 'rgba(129, 140, 248, 0.14)', slaGlow ? '#a78bfa' : '#4f46e5', slaGlow ? 3 : 2);
       drawText("🎯 Contratti SLA: Perche' la media NON basta!", 958, 484, 15.5, '#c4b5fd', 'center', '800');
-      drawText("Tempo totale s(t) = μ(1-ρ)·e^{-μ(1-ρ)t}  (esponenziale pura, ZERO impulso in t=0!)", 958, 514, 13, '#e2e8f0', 'center', '600');
-      drawText("r-esimo percentile:   s_r  =  s̄ · ln( 100 / (100 - r) )", 958, 546, 15, '#7dd3fc', 'center', '800');
+      drawText("Tempo totale s(t) = μ(1 − ρ)·e^(−μ(1 − ρ)t)   (esponenziale pura, ZERO impulso in t = 0!)", 958, 514, 12.6, '#e2e8f0', 'center', '600');
+      drawText("r-esimo percentile:   sᵣ  =  s̄ · ln( 100 / (100 − r) )", 958, 546, 15, '#7dd3fc', 'center', '800');
       drawText("Dalla tua tesina (ρ=0,70):  Media = 3,3 s  |  s90 = 7,7 s  |  s95 = 10,0 s (≈ 3× la media!)", 958, 584, 13, '#fbbf24', 'center', '800');
     }
 
     // ==================== SCENA 3: Multi-Servente & Erlang-B ====================
     function renderScene3(lt) {
-      drawHeader(3, "I 3 Sistemi Multi-Servente (M/M/∞, M/M/m, M/M/m/m) e Teorema di Insensibilita'", "Stessa equazione di Nascita e Morte: cambia SOLO come scala il tasso di servizio μ_k!");
+      drawHeader(3, "I 3 Sistemi Multi-Servente (M/M/∞, M/M/m, M/M/m/m) e Teorema di Insensibilita'", "Stessa equazione di Nascita e Morte: cambia SOLO come scala il tasso di servizio μₖ!");
 
       // 1. M/M/infinito
-      const g1 = lt >= 4 && lt < 11;
+      const g1 = lt >= 3 && lt < 9.5;
       roundRect(38, 104, W - 76, 152, 14, 'rgba(6, 95, 70, 0.14)', g1 ? '#34d399' : '#10b981', g1 ? 3 : 2);
-      drawText("1. M/M/∞  (Infiniti serventi · μ_k = k·μ)", 64, 134, 17, '#6ee7b7', 'left', '800');
-      drawText("• ZERO coda, ZERO perdite, SEMPRE stabile", 64, 166, 13.5, '#e2e8f0', 'left', '600');
-      drawText("• Stati: distribuzione di POISSON  (k̄ = λ/μ)", 64, 194, 13.5, '#7dd3fc', 'left', '700');
+      drawText("1. M/M/∞  (Infiniti serventi · μₖ = k·μ)", 64, 134, 17, '#6ee7b7', 'left', '800');
+      drawText("• ZERO coda, ZERO perdite, SEMPRE stabile", 64, 164, 13.5, '#e2e8f0', 'left', '600');
+      drawText("• Stati Poisson:  pₖ = (A₀ᵏ / k!)·e⁻ᴬ⁰   (k̄ = A₀ = λ/μ)", 64, 193, 13.5, '#7dd3fc', 'left', '700');
       drawText("• Applicazione: Cloud Serverless (AWS Lambda)", 64, 222, 13.5, '#fbbf24', 'left', '700');
 
       for (let i = 0; i < 4; i++) {
@@ -607,16 +608,16 @@
       drawText("Ogni richiesta trova subito 1 server!", 880, 240, 12.5, '#6ee7b7', 'center', '700');
 
       // 2. M/M/m (Erlang-C)
-      const g2 = lt >= 11 && lt < 17;
+      const g2 = lt >= 9.5 && lt < 15.5;
       roundRect(38, 272, W - 76, 152, 14, 'rgba(37, 99, 235, 0.14)', g2 ? '#38bdf8' : '#2563eb', g2 ? 3 : 2);
-      drawText("2. M/M/m  (m serventi, CODA INFINITA -> Erlang-C)", 64, 302, 17, '#7dd3fc', 'left', '800');
-      drawText("• Fino a m utenti: μ_k = k·μ  |  Oltre m: μ_k = m·μ (coda!)", 64, 334, 13.5, '#e2e8f0', 'left', '600');
-      drawText("• Stabilita': ρ = λ / (m·μ) < 1", 64, 362, 13.5, '#fbbf24', 'left', '700');
-      drawText("• Erlang-C = probabilita' di fare attesa (Call Center)", 64, 390, 13.5, '#c4b5fd', 'left', '700');
+      drawText("2. M/M/m  (m serventi, CODA INFINITA -> Erlang-C)", 64, 300, 17, '#7dd3fc', 'left', '800');
+      drawText("• Fino a m utenti: μₖ = k·μ  |  Oltre m: μₖ = m·μ  (ρ = λ/(m·μ) < 1)", 64, 330, 13, '#e2e8f0', 'left', '600');
+      drawText("• C(m, A₀) = [A₀ᵐ/(m!(1−ρ))] / [Σᵢ₌₀ᵐ⁻¹ A₀ⁱ/i! + A₀ᵐ/(m!(1−ρ))]", 64, 360, 13.2, '#fbbf24', 'left', '800');
+      drawText("• Erlang-C = probabilita' di fare attesa (Call Center)", 64, 390, 13.2, '#c4b5fd', 'left', '700');
 
-      roundRect(580, 314, 240, 64, 10, '#0f172a', '#38bdf8', 2);
-      drawText("Coda di attesa", 700, 396, 12, '#94a3b8', 'center', '600');
-      for (let i = 0; i < 4; i++) drawBall(620 + i * 48, 346, 13, '#38bdf8');
+      roundRect(600, 314, 220, 64, 10, '#0f172a', '#38bdf8', 2);
+      drawText("Coda di attesa", 710, 396, 12, '#94a3b8', 'center', '600');
+      for (let i = 0; i < 4; i++) drawBall(635 + i * 46, 346, 13, '#38bdf8');
       for (let i = 0; i < 3; i++) {
         ctx.beginPath(); ctx.arc(920, 306 + i * 40, 16, 0, Math.PI * 2);
         ctx.fillStyle = 'rgba(56,189,248,0.28)'; ctx.fill();
@@ -624,16 +625,16 @@
         drawText(`S${i + 1}`, 920, 306 + i * 40, 11, '#fff', 'center', '800');
         drawArrow(820, 346, 902, 306 + i * 40, '#38bdf8', 2);
       }
-      drawText("Prob. attesa = C(m, A0)", 1090, 346, 14, '#7dd3fc', 'center', '800');
+      drawText("Prob. attesa = C(m, A₀)", 1090, 346, 14, '#7dd3fc', 'center', '800');
 
       // 3. M/M/m/m (Erlang-B + Insensibilita')
-      const g3 = lt >= 16;
+      const g3 = lt >= 15.5;
       roundRect(38, 440, W - 76, 182, 14, 'rgba(180, 83, 9, 0.16)', g3 ? '#fbbf24' : '#d97706', g3 ? 3 : 2);
-      drawText("3. M/M/m/m  (m serventi, ZERO CODA = Perdita Pura -> Erlang-B)", 64, 470, 17, '#fde68a', 'left', '800');
-      drawText("• Stati finiti (0..m) -> SEMPRE stabile! Traffico offerto A0 = λ/μ [Erlang]", 64, 500, 13.5, '#e2e8f0', 'left', '600');
-      drawText("• Forma RICORSIVA:  B_k = (A0·B_{k-1}) / (k + A0·B_{k-1})   (evita overflow di m!)", 64, 528, 13.5, '#7dd3fc', 'left', '700');
-      drawText("• TEOREMA DI INSENSIBILITA' (M/G/m/m): Det / Unif / Exp / LogNorm -> STESSA B!", 64, 558, 13.5, '#34d399', 'left', '800');
-      drawText("  (Nella tua tesina per m=10, A0=10 Erl: tutte e 4 le distribuzioni danno B ≈ 21,46%!)", 64, 586, 12.5, '#cbd5e1', 'left', '600');
+      drawText("3. M/M/m/m  (m serventi, ZERO CODA = Perdita Pura -> Erlang-B)", 64, 468, 17, '#fde68a', 'left', '800');
+      drawText("• Diretta: B(m, A₀) = (A₀ᵐ/m!) / Σᵢ₌₀ᵐ (A₀ⁱ/i!)   (stati 0..m, sempre stabile)", 64, 498, 13.2, '#e2e8f0', 'left', '600');
+      drawText("• Ricorsiva:  B₀ = 1 ,   Bₖ = (A₀·Bₖ₋₁) / (k + A₀·Bₖ₋₁)   (evita overflow!)", 64, 528, 13.5, '#7dd3fc', 'left', '800');
+      drawText("• TEOREMA DI INSENSIBILITA' (M/G/m/m): Det / Unif / Exp / LogNorm -> STESSA B!", 64, 558, 13.2, '#34d399', 'left', '800');
+      drawText("  (Nella tua tesina per m=10, A₀=10 Erl: tutte e 4 le distribuzioni danno B ≈ 21,46%!)", 64, 586, 12.5, '#cbd5e1', 'left', '600');
 
       // Animazione rimbalzo blocco
       for (let i = 0; i < 3; i++) {
@@ -659,7 +660,7 @@
       drawHeader(4, "Casi Studio della Tesina: Economie di Scala (DHCP / PABX) & Paradosso PASTA", "Accorpare risorse moltiplica l'efficienza η | PASTA vale SOLO per arrivi Poissoniani!");
 
       // SINISTRA: Economie di Scala DHCP + PABX
-      const eGlow = lt < 12;
+      const eGlow = lt < 15.5;
       roundRect(38, 108, 600, 512, 16, 'rgba(30, 58, 138, 0.14)', eGlow ? '#38bdf8' : '#2563eb', eGlow ? 3 : 2);
       drawText("💰 Economie di Scala DHCP  (100 Erlang, B ≤ 1%)", 338, 138, 16.5, '#7dd3fc', 'center', '800');
 
@@ -690,7 +691,7 @@
       drawText("Picco +9,5% (20,42 Erl) -> blocco raddoppia al 2,22%  |  A 28 Erl -> blocco 13,54%!", 338, 580, 12.2, '#fbbf24', 'center', '700');
 
       // DESTRA: Paradosso PASTA (M/M/1 vs D/D/1 a rho=0.50)
-      const pGlow = lt >= 12;
+      const pGlow = lt >= 15.5;
       roundRect(664, 108, 578, 512, 16, 'rgba(129, 140, 248, 0.14)', pGlow ? '#a78bfa' : '#4f46e5', pGlow ? 3 : 2);
       drawText("👁️ Teorema PASTA  (Poisson Arrivals See Time Averages)", 953, 138, 16, '#c4b5fd', 'center', '800');
       drawText("Test a ρ = 0,50  (λ = 0,5 s⁻¹ · servizio 1 s · server occupato metà del tempo)", 953, 166, 12.5, '#94a3b8', 'center', '600');
