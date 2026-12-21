@@ -1709,7 +1709,7 @@
         <option value="reti_wireless">📡 Reti Wireless</option>
         <option value="virtual_networks">🌐 Virtual Networks</option>
       </select>
-      <span id="appVersionBadge" style="display:inline-flex;align-items:center;padding:4px 9px;border-radius:999px;background:rgba(56,189,248,0.15);border:1px solid rgba(56,189,248,0.4);color:#7dd3fc;font-size:11.5px;font-weight:800;letter-spacing:0.4px;font-family:monospace;margin-left:4px;" title="Versione Web-App attualmente caricata">v34</span>
+      <span id="appVersionBadge" style="display:inline-flex;align-items:center;padding:4px 9px;border-radius:999px;background:rgba(56,189,248,0.15);border:1px solid rgba(56,189,248,0.4);color:#7dd3fc;font-size:11.5px;font-weight:800;letter-spacing:0.4px;font-family:monospace;margin-left:4px;" title="Versione Web-App attualmente caricata">v35</span>
     </div>
     <div class="header-btns">
       <button class="badge-btn" onclick="openSyncModal()" title="Sincronizza con GitHub o Telegram">
@@ -1893,6 +1893,13 @@
 
         <!-- Pannello 3: Video Riassuntivi Animati -->
         <div id="reviewsVideosPanel" style="display: none;">
+          <div id="videoPlaylistToolbar" style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:12px;padding:10px 12px;background:rgba(15,23,42,0.75);border:1px solid #243247;border-radius:10px;">
+            <button class="review-action-btn" id="btnToggleVideoMulti" onclick="toggleVideoMultiSelect()">☑️ Selezione Multipla</button>
+            <button class="review-action-btn" id="btnSelectAllVideos" onclick="selectAllVideos()" style="display:none;">✓ Tutti</button>
+            <button class="review-action-btn" id="btnClearVideos" onclick="clearVideoSelection()" style="display:none;">✕ Azzera</button>
+            <button class="review-action-btn" id="btnVideoLoop" onclick="toggleVideoLoop()" title="Ripeti in loop il video singolo o tutta la playlist selezionata">🔁 Loop: OFF</button>
+            <button class="review-action-btn primary" id="btnPlaySelectedVideos" onclick="startSelectedVideosPlaylist()" style="display:none;">▶ Riproduci Selezionati (0)</button>
+          </div>
           <div class="review-selector-chips" id="reviewVideoChips">
             <!-- Bottoni di selezione video riassuntivo -->
           </div>
@@ -2127,18 +2134,18 @@
   </div>
 
     <!-- Carica database Reti Wireless -->
-  <script src="topics.js?v=34"></script>
-  <script src="exercises.js?v=34"></script>
-  <script src="questions.js?v=34"></script>
-  <script src="formulas.js?v=34"></script>
-  <script src="summaries.js?v=34"></script>
+  <script src="topics.js?v=35"></script>
+  <script src="exercises.js?v=35"></script>
+  <script src="questions.js?v=35"></script>
+  <script src="formulas.js?v=35"></script>
+  <script src="summaries.js?v=35"></script>
 
     <!-- Carica database Virtual Networks -->
-  <script src="topics_vn.js?v=34"></script>
-  <script src="exercises_vn.js?v=34"></script>
-  <script src="questions_vn.js?v=34"></script>
-  <script src="formulas_vn.js?v=34"></script>
-  <script src="summaries_vn.js?v=34"></script>
+  <script src="topics_vn.js?v=35"></script>
+  <script src="exercises_vn.js?v=35"></script>
+  <script src="questions_vn.js?v=35"></script>
+  <script src="formulas_vn.js?v=35"></script>
+  <script src="summaries_vn.js?v=35"></script>
 
   <script>
     // Inizializzazione Telegram WebApp se presente
@@ -4135,7 +4142,111 @@
       }
     }
 
-    // VIDEO RIASSUNTIVI ANIMATI
+    // VIDEO RIASSUNTIVI ANIMATI & PLAYLIST LOOP
+    let videoMultiSelectMode = false;
+    let selectedVideoIds = [];
+    let videoLoopEnabled = false;
+    let activePlaylistQueue = [];
+    let activePlaylistIdx = 0;
+
+    function updateVideoPlaylistToolbar() {
+      const btnMulti = document.getElementById('btnToggleVideoMulti');
+      const btnAll = document.getElementById('btnSelectAllVideos');
+      const btnClear = document.getElementById('btnClearVideos');
+      const btnLoop = document.getElementById('btnVideoLoop');
+      const btnPlaySel = document.getElementById('btnPlaySelectedVideos');
+      if (btnMulti) {
+        btnMulti.classList.toggle('primary', videoMultiSelectMode);
+        btnMulti.textContent = videoMultiSelectMode ? '☑️ Selezione Multipla: ON' : '☑️ Selezione Multipla';
+      }
+      if (btnAll) btnAll.style.display = videoMultiSelectMode ? '' : 'none';
+      if (btnClear) btnClear.style.display = videoMultiSelectMode ? '' : 'none';
+      if (btnLoop) {
+        btnLoop.classList.toggle('recall-active', videoLoopEnabled);
+        btnLoop.textContent = videoLoopEnabled ? '🔁 Loop: ON' : '🔁 Loop: OFF';
+      }
+      if (btnPlaySel) {
+        const showPlay = videoMultiSelectMode || selectedVideoIds.length > 1;
+        btnPlaySel.style.display = showPlay ? '' : 'none';
+        btnPlaySel.textContent = `▶ Riproduci Selezionati (${selectedVideoIds.length})`;
+      }
+    }
+
+    function toggleVideoMultiSelect() {
+      videoMultiSelectMode = !videoMultiSelectMode;
+      renderReviewVideos();
+      triggerHaptic('light');
+    }
+
+    function selectAllVideos() {
+      const videos = window.REVIEWS_DATA?.videos || [];
+      selectedVideoIds = videos.map(v => v.id);
+      renderReviewVideos();
+      triggerHaptic('light');
+    }
+
+    function clearVideoSelection() {
+      selectedVideoIds = [];
+      activePlaylistQueue = [];
+      renderReviewVideos();
+      triggerHaptic('light');
+    }
+
+    function toggleVideoLoop() {
+      videoLoopEnabled = !videoLoopEnabled;
+      updateVideoPlaylistToolbar();
+      if (activePlaylistQueue.length > 0 && activePlaylistQueue.every(id => id.startsWith('pod_'))) {
+        startSelectedVideosPlaylist(false);
+      } else {
+        loadReviewVideo(activeReviewVideoId, false);
+      }
+      triggerHaptic('light');
+    }
+
+    function buildVideoPlayerUrl(v, extraParams = {}) {
+      const sep = v.url.includes('?') ? '&' : '?';
+      const qs = new URLSearchParams();
+      if (videoLoopEnabled && !extraParams.inQueue) qs.set('loop', '1');
+      Object.entries(extraParams).forEach(([k, val]) => {
+        if (val !== undefined && val !== null && val !== '') qs.set(k, String(val));
+      });
+      const qStr = qs.toString();
+      return qStr ? `${v.url}${sep}${qStr}` : v.url;
+    }
+
+    function startSelectedVideosPlaylist(autoplay = true) {
+      const videos = window.REVIEWS_DATA?.videos || [];
+      const queue = videos.filter(v => selectedVideoIds.includes(v.id)).map(v => v.id);
+      if (queue.length === 0) return;
+      activePlaylistQueue = queue;
+      activePlaylistIdx = 0;
+      activeReviewVideoId = queue[0];
+      loadReviewVideo(activeReviewVideoId, autoplay);
+      triggerHaptic('medium');
+    }
+
+    window.addEventListener('message', (ev) => {
+      if (!ev.data || typeof ev.data !== 'object') return;
+      if (ev.data.type === 'vn_loop_changed') {
+        videoLoopEnabled = Boolean(ev.data.loop);
+        updateVideoPlaylistToolbar();
+      } else if (ev.data.type === 'vn_video_ended') {
+        if (activePlaylistQueue.length > 1) {
+          if (activePlaylistIdx + 1 < activePlaylistQueue.length) {
+            activePlaylistIdx += 1;
+            activeReviewVideoId = activePlaylistQueue[activePlaylistIdx];
+            renderReviewVideos();
+            loadReviewVideo(activeReviewVideoId, true);
+          } else if (videoLoopEnabled) {
+            activePlaylistIdx = 0;
+            activeReviewVideoId = activePlaylistQueue[0];
+            renderReviewVideos();
+            loadReviewVideo(activeReviewVideoId, true);
+          }
+        }
+      }
+    });
+
     function renderReviewVideos() {
       const chipContainer = document.getElementById('reviewVideoChips');
       const content = document.getElementById('reviewVideoContent');
@@ -4145,6 +4256,7 @@
       const btnVideos = document.getElementById('subTabReviewsVideos');
       if (btnVideos) btnVideos.innerHTML = `🎬 Video Riassuntivi (${videos.length})`;
 
+      updateVideoPlaylistToolbar();
       chipContainer.innerHTML = '';
       if (videos.length === 0) {
         content.innerHTML = '<div style="color: var(--text-muted); padding: 24px; text-align: center;">🎬 Nessun video riassuntivo disponibile per questo corso. Seleziona <strong>Virtual Networks</strong> per accedere ai video animati!</div>';
@@ -4157,24 +4269,64 @@
 
       videos.forEach(v => {
         const btn = document.createElement('button');
-        btn.className = `review-doc-btn ${activeReviewVideoId === v.id ? 'active' : ''}`;
-        btn.textContent = v.badge;
+        const isSelected = selectedVideoIds.includes(v.id);
+        const isActive = activeReviewVideoId === v.id;
+        btn.className = `review-doc-btn ${videoMultiSelectMode ? (isSelected ? 'active' : '') : (isActive ? 'active' : '')}`;
+        if (videoMultiSelectMode) {
+          btn.textContent = `${isSelected ? '☑ ' : '☐ '}${v.badge}`;
+          if (isSelected) btn.style.borderColor = '#34d399';
+        } else {
+          btn.textContent = v.badge;
+        }
         btn.onclick = () => {
-          activeReviewVideoId = v.id;
-          renderReviewVideos();
+          if (videoMultiSelectMode) {
+            if (isSelected) selectedVideoIds = selectedVideoIds.filter(id => id !== v.id);
+            else selectedVideoIds.push(v.id);
+            renderReviewVideos();
+          } else {
+            activePlaylistQueue = [];
+            activeReviewVideoId = v.id;
+            renderReviewVideos();
+            loadReviewVideo(v.id, false);
+          }
           triggerHaptic('light');
         };
         chipContainer.appendChild(btn);
       });
 
-      loadReviewVideo(activeReviewVideoId);
+      if (!videoMultiSelectMode) {
+        loadReviewVideo(activeReviewVideoId, false);
+      }
     }
 
-    function loadReviewVideo(vidId) {
+    function loadReviewVideo(vidId, autoplay = false) {
       const videos = window.REVIEWS_DATA?.videos || [];
       const v = videos.find(x => x.id === vidId);
       const container = document.getElementById('reviewVideoContent');
       if (!v || !container) return;
+
+      let playerUrl = '';
+      let playlistBadge = '';
+      const allPodsInQueue = activePlaylistQueue.length > 1 && activePlaylistQueue.every(id => id.startsWith('pod_'));
+      if (allPodsInQueue) {
+        playerUrl = buildVideoPlayerUrl(v, {
+          queue: activePlaylistQueue.join(','),
+          loop: videoLoopEnabled ? '1' : '0',
+          autoplay: autoplay ? '1' : '0'
+        });
+        playlistBadge = ` · Playlist ${activePlaylistQueue.length} video${videoLoopEnabled ? ' (Loop ON)' : ''}`;
+      } else if (activePlaylistQueue.length > 1) {
+        playerUrl = buildVideoPlayerUrl(v, {
+          inQueue: '1',
+          autoplay: autoplay ? '1' : '0'
+        });
+        playlistBadge = ` · Playlist ${activePlaylistIdx + 1}/${activePlaylistQueue.length}${videoLoopEnabled ? ' (Loop ON)' : ''}`;
+      } else {
+        playerUrl = buildVideoPlayerUrl(v, {
+          autoplay: autoplay ? '1' : '0'
+        });
+        playlistBadge = videoLoopEnabled ? ' · Loop ON' : '';
+      }
 
       const scenesHtml = (v.scenes || [])
         .map(sc => `<li>${sc}</li>`)
@@ -4182,14 +4334,14 @@
 
       container.innerHTML = `
         <div class="review-action-toolbar">
-          <a class="review-action-btn primary" href="${v.url}" target="_blank" style="text-decoration:none;">⛶ Apri Video a Tutto Schermo</a>
+          <a class="review-action-btn primary" href="${playerUrl}" target="_blank" style="text-decoration:none;">⛶ Apri Video a Tutto Schermo</a>
           ${v.relatedGuideId ? `<button class="review-action-btn" onclick="activeReviewDocId='${v.relatedGuideId}'; selectReviewSubTab('text');">📑 Apri Guida Testuale Collegata</button>` : ''}
         </div>
-        <div style="font-size: 12px; color: var(--accent); font-weight: 700; text-transform: uppercase; margin-bottom: 4px;">${v.badge} • ${v.duration || '96s'}</div>
+        <div style="font-size: 12px; color: var(--accent); font-weight: 700; text-transform: uppercase; margin-bottom: 4px;">${v.badge} • ${v.duration || '96s'}${playlistBadge}</div>
         <div class="doc-main-header"><h1 class="doc-title">${v.title}</h1></div>
         <p class="doc-paragraph">${v.desc || ''}</p>
         <div style="position:relative;width:100%;border-radius:12px;overflow:hidden;border:1px solid #243247;background:#070c17;margin:14px 0 18px 0;">
-          <iframe src="${v.url}" style="width:100%;height:620px;border:none;display:block;" allow="fullscreen" allowfullscreen webkitallowfullscreen></iframe>
+          <iframe src="${playerUrl}" style="width:100%;height:620px;border:none;display:block;" allow="fullscreen; autoplay" allowfullscreen webkitallowfullscreen></iframe>
         </div>
         ${scenesHtml ? `
           <div class="doc-section-card">

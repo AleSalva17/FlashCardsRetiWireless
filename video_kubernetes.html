@@ -213,6 +213,7 @@
         <div class="btn-group">
           <button class="ctrl-btn primary" id="btnPlay" onclick="togglePlay()">▶ Avvia Video</button>
           <button class="ctrl-btn" onclick="restartVideo()">↺ Riparti</button>
+          <button class="ctrl-btn" id="btnLoop" onclick="toggleLoop()">🔁 Loop: OFF</button>
           <button class="ctrl-btn voice-on" id="btnVoice" onclick="toggleVoice()">🔊 Audio Neurale IT: ON</button>
           <button class="ctrl-btn" id="btnSpeed" onclick="cycleSpeed()">⏩ 1.0x</button>
         </div>
@@ -837,11 +838,16 @@
         if (lastTs !== null) {
           curTime += ((ts - lastTs) / 1000.0) * SPEEDS[speedIdx];
           if (curTime >= TOTAL_DUR) {
-            curTime = TOTAL_DUR;
-            playing = false;
-            audioEl.pause();
-            updatePlayBtn();
             if (isRecording) stopRecordWebm();
+            if (loopEnabled && !isInParentQueue) {
+              curTime = 0; loadedSceneIdx = -1; syncAudio(true);
+            } else {
+              curTime = TOTAL_DUR;
+              playing = false;
+              audioEl.pause();
+              updatePlayBtn();
+              try { window.parent.postMessage({ type: 'vn_video_ended' }, '*'); } catch (e) {}
+            }
           }
         }
         lastTs = ts;
@@ -886,6 +892,24 @@
       syncAudio(true);
     }
 
+    const urlParams = new URLSearchParams(window.location.search);
+    let loopEnabled = urlParams.get('loop') === '1';
+    const isInParentQueue = urlParams.get('inQueue') === '1';
+    function updateLoopBtn() {
+      const btn = document.getElementById('btnLoop');
+      if (!btn) return;
+      btn.classList.toggle('voice-on', loopEnabled);
+      btn.textContent = loopEnabled ? '🔁 Loop: ON' : '🔁 Loop: OFF';
+    }
+    function toggleLoop() {
+      loopEnabled = !loopEnabled;
+      updateLoopBtn();
+      try { window.parent.postMessage({ type: 'vn_loop_changed', loop: loopEnabled }, '*'); } catch (e) {}
+    }
+    updateLoopBtn();
+    if (urlParams.get('autoplay') === '1') {
+      playing = true; syncAudio(true); updatePlayBtn();
+    }
     function toggleVoice() {
       voiceEnabled = !voiceEnabled;
       const btn = document.getElementById('btnVoice');

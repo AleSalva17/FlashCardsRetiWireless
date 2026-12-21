@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Video-Lezione Orale — Virtual Networks (UniPG)</title>
-  <script src="podcast_data.js?v=34"></script>
+  <script src="podcast_data.js?v=35"></script>
   <style>
     :root {
       --bg: #0b1120;
@@ -222,7 +222,10 @@
       <div class="btn-row">
         <div class="btn-group">
           <button class="ctrl-btn primary" id="btnPlay" onclick="togglePlay()">▶ Avvia Lezione</button>
+          <button class="ctrl-btn" id="btnPrevEp" onclick="prevEpisode()" style="display:none;" title="Video precedente nella playlist">⏮</button>
+          <button class="ctrl-btn" id="btnNextEp" onclick="nextEpisode()" style="display:none;" title="Video successivo nella playlist">⏭</button>
           <button class="ctrl-btn" onclick="restartVideo()">↺ Riparti</button>
+          <button class="ctrl-btn" id="btnLoop" onclick="toggleLoop()" title="Ripeti in loop il video o la playlist selezionata">🔁 Loop: OFF</button>
           <button class="ctrl-btn voice-on" id="btnVoice" onclick="toggleVoice()">🔊 Audio ON</button>
           <button class="ctrl-btn" id="btnSpeed" onclick="cycleSpeed()">⏩ 1.0x</button>
         </div>
@@ -244,42 +247,124 @@
     const params = new URLSearchParams(window.location.search);
     const epId = params.get('ep');
     const episodes = window.VN_PODCAST_EPISODES || [];
-    const EP = episodes.find(e => e.id === epId) || episodes[0];
+    const rawQueue = (params.get('queue') || '').split(',').map(s => s.trim()).filter(Boolean);
+    const queueEps = rawQueue.map(id => episodes.find(e => e.id === id)).filter(Boolean);
+    let queueIdx = 0;
+    let EP = episodes.find(e => e.id === epId) || queueEps[0] || episodes[0];
+    if (queueEps.length > 0) {
+      const foundIdx = queueEps.findIndex(e => e.id === EP.id);
+      queueIdx = foundIdx >= 0 ? foundIdx : 0;
+      EP = queueEps[queueIdx];
+    }
 
-    document.getElementById('topTitle').textContent = `🎓 ${EP.title}`;
     const tabsEl = document.getElementById('sceneTabs');
-    EP.scenes.forEach((scName, idx) => {
-      const b = document.createElement('button');
-      b.className = `scene-pill ${idx === 0 ? 'active' : ''}`;
-      b.textContent = scName;
-      b.onclick = () => jumpScene(idx);
-      tabsEl.appendChild(b);
-    });
-
     const imgCache = {};
-    EP.turns.forEach(t => {
-      if (t.image && !imgCache[t.image]) {
-        const im = new Image();
-        im.src = t.image;
-        imgCache[t.image] = im;
-      }
-    });
-
-    const audioEl = new Audio(EP.audio);
+    const audioEl = new Audio();
     audioEl.preload = 'auto';
 
     let playing = false;
     let curTime = 0.0;
     let lastTs = null;
     let voiceEnabled = true;
+    let loopEnabled = params.get('loop') === '1';
     let speedIdx = 0;
     const SPEEDS = [1.0, 1.15, 1.35, 1.5];
 
-    audioEl.addEventListener('ended', () => {
+    function updateLoopBtn() {
+      const btn = document.getElementById('btnLoop');
+      if (!btn) return;
+      btn.classList.toggle('voice-on', loopEnabled);
+      btn.textContent = loopEnabled ? '🔁 Loop: ON' : '🔁 Loop: OFF';
+    }
+
+    function toggleLoop() {
+      loopEnabled = !loopEnabled;
+      updateLoopBtn();
+      try {
+        window.parent.postMessage({ type: 'vn_loop_changed', loop: loopEnabled }, '*');
+      } catch (e) {}
+    }
+
+    function loadEpisode(newEp, autoStart = false) {
+      if (!newEp) return;
+      EP = newEp;
+      const prefix = queueEps.length > 1 ? `[${queueIdx + 1}/${queueEps.length}] ` : '';
+      document.getElementById('topTitle').textContent = `${prefix}🎓 ${EP.title}`;
+      tabsEl.innerHTML = '';
+      EP.scenes.forEach((scName, idx) => {
+        const b = document.createElement('button');
+        b.className = `scene-pill ${idx === 0 ? 'active' : ''}`;
+        b.textContent = scName;
+        b.onclick = () => jumpScene(idx);
+        tabsEl.appendChild(b);
+      });
+      EP.turns.forEach(t => {
+        if (t.image && !imgCache[t.image]) {
+          const im = new Image();
+          im.src = t.image;
+          imgCache[t.image] = im;
+        }
+      });
+      curTime = 0.0;
+      lastTs = null;
+      audioEl.pause();
+      audioEl.src = EP.audio;
+      audioEl.load();
+      playing = autoStart;
+      updatePlayBtn();
+      if (autoStart) syncAudio(true);
+    }
+
+    function handleEpisodeFinished() {
+      if (isRecording) stopRecordWebm();
+      if (queueEps.length > 1) {
+        if (queueIdx + 1 < queueEps.length) {
+          queueIdx += 1;
+          loadEpisode(queueEps[queueIdx], true);
+          return;
+        }
+        if (loopEnabled) {
+          queueIdx = 0;
+          loadEpisode(queueEps[0], true);
+          return;
+        }
+      } else if (loopEnabled) {
+        curTime = 0.0;
+        playing = true;
+        syncAudio(true);
+        updatePlayBtn();
+        return;
+      }
       playing = false;
       curTime = EP.duration;
+      audioEl.pause();
       updatePlayBtn();
-      if (isRecording) stopRecordWebm();
+      try {
+        window.parent.postMessage({ type: 'vn_video_ended', epId: EP.id }, '*');
+      } catch (e) {}
+    }
+
+    function prevEpisode() {
+      if (queueEps.length < 2) return;
+      queueIdx = (queueIdx - 1 + queueEps.length) % queueEps.length;
+      loadEpisode(queueEps[queueIdx], true);
+    }
+
+    function nextEpisode() {
+      if (queueEps.length < 2) return;
+      queueIdx = (queueIdx + 1) % queueEps.length;
+      loadEpisode(queueEps[queueIdx], true);
+    }
+
+    if (queueEps.length > 1) {
+      document.getElementById('btnPrevEp').style.display = '';
+      document.getElementById('btnNextEp').style.display = '';
+    }
+    updateLoopBtn();
+    loadEpisode(EP, params.get('autoplay') === '1');
+
+    audioEl.addEventListener('ended', () => {
+      if (playing) handleEpisodeFinished();
     });
 
     function getCurrentTurn(t) {
@@ -440,8 +525,7 @@
           curTime += ((ts - lastTs) / 1000.0) * SPEEDS[speedIdx];
         }
         if (curTime >= EP.duration) {
-          curTime = EP.duration; playing = false; audioEl.pause(); updatePlayBtn();
-          if (isRecording) stopRecordWebm();
+          handleEpisodeFinished();
         }
         lastTs = ts;
       } else {
