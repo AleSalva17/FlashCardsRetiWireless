@@ -1,0 +1,234 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1644 1734" width="100%" height="100%" style="background-color: #0b1120; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
+  <defs>
+    <linearGradient id="rootGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e3a8a" />
+      <stop offset="100%" stop-color="#2563eb" />
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000" flood-opacity="0.45"/>
+    </filter>
+    <filter id="glowRoot" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="0" stdDeviation="10" flood-color="#3b82f6" flood-opacity="0.45"/>
+    </filter>
+    <marker id="arr" markerWidth="9" markerHeight="6" refX="8" refY="3" orient="auto">
+      <polygon points="0 0, 9 3, 0 6" fill="#60a5fa" />
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1644" height="1734" fill="#0b1120" />
+  <rect x="552.0" y="32.0" width="540" height="84" rx="14" ry="14" fill="url(#rootGrad)" stroke="#60a5fa" stroke-width="3" filter="url(#glowRoot)" />
+  <text x="822.0" y="66.0" text-anchor="middle" font-size="21" font-weight="700" fill="#ffffff">Cloud Computing, Edge,</text>
+  <text x="822.0" y="94.0" text-anchor="middle" font-size="19" font-weight="700" fill="#dbeafe">OpenStack &amp; Kubernetes</text>
+  <path d="M 822.0 116.0 C 822.0 142.0, 225.0 132.0, 225.0 158.0" fill="none" stroke="#60a5fa" stroke-width="2.2" marker-end="url(#arr)" />
+  <rect x="40" y="158" width="370" height="62" rx="11" ry="11" fill="#1e293b" stroke="#3b82f6" stroke-width="2.5" filter="url(#shadow)" />
+  <text x="225.0" y="185" text-anchor="middle" font-size="15" font-weight="700" fill="#f8fafc">1. Modelli di Servizio,</text>
+  <text x="225.0" y="205" text-anchor="middle" font-size="15" font-weight="700" fill="#f8fafc">Deployment &amp; Serverless</text>
+  <line x1="225.0" y1="220" x2="225.0" y2="248" stroke="#3b82f6" stroke-width="2" marker-end="url(#arr)" />
+  <rect x="40" y="248" width="370" height="186" rx="9" ry="9" fill="#111827" stroke="#3b82f6" stroke-width="1.8" filter="url(#shadow)" />
+  <rect x="40" y="248" width="370" height="5" rx="3" fill="#3b82f6" />
+  <text x="54" y="273" font-size="14.5" font-weight="700" fill="#ffffff">Data Center Hyper-Scale &amp; Multi-</text>
+  <text x="54" y="293" font-size="14.5" font-weight="700" fill="#ffffff">Tenancy</text>
+  <text x="54" y="318" font-size="12.5" fill="#cbd5e1">• 6 Caratteristiche NIST + Measured Service</text>
+  <text x="54" y="335" font-size="12.5" fill="#cbd5e1">  (vettore multidim.)</text>
+  <text x="54" y="352" font-size="12.5" fill="#cbd5e1">• Pro: costi sub-lineari, Disaster Recovery,</text>
+  <text x="54" y="369" font-size="12.5" fill="#cbd5e1">  sicurezza fisica</text>
+  <text x="54" y="386" font-size="12.5" fill="#cbd5e1">• Contro: app monolitiche single-thread, uso</text>
+  <text x="54" y="403" font-size="12.5" fill="#cbd5e1">  costante, privacy</text>
+  <line x1="225.0" y1="434" x2="225.0" y2="456" stroke="#3b82f6" stroke-width="2" marker-end="url(#arr)" />
+  <rect x="40" y="456" width="370" height="186" rx="9" ry="9" fill="#111827" stroke="#3b82f6" stroke-width="1.8" filter="url(#shadow)" />
+  <rect x="40" y="456" width="370" height="5" rx="3" fill="#3b82f6" />
+  <text x="54" y="481" font-size="14.5" font-weight="700" fill="#ffffff">Modelli di Servizio &amp; SaaS</text>
+  <text x="54" y="501" font-size="14.5" font-weight="700" fill="#ffffff">Maturity (1-4)</text>
+  <text x="54" y="526" font-size="12.5" fill="#cbd5e1">• IaaS (EC2, OpenStack) | PaaS (Azure, App</text>
+  <text x="54" y="543" font-size="12.5" fill="#cbd5e1">  Engine) | SaaS (Teams, O365)</text>
+  <text x="54" y="560" font-size="12.5" fill="#cbd5e1">• SaaS L1-L4: da Single-Tenant a Scalable</text>
+  <text x="54" y="577" font-size="12.5" fill="#cbd5e1">  Multi-Tenant (K8s)</text>
+  <text x="54" y="594" font-size="12.5" fill="#cbd5e1">• Consolidamento server per efficienza</text>
+  <text x="54" y="611" font-size="12.5" fill="#cbd5e1">  energetica/raffreddamento</text>
+  <line x1="225.0" y1="642" x2="225.0" y2="664" stroke="#3b82f6" stroke-width="2" marker-end="url(#arr)" />
+  <rect x="40" y="664" width="370" height="186" rx="9" ry="9" fill="#111827" stroke="#3b82f6" stroke-width="1.8" filter="url(#shadow)" />
+  <rect x="40" y="664" width="370" height="5" rx="3" fill="#3b82f6" />
+  <text x="54" y="689" font-size="14.5" font-weight="700" fill="#ffffff">Deployment, Serverless &amp; Open</text>
+  <text x="54" y="709" font-size="14.5" font-weight="700" fill="#ffffff">Source IaaS</text>
+  <text x="54" y="734" font-size="12.5" fill="#cbd5e1">• Public | Private | Community | Hybrid</text>
+  <text x="54" y="751" font-size="12.5" fill="#cbd5e1">  (Cloud Bursting)</text>
+  <text x="54" y="768" font-size="12.5" fill="#cbd5e1">• Serverless (Lambda) + Micro-VM (~20 ms, no</text>
+  <text x="54" y="785" font-size="12.5" fill="#cbd5e1">  shell, limite real-time)</text>
+  <text x="54" y="802" font-size="12.5" fill="#cbd5e1">• OpenStack (Apache v2, Python) vs</text>
+  <text x="54" y="819" font-size="12.5" fill="#cbd5e1">  CloudStack, Eucalyptus (GPL), OpenNebula</text>
+  <path d="M 822.0 116.0 C 822.0 142.0, 623.0 132.0, 623.0 158.0" fill="none" stroke="#60a5fa" stroke-width="2.2" marker-end="url(#arr)" />
+  <rect x="438" y="158" width="370" height="62" rx="11" ry="11" fill="#1e293b" stroke="#10b981" stroke-width="2.5" filter="url(#shadow)" />
+  <text x="623.0" y="185" text-anchor="middle" font-size="15" font-weight="700" fill="#f8fafc">2. Sicurezza Cloud, AWS/Azure &amp;</text>
+  <text x="623.0" y="205" text-anchor="middle" font-size="15" font-weight="700" fill="#f8fafc">Edge Continuum</text>
+  <line x1="623.0" y1="220" x2="623.0" y2="248" stroke="#10b981" stroke-width="2" marker-end="url(#arr)" />
+  <rect x="438" y="248" width="370" height="186" rx="9" ry="9" fill="#111827" stroke="#10b981" stroke-width="1.8" filter="url(#shadow)" />
+  <rect x="438" y="248" width="370" height="5" rx="3" fill="#10b981" />
+  <text x="452" y="273" font-size="14.5" font-weight="700" fill="#ffffff">Rischi Cloud, Shared</text>
+  <text x="452" y="293" font-size="14.5" font-weight="700" fill="#ffffff">Responsibility &amp; Zero Trust</text>
+  <text x="452" y="318" font-size="12.5" fill="#cbd5e1">• Spectre/Meltdown, Snapshot Sprawl</text>
+  <text x="452" y="335" font-size="12.5" fill="#cbd5e1">  (risurrezione virus), CVE</text>
+  <text x="452" y="352" font-size="12.5" fill="#cbd5e1">• Liability: Dati e Credenziali SEMPRE</text>
+  <text x="452" y="369" font-size="12.5" fill="#cbd5e1">  responsabilità del Cliente</text>
+  <text x="452" y="386" font-size="12.5" fill="#cbd5e1">• Zero Trust (3 principi) + IdP (Keystone,</text>
+  <text x="452" y="403" font-size="12.5" fill="#cbd5e1">  Token, SSO, eduroam) + GDPR</text>
+  <line x1="623.0" y1="434" x2="623.0" y2="456" stroke="#10b981" stroke-width="2" marker-end="url(#arr)" />
+  <rect x="438" y="456" width="370" height="186" rx="9" ry="9" fill="#111827" stroke="#10b981" stroke-width="1.8" filter="url(#shadow)" />
+  <rect x="438" y="456" width="370" height="5" rx="3" fill="#10b981" />
+  <text x="452" y="481" font-size="14.5" font-weight="700" fill="#ffffff">Servizi Industriali: Amazon AWS &amp;</text>
+  <text x="452" y="501" font-size="14.5" font-weight="700" fill="#ffffff">Microsoft Azure</text>
+  <text x="452" y="526" font-size="12.5" fill="#cbd5e1">• EC2 (AMI, Auto-Scaling, Regions &amp;</text>
+  <text x="452" y="543" font-size="12.5" fill="#cbd5e1">  Availability Zones), RDS</text>
+  <text x="452" y="560" font-size="12.5" fill="#cbd5e1">• 3 Storage: Instance Store (effimero) | EBS</text>
+  <text x="452" y="577" font-size="12.5" fill="#cbd5e1">  (Block) | S3 (Object REST)</text>
+  <text x="452" y="594" font-size="12.5" fill="#cbd5e1">• 3-Tier Security Groups (Web :443 -&gt; App -&gt;</text>
+  <text x="452" y="611" font-size="12.5" fill="#cbd5e1">  DB) + Azure PaaS</text>
+  <line x1="623.0" y1="642" x2="623.0" y2="664" stroke="#10b981" stroke-width="2" marker-end="url(#arr)" />
+  <rect x="438" y="664" width="370" height="186" rx="9" ry="9" fill="#111827" stroke="#10b981" stroke-width="1.8" filter="url(#shadow)" />
+  <rect x="438" y="664" width="370" height="5" rx="3" fill="#10b981" />
+  <text x="452" y="689" font-size="14.5" font-weight="700" fill="#ffffff">Continuum Edge, Fog, MEC &amp;</text>
+  <text x="452" y="709" font-size="14.5" font-weight="700" fill="#ffffff">Cloudlet</text>
+  <text x="452" y="734" font-size="12.5" fill="#cbd5e1">• Trade-off: Bassa Latenza &amp; Data Locality</text>
+  <text x="452" y="751" font-size="12.5" fill="#cbd5e1">  vs Risorse Limitate</text>
+  <text x="452" y="768" font-size="12.5" fill="#cbd5e1">• Gerarchia: Fog (FCN) &gt; Edge/MEC (5G RAN) &amp;</text>
+  <text x="452" y="785" font-size="12.5" fill="#cbd5e1">  Cloudlet (WLAN 1-hop)</text>
+  <text x="452" y="802" font-size="12.5" fill="#cbd5e1">• Ricerca: Serverless sull&#x27;Edge + Kubernetes</text>
+  <text x="452" y="819" font-size="12.5" fill="#cbd5e1">  guidato da AI/RL</text>
+  <path d="M 822.0 116.0 C 822.0 142.0, 1021.0 132.0, 1021.0 158.0" fill="none" stroke="#60a5fa" stroke-width="2.2" marker-end="url(#arr)" />
+  <rect x="836" y="158" width="370" height="62" rx="11" ry="11" fill="#1e293b" stroke="#f59e0b" stroke-width="2.5" filter="url(#shadow)" />
+  <text x="1021.0" y="185" text-anchor="middle" font-size="15" font-weight="700" fill="#f8fafc">3. OpenStack Completo: Core</text>
+  <text x="1021.0" y="205" text-anchor="middle" font-size="15" font-weight="700" fill="#f8fafc">Services, Telemetria &amp;</text>
+  <line x1="1021.0" y1="220" x2="1021.0" y2="248" stroke="#f59e0b" stroke-width="2" marker-end="url(#arr)" />
+  <rect x="836" y="248" width="370" height="237" rx="9" ry="9" fill="#111827" stroke="#f59e0b" stroke-width="1.8" filter="url(#shadow)" />
+  <rect x="836" y="248" width="370" height="5" rx="3" fill="#f59e0b" />
+  <text x="850" y="273" font-size="14.5" font-weight="700" fill="#ffffff">Architettura Modulare &amp; Keystone</text>
+  <text x="850" y="293" font-size="14.5" font-weight="700" fill="#ffffff">(IdP)</text>
+  <text x="850" y="318" font-size="12.5" fill="#cbd5e1">• Controller (DB metadati, RabbitMQ AMQP,</text>
+  <text x="850" y="335" font-size="12.5" fill="#cbd5e1">  NTP) + Compute (KVM)</text>
+  <text x="850" y="352" font-size="12.5" fill="#cbd5e1">• Overcommit: CPU 16:1 | RAM raccomandata</text>
+  <text x="850" y="369" font-size="12.5" fill="#cbd5e1">  1:1; Flavor &amp; Keypair</text>
+  <text x="850" y="386" font-size="12.5" fill="#cbd5e1">• Keystone 6 servizi: Identity, Resource,</text>
+  <text x="850" y="403" font-size="12.5" fill="#cbd5e1">  Assignment, Catalog (3 EP), Policy (RBAC)</text>
+  <text x="850" y="420" font-size="12.5" fill="#cbd5e1">• Token: UUID -&gt; PKI/PKIZ (&gt;1600B) -&gt; Fernet</text>
+  <text x="850" y="437" font-size="12.5" fill="#cbd5e1">  (&lt;250B, MessagePack, AES, Memcached) -&gt;</text>
+  <text x="850" y="454" font-size="12.5" fill="#cbd5e1">  JWS</text>
+  <line x1="1021.0" y1="485" x2="1021.0" y2="507" stroke="#f59e0b" stroke-width="2" marker-end="url(#arr)" />
+  <rect x="836" y="507" width="370" height="183" rx="9" ry="9" fill="#111827" stroke="#f59e0b" stroke-width="1.8" filter="url(#shadow)" />
+  <rect x="836" y="507" width="370" height="5" rx="3" fill="#f59e0b" />
+  <text x="850" y="532" font-size="14.5" font-weight="700" fill="#ffffff">Glance (Immagini) &amp; Nova (Compute)</text>
+  <text x="850" y="557" font-size="12.5" fill="#cbd5e1">• Glance: Domain Controller, DBAL,</text>
+  <text x="850" y="574" font-size="12.5" fill="#cbd5e1">  QCOW2/Raw/AMI, stato ACTIVE, 4 visibilità</text>
+  <text x="850" y="591" font-size="12.5" fill="#cbd5e1">• Nova: API, Placement (condiviso Zun),</text>
+  <text x="850" y="608" font-size="12.5" fill="#cbd5e1">  Conductor (scudo DB AMQP), Cells ad albero</text>
+  <text x="850" y="625" font-size="12.5" fill="#cbd5e1">• Nova Scheduler: Filtering</text>
+  <text x="850" y="642" font-size="12.5" fill="#cbd5e1">  (Compute/AZ/Core/RAM/Disk) -&gt; Weighting</text>
+  <text x="850" y="659" font-size="12.5" fill="#cbd5e1">  (RAM default)</text>
+  <line x1="1021.0" y1="690" x2="1021.0" y2="712" stroke="#f59e0b" stroke-width="2" marker-end="url(#arr)" />
+  <rect x="836" y="712" width="370" height="183" rx="9" ry="9" fill="#111827" stroke="#f59e0b" stroke-width="1.8" filter="url(#shadow)" />
+  <rect x="836" y="712" width="370" height="5" rx="3" fill="#f59e0b" />
+  <text x="850" y="737" font-size="14.5" font-weight="700" fill="#ffffff">Neutron (ML2), Cinder &amp; Swift</text>
+  <text x="850" y="762" font-size="12.5" fill="#cbd5e1">• Neutron ML2: Type Drivers (VXLAN/VLAN/GRE)</text>
+  <text x="850" y="779" font-size="12.5" fill="#cbd5e1">  + Mechanism (OVS, ODL/Ryu, Calico)</text>
+  <text x="850" y="796" font-size="12.5" fill="#cbd5e1">• CRUD (Network-&gt;Subnet-&gt;Port); Provider (L2</text>
+  <text x="850" y="813" font-size="12.5" fill="#cbd5e1">  passthrough) vs Self-Service + Floating IP</text>
+  <text x="850" y="830" font-size="12.5" fill="#cbd5e1">• Storage: Effimero | Cinder (Block, EBS) |</text>
+  <text x="850" y="847" font-size="12.5" fill="#cbd5e1">  Swift (Object, S3, CAP AP, Ring, 3</text>
+  <text x="850" y="864" font-size="12.5" fill="#cbd5e1">  repliche)</text>
+  <line x1="1021.0" y1="895" x2="1021.0" y2="917" stroke="#f59e0b" stroke-width="2" marker-end="url(#arr)" />
+  <rect x="836" y="917" width="370" height="237" rx="9" ry="9" fill="#111827" stroke="#f59e0b" stroke-width="1.8" filter="url(#shadow)" />
+  <rect x="836" y="917" width="370" height="5" rx="3" fill="#f59e0b" />
+  <text x="850" y="942" font-size="14.5" font-weight="700" fill="#ffffff">Telemetria (Ceilometer -&gt; Gnocchi</text>
+  <text x="850" y="962" font-size="14.5" font-weight="700" fill="#ffffff">-&gt; Aodh)</text>
+  <text x="850" y="987" font-size="12.5" fill="#cbd5e1">• Ceilometer: Compute Agent, Central Agent,</text>
+  <text x="850" y="1004" font-size="12.5" fill="#cbd5e1">  Notification Agent (Collector deprecato),</text>
+  <text x="850" y="1021" font-size="12.5" fill="#cbd5e1">  AMQP</text>
+  <text x="850" y="1038" font-size="12.5" fill="#cbd5e1">• Gnocchi: Time-Series DB con pre-</text>
+  <text x="850" y="1055" font-size="12.5" fill="#cbd5e1">  aggregazione prima dello storage (query</text>
+  <text x="850" y="1072" font-size="12.5" fill="#cbd5e1">  rapidissime)</text>
+  <text x="850" y="1089" font-size="12.5" fill="#cbd5e1">• Aodh: API, Evaluator, Listener, Notifier;</text>
+  <text x="850" y="1106" font-size="12.5" fill="#cbd5e1">  stati ok/alarm/insufficient data; sliding</text>
+  <text x="850" y="1123" font-size="12.5" fill="#cbd5e1">  window</text>
+  <line x1="1021.0" y1="1154" x2="1021.0" y2="1176" stroke="#f59e0b" stroke-width="2" marker-end="url(#arr)" />
+  <rect x="836" y="1176" width="370" height="237" rx="9" ry="9" fill="#111827" stroke="#f59e0b" stroke-width="1.8" filter="url(#shadow)" />
+  <rect x="836" y="1176" width="370" height="5" rx="3" fill="#f59e0b" />
+  <text x="850" y="1201" font-size="14.5" font-weight="700" fill="#ffffff">Orchestrazione Heat (HOT) &amp; Lab</text>
+  <text x="850" y="1221" font-size="14.5" font-weight="700" fill="#ffffff">Auto-Scaling</text>
+  <text x="850" y="1246" font-size="12.5" fill="#cbd5e1">• HOT YAML: heat_template_version &amp;</text>
+  <text x="850" y="1263" font-size="12.5" fill="#cbd5e1">  resources obbligatorie;</text>
+  <text x="850" y="1280" font-size="12.5" fill="#cbd5e1">  get_param/get_resource/get_attr</text>
+  <text x="850" y="1297" font-size="12.5" fill="#cbd5e1">• Nested Stack 3 file: env.yaml + basic-</text>
+  <text x="850" y="1314" font-size="12.5" fill="#cbd5e1">  server-template.yaml + autoscaling-</text>
+  <text x="850" y="1331" font-size="12.5" fill="#cbd5e1">  template.yaml</text>
+  <text x="850" y="1348" font-size="12.5" fill="#cbd5e1">• Isteresi CPU (gt 60% / lt 15%) + Cooldown</text>
+  <text x="850" y="1365" font-size="12.5" fill="#cbd5e1">  180s + min=1/max=3 + Keystone Trust</text>
+  <text x="850" y="1382" font-size="12.5" fill="#cbd5e1">  (trust+http:)</text>
+  <line x1="1021.0" y1="1413" x2="1021.0" y2="1435" stroke="#f59e0b" stroke-width="2" marker-end="url(#arr)" />
+  <rect x="836" y="1435" width="370" height="237" rx="9" ry="9" fill="#111827" stroke="#f59e0b" stroke-width="1.8" filter="url(#shadow)" />
+  <rect x="836" y="1435" width="370" height="5" rx="3" fill="#f59e0b" />
+  <text x="850" y="1460" font-size="14.5" font-weight="700" fill="#ffffff">Lab Live Horizon/CLI &amp; Keystone</text>
+  <text x="850" y="1480" font-size="14.5" font-weight="700" fill="#ffffff">Parte 1 (21 Aprile)</text>
+  <text x="850" y="1505" font-size="12.5" fill="#cbd5e1">• VirtualBox Dual-NIC (Management</text>
+  <text x="850" y="1522" font-size="12.5" fill="#cbd5e1">  10.0.0.0/24 NAT + Provider Bridged L2) +</text>
+  <text x="850" y="1539" font-size="12.5" fill="#cbd5e1">  QEMU</text>
+  <text x="850" y="1556" font-size="12.5" fill="#cbd5e1">• Horizon + CLI (source admin-openrc):</text>
+  <text x="850" y="1573" font-size="12.5" fill="#cbd5e1">  CirrOS m1.nano (64MB), volume=No, IP</text>
+  <text x="850" y="1590" font-size="12.5" fill="#cbd5e1">  .107/.108</text>
+  <text x="850" y="1607" font-size="12.5" fill="#cbd5e1">• Keystone Parte 1: Namespace</text>
+  <text x="850" y="1624" font-size="12.5" fill="#cbd5e1">  Domini/Progetti, Regioni/AZ/Host</text>
+  <text x="850" y="1641" font-size="12.5" fill="#cbd5e1">  Aggregates, UUID vs PKI</text>
+  <path d="M 822.0 116.0 C 822.0 142.0, 1419.0 132.0, 1419.0 158.0" fill="none" stroke="#60a5fa" stroke-width="2.2" marker-end="url(#arr)" />
+  <rect x="1234" y="158" width="370" height="62" rx="11" ry="11" fill="#1e293b" stroke="#a855f7" stroke-width="2.5" filter="url(#shadow)" />
+  <text x="1419.0" y="185" text-anchor="middle" font-size="15" font-weight="700" fill="#f8fafc">4. Kubernetes Completo:</text>
+  <text x="1419.0" y="205" text-anchor="middle" font-size="15" font-weight="700" fill="#f8fafc">Architettura, Services/Ingress,</text>
+  <line x1="1419.0" y1="220" x2="1419.0" y2="248" stroke="#a855f7" stroke-width="2" marker-end="url(#arr)" />
+  <rect x="1234" y="248" width="370" height="339" rx="9" ry="9" fill="#111827" stroke="#a855f7" stroke-width="1.8" filter="url(#shadow)" />
+  <rect x="1234" y="248" width="370" height="5" rx="3" fill="#a855f7" />
+  <text x="1248" y="273" font-size="14.5" font-weight="700" fill="#ffffff">Control Plane, Worker, Workload,</text>
+  <text x="1248" y="293" font-size="14.5" font-weight="700" fill="#ffffff">Services &amp; Ingress</text>
+  <text x="1248" y="318" font-size="12.5" fill="#cbd5e1">• Master: kube-apiserver, etcd (backup!),</text>
+  <text x="1248" y="335" font-size="12.5" fill="#cbd5e1">  kube-scheduler, controller-manager, cloud-</text>
+  <text x="1248" y="352" font-size="12.5" fill="#cbd5e1">  ctrl</text>
+  <text x="1248" y="369" font-size="12.5" fill="#cbd5e1">• Worker: kubelet, kube-proxy</text>
+  <text x="1248" y="386" font-size="12.5" fill="#cbd5e1">  (iptables/netfilter), CRI</text>
+  <text x="1248" y="403" font-size="12.5" fill="#cbd5e1">  (containerd/Docker/CRI-O), CoreDNS</text>
+  <text x="1248" y="420" font-size="12.5" fill="#cbd5e1">• Workload: Pod (effimero),</text>
+  <text x="1248" y="437" font-size="12.5" fill="#cbd5e1">  Deployment/ReplicaSet, StatefulSet,</text>
+  <text x="1248" y="454" font-size="12.5" fill="#cbd5e1">  DaemonSet, Job/CronJob</text>
+  <text x="1248" y="471" font-size="12.5" fill="#cbd5e1">• Services L4: ClusterIP | NodePort</text>
+  <text x="1248" y="488" font-size="12.5" fill="#cbd5e1">  (30000-32767) | LoadBalancer |</text>
+  <text x="1248" y="505" font-size="12.5" fill="#cbd5e1">  ExternalName | Headless</text>
+  <text x="1248" y="522" font-size="12.5" fill="#cbd5e1">• Ingress L7 (richiede NGINX/Traefik</text>
+  <text x="1248" y="539" font-size="12.5" fill="#cbd5e1">  Controller) + Secret Base64</text>
+  <text x="1248" y="556" font-size="12.5" fill="#cbd5e1">  (TLS/credenziali)</text>
+  <line x1="1419.0" y1="587" x2="1419.0" y2="609" stroke="#a855f7" stroke-width="2" marker-end="url(#arr)" />
+  <rect x="1234" y="609" width="370" height="254" rx="9" ry="9" fill="#111827" stroke="#a855f7" stroke-width="1.8" filter="url(#shadow)" />
+  <rect x="1234" y="609" width="370" height="5" rx="3" fill="#a855f7" />
+  <text x="1248" y="634" font-size="14.5" font-weight="700" fill="#ffffff">Networking No-NAT (4 Livelli), CNI</text>
+  <text x="1248" y="654" font-size="14.5" font-weight="700" fill="#ffffff">(Flannel/Calico), Volumi &amp; kubeadm</text>
+  <text x="1248" y="679" font-size="12.5" fill="#cbd5e1">• 3 Regole no-NAT; Pause container (PID 1) +</text>
+  <text x="1248" y="696" font-size="12.5" fill="#cbd5e1">  Linux Net Namespace + veth pair + bridge</text>
+  <text x="1248" y="713" font-size="12.5" fill="#cbd5e1">• Flannel (L3, flanneld, etcd, VXLAN, TUN)</text>
+  <text x="1248" y="730" font-size="12.5" fill="#cbd5e1">  vs Calico (BGP/BIRD [MIX/Namex], Felix,</text>
+  <text x="1248" y="747" font-size="12.5" fill="#cbd5e1">  confd, Default Deny)</text>
+  <text x="1248" y="764" font-size="12.5" fill="#cbd5e1">• Storage: Volumi effimeri vs</text>
+  <text x="1248" y="781" font-size="12.5" fill="#cbd5e1">  PersistentVolume/PVC (espandibili ma non</text>
+  <text x="1248" y="798" font-size="12.5" fill="#cbd5e1">  riducibili)</text>
+  <text x="1248" y="815" font-size="12.5" fill="#cbd5e1">• Bootstrapping: kubeadm init/join (+</text>
+  <text x="1248" y="832" font-size="12.5" fill="#cbd5e1">  Vagrant/Heat), Docker Desktop, Minikube</text>
+  <line x1="1419.0" y1="863" x2="1419.0" y2="885" stroke="#a855f7" stroke-width="2" marker-end="url(#arr)" />
+  <rect x="1234" y="885" width="370" height="288" rx="9" ry="9" fill="#111827" stroke="#a855f7" stroke-width="1.8" filter="url(#shadow)" />
+  <rect x="1234" y="885" width="370" height="5" rx="3" fill="#a855f7" />
+  <text x="1248" y="910" font-size="14.5" font-weight="700" fill="#ffffff">Laboratorio Live: Docker Desktop</text>
+  <text x="1248" y="930" font-size="14.5" font-weight="700" fill="#ffffff">(kubectl) &amp; Auto-Scaling HPA su</text>
+  <text x="1248" y="955" font-size="12.5" fill="#cbd5e1">• Demo 1: deployment.yaml (---), porta</text>
+  <text x="1248" y="972" font-size="12.5" fill="#cbd5e1">  simbolica http-web-svc,</text>
+  <text x="1248" y="989" font-size="12.5" fill="#cbd5e1">  LoadBalancer/NodePort 30007</text>
+  <text x="1248" y="1006" font-size="12.5" fill="#cbd5e1">• Demo 2: k3s Edge (4 Raspberry Pi 4,</text>
+  <text x="1248" y="1023" font-size="12.5" fill="#cbd5e1">  Traefik) + Metric Server (15s) + HPA (30%</text>
+  <text x="1248" y="1040" font-size="12.5" fill="#cbd5e1">  su 50m)</text>
+  <text x="1248" y="1057" font-size="12.5" fill="#cbd5e1">• Stress Test Apache JMeter: 30 thread x</text>
+  <text x="1248" y="1074" font-size="12.5" fill="#cbd5e1">  1000 = 30k reqs (ramp-up 30s) -&gt; 1..10</text>
+  <text x="1248" y="1091" font-size="12.5" fill="#cbd5e1">  Pod, 0 errori</text>
+  <text x="1248" y="1108" font-size="12.5" fill="#cbd5e1">• Cooldown (5 min default / 1 min demo),</text>
+  <text x="1248" y="1125" font-size="12.5" fill="#cbd5e1">  overhead Control Plane, confronto</text>
+  <text x="1248" y="1142" font-size="12.5" fill="#cbd5e1">  Prometheus</text>
+  <text x="1620" y="1722" text-anchor="end" font-size="11.5" fill="#64748b">Virtual Networks &amp; Cloud Computing (UniPG - Prof. G. Reali) · Modulo 7 · Cloud, OS &amp; K8s</text>
+</svg>

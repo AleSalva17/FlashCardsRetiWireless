@@ -1,0 +1,172 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1644 1029" width="100%" height="100%" style="background-color: #0b1120; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
+  <defs>
+    <linearGradient id="rootGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e3a8a" />
+      <stop offset="100%" stop-color="#2563eb" />
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000" flood-opacity="0.45"/>
+    </filter>
+    <filter id="glowRoot" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="0" stdDeviation="10" flood-color="#3b82f6" flood-opacity="0.45"/>
+    </filter>
+    <marker id="arr" markerWidth="9" markerHeight="6" refX="8" refY="3" orient="auto">
+      <polygon points="0 0, 9 3, 0 6" fill="#60a5fa" />
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1644" height="1029" fill="#0b1120" />
+  <rect x="552.0" y="32.0" width="540" height="84" rx="14" ry="14" fill="url(#rootGrad)" stroke="#60a5fa" stroke-width="3" filter="url(#glowRoot)" />
+  <text x="822.0" y="66.0" text-anchor="middle" font-size="21" font-weight="700" fill="#ffffff">MPLS (LDP, PHP, QoS) &amp;</text>
+  <text x="822.0" y="94.0" text-anchor="middle" font-size="19" font-weight="700" fill="#dbeafe">Segment Routing (SR-MPLS / SRv6)</text>
+  <path d="M 822.0 116.0 C 822.0 142.0, 225.0 132.0, 225.0 158.0" fill="none" stroke="#60a5fa" stroke-width="2.2" marker-end="url(#arr)" />
+  <rect x="40" y="158" width="370" height="62" rx="11" ry="11" fill="#1e293b" stroke="#3b82f6" stroke-width="2.5" filter="url(#shadow)" />
+  <text x="225.0" y="185" text-anchor="middle" font-size="15" font-weight="700" fill="#f8fafc">1. Piano Dati, Spazio Etichette,</text>
+  <text x="225.0" y="205" text-anchor="middle" font-size="15" font-weight="700" fill="#f8fafc">PHP &amp; TTL</text>
+  <line x1="225.0" y1="220" x2="225.0" y2="248" stroke="#3b82f6" stroke-width="2" marker-end="url(#arr)" />
+  <rect x="40" y="248" width="370" height="132" rx="9" ry="9" fill="#111827" stroke="#3b82f6" stroke-width="1.8" filter="url(#shadow)" />
+  <rect x="40" y="248" width="370" height="5" rx="3" fill="#3b82f6" />
+  <text x="54" y="273" font-size="14.5" font-weight="700" fill="#ffffff">Dominio MPLS &amp; Architettura Nodo</text>
+  <text x="54" y="298" font-size="12.5" fill="#cbd5e1">• Ingress LER (PUSH) -&gt; Transit LSR (SWAP)</text>
+  <text x="54" y="315" font-size="12.5" fill="#cbd5e1">• &gt; Egress LER (POP) lungo l&#x27;LSP</text>
+  <text x="54" y="332" font-size="12.5" fill="#cbd5e1">• Control (RIB, OSPF/BGP, LDP) vs Data (FIB,</text>
+  <text x="54" y="349" font-size="12.5" fill="#cbd5e1">  LFIB)</text>
+  <line x1="225.0" y1="380" x2="225.0" y2="402" stroke="#3b82f6" stroke-width="2" marker-end="url(#arr)" />
+  <rect x="40" y="402" width="370" height="169" rx="9" ry="9" fill="#111827" stroke="#3b82f6" stroke-width="1.8" filter="url(#shadow)" />
+  <rect x="40" y="402" width="370" height="5" rx="3" fill="#3b82f6" />
+  <text x="54" y="427" font-size="14.5" font-weight="700" fill="#ffffff">Shim Header 32-bit &amp; Label</text>
+  <text x="54" y="447" font-size="14.5" font-weight="700" fill="#ffffff">Stacking</text>
+  <text x="54" y="472" font-size="12.5" fill="#cbd5e1">• Label (20b) | EXP (3b) | S (1b) | TTL (8b)</text>
+  <text x="54" y="489" font-size="12.5" fill="#cbd5e1">• EtherType: 0x8847 (Unicast), 0x8848</text>
+  <text x="54" y="506" font-size="12.5" fill="#cbd5e1">  (Multicast)</text>
+  <text x="54" y="523" font-size="12.5" fill="#cbd5e1">• Tunnel annidati: S=0 (esterno) -&gt; S=1</text>
+  <text x="54" y="540" font-size="12.5" fill="#cbd5e1">  (interno)</text>
+  <line x1="225.0" y1="571" x2="225.0" y2="593" stroke="#3b82f6" stroke-width="2" marker-end="url(#arr)" />
+  <rect x="40" y="593" width="370" height="166" rx="9" ry="9" fill="#111827" stroke="#3b82f6" stroke-width="1.8" filter="url(#shadow)" />
+  <rect x="40" y="593" width="370" height="5" rx="3" fill="#3b82f6" />
+  <text x="54" y="618" font-size="14.5" font-weight="700" fill="#ffffff">Spazio Etichette &amp; PHP</text>
+  <text x="54" y="643" font-size="12.5" fill="#cbd5e1">• 0-15 Riservate (0/2 ExpNULL, 1 Alert, 3</text>
+  <text x="54" y="660" font-size="12.5" fill="#cbd5e1">  ImpNULL, 14 OAM)</text>
+  <text x="54" y="677" font-size="12.5" fill="#cbd5e1">• 16-1023 Static LSP | &gt;=1024 Dynamic</text>
+  <text x="54" y="694" font-size="12.5" fill="#cbd5e1">  (LDP/RSVP-TE/MP-BGP)</text>
+  <text x="54" y="711" font-size="12.5" fill="#cbd5e1">• PHP (Label 3): POP sul penultimo nodo (1</text>
+  <text x="54" y="728" font-size="12.5" fill="#cbd5e1">  solo lookup Egress)</text>
+  <line x1="225.0" y1="759" x2="225.0" y2="781" stroke="#3b82f6" stroke-width="2" marker-end="url(#arr)" />
+  <rect x="40" y="781" width="370" height="186" rx="9" ry="9" fill="#111827" stroke="#3b82f6" stroke-width="1.8" filter="url(#shadow)" />
+  <rect x="40" y="781" width="370" height="5" rx="3" fill="#3b82f6" />
+  <text x="54" y="806" font-size="14.5" font-weight="700" fill="#ffffff">Strutture Inoltro, TTL &amp;</text>
+  <text x="54" y="826" font-size="14.5" font-weight="700" fill="#ffffff">Applicazioni</text>
+  <text x="54" y="851" font-size="12.5" fill="#cbd5e1">• FEC/FIB -&gt; Tunnel ID -&gt; NHLFE (Ingress)</text>
+  <text x="54" y="868" font-size="12.5" fill="#cbd5e1">• ILM -&gt; Tunnel ID -&gt; NHLFE (Transit); LSR-</text>
+  <text x="54" y="885" font-size="12.5" fill="#cbd5e1">  ID = Loopback</text>
+  <text x="54" y="902" font-size="12.5" fill="#cbd5e1">• TTL: Uniform vs Pipe | TTL=0 senza rotta</text>
+  <text x="54" y="919" font-size="12.5" fill="#cbd5e1">  -&gt; ICMP in avanti</text>
+  <text x="54" y="936" font-size="12.5" fill="#cbd5e1">• Applicazioni: MPLS VPN, MPLS TE, MPLS 6PE</text>
+  <path d="M 822.0 116.0 C 822.0 142.0, 623.0 132.0, 623.0 158.0" fill="none" stroke="#60a5fa" stroke-width="2.2" marker-end="url(#arr)" />
+  <rect x="438" y="158" width="370" height="62" rx="11" ry="11" fill="#1e293b" stroke="#10b981" stroke-width="2.5" filter="url(#shadow)" />
+  <text x="623.0" y="185" text-anchor="middle" font-size="15" font-weight="700" fill="#f8fafc">2. LDP, Sicurezza &amp; MPLS QoS</text>
+  <text x="623.0" y="205" text-anchor="middle" font-size="15" font-weight="700" fill="#f8fafc">DiffServ</text>
+  <line x1="623.0" y1="220" x2="623.0" y2="248" stroke="#10b981" stroke-width="2" marker-end="url(#arr)" />
+  <rect x="438" y="248" width="370" height="183" rx="9" ry="9" fill="#111827" stroke="#10b981" stroke-width="1.8" filter="url(#shadow)" />
+  <rect x="438" y="248" width="370" height="5" rx="3" fill="#10b981" />
+  <text x="452" y="273" font-size="14.5" font-weight="700" fill="#ffffff">Protocollo LDP (sopra IP)</text>
+  <text x="452" y="298" font-size="12.5" fill="#cbd5e1">• Discovery UDP (Multicast 224.0.0.2 /</text>
+  <text x="452" y="315" font-size="12.5" fill="#cbd5e1">  Remote Targeted)</text>
+  <text x="452" y="332" font-size="12.5" fill="#cbd5e1">• Sessione TCP 646 (Init, Keepalive, Adv,</text>
+  <text x="452" y="349" font-size="12.5" fill="#cbd5e1">  Notification)</text>
+  <text x="452" y="366" font-size="12.5" fill="#cbd5e1">• Distribuzione Upstream: DU/DoD,</text>
+  <text x="452" y="383" font-size="12.5" fill="#cbd5e1">  Ordered/Indep., Liberal/Cons.</text>
+  <text x="452" y="400" font-size="12.5" fill="#cbd5e1">• Default Huawei: DU + Ordered + Liberal</text>
+  <line x1="623.0" y1="431" x2="623.0" y2="453" stroke="#10b981" stroke-width="2" marker-end="url(#arr)" />
+  <rect x="438" y="453" width="370" height="149" rx="9" ry="9" fill="#111827" stroke="#10b981" stroke-width="1.8" filter="url(#shadow)" />
+  <rect x="438" y="453" width="370" height="5" rx="3" fill="#10b981" />
+  <text x="452" y="478" font-size="14.5" font-weight="700" fill="#ffffff">Sicurezza LDP</text>
+  <text x="452" y="503" font-size="12.5" fill="#cbd5e1">• MD5 sconsigliato (algoritmo violato)</text>
+  <text x="452" y="520" font-size="12.5" fill="#cbd5e1">• LDP Keychain (chiavi simmetriche a</text>
+  <text x="452" y="537" font-size="12.5" fill="#cbd5e1">  scadenza/rotazione)</text>
+  <text x="452" y="554" font-size="12.5" fill="#cbd5e1">• GTSM (verifica TTL per adiacenze locali</text>
+  <text x="452" y="571" font-size="12.5" fill="#cbd5e1">  1-hop)</text>
+  <line x1="623.0" y1="602" x2="623.0" y2="624" stroke="#10b981" stroke-width="2" marker-end="url(#arr)" />
+  <rect x="438" y="624" width="370" height="200" rx="9" ry="9" fill="#111827" stroke="#10b981" stroke-width="1.8" filter="url(#shadow)" />
+  <rect x="438" y="624" width="370" height="5" rx="3" fill="#10b981" />
+  <text x="452" y="649" font-size="14.5" font-weight="700" fill="#ffffff">MPLS QoS (Modello DiffServ)</text>
+  <text x="452" y="674" font-size="12.5" fill="#cbd5e1">• Code multi-buffer (Gold/Silver/BE) vs</text>
+  <text x="452" y="691" font-size="12.5" fill="#cbd5e1">  IntServ/RSVP</text>
+  <text x="452" y="708" font-size="12.5" fill="#cbd5e1">• Mapping: DSCP/TC(8b) &lt;-&gt; EXP(3b) &lt;-&gt;</text>
+  <text x="452" y="725" font-size="12.5" fill="#cbd5e1">  802.1p PRI(3b)</text>
+  <text x="452" y="742" font-size="12.5" fill="#cbd5e1">• E-LSP (EXP = coda+drop) vs L-LSP (Label =</text>
+  <text x="452" y="759" font-size="12.5" fill="#cbd5e1">  coda, EXP = drop)</text>
+  <text x="452" y="776" font-size="12.5" fill="#cbd5e1">• Tunnel Modes: Uniform | Pipe (no PHP) |</text>
+  <text x="452" y="793" font-size="12.5" fill="#cbd5e1">  Short Pipe (PHP)</text>
+  <path d="M 822.0 116.0 C 822.0 142.0, 1021.0 132.0, 1021.0 158.0" fill="none" stroke="#60a5fa" stroke-width="2.2" marker-end="url(#arr)" />
+  <rect x="836" y="158" width="370" height="62" rx="11" ry="11" fill="#1e293b" stroke="#f59e0b" stroke-width="2.5" filter="url(#shadow)" />
+  <text x="1021.0" y="185" text-anchor="middle" font-size="15" font-weight="700" fill="#f8fafc">3. Segment Routing su MPLS (SDN</text>
+  <text x="1021.0" y="205" text-anchor="middle" font-size="15" font-weight="700" fill="#f8fafc">Incrementale)</text>
+  <line x1="1021.0" y1="220" x2="1021.0" y2="248" stroke="#f59e0b" stroke-width="2" marker-end="url(#arr)" />
+  <rect x="836" y="248" width="370" height="166" rx="9" ry="9" fill="#111827" stroke="#f59e0b" stroke-width="1.8" filter="url(#shadow)" />
+  <rect x="836" y="248" width="370" height="5" rx="3" fill="#f59e0b" />
+  <text x="850" y="273" font-size="14.5" font-weight="700" fill="#ffffff">Superamento LDP &amp; RSVP-TE</text>
+  <text x="850" y="298" font-size="12.5" fill="#cbd5e1">• Elimina LDP (11 pkt, no TE) e RSVP-TE</text>
+  <text x="850" y="315" font-size="12.5" fill="#cbd5e1">  (stati su nodi Core)</text>
+  <text x="850" y="332" font-size="12.5" fill="#cbd5e1">• Source Routing: percorso codificato solo</text>
+  <text x="850" y="349" font-size="12.5" fill="#cbd5e1">  su Ingress</text>
+  <text x="850" y="366" font-size="12.5" fill="#cbd5e1">• SDN Incrementale: IGP distribuito +</text>
+  <text x="850" y="383" font-size="12.5" fill="#cbd5e1">  PCE/SDN centralizzato</text>
+  <line x1="1021.0" y1="414" x2="1021.0" y2="436" stroke="#f59e0b" stroke-width="2" marker-end="url(#arr)" />
+  <rect x="836" y="436" width="370" height="166" rx="9" ry="9" fill="#111827" stroke="#f59e0b" stroke-width="1.8" filter="url(#shadow)" />
+  <rect x="836" y="436" width="370" height="5" rx="3" fill="#f59e0b" />
+  <text x="850" y="461" font-size="14.5" font-weight="700" fill="#ffffff">3 Tipologie SID &amp; SRGB</text>
+  <text x="850" y="486" font-size="12.5" fill="#cbd5e1">• Prefix SID (globale, subnet) &amp; Node SID</text>
+  <text x="850" y="503" font-size="12.5" fill="#cbd5e1">  (globale, Loopback)</text>
+  <text x="850" y="520" font-size="12.5" fill="#cbd5e1">• Adjacency SID (locale, visibilità globale,</text>
+  <text x="850" y="537" font-size="12.5" fill="#cbd5e1">  link d&#x27;uscita)</text>
+  <text x="850" y="554" font-size="12.5" fill="#cbd5e1">• SRGB configurato a mano: OutLabel =</text>
+  <text x="850" y="571" font-size="12.5" fill="#cbd5e1">  Start_SRGB(NextHop) + SID</text>
+  <line x1="1021.0" y1="602" x2="1021.0" y2="624" stroke="#f59e0b" stroke-width="2" marker-end="url(#arr)" />
+  <rect x="836" y="624" width="370" height="200" rx="9" ry="9" fill="#111827" stroke="#f59e0b" stroke-width="1.8" filter="url(#shadow)" />
+  <rect x="836" y="624" width="370" height="5" rx="3" fill="#f59e0b" />
+  <text x="850" y="649" font-size="14.5" font-weight="700" fill="#ffffff">SR-BE vs SR-TE (Strict &amp; Loose)</text>
+  <text x="850" y="674" font-size="12.5" fill="#cbd5e1">• SR-BE: IS-IS/OSPF SR + SPF + ECMP nativo</text>
+  <text x="850" y="691" font-size="12.5" fill="#cbd5e1">  (no SDN)</text>
+  <text x="850" y="708" font-size="12.5" fill="#cbd5e1">• SR-TE Strict: Stack Adj SID (POP hop-by-</text>
+  <text x="850" y="725" font-size="12.5" fill="#cbd5e1">  hop + PHP)</text>
+  <text x="850" y="742" font-size="12.5" fill="#cbd5e1">• SR-TE Loose: Mix Node SID (SPF) + Adj SID</text>
+  <text x="850" y="759" font-size="12.5" fill="#cbd5e1">  (vincoli)</text>
+  <text x="850" y="776" font-size="12.5" fill="#cbd5e1">• Southbound SDN: BGP-LS + PCEP (PCE/PCC) +</text>
+  <text x="850" y="793" font-size="12.5" fill="#cbd5e1">  NETCONF</text>
+  <path d="M 822.0 116.0 C 822.0 142.0, 1419.0 132.0, 1419.0 158.0" fill="none" stroke="#60a5fa" stroke-width="2.2" marker-end="url(#arr)" />
+  <rect x="1234" y="158" width="370" height="62" rx="11" ry="11" fill="#1e293b" stroke="#a855f7" stroke-width="2.5" filter="url(#shadow)" />
+  <text x="1419.0" y="185" text-anchor="middle" font-size="15" font-weight="700" fill="#f8fafc">4. Segment Routing su IPv6 (SRv6</text>
+  <text x="1419.0" y="205" text-anchor="middle" font-size="15" font-weight="700" fill="#f8fafc">Network Programming)</text>
+  <line x1="1419.0" y1="220" x2="1419.0" y2="248" stroke="#a855f7" stroke-width="2" marker-end="url(#arr)" />
+  <rect x="1234" y="248" width="370" height="152" rx="9" ry="9" fill="#111827" stroke="#a855f7" stroke-width="1.8" filter="url(#shadow)" />
+  <rect x="1234" y="248" width="370" height="5" rx="3" fill="#a855f7" />
+  <text x="1248" y="273" font-size="14.5" font-weight="700" fill="#ffffff">Basic IPv6 Header (40B) &amp;</text>
+  <text x="1248" y="293" font-size="14.5" font-weight="700" fill="#ffffff">Extension Headers</text>
+  <text x="1248" y="318" font-size="12.5" fill="#cbd5e1">• No IHL, no Frammentazione in rete, no</text>
+  <text x="1248" y="335" font-size="12.5" fill="#cbd5e1">  Options -&gt; Flow Label (20b)</text>
+  <text x="1248" y="352" font-size="12.5" fill="#cbd5e1">• Catena Next Header: Hop-by-Hop -&gt; Dest -&gt;</text>
+  <text x="1248" y="369" font-size="12.5" fill="#cbd5e1">  Routing -&gt; Frag -&gt; AH/ESP</text>
+  <line x1="1419.0" y1="400" x2="1419.0" y2="422" stroke="#a855f7" stroke-width="2" marker-end="url(#arr)" />
+  <rect x="1234" y="422" width="370" height="186" rx="9" ry="9" fill="#111827" stroke="#a855f7" stroke-width="1.8" filter="url(#shadow)" />
+  <rect x="1234" y="422" width="370" height="5" rx="3" fill="#a855f7" />
+  <text x="1248" y="447" font-size="14.5" font-weight="700" fill="#ffffff">Segment Routing Header (SRH,</text>
+  <text x="1248" y="467" font-size="14.5" font-weight="700" fill="#ffffff">Routing Type = 4)</text>
+  <text x="1248" y="492" font-size="12.5" fill="#cbd5e1">• Segment List[0..n] inversa (List[n] = 1°</text>
+  <text x="1248" y="509" font-size="12.5" fill="#cbd5e1">  hop -&gt; List[0] = ultimo)</text>
+  <text x="1248" y="526" font-size="12.5" fill="#cbd5e1">• Elaborazione Bottom-Up via Segments Left</text>
+  <text x="1248" y="543" font-size="12.5" fill="#cbd5e1">  (SL: n -&gt; 0)</text>
+  <text x="1248" y="560" font-size="12.5" fill="#cbd5e1">• Nessun POP: design RFC 8200, IPsec AH/ESP,</text>
+  <text x="1248" y="577" font-size="12.5" fill="#cbd5e1">  Path Backtracking</text>
+  <line x1="1419.0" y1="608" x2="1419.0" y2="630" stroke="#a855f7" stroke-width="2" marker-end="url(#arr)" />
+  <rect x="1234" y="630" width="370" height="186" rx="9" ry="9" fill="#111827" stroke="#a855f7" stroke-width="1.8" filter="url(#shadow)" />
+  <rect x="1234" y="630" width="370" height="5" rx="3" fill="#a855f7" />
+  <text x="1248" y="655" font-size="14.5" font-weight="700" fill="#ffffff">Network Programming &amp; My Local SID</text>
+  <text x="1248" y="675" font-size="14.5" font-weight="700" fill="#ffffff">Table</text>
+  <text x="1248" y="700" font-size="12.5" fill="#cbd5e1">• SID 128-bit = Locator : Function :</text>
+  <text x="1248" y="717" font-size="12.5" fill="#cbd5e1">  Arguments (opz.)</text>
+  <text x="1248" y="734" font-size="12.5" fill="#cbd5e1">• End (= Node SID, lookup FIB) vs End.X (=</text>
+  <text x="1248" y="751" font-size="12.5" fill="#cbd5e1">  Adj SID, OIF L3)</text>
+  <text x="1248" y="768" font-size="12.5" fill="#cbd5e1">• VPN/L2: End.DT4/6, End.DX4/6, End.DX2 +</text>
+  <text x="1248" y="785" font-size="12.5" fill="#cbd5e1">  Interworking MPLS &amp; P4</text>
+  <text x="1620" y="1017" text-anchor="end" font-size="11.5" fill="#64748b">Virtual Networks &amp; Cloud Computing (UniPG - Prof. G. Reali) · Modulo 5 · MPLS &amp; SR</text>
+</svg>

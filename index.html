@@ -1708,8 +1708,9 @@
       <select id="examSelect" class="exam-select-dropdown" onchange="switchExam(this.value)">
         <option value="reti_wireless">📡 Reti Wireless</option>
         <option value="virtual_networks">🌐 Virtual Networks</option>
+        <option value="iet">📘 Info &amp; Estimation Theory</option>
       </select>
-      <span id="appVersionBadge" style="display:inline-flex;align-items:center;padding:4px 9px;border-radius:999px;background:rgba(56,189,248,0.15);border:1px solid rgba(56,189,248,0.4);color:#7dd3fc;font-size:11.5px;font-weight:800;letter-spacing:0.4px;font-family:monospace;margin-left:4px;" title="Versione Web-App attualmente caricata">v35</span>
+      <span id="appVersionBadge" style="display:inline-flex;align-items:center;padding:4px 9px;border-radius:999px;background:rgba(56,189,248,0.15);border:1px solid rgba(56,189,248,0.4);color:#7dd3fc;font-size:11.5px;font-weight:800;letter-spacing:0.4px;font-family:monospace;margin-left:4px;" title="Versione Web-App attualmente caricata">v43</span>
     </div>
     <div class="header-btns">
       <button class="badge-btn" onclick="openSyncModal()" title="Sincronizza con GitHub o Telegram">
@@ -2134,18 +2135,25 @@
   </div>
 
     <!-- Carica database Reti Wireless -->
-  <script src="topics.js?v=35"></script>
-  <script src="exercises.js?v=35"></script>
-  <script src="questions.js?v=35"></script>
-  <script src="formulas.js?v=35"></script>
-  <script src="summaries.js?v=35"></script>
+  <script src="topics.js?v=36"></script>
+  <script src="exercises.js?v=36"></script>
+  <script src="questions.js?v=36"></script>
+  <script src="formulas.js?v=36"></script>
+  <script src="summaries.js?v=36"></script>
 
     <!-- Carica database Virtual Networks -->
-  <script src="topics_vn.js?v=35"></script>
-  <script src="exercises_vn.js?v=35"></script>
-  <script src="questions_vn.js?v=35"></script>
-  <script src="formulas_vn.js?v=35"></script>
-  <script src="summaries_vn.js?v=35"></script>
+  <script src="topics_vn.js?v=37"></script>
+  <script src="exercises_vn.js?v=37"></script>
+  <script src="questions_vn.js?v=37"></script>
+  <script src="formulas_vn.js?v=37"></script>
+  <script src="summaries_vn.js?v=37"></script>
+
+    <!-- Carica database Information and Estimation Theory -->
+  <script src="topics_iet.js?v=42"></script>
+  <script src="exercises_iet.js?v=42"></script>
+  <script src="questions_iet.js?v=42"></script>
+  <script src="formulas_iet.js?v=42"></script>
+  <script src="summaries_iet.js?v=42"></script>
 
   <script>
     // Inizializzazione Telegram WebApp se presente
@@ -2202,6 +2210,12 @@
         STORAGE_KEY_DISCARDED = "vn_flashcards_discarded";
         STORAGE_KEY_GH_TOKEN = "vn_flashcards_gh_token";
         STORAGE_KEY_GH_GIST = "vn_flashcards_gh_gist";
+      } else if (currentExam === 'iet') {
+        STORAGE_KEY_TOPICS = "iet_flashcards_custom_topics";
+        STORAGE_KEY_REVIEW = "iet_flashcards_da_ripassare";
+        STORAGE_KEY_DISCARDED = "iet_flashcards_discarded";
+        STORAGE_KEY_GH_TOKEN = "iet_flashcards_gh_token";
+        STORAGE_KEY_GH_GIST = "iet_flashcards_gh_gist";
       } else {
         STORAGE_KEY_TOPICS = "rw_flashcards_custom_topics";
         STORAGE_KEY_REVIEW = "rw_flashcards_da_ripassare";
@@ -2302,6 +2316,26 @@
         if (fSearch) fSearch.placeholder = "🔍 Cerca formula o parametro (es. Little, Erlang-B, M/M/1, Q, VXLAN, MPLS, VLSM)...";
         if (qDesc) qDesc.textContent = "Domande d'esame svolte e risposte modello per la prova orale di Virtual Networks & Cloud Computing.";
         if (qSearch) qSearch.placeholder = "🔍 Cerca domanda o parola chiave (es. Docker, VXLAN, MPLS, SRv6, OpenFlow, OpenStack, Kubernetes, Erlang)...";
+      } else if (currentExam === 'iet') {
+        window.DEFAULT_TOPICS = window.IET_TOPICS || [];
+        window.EXAM_QUESTIONS = window.IET_QUESTIONS || [];
+        window.EXAM_EXERCISES = normalizeExercisesDataset(window.IET_EXERCISES || []);
+        window.FORMULAS_DATA = normalizeFormulasDataset(window.IET_FORMULAS || []);
+        window.REVIEWS_DATA = window.IET_REVIEWS_DATA || { summaries: [], maps: [], videos: [] };
+
+        const titleEl = document.getElementById('appBrandTitle');
+        if (titleEl) titleEl.textContent = "Info & Estimation Theory";
+        const subEl = document.getElementById('appBrandSub');
+        if (subEl) subEl.textContent = "Entropia, KLD, Informazione Mutua & Stima";
+        const iconEl = document.getElementById('appLogoIcon');
+        if (iconEl) iconEl.textContent = "📘";
+        document.title = "Information & Estimation Theory - Study WebApp";
+
+        if (fTitle) fTitle.textContent = "📐 Formulario di Information & Estimation Theory";
+        if (fDesc) fDesc.textContent = `Tutte le ${window.FORMULAS_DATA.length} relazioni analitiche e formule delle lezioni svolte finora: Entropia, Chain Rule, KLD e Informazione Mutua.`;
+        if (fSearch) fSearch.placeholder = "🔍 Cerca formula o parametro (es. Shannon, BSC, H(p), Chain Rule, KLD, Informazione Mutua)...";
+        if (qDesc) qDesc.textContent = "Domande d'esame svolte e risposte modello per la prova orale di Information and Estimation Theory.";
+        if (qSearch) qSearch.placeholder = "🔍 Cerca domanda o parola chiave (es. Kolmogorov, BSC, 20 Questions, Chain Rule, KLD, Venn)...";
       } else {
         window.DEFAULT_TOPICS = window.RW_TOPICS || [];
         window.EXAM_QUESTIONS = window.RW_QUESTIONS || [];
@@ -2393,11 +2427,15 @@
     }
 
     function getTelegramSyncKey() {
-      return currentExam === 'virtual_networks' ? 'vn_sync_data' : 'rw_sync_data';
+      if (currentExam === 'virtual_networks') return 'vn_sync_data';
+      if (currentExam === 'iet') return 'iet_sync_data';
+      return 'rw_sync_data';
     }
 
     function getGitHubSyncFilename() {
-      return currentExam === 'virtual_networks' ? 'vn_flashcards_sync.json' : 'rw_flashcards_sync.json';
+      if (currentExam === 'virtual_networks') return 'vn_flashcards_sync.json';
+      if (currentExam === 'iet') return 'iet_flashcards_sync.json';
+      return 'rw_flashcards_sync.json';
     }
 
     // TELEGRAM CLOUD STORAGE
@@ -2474,7 +2512,9 @@
       const gistBody = {
         description: currentExam === 'virtual_networks'
           ? "Flashcards Virtual Networks - Sync Progressi & Note"
-          : "Flashcards Reti Wireless - Sync Progressi & Note",
+          : currentExam === 'iet'
+            ? "Flashcards Information & Estimation Theory - Sync Progressi & Note"
+            : "Flashcards Reti Wireless - Sync Progressi & Note",
         public: false,
         files: {
           [syncFile]: {
@@ -3510,6 +3550,9 @@
         if (currentExam === 'virtual_networks') {
           tabProf.textContent = `👨‍🏫 Domande Chiave d'Esame (${profCount})`;
           tabGen.textContent = `🤖 Approfondimenti & Lab (${genCount})`;
+        } else if (currentExam === 'iet') {
+          tabProf.textContent = `👨‍🏫 Domande d'Esame Orale (${profCount})`;
+          tabGen.textContent = `🤖 Approfondimenti (${genCount})`;
         } else {
           tabProf.textContent = `👨‍🏫 Domande del Prof (${profCount} LTE Ufficiali)`;
           tabGen.textContent = `🤖 Domande Cruciali (${genCount} fino al 5G)`;
@@ -3598,7 +3641,9 @@
       if (countLabel) {
         const catText = currentExam === 'virtual_networks'
           ? (currentQuestionsCategory === 'prof' ? 'domande chiave d\'esame' : 'domande di approfondimento e lab')
-          : (currentQuestionsCategory === 'prof' ? 'domande ufficiali del prof' : 'domande generate fino al 5G');
+          : currentExam === 'iet'
+            ? (currentQuestionsCategory === 'prof' ? 'domande chiave per l\'orale' : 'domande di approfondimento')
+            : (currentQuestionsCategory === 'prof' ? 'domande ufficiali del prof' : 'domande generate fino al 5G');
         countLabel.textContent = `${filtered.length} ${catText}`;
       }
 

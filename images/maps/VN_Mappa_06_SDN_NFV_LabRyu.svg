@@ -1,0 +1,191 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1644 1165" width="100%" height="100%" style="background-color: #0b1120; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
+  <defs>
+    <linearGradient id="rootGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e3a8a" />
+      <stop offset="100%" stop-color="#2563eb" />
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000" flood-opacity="0.45"/>
+    </filter>
+    <filter id="glowRoot" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="0" stdDeviation="10" flood-color="#3b82f6" flood-opacity="0.45"/>
+    </filter>
+    <marker id="arr" markerWidth="9" markerHeight="6" refX="8" refY="3" orient="auto">
+      <polygon points="0 0, 9 3, 0 6" fill="#60a5fa" />
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1644" height="1165" fill="#0b1120" />
+  <rect x="552.0" y="32.0" width="540" height="84" rx="14" ry="14" fill="url(#rootGrad)" stroke="#60a5fa" stroke-width="3" filter="url(#glowRoot)" />
+  <text x="822.0" y="66.0" text-anchor="middle" font-size="21" font-weight="700" fill="#ffffff">SDN (OpenFlow), NFV MANO,</text>
+  <text x="822.0" y="94.0" text-anchor="middle" font-size="19" font-weight="700" fill="#dbeafe">SD-WAN &amp; Lab Mininet / Ryu</text>
+  <path d="M 822.0 116.0 C 822.0 142.0, 225.0 132.0, 225.0 158.0" fill="none" stroke="#60a5fa" stroke-width="2.2" marker-end="url(#arr)" />
+  <rect x="40" y="158" width="370" height="62" rx="11" ry="11" fill="#1e293b" stroke="#3b82f6" stroke-width="2.5" filter="url(#shadow)" />
+  <text x="225.0" y="185" text-anchor="middle" font-size="15" font-weight="700" fill="#f8fafc">1. Architettura SDN, Astrazioni</text>
+  <text x="225.0" y="205" text-anchor="middle" font-size="15" font-weight="700" fill="#f8fafc">&amp; Controllo</text>
+  <line x1="225.0" y1="220" x2="225.0" y2="248" stroke="#3b82f6" stroke-width="2" marker-end="url(#arr)" />
+  <rect x="40" y="248" width="370" height="166" rx="9" ry="9" fill="#111827" stroke="#3b82f6" stroke-width="1.8" filter="url(#shadow)" />
+  <rect x="40" y="248" width="370" height="5" rx="3" fill="#3b82f6" />
+  <text x="54" y="273" font-size="14.5" font-weight="700" fill="#ffffff">Superamento Network Ossification</text>
+  <text x="54" y="298" font-size="12.5" fill="#cbd5e1">• Da scatole chiuse verticali a piattaforme</text>
+  <text x="54" y="315" font-size="12.5" fill="#cbd5e1">  aperte (parallelo IBM)</text>
+  <text x="54" y="332" font-size="12.5" fill="#cbd5e1">• Risolve congestione Shortest Path &amp; tunnel</text>
+  <text x="54" y="349" font-size="12.5" fill="#cbd5e1">  sequenziali</text>
+  <text x="54" y="366" font-size="12.5" fill="#cbd5e1">• Risolve O&amp;M manuale (&gt;85% reattivo, 76</text>
+  <text x="54" y="383" font-size="12.5" fill="#cbd5e1">  min, valanga allarmi)</text>
+  <line x1="225.0" y1="414" x2="225.0" y2="436" stroke="#3b82f6" stroke-width="2" marker-end="url(#arr)" />
+  <rect x="40" y="436" width="370" height="169" rx="9" ry="9" fill="#111827" stroke="#3b82f6" stroke-width="1.8" filter="url(#shadow)" />
+  <rect x="40" y="436" width="370" height="5" rx="3" fill="#3b82f6" />
+  <text x="54" y="461" font-size="14.5" font-weight="700" fill="#ffffff">Architettura Orizzontale a 3</text>
+  <text x="54" y="481" font-size="14.5" font-weight="700" fill="#ffffff">Strati</text>
+  <text x="54" y="506" font-size="12.5" fill="#cbd5e1">• Application Plane &lt;-&gt; NBI (REST API)</text>
+  <text x="54" y="523" font-size="12.5" fill="#cbd5e1">• Control Plane: NOS / Controller (Ryu, ODL,</text>
+  <text x="54" y="540" font-size="12.5" fill="#cbd5e1">  iMaster NCE)</text>
+  <text x="54" y="557" font-size="12.5" fill="#cbd5e1">• SBI (OpenFlow, NETCONF, OVSDB, BGP-LS) &lt;-&gt;</text>
+  <text x="54" y="574" font-size="12.5" fill="#cbd5e1">  Dumb Devices</text>
+  <line x1="225.0" y1="605" x2="225.0" y2="627" stroke="#3b82f6" stroke-width="2" marker-end="url(#arr)" />
+  <rect x="40" y="627" width="370" height="166" rx="9" ry="9" fill="#111827" stroke="#3b82f6" stroke-width="1.8" filter="url(#shadow)" />
+  <rect x="40" y="627" width="370" height="5" rx="3" fill="#3b82f6" />
+  <text x="54" y="652" font-size="14.5" font-weight="700" fill="#ffffff">Astrazioni, Controllo Fisico &amp; AI</text>
+  <text x="54" y="677" font-size="12.5" fill="#cbd5e1">• Network Map Abstraction &amp; Network</text>
+  <text x="54" y="694" font-size="12.5" fill="#cbd5e1">  Virtualization (Slicing)</text>
+  <text x="54" y="711" font-size="12.5" fill="#cbd5e1">• Controller Fisico: Centralized vs</text>
+  <text x="54" y="728" font-size="12.5" fill="#cbd5e1">  Distributed (sync + deadline)</text>
+  <text x="54" y="745" font-size="12.5" fill="#cbd5e1">• AI Root Cause Analysis (Knowledge Graph +</text>
+  <text x="54" y="762" font-size="12.5" fill="#cbd5e1">  Closed-Loop)</text>
+  <path d="M 822.0 116.0 C 822.0 142.0, 623.0 132.0, 623.0 158.0" fill="none" stroke="#60a5fa" stroke-width="2.2" marker-end="url(#arr)" />
+  <rect x="438" y="158" width="370" height="62" rx="11" ry="11" fill="#1e293b" stroke="#10b981" stroke-width="2.5" filter="url(#shadow)" />
+  <text x="623.0" y="185" text-anchor="middle" font-size="15" font-weight="700" fill="#f8fafc">2. Protocollo OpenFlow (Flow,</text>
+  <text x="623.0" y="205" text-anchor="middle" font-size="15" font-weight="700" fill="#f8fafc">Group &amp; Meter Tables)</text>
+  <line x1="623.0" y1="220" x2="623.0" y2="248" stroke="#10b981" stroke-width="2" marker-end="url(#arr)" />
+  <rect x="438" y="248" width="370" height="186" rx="9" ry="9" fill="#111827" stroke="#10b981" stroke-width="1.8" filter="url(#shadow)" />
+  <rect x="438" y="248" width="370" height="5" rx="3" fill="#10b981" />
+  <text x="452" y="273" font-size="14.5" font-weight="700" fill="#ffffff">Switch Ibrido &amp; Secure Channel</text>
+  <text x="452" y="293" font-size="14.5" font-weight="700" fill="#ffffff">(SSL/TCP)</text>
+  <text x="452" y="318" font-size="12.5" fill="#cbd5e1">• OpenFlow Agent + Legacy Control Path -&gt;</text>
+  <text x="452" y="335" font-size="12.5" fill="#cbd5e1">  Datapath (OVS)</text>
+  <text x="452" y="352" font-size="12.5" fill="#cbd5e1">• 3 Classi Messaggi: Controller-to-Switch,</text>
+  <text x="452" y="369" font-size="12.5" fill="#cbd5e1">  Async, Symmetric</text>
+  <text x="452" y="386" font-size="12.5" fill="#cbd5e1">• Packet-In, Packet-Out, Flow-Mod, Features</text>
+  <text x="452" y="403" font-size="12.5" fill="#cbd5e1">  Request/Reply</text>
+  <line x1="623.0" y1="434" x2="623.0" y2="456" stroke="#10b981" stroke-width="2" marker-end="url(#arr)" />
+  <rect x="438" y="456" width="370" height="186" rx="9" ry="9" fill="#111827" stroke="#10b981" stroke-width="1.8" filter="url(#shadow)" />
+  <rect x="438" y="456" width="370" height="5" rx="3" fill="#10b981" />
+  <text x="452" y="481" font-size="14.5" font-weight="700" fill="#ffffff">Flow Table &amp; Pipeline Multi-</text>
+  <text x="452" y="501" font-size="14.5" font-weight="700" fill="#ffffff">Tabella</text>
+  <text x="452" y="526" font-size="12.5" fill="#cbd5e1">• Match L1-L4 (*), Priority, Counters,</text>
+  <text x="452" y="543" font-size="12.5" fill="#cbd5e1">  Actions, Timeouts, Cookies</text>
+  <text x="452" y="560" font-size="12.5" fill="#cbd5e1">• Table 0 -&gt; Goto-Table (solo avanti) -&gt;</text>
+  <text x="452" y="577" font-size="12.5" fill="#cbd5e1">  Table-Miss</text>
+  <text x="452" y="594" font-size="12.5" fill="#cbd5e1">• 1 Switch = L2 Switch, Router, VLAN Switch</text>
+  <text x="452" y="611" font-size="12.5" fill="#cbd5e1">  o Firewall</text>
+  <line x1="623.0" y1="642" x2="623.0" y2="664" stroke="#10b981" stroke-width="2" marker-end="url(#arr)" />
+  <rect x="438" y="664" width="370" height="152" rx="9" ry="9" fill="#111827" stroke="#10b981" stroke-width="1.8" filter="url(#shadow)" />
+  <rect x="438" y="664" width="370" height="5" rx="3" fill="#10b981" />
+  <text x="452" y="689" font-size="14.5" font-weight="700" fill="#ffffff">Group Tables (4 Tipi) &amp; Meter</text>
+  <text x="452" y="709" font-size="14.5" font-weight="700" fill="#ffffff">Table (OF 1.3)</text>
+  <text x="452" y="734" font-size="12.5" fill="#cbd5e1">• All (Multicast), Select (Load Balancing),</text>
+  <text x="452" y="751" font-size="12.5" fill="#cbd5e1">  Indirect, Fast-Failover</text>
+  <text x="452" y="768" font-size="12.5" fill="#cbd5e1">• Meter Table: Rate Policing SLA (DSCP /</text>
+  <text x="452" y="785" font-size="12.5" fill="#cbd5e1">  MPLS EXP / Drop)</text>
+  <line x1="623.0" y1="816" x2="623.0" y2="838" stroke="#10b981" stroke-width="2" marker-end="url(#arr)" />
+  <rect x="438" y="838" width="370" height="166" rx="9" ry="9" fill="#111827" stroke="#10b981" stroke-width="1.8" filter="url(#shadow)" />
+  <rect x="438" y="838" width="370" height="5" rx="3" fill="#10b981" />
+  <text x="452" y="863" font-size="14.5" font-weight="700" fill="#ffffff">Modalità Operative, Failover &amp; SFC</text>
+  <text x="452" y="888" font-size="12.5" fill="#cbd5e1">• Proattiva (aggregata) vs Reattiva (flow-</text>
+  <text x="452" y="905" font-size="12.5" fill="#cbd5e1">  based, es. ping/ARP)</text>
+  <text x="452" y="922" font-size="12.5" fill="#cbd5e1">• Failover: Protection (Fast-Failover HW) vs</text>
+  <text x="452" y="939" font-size="12.5" fill="#cbd5e1">  Restoration (Controller)</text>
+  <text x="452" y="956" font-size="12.5" fill="#cbd5e1">• Service Function Chaining (Firewall VM -&gt;</text>
+  <text x="452" y="973" font-size="12.5" fill="#cbd5e1">  AAA VM -&gt; Web)</text>
+  <path d="M 822.0 116.0 C 822.0 142.0, 1021.0 132.0, 1021.0 158.0" fill="none" stroke="#60a5fa" stroke-width="2.2" marker-end="url(#arr)" />
+  <rect x="836" y="158" width="370" height="62" rx="11" ry="11" fill="#1e293b" stroke="#f59e0b" stroke-width="2.5" filter="url(#shadow)" />
+  <text x="1021.0" y="195" text-anchor="middle" font-size="15.5" font-weight="700" fill="#f8fafc">3. NFV ETSI MANO &amp; SD-WAN</text>
+  <line x1="1021.0" y1="220" x2="1021.0" y2="248" stroke="#f59e0b" stroke-width="2" marker-end="url(#arr)" />
+  <rect x="836" y="248" width="370" height="186" rx="9" ry="9" fill="#111827" stroke="#f59e0b" stroke-width="1.8" filter="url(#shadow)" />
+  <rect x="836" y="248" width="370" height="5" rx="3" fill="#f59e0b" />
+  <text x="850" y="273" font-size="14.5" font-weight="700" fill="#ffffff">Origini &amp; Valore NFV (ETSI ISG</text>
+  <text x="850" y="293" font-size="14.5" font-weight="700" fill="#ffffff">2012-2015, OPNFV)</text>
+  <text x="850" y="318" font-size="12.5" fill="#cbd5e1">• Funzioni di rete software (VM/Container)</text>
+  <text x="850" y="335" font-size="12.5" fill="#cbd5e1">  su server COTS</text>
+  <text x="850" y="352" font-size="12.5" fill="#cbd5e1">• 4 Driver: Rollout rapido, TCO/Scale-in-</text>
+  <text x="850" y="369" font-size="12.5" fill="#cbd5e1">  out, O&amp;M, Open Ecosystem</text>
+  <text x="850" y="386" font-size="12.5" fill="#cbd5e1">• 4 Pilastri Virtualizzazione: Indipendenza</text>
+  <text x="850" y="403" font-size="12.5" fill="#cbd5e1">  HW, Partizione, Isolamento, Incapsulamento</text>
+  <line x1="1021.0" y1="434" x2="1021.0" y2="456" stroke="#f59e0b" stroke-width="2" marker-end="url(#arr)" />
+  <rect x="836" y="456" width="370" height="203" rx="9" ry="9" fill="#111827" stroke="#f59e0b" stroke-width="1.8" filter="url(#shadow)" />
+  <rect x="836" y="456" width="370" height="5" rx="3" fill="#f59e0b" />
+  <text x="850" y="481" font-size="14.5" font-weight="700" fill="#ffffff">Architettura ETSI NFV (4 Macro-</text>
+  <text x="850" y="501" font-size="14.5" font-weight="700" fill="#ffffff">blocchi &amp; 8 Interfacce)</text>
+  <text x="850" y="526" font-size="12.5" fill="#cbd5e1">• OSS/BSS (Ordini, CRM, Inventario) &lt;-&gt; Os-</text>
+  <text x="850" y="543" font-size="12.5" fill="#cbd5e1">  Ma</text>
+  <text x="850" y="560" font-size="12.5" fill="#cbd5e1">• VNF + EM (modello FCAPS) &lt;-&gt; Ve-Vnfm</text>
+  <text x="850" y="577" font-size="12.5" fill="#cbd5e1">• NFVI (COTS + Hypervisor/CloudOS) &lt;-&gt; Vn-</text>
+  <text x="850" y="594" font-size="12.5" fill="#cbd5e1">  Nf, Vi-Ha, Nf-Vi</text>
+  <text x="850" y="611" font-size="12.5" fill="#cbd5e1">• MANO: NFVO -&gt; VNFM -&gt; VIM</text>
+  <text x="850" y="628" font-size="12.5" fill="#cbd5e1">  (OpenStack/Neutron, Huawei FusionSphere)</text>
+  <line x1="1021.0" y1="659" x2="1021.0" y2="681" stroke="#f59e0b" stroke-width="2" marker-end="url(#arr)" />
+  <rect x="836" y="681" width="370" height="220" rx="9" ry="9" fill="#111827" stroke="#f59e0b" stroke-width="1.8" filter="url(#shadow)" />
+  <rect x="836" y="681" width="370" height="5" rx="3" fill="#f59e0b" />
+  <text x="850" y="706" font-size="14.5" font-weight="700" fill="#ffffff">SD-WAN (Overlay + Underlay</text>
+  <text x="850" y="726" font-size="14.5" font-weight="700" fill="#ffffff">Transport-Agnostic)</text>
+  <text x="850" y="751" font-size="12.5" fill="#cbd5e1">• Risolve collo di bottiglia del Backhauling</text>
+  <text x="850" y="768" font-size="12.5" fill="#cbd5e1">  MPLS verso il Cloud</text>
+  <text x="850" y="785" font-size="12.5" fill="#cbd5e1">• Underlay multi-link (MPLS, Broadband,</text>
+  <text x="850" y="802" font-size="12.5" fill="#cbd5e1">  4G/5G, Sat, Microonde)</text>
+  <text x="850" y="819" font-size="12.5" fill="#cbd5e1">• Controller SDN: Application-Aware</text>
+  <text x="850" y="836" font-size="12.5" fill="#cbd5e1">  Forwarding (L7) &amp; Cost Savings</text>
+  <text x="850" y="853" font-size="12.5" fill="#cbd5e1">• Zero configurazione manuale</text>
+  <text x="850" y="870" font-size="12.5" fill="#cbd5e1">  VPN/chiavi/PBR/ACL + Insights</text>
+  <path d="M 822.0 116.0 C 822.0 142.0, 1419.0 132.0, 1419.0 158.0" fill="none" stroke="#60a5fa" stroke-width="2.2" marker-end="url(#arr)" />
+  <rect x="1234" y="158" width="370" height="62" rx="11" ry="11" fill="#1e293b" stroke="#a855f7" stroke-width="2.5" filter="url(#shadow)" />
+  <text x="1419.0" y="185" text-anchor="middle" font-size="15" font-weight="700" fill="#f8fafc">4. Laboratorio Pratico SDN</text>
+  <text x="1419.0" y="205" text-anchor="middle" font-size="15" font-weight="700" fill="#f8fafc">(VirtualBox, Mininet &amp; Ryu)</text>
+  <line x1="1419.0" y1="220" x2="1419.0" y2="248" stroke="#a855f7" stroke-width="2" marker-end="url(#arr)" />
+  <rect x="1234" y="248" width="370" height="166" rx="9" ry="9" fill="#111827" stroke="#a855f7" stroke-width="1.8" filter="url(#shadow)" />
+  <rect x="1234" y="248" width="370" height="5" rx="3" fill="#a855f7" />
+  <text x="1248" y="273" font-size="14.5" font-weight="700" fill="#ffffff">Infrastruttura Dual-VM VirtualBox</text>
+  <text x="1248" y="298" font-size="12.5" fill="#cbd5e1">• Disabilitazione conflitto Hyper-V (bcdedit</text>
+  <text x="1248" y="315" font-size="12.5" fill="#cbd5e1">  / DISM)</text>
+  <text x="1248" y="332" font-size="12.5" fill="#cbd5e1">• VM Ryu (Netplan 192.168.1.10) + VM Mininet</text>
+  <text x="1248" y="349" font-size="12.5" fill="#cbd5e1">  (192.168.1.1)</text>
+  <text x="1248" y="366" font-size="12.5" fill="#cbd5e1">• Doppia scheda: NAT (Internet) + Rete</text>
+  <text x="1248" y="383" font-size="12.5" fill="#cbd5e1">  Interna (no GW) + ssh -X</text>
+  <line x1="1419.0" y1="414" x2="1419.0" y2="436" stroke="#a855f7" stroke-width="2" marker-end="url(#arr)" />
+  <rect x="1234" y="436" width="370" height="166" rx="9" ry="9" fill="#111827" stroke="#a855f7" stroke-width="1.8" filter="url(#shadow)" />
+  <rect x="1234" y="436" width="370" height="5" rx="3" fill="#a855f7" />
+  <text x="1248" y="461" font-size="14.5" font-weight="700" fill="#ffffff">Mininet &amp; Open vSwitch (OVS)</text>
+  <text x="1248" y="486" font-size="12.5" fill="#cbd5e1">• Processi Linux condivisi (ps -a) + OVS</text>
+  <text x="1248" y="503" font-size="12.5" fill="#cbd5e1">  reale di produzione</text>
+  <text x="1248" y="520" font-size="12.5" fill="#cbd5e1">• Comandi CLI: nodes, net, dump, xterm,</text>
+  <text x="1248" y="537" font-size="12.5" fill="#cbd5e1">  pingall, SimpleHTTPServer</text>
+  <text x="1248" y="554" font-size="12.5" fill="#cbd5e1">• Pulizia obbligatoria stato residuo: exit +</text>
+  <text x="1248" y="571" font-size="12.5" fill="#cbd5e1">  sudo mn -c</text>
+  <line x1="1419.0" y1="602" x2="1419.0" y2="624" stroke="#a855f7" stroke-width="2" marker-end="url(#arr)" />
+  <rect x="1234" y="624" width="370" height="186" rx="9" ry="9" fill="#111827" stroke="#a855f7" stroke-width="1.8" filter="url(#shadow)" />
+  <rect x="1234" y="624" width="370" height="5" rx="3" fill="#a855f7" />
+  <text x="1248" y="649" font-size="14.5" font-weight="700" fill="#ffffff">Ryu Controller (Python) &amp;</text>
+  <text x="1248" y="669" font-size="14.5" font-weight="700" fill="#ffffff">Northbound REST (WSGI)</text>
+  <text x="1248" y="694" font-size="12.5" fill="#cbd5e1">• topo single,3 --controller remote -&gt; 100%</text>
+  <text x="1248" y="711" font-size="12.5" fill="#cbd5e1">  drop senza Ryu</text>
+  <text x="1248" y="728" font-size="12.5" fill="#cbd5e1">• ryu-manager --verbose simple_switch.py -&gt;</text>
+  <text x="1248" y="745" font-size="12.5" fill="#cbd5e1">  Features + Packet-In + Flow-Mod</text>
+  <text x="1248" y="762" font-size="12.5" fill="#cbd5e1">• ofctl_rest.py (WSGI :8080) -&gt; Postman GET</text>
+  <text x="1248" y="779" font-size="12.5" fill="#cbd5e1">  /stats/switches, desc/1, flow/1</text>
+  <line x1="1419.0" y1="810" x2="1419.0" y2="832" stroke="#a855f7" stroke-width="2" marker-end="url(#arr)" />
+  <rect x="1234" y="832" width="370" height="271" rx="9" ry="9" fill="#111827" stroke="#a855f7" stroke-width="1.8" filter="url(#shadow)" />
+  <rect x="1234" y="832" width="370" height="5" rx="3" fill="#a855f7" />
+  <text x="1248" y="857" font-size="14.5" font-weight="700" fill="#ffffff">Lab Parte 2: Postman REST, Mininet</text>
+  <text x="1248" y="877" font-size="14.5" font-weight="700" fill="#ffffff">DC &amp; Ryu Python</text>
+  <text x="1248" y="902" font-size="12.5" fill="#cbd5e1">• Postman: GET /stats/flow/1 (filtro</text>
+  <text x="1248" y="919" font-size="12.5" fill="#cbd5e1">  out_port), POST add (prio 45000 drop) &amp;</text>
+  <text x="1248" y="936" font-size="12.5" fill="#cbd5e1">  delete_strict</text>
+  <text x="1248" y="953" font-size="12.5" fill="#cbd5e1">• Mininet Python: DataCenterBasic (1 root +</text>
+  <text x="1248" y="970" font-size="12.5" fill="#cbd5e1">  4 ToR, dpid=16*loc+1) &amp; Configurable (2,8)</text>
+  <text x="1248" y="987" font-size="12.5" fill="#cbd5e1">• Ryu Python (simple_switch_13):</text>
+  <text x="1248" y="1004" font-size="12.5" fill="#cbd5e1">  @set_ev_cls, CONFIG/MAIN, Table-Miss (prio</text>
+  <text x="1248" y="1021" font-size="12.5" fill="#cbd5e1">  0), mac_to_port</text>
+  <text x="1248" y="1038" font-size="12.5" fill="#cbd5e1">• Caso studio prova.py: blocco IP 10.0.0.3</text>
+  <text x="1248" y="1055" font-size="12.5" fill="#cbd5e1">  aggirato da ARP L2 + estensioni TCP/AI</text>
+  <text x="1248" y="1072" font-size="12.5" fill="#cbd5e1">  (TensorFlow)</text>
+  <text x="1620" y="1153" text-anchor="end" font-size="11.5" fill="#64748b">Virtual Networks &amp; Cloud Computing (UniPG - Prof. G. Reali) · Modulo 6 · SDN, NFV &amp; Lab Ryu</text>
+</svg>
