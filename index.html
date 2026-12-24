@@ -1709,8 +1709,9 @@
         <option value="reti_wireless">📡 Reti Wireless</option>
         <option value="virtual_networks">🌐 Virtual Networks</option>
         <option value="iet">📘 Info &amp; Estimation Theory</option>
+        <option value="et">📈 Estimation Theory (Ruggini)</option>
       </select>
-      <span id="appVersionBadge" style="display:inline-flex;align-items:center;padding:4px 9px;border-radius:999px;background:rgba(56,189,248,0.15);border:1px solid rgba(56,189,248,0.4);color:#7dd3fc;font-size:11.5px;font-weight:800;letter-spacing:0.4px;font-family:monospace;margin-left:4px;" title="Versione Web-App attualmente caricata">v44</span>
+      <span id="appVersionBadge" style="display:inline-flex;align-items:center;padding:4px 9px;border-radius:999px;background:rgba(56,189,248,0.15);border:1px solid rgba(56,189,248,0.4);color:#7dd3fc;font-size:11.5px;font-weight:800;letter-spacing:0.4px;font-family:monospace;margin-left:4px;" title="Versione Web-App attualmente caricata">v45</span>
     </div>
     <div class="header-btns">
       <button class="badge-btn" onclick="openSyncModal()" title="Sincronizza con GitHub o Telegram">
@@ -2149,11 +2150,18 @@
   <script src="summaries_vn.js?v=37"></script>
 
     <!-- Carica database Information and Estimation Theory -->
-  <script src="topics_iet.js?v=42"></script>
-  <script src="exercises_iet.js?v=42"></script>
-  <script src="questions_iet.js?v=42"></script>
-  <script src="formulas_iet.js?v=42"></script>
-  <script src="summaries_iet.js?v=42"></script>
+  <script src="topics_iet.js?v=45"></script>
+  <script src="exercises_iet.js?v=45"></script>
+  <script src="questions_iet.js?v=45"></script>
+  <script src="formulas_iet.js?v=45"></script>
+  <script src="summaries_iet.js?v=45"></script>
+
+  <!-- Carica database Estimation Theory (Parte II - Ruggini) -->
+  <script src="topics_et.js?v=45"></script>
+  <script src="exercises_et.js?v=45"></script>
+  <script src="questions_et.js?v=45"></script>
+  <script src="formulas_et.js?v=45"></script>
+  <script src="summaries_et.js?v=45"></script>
 
   <script>
     // Inizializzazione Telegram WebApp se presente
@@ -2216,6 +2224,12 @@
         STORAGE_KEY_DISCARDED = "iet_flashcards_discarded";
         STORAGE_KEY_GH_TOKEN = "iet_flashcards_gh_token";
         STORAGE_KEY_GH_GIST = "iet_flashcards_gh_gist";
+      } else if (currentExam === 'et') {
+        STORAGE_KEY_TOPICS = "et_flashcards_custom_topics";
+        STORAGE_KEY_REVIEW = "et_flashcards_da_ripassare";
+        STORAGE_KEY_DISCARDED = "et_flashcards_discarded";
+        STORAGE_KEY_GH_TOKEN = "et_flashcards_gh_token";
+        STORAGE_KEY_GH_GIST = "et_flashcards_gh_gist";
       } else {
         STORAGE_KEY_TOPICS = "rw_flashcards_custom_topics";
         STORAGE_KEY_REVIEW = "rw_flashcards_da_ripassare";
@@ -2333,6 +2347,26 @@
 
         if (fTitle) fTitle.textContent = "📐 Formulario di Information & Estimation Theory";
         if (fDesc) fDesc.textContent = `Tutte le ${window.FORMULAS_DATA.length} relazioni analitiche e formule delle lezioni svolte finora: Entropia, Chain Rule, KLD e Informazione Mutua.`;
+      } else if (currentExam === 'et') {
+        window.DEFAULT_TOPICS = window.ET_TOPICS || [];
+        window.EXAM_QUESTIONS = window.ET_QUESTIONS || [];
+        window.EXAM_EXERCISES = normalizeExercisesDataset(window.ET_EXERCISES || []);
+        window.FORMULAS_DATA = normalizeFormulasDataset(window.ET_FORMULAS || []);
+        window.REVIEWS_DATA = window.ET_REVIEWS_DATA || { summaries: [], maps: [], videos: [] };
+
+        const titleEl = document.getElementById('appBrandTitle');
+        if (titleEl) titleEl.textContent = "Estimation Theory (Ruggini)";
+        const subEl = document.getElementById('appBrandSub');
+        if (subEl) subEl.textContent = "MVU, CRLB, BLUE, MLE & LSE";
+        const iconEl = document.getElementById('appLogoIcon');
+        if (iconEl) iconEl.textContent = "📈";
+        document.title = "Estimation Theory (Ruggini) - Study WebApp";
+
+        if (fTitle) fTitle.textContent = "📐 Formulario di Estimation Theory";
+        if (fDesc) fDesc.textContent = `Tutte le ${window.FORMULAS_DATA.length} formule della Parte II (Prof. Ruggini): Bias, MSE, CRLB, Fisher, BLUE, MLE e LSE.`;
+        if (fSearch) fSearch.placeholder = "🔍 Cerca formula (es. CRLB, Fisher, BLUE, MLE, LSE, Gauss-Markov)...";
+        if (qDesc) qDesc.textContent = "Domande d'esame svolte per l'orale di Estimation Theory (Parte II - Prof. Ruggini).";
+        if (qSearch) qSearch.placeholder = "🔍 Cerca domanda (es. MVU, CRLB, BLUE, MLE, LSE, ortogonalità)...";
         if (fSearch) fSearch.placeholder = "🔍 Cerca formula o parametro (es. Shannon, BSC, H(p), Chain Rule, KLD, Informazione Mutua)...";
         if (qDesc) qDesc.textContent = "Domande d'esame svolte e risposte modello per la prova orale di Information and Estimation Theory.";
         if (qSearch) qSearch.placeholder = "🔍 Cerca domanda o parola chiave (es. Kolmogorov, BSC, 20 Questions, Chain Rule, KLD, Venn)...";
@@ -2429,12 +2463,14 @@
     function getTelegramSyncKey() {
       if (currentExam === 'virtual_networks') return 'vn_sync_data';
       if (currentExam === 'iet') return 'iet_sync_data';
+      if (currentExam === 'et') return 'et_sync_data';
       return 'rw_sync_data';
     }
 
     function getGitHubSyncFilename() {
       if (currentExam === 'virtual_networks') return 'vn_flashcards_sync.json';
       if (currentExam === 'iet') return 'iet_flashcards_sync.json';
+      if (currentExam === 'et') return 'et_flashcards_sync.json';
       return 'rw_flashcards_sync.json';
     }
 
@@ -2514,7 +2550,9 @@
           ? "Flashcards Virtual Networks - Sync Progressi & Note"
           : currentExam === 'iet'
             ? "Flashcards Information & Estimation Theory - Sync Progressi & Note"
-            : "Flashcards Reti Wireless - Sync Progressi & Note",
+            : currentExam === 'et'
+              ? "Flashcards Estimation Theory (Ruggini) - Sync Progressi & Note"
+              : "Flashcards Reti Wireless - Sync Progressi & Note",
         public: false,
         files: {
           [syncFile]: {
@@ -3550,7 +3588,7 @@
         if (currentExam === 'virtual_networks') {
           tabProf.textContent = `👨‍🏫 Domande Chiave d'Esame (${profCount})`;
           tabGen.textContent = `🤖 Approfondimenti & Lab (${genCount})`;
-        } else if (currentExam === 'iet') {
+        } else if (currentExam === 'iet' || currentExam === 'et') {
           tabProf.textContent = `👨‍🏫 Domande d'Esame Orale (${profCount})`;
           tabGen.textContent = `🤖 Approfondimenti (${genCount})`;
         } else {
@@ -3641,7 +3679,7 @@
       if (countLabel) {
         const catText = currentExam === 'virtual_networks'
           ? (currentQuestionsCategory === 'prof' ? 'domande chiave d\'esame' : 'domande di approfondimento e lab')
-          : currentExam === 'iet'
+          : (currentExam === 'iet' || currentExam === 'et')
             ? (currentQuestionsCategory === 'prof' ? 'domande chiave per l\'orale' : 'domande di approfondimento')
             : (currentQuestionsCategory === 'prof' ? 'domande ufficiali del prof' : 'domande generate fino al 5G');
         countLabel.textContent = `${filtered.length} ${catText}`;

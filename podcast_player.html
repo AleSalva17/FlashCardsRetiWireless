@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Video-Lezione Orale — Study WebApp</title>
   <script src="podcast_data.js?v=37"></script>
-  <script src="podcast_data_iet.js?v=44"></script>
+  <script src="podcast_data_iet.js?v=45"></script>
+  <script src="podcast_data_et.js?v=45"></script>
   <style>
     :root {
       --bg: #0b1120;
@@ -288,7 +289,9 @@
     const epId = params.get('ep');
     const episodes = course === 'iet'
       ? (window.IET_PODCAST_EPISODES || [])
-      : (window.VN_PODCAST_EPISODES || []);
+      : course === 'et'
+        ? (window.ET_PODCAST_EPISODES || [])
+        : (window.VN_PODCAST_EPISODES || []);
     const rawQueue = (params.get('queue') || '').split(',').map(s => s.trim()).filter(Boolean);
     const queueEps = rawQueue.map(id => episodes.find(e => e.id === id)).filter(Boolean);
     let queueIdx = 0;
