@@ -149,5 +149,125 @@ window.ET_PODCAST_EPISODES = [
         "sub": "Minimi quadrati deterministici, residui e interpretazione geometrica."
       }
     ]
+  },
+  {
+    "id": "et_pod_06_bayes_mmse",
+    "badge": "📈 ET 06 · Bayes, BMSE & MMSE",
+    "title": "ET 06 — Stima Bayesiana, BMSE e Stimatore MMSE",
+    "guides": "Riassunto ET 06 (Lez. 21–22)",
+    "relatedGuideId": "sum_et_guida_06",
+    "desc": "Lezioni 21–22 (15/16 maggio, Prof. Ruggini): approccio bayesiano, BMSE, derivazione dell'MMSE come media a posteriori, prior Gaussiano e confronto sul bias.",
+    "audio": "audio/et_podcast_06.mp3",
+    "duration": "1:07",
+    "totalSec": 66.84,
+    "scenes": [
+      "1. BMSE & Stimatore MMSE"
+    ],
+    "turns": [
+      {
+        "scene": 0,
+        "start": 0.0,
+        "duration": 66.84,
+        "image": "images/slides_et/et_s06_bayes_mmse.png",
+        "keywords": [
+          "Prior f_theta(theta)",
+          "MMSE = E{theta | x}",
+          "Media pesata dati + mu_theta",
+          "Bias classico vs bayesiano"
+        ],
+        "tip": "L'MMSE è sempre la media a posteriori E{theta | x}, esiste sempre, ed è non distorto in senso bayesiano ma distorto in senso classico!",
+        "sub": "Stima bayesiana, BMSE, media a posteriori MMSE e prior Gaussiano."
+      }
+    ]
+  },
+  {
+    "id": "et_pod_07_lmmse_riepilogo",
+    "badge": "📈 ET 07 · LMMSE & Riepilogo",
+    "title": "ET 07 — Stimatore LMMSE, Sherman-Morrison e Riepilogo Stimatori",
+    "guides": "Riassunto ET 07 (Lez. 22–23)",
+    "relatedGuideId": "sum_et_guida_07",
+    "desc": "Lezioni 22–23 (16/19 maggio, Prof. Ruggini): LMMSE scalare e vettoriale, esempio con prior uniforme tramite Sherman-Morrison e schema finale dei 6 stimatori.",
+    "audio": "audio/et_podcast_07.mp3",
+    "duration": "1:11",
+    "totalSec": 70.6,
+    "scenes": [
+      "1. LMMSE & Riepilogo Finale"
+    ],
+    "turns": [
+      {
+        "scene": 0,
+        "start": 0.0,
+        "duration": 70.6,
+        "image": "images/slides_et/et_s07_lmmse_riepilogo.png",
+        "keywords": [
+          "Stimatore affine a_N + a^T x",
+          "Solo primi due momenti",
+          "Gaussiana => LMMSE = MMSE",
+          "6 stimatori a confronto"
+        ],
+        "tip": "Se il prior è uniforme [-A0, A0], l'MMSE non ha forma chiusa ma l'LMMSE si calcola subito con Sherman-Morrison!",
+        "sub": "Linear MMSE, esempio uniforme con Sherman-Morrison e mappa finale degli stimatori."
+      }
+    ]
+  },
+  {
+    "id": "et_pod_08_dt_np_roc",
+    "badge": "📡 ET 08 · Neyman-Pearson & ROC",
+    "title": "ET 08 — Detection Theory: Test Binario, Neyman-Pearson e ROC",
+    "guides": "Riassunto ET 08 (Lez. 24–25)",
+    "relatedGuideId": "sum_et_guida_08",
+    "desc": "Lezioni 24–25 (22/23 maggio, Prof. Ruggini): test di ipotesi binario, P_FA e P_M, teorema di Neyman-Pearson (LRT), deflection coefficient d^2 e curve ROC.",
+    "audio": "audio/et_podcast_08.mp3",
+    "duration": "1:04",
+    "totalSec": 64.45,
+    "scenes": [
+      "1. Neyman-Pearson & Curve ROC"
+    ],
+    "turns": [
+      {
+        "scene": 0,
+        "start": 0.0,
+        "duration": 64.45,
+        "image": "images/slides_et/et_s08_dt_np_roc.png",
+        "keywords": [
+          "P_FA vs P_M (P_D = 1-P_M)",
+          "LRT: f(x;H_1)/f(x;H_0) > gamma",
+          "ROC concava, pendenza = gamma",
+          "d^2 = N A^2 / sigma_w^2"
+        ],
+        "tip": "La pendenza della curva ROC di un Likelihood Ratio Test in ogni punto è esattamente uguale alla soglia gamma!",
+        "sub": "Test di ipotesi binario, criterio di Neyman-Pearson e proprietà della ROC."
+      }
+    ]
+  },
+  {
+    "id": "et_pod_09_dt_bayes_glrt",
+    "badge": "⚖️ ET 09 · MAP, Bayes Risk & GLRT",
+    "title": "ET 09 — Minima P_e, Bayes Risk, Ipotesi Multiple e GLRT",
+    "guides": "Riassunto ET 09 (Lez. 25–27)",
+    "relatedGuideId": "sum_et_guida_09",
+    "desc": "Lezioni 25–27 (23/26 maggio, Prof. Ruggini): rivelatori MAP e ML per minima P_e, Bayes Risk con costi asimmetrici, test a M ipotesi e GLRT per test composti.",
+    "audio": "audio/et_podcast_09.mp3",
+    "duration": "0:59",
+    "totalSec": 58.76,
+    "scenes": [
+      "1. MAP, Bayes Risk, Multiple & GLRT"
+    ],
+    "turns": [
+      {
+        "scene": 0,
+        "start": 0.0,
+        "duration": 58.76,
+        "image": "images/slides_et/et_s09_dt_bayes_glrt.png",
+        "keywords": [
+          "MAP: gamma = Pr(H0)/Pr(H1)",
+          "Bayes Risk con costi C_ij",
+          "M > 2 ipotesi: {-A, 0, A}",
+          "GLRT: MLE dentro l'LRT"
+        ],
+        "tip": "NP, MAP, ML e Bayes Risk portano TUTTI allo stesso Likelihood Ratio Test: cambia solo il valore della soglia gamma!",
+        "sub": "Approccio bayesiano nella detection, ipotesi multiple e test composti GLRT."
+      }
+    ]
   }
 ];

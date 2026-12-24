@@ -108,5 +108,60 @@ window.ET_EXERCISES = [
         "tip": "I residui hanno somma nulla e momento primo nullo!"
       }
     ]
+  },
+  {
+    "id": "et_ex_05",
+    "number": 5,
+    "title": "MMSE per Livello DC con Prior Gaussiano",
+    "subtitle": "Lez. 21 — Media pesata tra dati e prior e riduzione del BMSE",
+    "topic": "Lez. 21 — Stima Bayesiana",
+    "difficulty": "Base",
+    "text": "Sia $x[n] = \\theta + w[n]$ ($n=0,\\dots,N-1$) con $w[n] \\sim \\mathcal{N}(0, \\sigma_w^2)$ i.i.d. e prior $\\theta \\sim \\mathcal{N}(\\mu_\\theta, \\sigma_\\theta^2)$. Scrivere lo stimatore $\\hat{\\theta}_{\\text{MMSE}}$ e il relativo BMSE.",
+    "steps": [
+      {
+        "step_num": 1,
+        "phase": "1. Stimatore MMSE (media a posteriori)",
+        "front": "Come si combinano la media campionaria e la media a priori mu_theta?",
+        "back": "La PDF a posteriori $f_{\\theta\\mid x}(\\theta\\mid\\mathbf{x})$ è Gaussiana con media:\n$$\\hat{\\theta}_{\\text{MMSE}} = \\frac{\\sigma_\\theta^2}{\\sigma_\\theta^2 + \\sigma_w^2/N}\\left(\\frac{1}{N}\\sum_{n=0}^{N-1}x[n]\\right) + \\frac{\\sigma_w^2/N}{\\sigma_\\theta^2 + \\sigma_w^2/N}\\mu_\\theta$$",
+        "formula": "$$\\hat{\\theta}_{\\text{MMSE}} \\xrightarrow{N\\to\\infty} \\frac{1}{N}\\sum_{n=0}^{N-1}x[n]$$",
+        "tip": "Per N -> inf i dati dominano sul prior; per N piccolo o rumore alto ci si fida di più del prior."
+      },
+      {
+        "step_num": 2,
+        "phase": "2. Calcolo del BMSE",
+        "front": "Quanto vale il BMSE dell'MMSE?",
+        "back": "$\\text{BMSE}\\{\\hat{\\theta}_{\\text{MMSE}}\\} = \\sigma_{\\theta\\mid x}^2 = \\frac{\\sigma_\\theta^2 (\\sigma_w^2/N)}{\\sigma_\\theta^2 + \\sigma_w^2/N}$, sempre minore sia di $\\sigma_w^2/N$ (MVU) sia di $\\sigma_\\theta^2$ (prior).",
+        "formula": "$$\\text{BMSE} = \\left(\\frac{1}{\\sigma_\\theta^2} + \\frac{N}{\\sigma_w^2}\\right)^{-1}$$",
+        "tip": "Le precisioni (inversi delle varianze) si sommano!"
+      }
+    ]
+  },
+  {
+    "id": "et_ex_06",
+    "number": 6,
+    "title": "Rivelatore di Neyman-Pearson e Minima P_e per Livello DC in AWGN",
+    "subtitle": "Lez. 25–26 — Calcolo di soglia gamma', P_FA, P_D e P_e",
+    "topic": "Lez. 25–26 — Detection Theory",
+    "difficulty": "Intermedio",
+    "text": "Sotto $H_0: x[n]=w[n]$ e $H_1: x[n]=A+w[n]$ ($n=0,\\dots,N-1$, $A>0$, $w[n]\\sim\\mathcal{N}(0,\\sigma_w^2)$ i.i.d.):\n1. Scrivere il test NP per $P_{FA}=\\alpha$ e l'espressione di $P_D$.\n2. Con $\\Pr(H_0)=\\Pr(H_1)=1/2$, trovare la soglia ottima per minima $P_e$ e il valore di $P_e$.",
+    "image": "images/et/dt_p30_roc_curve.png",
+    "steps": [
+      {
+        "step_num": 1,
+        "phase": "1. Test LRT e criterio di Neyman-Pearson",
+        "front": "Qual è la statistica di test e la soglia gamma' per P_FA = alpha?",
+        "back": "Prendendo $\\ln L(\\mathbf{x}) > \\ln\\gamma$, ci si riduce a $t = \\frac{1}{N}\\sum x[n] > \\gamma'$. Sotto $H_0$, $t \\sim \\mathcal{N}(0, \\sigma_w^2/N)$:\n$$P_{FA} = Q\\left(\\frac{\\gamma'}{\\sqrt{\\sigma_w^2/N}}\\right) = \\alpha \\implies \\gamma' = \\sqrt{\\frac{\\sigma_w^2}{N}}\\,Q^{-1}(\\alpha)$$\nSotto $H_1$, $t \\sim \\mathcal{N}(A, \\sigma_w^2/N)$, da cui:",
+        "formula": "$$P_D = Q\\left(Q^{-1}(\\alpha) - \\sqrt{\\frac{N A^2}{\\sigma_w^2}}\\right)$$",
+        "tip": "d^2 = N A^2 / sigma_w^2 è il coefficiente di deflessione (SNR)."
+      },
+      {
+        "step_num": 2,
+        "phase": "2. Minima P_e (ipotesi equiprobabili)",
+        "front": "Quanto valgono soglia e P_e con Pr(H0) = Pr(H1) = 1/2?",
+        "back": "La soglia LRT è $\\gamma = 1$, ovvero $\\gamma' = \\frac{\\sigma_w^2}{NA}\\ln(1) + \\frac{A}{2} = \\frac{A}{2}$. Per simmetria $P_M = P_{FA}$, quindi:",
+        "formula": "$$P_e = P_{FA} = Q\\left(\\frac{A}{2}\\sqrt{\\frac{N}{\\sigma_w^2}}\\right)$$",
+        "tip": "Nel caso a 3 livelli {-A, 0, A} equiprobabili, la P_e diventa (4/3)*Q((A/2)*sqrt(N/sigma_w^2))."
+      }
+    ]
   }
 ];

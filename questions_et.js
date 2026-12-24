@@ -79,5 +79,39 @@ window.ET_QUESTIONS = [
       "1. Confronta LSE e BLUE/CRLB nel line fitting: LSE non richiede ipotesi statistiche; coincide con BLUE se l'errore è rumore bianco."
     ],
     "tags": ["lse", "ortogonalita", "proiezione"]
+  },
+  {
+    "id": "et_prof_06",
+    "category": "prof",
+    "category_label": "Domande Chiave d'Esame (Orale)",
+    "number": 6,
+    "title": "Stima Bayesiana: BMSE, Derivazione dell'MMSE e Stimatore LMMSE",
+    "question": "Definire il BMSE, dimostrare che lo stimatore MMSE è la media a posteriori, spiegare quando l'MMSE è distorto e ricavare lo stimatore LMMSE.",
+    "topic": "Lez. 21–23 — MMSE & LMMSE",
+    "topic_short": "Lez. 21–23 · MMSE & LMMSE",
+    "note": "Lezioni 21–23 — 15/19 maggio (Prof. Ruggini)",
+    "answer": "**MMSE:** minimizzando $\\text{BMSE} = \\int_{\\mathbf{x}} [\\int_\\theta (\\theta-\\hat{\\theta})^2 f_{\\theta\\mid x}(\\theta\\mid\\mathbf{x})d\\theta] f_x(\\mathbf{x})d\\mathbf{x}$ rispetto a $\\hat{\\theta}$ si ottiene $\\hat{\\theta}_{\\text{MMSE}} = \\mathbb{E}\\{\\theta\\mid\\mathbf{x}\\}$. È non distorto in senso bayesiano, ma distorto in senso classico.\n\n**LMMSE:** restringendosi a $\\hat{\\theta} = a_N + \\mathbf{a}^T\\mathbf{x}$ e minimizzando il BMSE si ottiene $\\hat{\\boldsymbol{\\theta}}_{\\text{LMMSE}} = \\boldsymbol{\\mu}_\\theta + \\mathbf{C}_{\\theta x}\\mathbf{C}_{xx}^{-1}(\\mathbf{x}-\\boldsymbol{\\mu}_x)$, che usa solo i primi due momenti e coincide con l'MMSE nel caso congiuntamente Gaussiano.",
+    "oral_tips": [
+      "1. Cita l'esempio con prior uniforme [-A0, A0]: MMSE non chiuso, LMMSE risolto con Sherman-Morrison.",
+      "2. Tieni pronto lo schema finale di tutti i 6 stimatori (MVU, BLUE, MLE, LSE, MMSE, LMMSE)."
+    ],
+    "tags": ["bmse", "mmse", "lmmse", "bayesiana"]
+  },
+  {
+    "id": "et_prof_07",
+    "category": "prof",
+    "category_label": "Domande Chiave d'Esame (Orale)",
+    "number": 7,
+    "title": "Detection Theory: Neyman-Pearson, LRT, Curve ROC, Bayes Risk e GLRT",
+    "question": "Dimostrare il criterio di Neyman-Pearson con Lagrange, spiegare le proprietà della curva ROC (inclusa la pendenza), confrontare MAP/Bayes Risk e spiegare il GLRT.",
+    "topic": "Lez. 24–27 — Detection Theory",
+    "topic_short": "Lez. 24–27 · Detection Theory",
+    "note": "Lezioni 24–27 — 22/26 maggio (Prof. Ruggini)",
+    "answer": "**Neyman-Pearson:** massimizzare $P_D + \\lambda(P_{FA}-\\alpha)$ porta a scegliere $R_1$ dove $f_x(\\mathbf{x};H_1)+\\lambda f_x(\\mathbf{x};H_0)>0$, cioè l'**LRT** $L(\\mathbf{x}) = f_x(\\mathbf{x};H_1)/f_x(\\mathbf{x};H_0) > \\gamma$.\n\n**ROC:** curva concava $P_D(P_{FA})$ dell'LRT, con pendenza $\\partial P_D / \\partial P_{FA} = \\gamma$.\n\n**MAP & Bayes Risk:** cambiano solo la soglia $\\gamma$ dell'LRT: $\\gamma = \\Pr(H_0)/\\Pr(H_1)$ per minima $P_e$, oppure $\\gamma = \\frac{(C_{10}-C_{00})\\Pr(H_0)}{(C_{01}-C_{11})\\Pr(H_1)}$ per il Bayes Risk.\n\n**GLRT:** per ipotesi composte con parametri incogniti, si sostituiscono $\\theta_0, \\theta_1$ con le loro stime MLE in $L_G(\\mathbf{x})$.",
+    "oral_tips": [
+      "1. Ricorda che NP, MAP, ML e Bayes Risk producono TUTTI lo stesso test LRT: cambia solo la soglia gamma!",
+      "2. Tieni a mente le formule con Q(x) per DC level binario e ternario {-A, 0, A}."
+    ],
+    "tags": ["neyman-pearson", "lrt", "roc", "bayes-risk", "glrt"]
   }
 ];

@@ -96,5 +96,61 @@ window.ET_FORMULAS = [
     "purpose": "Minimizza l'errore quadratico deterministico senza ipotesi statistiche; proietta $\\mathbf{x}$ sullo spazio colonna di $\\mathbf{H}$.",
     "theory": "Lezione 20 — 12 maggio",
     "exercises": "Esercizio 4: Line fitting LSE."
+  },
+  {
+    "id": "et_f_6_1",
+    "sec": 6,
+    "code": "6.1",
+    "title": "Stimatore MMSE (Media a Posteriori) & BMSE",
+    "category": "6. Stima Bayesiana (MMSE & LMMSE)",
+    "math": "\\hat{\\boldsymbol{\\theta}}_{\\text{MMSE}} = \\mathbb{E}\\{\\boldsymbol{\\theta} \\mid \\mathbf{x}\\}, \\qquad \\text{BMSE}\\{\\hat{\\theta}_i\\} = \\int_{\\mathbf{x}} [\\mathbf{C}_{\\boldsymbol{\\theta}\\mid x}]_{i,i}\\,f_x(\\mathbf{x})\\,d\\mathbf{x}",
+    "parameters": [
+      "Minimizza il Bayesian MSE $\\mathbb{E}_{x\\theta}\\{(\\theta-\\hat{\\theta})^2\\}$ sfruttando il prior $f_\\theta(\\theta)$."
+    ],
+    "purpose": "Ottimo assoluto nella stima bayesiana; esiste sempre ma richiede un integrale (chiuso nel caso Gaussiano).",
+    "theory": "Lezioni 21–22 — 15/16 maggio",
+    "exercises": "Esercizio 5: MMSE con prior Gaussiano."
+  },
+  {
+    "id": "et_f_6_2",
+    "sec": 6,
+    "code": "6.2",
+    "title": "Stimatore LMMSE (Linear MMSE) & Sherman-Morrison",
+    "category": "6. Stima Bayesiana (MMSE & LMMSE)",
+    "math": "\\hat{\\boldsymbol{\\theta}}_{\\text{LMMSE}} = \\boldsymbol{\\mu}_\\theta + \\mathbf{C}_{\\theta x}\\mathbf{C}_{xx}^{-1}(\\mathbf{x}-\\boldsymbol{\\mu}_x), \\qquad \\text{BMSE}_i = [\\mathbf{C}_{\\theta\\theta} - \\mathbf{C}_{\\theta x}\\mathbf{C}_{xx}^{-1}\\mathbf{C}_{x\\theta}]_{i,i}",
+    "parameters": [
+      "Dipende solo da medie e covarianze; coincide con MMSE se congiuntamente Gaussiana."
+    ],
+    "purpose": "Alternativa lineare a bassa complessità quando l'MMSE non è calcolabile in forma chiusa.",
+    "theory": "Lezioni 22–23 — 16/19 maggio",
+    "exercises": "DC level con prior uniforme via Sherman-Morrison."
+  },
+  {
+    "id": "et_f_7_1",
+    "sec": 7,
+    "code": "7.1",
+    "title": "Likelihood Ratio Test (LRT), Neyman-Pearson & Pendenza ROC",
+    "category": "7. Detection Theory",
+    "math": "L(\\mathbf{x}) = \\frac{f_x(\\mathbf{x}; H_1)}{f_x(\\mathbf{x}; H_0)} > \\gamma, \\qquad \\frac{\\partial P_D}{\\partial P_{FA}} = \\gamma, \\qquad P_D = Q\\big(Q^{-1}(P_{FA}) - \\sqrt{d^2}\\big)",
+    "parameters": [
+      "$d^2 = NA^2/\\sigma_w^2$: deflection coefficient (SNR) per DC level $A$ in AWGN."
+    ],
+    "purpose": "Rivelatore ottimo di Neyman-Pearson (max $P_D$ a $P_{FA}=\\alpha$ fissata); la soglia è la pendenza della ROC.",
+    "theory": "Lezioni 24–25 — 22/23 maggio",
+    "exercises": "Esercizio 6: Rivelatore NP per DC level in AWGN."
+  },
+  {
+    "id": "et_f_7_2",
+    "sec": 7,
+    "code": "7.2",
+    "title": "Soglia MAP, Bayes Risk e GLRT (Test Composti)",
+    "category": "7. Detection Theory",
+    "math": "\\gamma_{\\text{Bayes}} = \\frac{(C_{10}-C_{00})\\Pr(H_0)}{(C_{01}-C_{11})\\Pr(H_1)}, \\qquad L_G(\\mathbf{x}) = \\frac{f_x(\\mathbf{x}; \\hat{\\theta}_{1,\\text{MLE}}, H_1)}{f_x(\\mathbf{x}; \\hat{\\theta}_{0,\\text{MLE}}, H_0)} > \\gamma",
+    "parameters": [
+      "$C_{ij}$: costo di decidere $H_i$ quando è vera $H_j$; se $C_{10}=C_{01}=1, C_{00}=C_{11}=0$ si ottiene MAP."
+    ],
+    "purpose": "Generalizza l'LRT a costi asimmetrici (Bayes Risk) e a parametri incogniti (GLRT).",
+    "theory": "Lezioni 26–27 — 25/26 maggio",
+    "exercises": "Ipotesi multiple 3 livelli {-A, 0, A} e GLRT."
   }
 ];

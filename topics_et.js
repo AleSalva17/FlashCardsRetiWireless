@@ -168,5 +168,95 @@ window.ET_TOPICS = [
         "topic": "et_lec20_lse"
       }
     ]
+  },
+  {
+    "id": "et_lec21_23_bayes_mmse_lmmse",
+    "title": "Lez. 21–23 — Stima Bayesiana: BMSE, MMSE & LMMSE",
+    "subtitle": "Lezioni 21–23 — 15/19 maggio (Prof. Ruggini, lec11 pp. 69–104)",
+    "icon": "🎲",
+    "cards": [
+      {
+        "id": "et_21_001",
+        "front": "Cos'è il Bayesian MSE (BMSE) e qual è lo stimatore MMSE che lo minimizza?",
+        "back": "Il **BMSE** media l'MSE classico sul prior $f_\\theta(\\theta)$: $\\text{BMSE}\\{\\hat{\\theta}\\} = \\mathbb{E}_{x\\theta}\\{(\\theta-\\hat{\\theta})^2\\}$.\nLo stimatore che lo minimizza è sempre la **media a posteriori** (ed esiste sempre):\n$$\\hat{\\theta}_{\\text{MMSE}} = \\mathbb{E}_{\\theta\\mid x}\\{\\theta \\mid \\mathbf{x}\\} = \\int_\\theta \\theta\\, f_{\\theta\\mid x}(\\theta \\mid \\mathbf{x})\\,d\\theta$$",
+        "node": "MMSE",
+        "note": "Lezione 21 — 15 maggio",
+        "extra": "L'MMSE è non distorto in senso bayesiano, ma in senso classico (condizionato a theta) è in generale distorto.",
+        "difficolta": 2,
+        "topic": "et_lec21_23_bayes_mmse_lmmse"
+      },
+      {
+        "id": "et_22_001",
+        "front": "Come funziona lo stimatore LMMSE e quali statistiche richiede?",
+        "back": "L'**LMMSE** minimizza il BMSE tra gli stimatori affini $\\hat{\\theta} = a_N + \\mathbf{a}^T\\mathbf{x}$ e richiede **solo i primi due momenti** (medie e covarianze):\n$$\\hat{\\boldsymbol{\\theta}}_{\\text{LMMSE}} = \\boldsymbol{\\mu}_\\theta + \\mathbf{C}_{\\theta x}\\mathbf{C}_{xx}^{-1}(\\mathbf{x} - \\boldsymbol{\\mu}_x), \\qquad \\text{BMSE}_i = [\\mathbf{C}_{\\theta\\theta} - \\mathbf{C}_{\\theta x}\\mathbf{C}_{xx}^{-1}\\mathbf{C}_{x\\theta}]_{i,i}$$\nSe la PDF congiunta è **Gaussiana**, **LMMSE = MMSE**!",
+        "node": "LMMSE",
+        "note": "Lezioni 22–23 — 16/19 maggio",
+        "extra": "Con prior uniforme [-A0, A0] l'MMSE non ha forma chiusa, mentre l'LMMSE si calcola subito via Sherman-Morrison.",
+        "difficolta": 3,
+        "topic": "et_lec21_23_bayes_mmse_lmmse"
+      }
+    ]
+  },
+  {
+    "id": "et_lec24_25_dt_np_roc",
+    "title": "Lez. 24–25 — Detection Theory: Test Binario, Neyman-Pearson & ROC",
+    "subtitle": "Lezioni 24–25 — 22/23 maggio (Prof. Ruggini, lec12 pp. 1–33)",
+    "icon": "📡",
+    "cards": [
+      {
+        "id": "et_24_001",
+        "front": "Quali sono i due tipi di errore nel test di ipotesi binario e qual è il compromesso tra loro?",
+        "back": "- **Falso Allarme ($P_{FA}$, Tipo I):** decido $\\hat{H}_1$ quando è vera $H_0$ ($\\int_{R_1} f_x(\\mathbf{x};H_0)\\,d\\mathbf{x}$).\n- **Mancata Rivelazione ($P_M$, Tipo II):** decido $\\hat{H}_0$ quando è vera $H_1$; $P_D = 1 - P_M$.\nSpostando la soglia $\\gamma$ verso destra diminuisce $P_{FA}$, ma **aumenta inevitabilmente $P_M$**.",
+        "node": "Errori Binari",
+        "note": "Lezione 24 — 22 maggio",
+        "image": "images/et/dt_p19_binary_errors.png",
+        "image_side": "back",
+        "extra": "Classificazione test: binario/multiplo, parametrico/non-parametrico, semplice/composto, deterministico/bayesiano.",
+        "difficolta": 1,
+        "topic": "et_lec24_25_dt_np_roc"
+      },
+      {
+        "id": "et_25_001",
+        "front": "Cosa afferma il Teorema di Neyman-Pearson e cosa rappresenta la curva ROC?",
+        "back": "Il criterio di **Neyman-Pearson** massimizza $P_D$ fissato $P_{FA} = \\alpha$. Il rivelatore ottimo è il **Likelihood Ratio Test (LRT)**:\n$$L(\\mathbf{x}) = \\frac{f_x(\\mathbf{x};H_1)}{f_x(\\mathbf{x};H_0)} > \\gamma$$\nLa **ROC** traccia $P_D$ vs $P_{FA}$ al variare di $\\gamma$: per l'LRT è concava e la sua pendenza in ogni punto vale esattamente la soglia: $\\frac{\\partial P_D}{\\partial P_{FA}} = \\gamma$.",
+        "node": "Neyman-Pearson & ROC",
+        "note": "Lezione 25 — 23 maggio",
+        "image": "images/et/dt_p30_roc_curve.png",
+        "image_side": "back",
+        "extra": "Per livello DC in AWGN: P_D = Q(Q^(-1)(P_FA) - sqrt(d^2)) con deflection coefficient d^2 = N A^2 / sigma_w^2.",
+        "difficolta": 2,
+        "topic": "et_lec24_25_dt_np_roc"
+      }
+    ]
+  },
+  {
+    "id": "et_lec26_27_dt_bayes_glrt",
+    "title": "Lez. 26–27 — Minima P_e, Bayes Risk, Ipotesi Multiple & GLRT",
+    "subtitle": "Lezioni 26–27 — 25/26 maggio (Prof. Ruggini, lec12 pp. 34–60)",
+    "icon": "⚖️",
+    "cards": [
+      {
+        "id": "et_26_001",
+        "front": "Come cambia la soglia dell'LRT nei criteri MAP/ML (minima P_e) e Bayes Risk?",
+        "back": "- **Minima $P_e$ (MAP):** $L(\\mathbf{x}) > \\frac{\\Pr(H_0)}{\\Pr(H_1)}$ (se equiprobabili $\\gamma=1$, rivelatore **ML**).\n- **Bayes Risk** con costi $C_{ij}$:\n$$L(\\mathbf{x}) > \\frac{(C_{10}-C_{00})\\Pr(H_0)}{(C_{01}-C_{11})\\Pr(H_1)}$$\n*(con $C_{00}=C_{11}=0, C_{10}=C_{01}=1$ si ritrova il MAP).* ",
+        "node": "MAP & Bayes Risk",
+        "note": "Lezione 26 — 25 maggio",
+        "extra": "Per DC level A equiprobabile in AWGN: soglia A/2 e P_e = Q((A/2)*sqrt(N/sigma_w^2)).",
+        "difficolta": 2,
+        "topic": "et_lec26_27_dt_bayes_glrt"
+      },
+      {
+        "id": "et_27_001",
+        "front": "Come si affrontano le ipotesi multiple (M > 2) e i test composti (GLRT)?",
+        "back": "- **Ipotesi multiple:** il rivelatore MAP sceglie $H_k$ che massimizza $\\Pr(H_k\\mid\\mathbf{x})$.\n- **Test composti** (parametri incogniti $\\theta_0, \\theta_1$): il **GLRT** sostituisce i parametri incogniti con le loro **stime MLE** sotto ciascuna ipotesi:\n$$L_G(\\mathbf{x}) = \\frac{f_x(\\mathbf{x}; \\hat{\\theta}_{1,\\text{MLE};H_1}, H_1)}{f_x(\\mathbf{x}; \\hat{\\theta}_{0,\\text{MLE};H_0}, H_0)} > \\gamma$$",
+        "node": "Multiple & GLRT",
+        "note": "Lezione 27 — 26 maggio",
+        "image": "images/et/dt_p49_multiple_dc_regions.png",
+        "image_side": "back",
+        "extra": "Per 3 livelli {-A, 0, A} in AWGN: P_e = (4/3)*Q((A/2)*sqrt(N/sigma_w^2)). Per GLRT con A != 0 incognito: A_MLE^2 > gamma'.",
+        "difficolta": 2,
+        "topic": "et_lec26_27_dt_bayes_glrt"
+      }
+    ]
   }
 ];
