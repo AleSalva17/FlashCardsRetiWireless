@@ -8,8 +8,8 @@ window.IET_PODCAST_EPISODES = [
     "relatedGuideId": "sum_iet_guida_01",
     "desc": "Lezione orale sul primo riassunto: entropia H e capacità C, complessità di Kolmogorov, tre livelli di Shannon-Weaver, compressione fino ai digrammi e codice a ripetizione R3 sul BSC.",
     "audio": "audio/iet_podcast_01.mp3",
-    "duration": 225.99,
-    "durationLabel": "3:46",
+    "duration": 177.82,
+    "durationLabel": "2:58",
     "scenes": [
       "1. Limiti H, C & 3 Livelli",
       "2. Source Coding (5 -> 2,5 bit)",
@@ -17,8 +17,8 @@ window.IET_PODCAST_EPISODES = [
     ],
     "sceneStarts": [
       0.0,
-      72.61,
-      145.93
+      68.51,
+      118.86
     ],
     "turns": [
       {
@@ -35,7 +35,7 @@ window.IET_PODCAST_EPISODES = [
         "tip": "All'orale ricorda subito la condizione H < C per avere trasmissione affidabile e il collegamento con Kolmogorov.",
         "sub": "Shannon fissa i due limiti H (compressione lossless) e C (trasmissione affidabile) e i 3 livelli della comunicazione.",
         "tStart": 0.0,
-        "tEnd": 72.06
+        "tEnd": 67.96
       },
       {
         "speaker": "Sulafat",
@@ -50,8 +50,8 @@ window.IET_PODCAST_EPISODES = [
         ],
         "tip": "Comprimere significa togliere ridondanza statistica senza perdere informazione.",
         "sub": "Dalla codifica fissa a 5 bit alla lunghezza variabile e ai digrammi (~2,5 bit/carattere).",
-        "tStart": 72.61,
-        "tEnd": 145.38
+        "tStart": 68.51,
+        "tEnd": 118.31
       },
       {
         "speaker": "Sulafat",
@@ -66,8 +66,8 @@ window.IET_PODCAST_EPISODES = [
         ],
         "tip": "La ripetizione abbatte il rate a zero per Pe -> 0; i codici di Shannon mantengono rate positivo.",
         "sub": "Nel BSC(p), il codice a ripetizione R3 riduce l'errore a 2,8% (con p=0,1) ma sacrifica il rate a 1/3.",
-        "tStart": 145.93,
-        "tEnd": 225.99
+        "tStart": 118.86,
+        "tEnd": 177.82
       }
     ]
   },
@@ -79,8 +79,8 @@ window.IET_PODCAST_EPISODES = [
     "relatedGuideId": "sum_iet_guida_02",
     "desc": "Lezione orale sul secondo riassunto: formula di Shannon, invarianza dai simboli, i tre assiomi, andamento di H(p) e interpretazione con l'albero delle domande sì/no.",
     "audio": "audio/iet_podcast_02.mp3",
-    "duration": 237.04,
-    "durationLabel": "3:57",
+    "duration": 175.58,
+    "durationLabel": "2:56",
     "scenes": [
       "1. Definizione & Invarianza",
       "2. Assiomi & Entropia Binaria",
@@ -88,8 +88,8 @@ window.IET_PODCAST_EPISODES = [
     ],
     "sceneStarts": [
       0.0,
-      89.91,
-      157.47
+      65.79,
+      117.74
     ],
     "turns": [
       {
@@ -106,7 +106,7 @@ window.IET_PODCAST_EPISODES = [
         "tip": "Ricorda sempre all'orale: H(X) dipende SOLO dalle probabilità, mai dai valori dei simboli.",
         "sub": "Definizione di entropia discreta in bit e invarianza rispetto alle etichette dei simboli.",
         "tStart": 0.0,
-        "tEnd": 89.36
+        "tEnd": 65.24
       },
       {
         "speaker": "Sulafat",
@@ -121,8 +121,8 @@ window.IET_PODCAST_EPISODES = [
         ],
         "tip": "H(p) è simmetrica rispetto a 1/2, concava e vale 0 agli estremi (certezza assoluta).",
         "sub": "I tre assiomi che giustificano -sum p log p e la funzione di entropia binaria H(p).",
-        "tStart": 89.91,
-        "tEnd": 156.92
+        "tStart": 65.79,
+        "tEnd": 117.19
       },
       {
         "speaker": "Sulafat",
@@ -137,8 +137,8 @@ window.IET_PODCAST_EPISODES = [
         ],
         "tip": "Chiedi sempre prima i simboli più probabili per minimizzare il numero medio di domande.",
         "sub": "Interpretazione operativa: H(X) è il numero medio minimo di domande binarie per identificare un simbolo.",
-        "tStart": 157.47,
-        "tEnd": 237.04
+        "tStart": 117.74,
+        "tEnd": 175.58
       }
     ]
   },
@@ -150,8 +150,8 @@ window.IET_PODCAST_EPISODES = [
     "relatedGuideId": "sum_iet_guida_03",
     "desc": "Lezione orale sul terzo riassunto: entropia congiunta e condizionata, regola della catena, verifica completa sulla tabella 4x4 ed esperimento sulla Divina Commedia.",
     "audio": "audio/iet_podcast_03.mp3",
-    "duration": 212.52,
-    "durationLabel": "3:33",
+    "duration": 160.46,
+    "durationLabel": "2:40",
     "scenes": [
       "1. Congiunta & Condizionata",
       "2. Chain Rule (2 e n var.)",
@@ -159,8 +159,8 @@ window.IET_PODCAST_EPISODES = [
     ],
     "sceneStarts": [
       0.0,
-      72.6,
-      135.95
+      54.43,
+      99.18
     ],
     "turns": [
       {
@@ -177,7 +177,7 @@ window.IET_PODCAST_EPISODES = [
         "tip": "Ricorda che nella forma compatta -E[log p(Y|X)] la media è fatta rispetto alla congiunta p(x,y)!",
         "sub": "Estensione a due variabili: entropia congiunta H(X,Y) ed entropia condizionata H(Y|X).",
         "tStart": 0.0,
-        "tEnd": 72.05
+        "tEnd": 53.88
       },
       {
         "speaker": "Sulafat",
@@ -192,8 +192,8 @@ window.IET_PODCAST_EPISODES = [
         ],
         "tip": "La dimostrazione in 2 righe usa p(x,y)=p(x)p(y|x) dentro il logaritmo e la somma su y.",
         "sub": "Regola della catena (Chain Rule): scomporre l'entropia congiunta in termini marginali e condizionati.",
-        "tStart": 72.6,
-        "tEnd": 135.4
+        "tStart": 54.43,
+        "tEnd": 98.63
       },
       {
         "speaker": "Sulafat",
@@ -208,8 +208,8 @@ window.IET_PODCAST_EPISODES = [
         ],
         "tip": "Anche se H(X|Y) e H(Y|X) sono diverse (11/8 vs 13/8), la riduzione H(X)-H(X|Y) = H(Y)-H(Y|X) = 3/8 è uguale!",
         "sub": "Verifica su tabella 4x4 ed esperimento sulla Divina Commedia (digrammi e ZIP sotto i 4 bit).",
-        "tStart": 135.95,
-        "tEnd": 212.52
+        "tStart": 99.18,
+        "tEnd": 160.46
       }
     ]
   },
@@ -221,15 +221,15 @@ window.IET_PODCAST_EPISODES = [
     "relatedGuideId": "sum_iet_guida_04",
     "desc": "Lezione orale sul quarto riassunto: divergenza di Kullback-Leibler, LLR e bit sprecati, non-metricità con esempio binario, e informazione mutua come riduzione di incertezza.",
     "audio": "audio/iet_podcast_04.mp3",
-    "duration": 160.97,
-    "durationLabel": "2:41",
+    "duration": 121.56,
+    "durationLabel": "2:02",
     "scenes": [
       "1. Divergenza KL D(p || q)",
       "2. Informazione Mutua I(X; Y)"
     ],
     "sceneStarts": [
       0.0,
-      85.15
+      66.31
     ],
     "turns": [
       {
@@ -246,7 +246,7 @@ window.IET_PODCAST_EPISODES = [
         "tip": "La KLD NON è una distanza metrica: viola sia la simmetria che la disuguaglianza triangolare!",
         "sub": "Divergenza KL: penalità in bit extra usando q al posto della vera p, LLR e asimmetria numerica.",
         "tStart": 0.0,
-        "tEnd": 84.6
+        "tEnd": 65.76
       },
       {
         "speaker": "Sulafat",
@@ -261,8 +261,8 @@ window.IET_PODCAST_EPISODES = [
         ],
         "tip": "I(X;Y) è simmetrica e corrisponde all'intersezione tra X e Y nel diagramma di Venn.",
         "sub": "Informazione Mutua I(X;Y) come KLD dall'indipendenza e come riduzione di incertezza H(X) - H(X|Y).",
-        "tStart": 85.15,
-        "tEnd": 160.97
+        "tStart": 66.31,
+        "tEnd": 121.56
       }
     ]
   },
@@ -274,15 +274,15 @@ window.IET_PODCAST_EPISODES = [
     "relatedGuideId": "sum_iet_guida_05",
     "desc": "Lezione orale sul quinto riassunto: entropia differenziale per Uniforme e Normale, perché h(X) può essere negativa, insieme tipico continuo di volume 2^{nh} e quantizzazione H(X^Delta) ~ h(X) + n.",
     "audio": "audio/iet_podcast_05.mp3",
-    "duration": 147.39,
-    "durationLabel": "2:27",
+    "duration": 108.89,
+    "durationLabel": "1:49",
     "scenes": [
       "1. h(X), Uniforme & Normale",
       "2. AEP & Quantizzazione n bit"
     ],
     "sceneStarts": [
       0.0,
-      67.44
+      60.96
     ],
     "turns": [
       {
@@ -299,7 +299,7 @@ window.IET_PODCAST_EPISODES = [
         "tip": "Ricorda: h(X) può essere negativa, ma 2^{h(X)} è il lato equivalente del volume minimo ed è sempre >= 0.",
         "sub": "Entropia differenziale per Uniforme e Normale, e AEP continuo con volume dell'insieme tipico.",
         "tStart": 0.0,
-        "tEnd": 66.89
+        "tEnd": 60.41
       },
       {
         "speaker": "Sulafat",
@@ -314,8 +314,8 @@ window.IET_PODCAST_EPISODES = [
         ],
         "tip": "h(X) + n è il numero medio di bit per rappresentare X con accuratezza di n bit dopo la virgola.",
         "sub": "Ponte tra discreto e continuo: quantizzazione in bin di larghezza Delta = 2^{-n}.",
-        "tStart": 67.44,
-        "tEnd": 147.39
+        "tStart": 60.96,
+        "tEnd": 108.89
       }
     ]
   },
@@ -327,15 +327,15 @@ window.IET_PODCAST_EPISODES = [
     "relatedGuideId": "sum_iet_guida_06",
     "desc": "Lezione orale sul sesto riassunto: dimostrazione di h(N_n(mu,K)) via traccia di K K^{-1}, KLD continua, definizione universale sup_{P,Q} di I(X;Y) ed esempio delle Gaussiane correlate.",
     "audio": "audio/iet_podcast_06.mp3",
-    "duration": 166.52,
-    "durationLabel": "2:47",
+    "duration": 115.37,
+    "durationLabel": "1:55",
     "scenes": [
       "1. Normale Multivariata",
       "2. KLD, Partizioni & Rho"
     ],
     "sceneStarts": [
       0.0,
-      82.6
+      57.12
     ],
     "turns": [
       {
@@ -352,7 +352,7 @@ window.IET_PODCAST_EPISODES = [
         "tip": "Il cuore della dimostrazione è che la forma quadratica produce la traccia della matrice identità, cioè n/2 = 1/2 ln(e^n).",
         "sub": "Entropia differenziale della Normale Multivariata e passaggi chiave della dimostrazione.",
         "tStart": 0.0,
-        "tEnd": 82.05
+        "tEnd": 56.57
       },
       {
         "speaker": "Sulafat",
@@ -367,8 +367,8 @@ window.IET_PODCAST_EPISODES = [
         ],
         "tip": "Nell'informazione mutua continua i termini -log(Delta) si cancellano e resta sempre finita (a meno di rho=+-1).",
         "sub": "KLD continua, definizione universale tramite partizioni e Gaussiane correlate.",
-        "tStart": 82.6,
-        "tEnd": 166.52
+        "tStart": 57.12,
+        "tEnd": 115.37
       }
     ]
   },
@@ -380,15 +380,15 @@ window.IET_PODCAST_EPISODES = [
     "relatedGuideId": "sum_iet_guida_07",
     "desc": "Lezione orale sul settimo riassunto: dimostrazione di D(f||g) >= 0 via Jensen, h(X|Y) <= h(X), disuguaglianza di Hadamard su |K| e regole h(X+c), h(aX), h(AX).",
     "audio": "audio/iet_podcast_07.mp3",
-    "duration": 146.61,
-    "durationLabel": "2:27",
+    "duration": 113.81,
+    "durationLabel": "1:54",
     "scenes": [
       "1. Jensen & Hadamard",
       "2. Traslazione & Scala"
     ],
     "sceneStarts": [
       0.0,
-      68.56
+      61.72
     ],
     "turns": [
       {
@@ -405,7 +405,7 @@ window.IET_PODCAST_EPISODES = [
         "tip": "Hadamard si dimostra in 2 righe applicando l'indipendenza h(X_1^n) <= sum h(X_i) alla Normale Multivariata.",
         "sub": "Disuguaglianza dell'informazione continua via Jensen, condizionamento e disuguaglianza di Hadamard.",
         "tStart": 0.0,
-        "tEnd": 68.01
+        "tEnd": 61.17
       },
       {
         "speaker": "Sulafat",
@@ -420,8 +420,8 @@ window.IET_PODCAST_EPISODES = [
         ],
         "tip": "Ricorda il modulo |a|: serve perché la PDF trasformata resta non negativa e di area unitaria anche se a < 0.",
         "sub": "Invarianza per traslazione e trasformazioni lineari scalari e multivariate su h(X).",
-        "tStart": 68.56,
-        "tEnd": 146.61
+        "tStart": 61.72,
+        "tEnd": 113.81
       }
     ]
   },
@@ -433,15 +433,15 @@ window.IET_PODCAST_EPISODES = [
     "relatedGuideId": "sum_iet_guida_08",
     "desc": "Lezione orale sull'ottavo riassunto: perché la Normale Multivariata massimizza h(X) a parità di covarianza K (dimostrazione via traccia) e bound MSE >= (1/2πe) e^{2h(X|Y)}.",
     "audio": "audio/iet_podcast_08.mp3",
-    "duration": 172.47,
-    "durationLabel": "2:52",
+    "duration": 115.69,
+    "durationLabel": "1:56",
     "scenes": [
       "1. Massima Entropia Gaussiana",
       "2. Lower Bound su MSE"
     ],
     "sceneStarts": [
       0.0,
-      92.03
+      62.6
     ],
     "turns": [
       {
@@ -458,7 +458,7 @@ window.IET_PODCAST_EPISODES = [
         "tip": "Il trucco della dimostrazione è che E_g[log phi_K] dipende solo dalla matrice di covarianza K, identica per g e phi_K.",
         "sub": "La Normale Multivariata massimizza l'entropia differenziale tra tutte le PDF con uguale covarianza K.",
         "tStart": 0.0,
-        "tEnd": 91.48
+        "tEnd": 62.05
       },
       {
         "speaker": "Sulafat",
@@ -473,8 +473,8 @@ window.IET_PODCAST_EPISODES = [
         ],
         "tip": "Nella formula con e^{2h}, ricorda che h(X) deve essere espressa in nat!",
         "sub": "Limite inferiore invalicabile sull'errore quadratico medio (MSE) di qualunque stimatore.",
-        "tStart": 92.03,
-        "tEnd": 172.47
+        "tStart": 62.6,
+        "tEnd": 115.69
       }
     ]
   },
@@ -486,15 +486,15 @@ window.IET_PODCAST_EPISODES = [
     "relatedGuideId": "sum_iet_guida_09",
     "desc": "Lezione orale sul nono riassunto: dualità R(D)/D(R), perché la codifica congiunta vince, quantizzazione ottima di N(0, sigma^2) a 1 bit (+-0,798 sigma) e algoritmo iterativo di Lloyd-Max.",
     "audio": "audio/iet_podcast_09.mp3",
-    "duration": 167.1,
-    "durationLabel": "2:47",
+    "duration": 125.25,
+    "durationLabel": "2:05",
     "scenes": [
       "1. Rate-Distortion & 1 Bit",
       "2. Algoritmo di Lloyd-Max"
     ],
     "sceneStarts": [
       0.0,
-      87.35
+      69.12
     ],
     "turns": [
       {
@@ -511,7 +511,7 @@ window.IET_PODCAST_EPISODES = [
         "tip": "I punti ottimali di una regione sono sempre le medie condizionate su quella regione!",
         "sub": "Introduzione alla Rate-Distortion Theory e quantizzazione ottima a 1 bit di una Gaussiana.",
         "tStart": 0.0,
-        "tEnd": 86.8
+        "tEnd": 68.57
       },
       {
         "speaker": "Sulafat",
@@ -526,8 +526,8 @@ window.IET_PODCAST_EPISODES = [
         ],
         "tip": "Il criterio di arresto va messo su |D_k - D_{k-1}|, mai su D assoluto!",
         "sub": "Algoritmo iterativo di Lloyd-Max: alternanza tra regioni di Voronoi e centroidi.",
-        "tStart": 87.35,
-        "tEnd": 167.1
+        "tStart": 69.12,
+        "tEnd": 125.25
       }
     ]
   },
@@ -539,15 +539,15 @@ window.IET_PODCAST_EPISODES = [
     "relatedGuideId": "sum_iet_guida_10",
     "desc": "Lezione orale sul decimo riassunto: Hamming vs MSE vs SSIM/PSNR/PEAQ, norme di Minkowski, codice (2^{nR}, n), regione RD raggiungibile e Teorema R(D) = min I(X; X_hat).",
     "audio": "audio/iet_podcast_10.mp3",
-    "duration": 157.84,
-    "durationLabel": "2:38",
+    "duration": 107.5,
+    "durationLabel": "1:48",
     "scenes": [
       "1. Hamming, MSE vs SSIM",
       "2. Regione & Teorema RD"
     ],
     "sceneStarts": [
       0.0,
-      79.75
+      58.84
     ],
     "turns": [
       {
@@ -564,7 +564,7 @@ window.IET_PODCAST_EPISODES = [
         "tip": "Ricorda l'esempio della barca di Wang e Bovik: stesso MSE=210 ma SSIM diversi!",
         "sub": "Misure di distorsione (Hamming, MSE, SSIM, PSNR) e norme di Minkowski.",
         "tStart": 0.0,
-        "tEnd": 79.2
+        "tEnd": 58.29
       },
       {
         "speaker": "Sulafat",
@@ -579,8 +579,8 @@ window.IET_PODCAST_EPISODES = [
         ],
         "tip": "Il Teorema RD eguaglia il limite operativo (bit del file) alla minima informazione mutua I(X; X_hat).",
         "sub": "Codice RD, chiusura topologica della regione RD e Teorema Fondamentale R(D) = R^(I)(D).",
-        "tStart": 79.75,
-        "tEnd": 157.84
+        "tStart": 58.84,
+        "tEnd": 107.5
       }
     ]
   },
