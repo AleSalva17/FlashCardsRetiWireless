@@ -698,13 +698,15 @@ window.IET_PODCAST_EPISODES = [
     "relatedGuideId": "sum_iet_guida_13",
     "desc": "Lezione orale sul tredicesimo riassunto: codifica universale online, ridondanza minimax uguale alla capacità (Gallager-Ryabko), Laplace e Krichevsky-Trofimov.",
     "audio": "audio/iet_podcast_13.mp3",
-    "duration": 75.07,
-    "durationLabel": "1:15",
+    "duration": 138.82,
+    "durationLabel": "2:19",
     "scenes": [
-      "1. Gallager-Ryabko, Laplace & KT"
+      "1. Gallager-Ryabko, Laplace & KT",
+      "2. Dimostrazione & Confronto Laplace vs KT"
     ],
     "sceneStarts": [
-      0.0
+      0.0,
+      75.62
     ],
     "turns": [
       {
@@ -722,6 +724,22 @@ window.IET_PODCAST_EPISODES = [
         "sub": "Ridondanza Minimax, Teorema di Gallager-Ryabko e stimatori online di Laplace e Krichevsky-Trofimov.",
         "tStart": 0.0,
         "tEnd": 75.07
+      },
+      {
+        "speaker": "Sulafat",
+        "speakerCode": "F",
+        "scene": 1,
+        "image": "images/slides_iet/iet_s13_02_dettagli_kt.png",
+        "keywords": [
+          "Mistura q*(x) = sum pi*(theta) p_theta(x)",
+          "Laplace ai bordi: ~log n",
+          "KT uniforme: <= 1/2 log n + 1",
+          "Prior Beta(1/2, 1/2)"
+        ],
+        "tip": "Ricorda il confronto numerico: su sequenze tutte uguali (0^n o 1^n), Laplace spreca circa log(n) bit mentre KT resta sotto (1/2)log(n)+1!",
+        "sub": "Costruzione della mistura ottima sul simplesso e confronto asintotico tra Laplace e Krichevsky-Trofimov.",
+        "tStart": 75.62,
+        "tEnd": 138.82
       }
     ]
   },
@@ -733,13 +751,15 @@ window.IET_PODCAST_EPISODES = [
     "relatedGuideId": "sum_iet_guida_14",
     "desc": "Lezione orale sul quattordicesimo riassunto: perché la codifica aritmetica batte Huffman su sorgenti sbilanciate, lemma U=F(Y), esempio ACAA e precisione finita.",
     "audio": "audio/iet_podcast_14.mp3",
-    "duration": 62.56,
-    "durationLabel": "1:03",
+    "duration": 133.39,
+    "durationLabel": "2:13",
     "scenes": [
-      "1. Aritmetica & Shannon-Fano-Elias"
+      "1. Aritmetica & Shannon-Fano-Elias",
+      "2. Esempio ACAA & Precisione Finita"
     ],
     "sceneStarts": [
-      0.0
+      0.0,
+      63.11
     ],
     "turns": [
       {
@@ -757,6 +777,22 @@ window.IET_PODCAST_EPISODES = [
         "sub": "Codifica Aritmetica incrementale, lemma U=F(Y), esempio ternario ACAA e precisione finita.",
         "tStart": 0.0,
         "tEnd": 62.56
+      },
+      {
+        "speaker": "Sulafat",
+        "speakerCode": "F",
+        "scene": 1,
+        "image": "images/slides_iet/iet_s14_02_aritmetica_esempio.png",
+        "keywords": [
+          "[0, 0.4) -> [0.32, 0.4) -> [0.32, 0.3328)",
+          "Ampiezza = P(ACAA) = 0.0128",
+          "Scaling E1/E2/E3",
+          "Underflow [0.25, 0.75)"
+        ],
+        "tip": "All'esame sappi fare i 4 restringimenti di ACAA e spiega che lo scaling E1/E2/E3 evita che i registri a precisione finita vadano in underflow!",
+        "sub": "Calcolo passo-passo dell'esempio ACAA e meccanismo di rescaling a precisione finita.",
+        "tStart": 63.11,
+        "tEnd": 133.39
       }
     ]
   },
@@ -768,13 +804,15 @@ window.IET_PODCAST_EPISODES = [
     "relatedGuideId": "sum_iet_guida_15",
     "desc": "Lezione orale sul quindicesimo riassunto: finestra scorrevole LZ77 (gzip/PNG), albero LZ78, dizionario pre-popolato LZW (GIF) e ottimalità asintotica via tempo di ricorrenza.",
     "audio": "audio/iet_podcast_15.mp3",
-    "duration": 62.4,
-    "durationLabel": "1:02",
+    "duration": 120.95,
+    "durationLabel": "2:01",
     "scenes": [
-      "1. LZ77, LZ78, LZW & Ottimalità"
+      "1. LZ77, LZ78, LZW & Ottimalità",
+      "2. Parsing & Tempo di Ricorrenza"
     ],
     "sceneStarts": [
-      0.0
+      0.0,
+      62.95
     ],
     "turns": [
       {
@@ -792,6 +830,22 @@ window.IET_PODCAST_EPISODES = [
         "sub": "Confronto tra LZ77 (sliding window), LZ78 (albero), LZW (Welch) e ottimalità asintotica.",
         "tStart": 0.0,
         "tEnd": 62.4
+      },
+      {
+        "speaker": "Sulafat",
+        "speakerCode": "F",
+        "scene": 1,
+        "image": "images/slides_iet/iet_s15_02_lz_dettagli.png",
+        "keywords": [
+          "Search Buffer vs Look-Ahead",
+          "LZ78: memoria infinita",
+          "LZW: 0..255 ASCII",
+          "1/n E[log R_n] -> H(X)"
+        ],
+        "tip": "Ricorda la differenza strutturale: LZ77 dimentica ciò che esce dalla finestra scorrevole, mentre LZ78 ricorda tutto nell'albero!",
+        "sub": "Dettagli operativi di LZ77, LZ78, LZW e significato del tempo di ricorrenza.",
+        "tStart": 62.95,
+        "tEnd": 120.95
       }
     ]
   },
@@ -803,13 +857,15 @@ window.IET_PODCAST_EPISODES = [
     "relatedGuideId": "sum_iet_guida_16",
     "desc": "Lezione orale sul sedicesimo riassunto: algoritmo di Blahut-Arimoto, principio IB (compressione vs rilevanza su Y), distorsione naturale d_IB e interpretazione delle DNN.",
     "audio": "audio/iet_podcast_16.mp3",
-    "duration": 67.12,
-    "durationLabel": "1:07",
+    "duration": 126.03,
+    "durationLabel": "2:06",
     "scenes": [
-      "1. Blahut-Arimoto, IB & DNN"
+      "1. Blahut-Arimoto, IB & DNN",
+      "2. Equazioni IB & Piano Informativo"
     ],
     "sceneStarts": [
-      0.0
+      0.0,
+      67.67
     ],
     "turns": [
       {
@@ -827,6 +883,22 @@ window.IET_PODCAST_EPISODES = [
         "sub": "Algoritmo di Blahut-Arimoto, Information Bottleneck e analisi delle reti neurali profonde.",
         "tStart": 0.0,
         "tEnd": 67.12
+      },
+      {
+        "speaker": "Sulafat",
+        "speakerCode": "F",
+        "scene": 1,
+        "image": "images/slides_iet/iet_s16_02_ib_equazioni_dnn.png",
+        "keywords": [
+          "3 equazioni autoconsistenti",
+          "D_IB = I(X;Y | X_hat)",
+          "Fitting vs Compressione (SGD)",
+          "Delta C & Delta G"
+        ],
+        "tip": "Ricorda le due fasi dell'addestramento SGD sul piano informativo: prima Fitting (sale I(X_hat;Y)), poi Compressione (scende I(X;X_hat))!",
+        "sub": "Le 3 equazioni autoconsistenti dell'IB e le due fasi dell'addestramento nelle reti neurali.",
+        "tStart": 67.67,
+        "tEnd": 126.03
       }
     ]
   },
@@ -838,13 +910,15 @@ window.IET_PODCAST_EPISODES = [
     "relatedGuideId": "sum_iet_guida_04b",
     "desc": "Modulo integrativo sulle dispense lec02 (pp. 19–57): limiti di entropia, disuguaglianza log-sum, convessità, Data Processing Inequality, statistiche sufficienti e Fano.",
     "audio": "audio/iet_podcast_04b.mp3",
-    "duration": 74.32,
-    "durationLabel": "1:14",
+    "duration": 151.83,
+    "durationLabel": "2:32",
     "scenes": [
-      "1. DPI, Statistiche Sufficienti & Fano"
+      "1. DPI, Statistiche Sufficienti & Fano",
+      "2. Dimostrazioni & Esempi Classici"
     ],
     "sceneStarts": [
-      0.0
+      0.0,
+      74.87
     ],
     "turns": [
       {
@@ -862,6 +936,22 @@ window.IET_PODCAST_EPISODES = [
         "sub": "Limiti dell'entropia, convessità della KLD, Data Processing Inequality e disuguaglianza di Fano.",
         "tStart": 0.0,
         "tEnd": 74.32
+      },
+      {
+        "speaker": "Sulafat",
+        "speakerCode": "F",
+        "scene": 1,
+        "image": "images/slides_iet/iet_s04b_02_dimostrazioni.png",
+        "keywords": [
+          "I(X;Y,Z) in 2 modi",
+          "Bernoulli / Normale / Uniforme",
+          "Fano con |X|-1",
+          "Pr(X=X') >= 2^(-H(X))"
+        ],
+        "tip": "Impara la dimostrazione della DPI in 3 righe espandendo I(X; Y, Z) e ricorda i 3 esempi di statistica sufficiente!",
+        "sub": "Dimostrazione della DPI, esempi di statistiche sufficienti, Fano rafforzata e lemma di collisione.",
+        "tStart": 74.87,
+        "tEnd": 151.83
       }
     ]
   },
@@ -873,13 +963,15 @@ window.IET_PODCAST_EPISODES = [
     "relatedGuideId": "sum_iet_guida_04c",
     "desc": "Modulo integrativo su lec03: teorema AEP discreto via Legge Debole dei Grandi Numeri, proprietà dell'insieme tipico A_eps^(n) e teorema di compressione.",
     "audio": "audio/iet_podcast_04c.mp3",
-    "duration": 68.56,
-    "durationLabel": "1:09",
+    "duration": 127.71,
+    "durationLabel": "2:08",
     "scenes": [
-      "1. AEP Discreto & Insieme Tipico"
+      "1. AEP Discreto & Insieme Tipico",
+      "2. Dimostrazione Cardinalità & B_delta"
     ],
     "sceneStarts": [
-      0.0
+      0.0,
+      69.11
     ],
     "turns": [
       {
@@ -897,6 +989,22 @@ window.IET_PODCAST_EPISODES = [
         "sub": "Asymptotic Equipartition Property nel discreto, insieme tipico e teorema di compressione.",
         "tStart": 0.0,
         "tEnd": 68.56
+      },
+      {
+        "speaker": "Sulafat",
+        "speakerCode": "F",
+        "scene": 1,
+        "image": "images/slides_iet/iet_s04c_02_aep_dimostrazione.png",
+        "keywords": [
+          "Upper bound <= 2^{n(H+eps)}",
+          "Lower bound > (1-eps)2^{n(H-eps)}",
+          "|B_delta| ~= 2^{nH}",
+          "3 modi di convergenza"
+        ],
+        "tip": "La dimostrazione dei due bound su |A_eps^(n)| dura due righe: somma <= 1 per l'upper bound e Pr(A_eps) > 1-eps per il lower bound!",
+        "sub": "Dimostrazione dei bound sulla cardinalità di A_eps^(n) e confronto con l'insieme minimo B_delta^(n).",
+        "tStart": 69.11,
+        "tEnd": 127.71
       }
     ]
   },
@@ -908,13 +1016,15 @@ window.IET_PODCAST_EPISODES = [
     "relatedGuideId": "sum_iet_guida_04d",
     "desc": "Modulo integrativo su lec04: processi stazionari, catene di Markov, uguaglianza H(X)=H'(X) via Lemma di Cesàro, 2a legge della termodinamica e HMM.",
     "audio": "audio/iet_podcast_04d.mp3",
-    "duration": 70.72,
-    "durationLabel": "1:11",
+    "duration": 141.67,
+    "durationLabel": "2:22",
     "scenes": [
-      "1. Markov & Entropy Rate"
+      "1. Markov & Entropy Rate",
+      "2. Dimostrazione Cesàro, 2 stati & HMM"
     ],
     "sceneStarts": [
-      0.0
+      0.0,
+      71.27
     ],
     "turns": [
       {
@@ -932,6 +1042,22 @@ window.IET_PODCAST_EPISODES = [
         "sub": "Processi stazionari, catene di Markov, tasso di entropia e seconda legge della termodinamica.",
         "tStart": 0.0,
         "tEnd": 70.72
+      },
+      {
+        "speaker": "Sulafat",
+        "speakerCode": "F",
+        "scene": 1,
+        "image": "images/slides_iet/iet_s04d_02_markov_dettagli.png",
+        "keywords": [
+          "2 stati: mu1=beta/(alpha+beta)",
+          "Chain rule KLD => 2a Legge",
+          "H(X_n) cresce verso uniforme",
+          "HMM: sandwhich H(Y)"
+        ],
+        "tip": "Ricorda l'esempio a 2 stati: mu1 = beta/(alpha+beta), mu2 = alpha/(alpha+beta), e la memoria abbassa sempre H(X) rispetto a H(X_1)!",
+        "sub": "Dettagli della dimostrazione di Cesàro, calcolo a 2 stati, seconda legge e Hidden Markov Models.",
+        "tStart": 71.27,
+        "tEnd": 141.67
       }
     ]
   },
@@ -943,13 +1069,15 @@ window.IET_PODCAST_EPISODES = [
     "relatedGuideId": "sum_iet_guida_04e",
     "desc": "Modulo integrativo su lec05 e lec06: classi di codici, Kraft-McMillan, limiti H <= L* < H+1, Wrong Code, ottimalità di Huffman e Shannon-Fano-Elias.",
     "audio": "audio/iet_podcast_04e.mp3",
-    "duration": 83.88,
-    "durationLabel": "1:24",
+    "duration": 150.35,
+    "durationLabel": "2:30",
     "scenes": [
-      "1. Kraft, McMillan & Huffman"
+      "1. Kraft, McMillan & Huffman",
+      "2. Dimostrazioni McMillan, Huffman & SFE"
     ],
     "sceneStarts": [
-      0.0
+      0.0,
+      84.43
     ],
     "turns": [
       {
@@ -967,6 +1095,22 @@ window.IET_PODCAST_EPISODES = [
         "sub": "Disuguaglianza di Kraft, teorema di McMillan, codici ottimi, Huffman e Shannon-Fano-Elias.",
         "tStart": 0.0,
         "tEnd": 83.88
+      },
+      {
+        "speaker": "Sulafat",
+        "speakerCode": "F",
+        "scene": 1,
+        "image": "images/slides_iet/iet_s04e_02_mcmillan_ottimalita.png",
+        "keywords": [
+          "(sum D^-l)^k <= k l_max -> 1",
+          "L - H_D = D(p||r) + log(1/c)",
+          "Trimming, Swapping & Riduzione",
+          "SFE: F_bar(x), L < H+2"
+        ],
+        "tip": "Per l'orale ricorda i 3 passi della dimostrazione di McMillan (potenza k-esima, a(m) <= D^m, limite k -> inf) e come si costruisce il codice canonico di Huffman!",
+        "sub": "Dimostrazione di McMillan, limite inferiore L >= H_D, ottimalità canonica di Huffman e Shannon-Fano-Elias.",
+        "tStart": 84.43,
+        "tEnd": 150.35
       }
     ]
   }
