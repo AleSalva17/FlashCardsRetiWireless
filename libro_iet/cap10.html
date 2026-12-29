@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Capitolo 10 — Blahut-Arimoto e Information Bottleneck — Libro IET Italiano</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+  <style>
+    :root { --bg:#0f172a; --panel:#1e293b; --card:#162032; --text:#f1f5f9; --muted:#94a3b8; --accent:#38bdf8; --green:#4ade80; --amber:#fbbf24; --border:#334155; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; background:var(--bg); color:var(--text); line-height:1.65; }
+    a { color:var(--accent); text-decoration:none; }
+    a:hover { text-decoration:underline; }
+    .layout { display:flex; min-height:100vh; }
+    .sidebar { width:310px; flex-shrink:0; background:#0b1220; border-right:1px solid var(--border); padding:20px 16px; position:sticky; top:0; height:100vh; overflow-y:auto; }
+    .sidebar h2 { font-size:14px; text-transform:uppercase; letter-spacing:0.6px; color:var(--accent); margin:0 0 12px; }
+    .toc-link { display:block; padding:6px 10px; border-radius:6px; font-size:13px; color:var(--muted); margin-bottom:2px; }
+    .toc-link:hover { background:var(--panel); color:var(--text); text-decoration:none; }
+    .main { flex:1; max-width:1040px; margin:0 auto; padding:28px 32px 64px; }
+    .nav-bar { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:12px 16px; background:var(--panel); border:1px solid var(--border); border-radius:10px; margin-bottom:24px; flex-wrap:wrap; }
+    .slide-card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:22px 24px; margin-bottom:22px; }
+    .slide-header { display:flex; justify-content:space-between; align-items:baseline; gap:12px; border-bottom:1px solid var(--border); padding-bottom:10px; margin-bottom:14px; }
+    .slide-num { font-family:monospace; font-size:12px; font-weight:700; color:var(--accent); background:rgba(56,189,248,0.12); padding:3px 9px; border-radius:999px; }
+    .slide-title { margin:0; font-size:20px; color:#fff; flex:1; }
+    .slide-body ul { padding-left:22px; margin:8px 0; }
+    .slide-body li { margin:5px 0; }
+    .slide-body p { margin:8px 0; }
+    .note-box { margin-top:14px; padding:12px 14px; background:rgba(251,191,36,0.1); border-left:4px solid var(--amber); border-radius:6px; font-size:14px; color:#fde68a; }
+    .fig-wrap { margin-top:16px; text-align:center; }
+    .fig-wrap img { max-width:100%; max-height:460px; border-radius:8px; border:1px solid var(--border); cursor:zoom-in; }
+    details.orig-slide { margin-top:12px; }
+    details.orig-slide summary { cursor:pointer; font-size:13px; color:var(--muted); user-select:none; }
+    details.orig-slide img { max-width:100%; margin-top:10px; border-radius:8px; border:1px solid var(--border); cursor:zoom-in; }
+    .search-box { width:100%; padding:10px 14px; border-radius:8px; border:1px solid var(--border); background:var(--panel); color:var(--text); font-size:15px; margin-bottom:20px; }
+    .cap-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(300px,1fr)); gap:16px; }
+    .cap-card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:16px 18px; display:block; }
+    .cap-card:hover { border-color:var(--accent); text-decoration:none; }
+    .modal { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.88); z-index:999; align-items:center; justify-content:center; padding:20px; }
+    .modal.open { display:flex; }
+    .modal img { max-width:95vw; max-height:92vh; border-radius:8px; }
+    @media (max-width: 900px) { .sidebar { display:none; } .main { padding:16px; } }
+  </style>
+</head>
+<body>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <div style="margin-bottom:14px;"><a href="index.html"><b>📚 Indice del Libro</b></a></div>
+      <h2>Capitolo 10 — Blahut-Arimoto e Information Bottleneck</h2>
+      <a class="toc-link" href="#p279"><b>p.279</b> · Teoria dell&#x27;Informazione e della Stima - Lezione 10: Information Bottleneck</a><a class="toc-link" href="#p280"><b>p.280</b> · Rilevanza dell&#x27;informazione</a><a class="toc-link" href="#p281"><b>p.281</b> · Rilevanza dell&#x27;informazione nella teoria Rate-Distortion</a><a class="toc-link" href="#p282"><b>p.282</b> · Caratterizzazione della funzione Rate-Distortion</a><a class="toc-link" href="#p283"><b>p.283</b> · Caratterizzazione della funzione Rate-Distortion</a><a class="toc-link" href="#p284"><b>p.284</b> · L&#x27;algoritmo di Blahut-Arimoto</a><a class="toc-link" href="#p285"><b>p.285</b> · Caratterizzazione della funzione Rate-Distortion</a><a class="toc-link" href="#p286"><b>p.286</b> · Rilevanza dell&#x27;informazione</a><a class="toc-link" href="#p287"><b>p.287</b> · Il principio dell&#x27;Information Bottleneck</a><a class="toc-link" href="#p288"><b>p.288</b> · Il principio IB</a><a class="toc-link" href="#p289"><b>p.289</b> · Equazioni di autoconsistenza dell&#x27;IB</a><a class="toc-link" href="#p290"><b>p.290</b> · Il principio IB</a><a class="toc-link" href="#p291"><b>p.291</b> · La curva IB e il piano dell&#x27;informazione</a><a class="toc-link" href="#p292"><b>p.292</b> · Esempio: legame tra IB e Deep Learning</a><a class="toc-link" href="#p293"><b>p.293</b> · Nozioni di base delle DNN (vedi corso di ML)</a><a class="toc-link" href="#p294"><b>p.294</b> · Flusso di informazione nelle DNN</a><a class="toc-link" href="#p295"><b>p.295</b> · DNN e IB</a><a class="toc-link" href="#p296"><b>p.296</b> · Le DNN nel piano dell&#x27;informazione</a><a class="toc-link" href="#p297"><b>p.297</b> · Appendice</a><a class="toc-link" href="#p298"><b>p.298</b> · Interni delle DNN (vedi corso di ML)</a><a class="toc-link" href="#p299"><b>p.299</b> · Significato delle biforcazioni per il Gaussian IB</a><a class="toc-link" href="#p300"><b>p.300</b> · L&#x27;algoritmo di minimizzazione alternata</a><a class="toc-link" href="#p301"><b>p.301</b> · Un lemma sulla minimizzazione della divergenza</a>
+    </aside>
+    <main class="main">
+      <div class="nav-bar"><a href="cap09.html">← Capitolo 09</a><a href="index.html">🏠 Indice Generale</a><a href="cap11.html">Capitolo 11 →</a></div>
+      <h1 style="margin:0 0 6px;">Capitolo 10 — Blahut-Arimoto e Information Bottleneck</h1>
+      <p style="color:var(--muted); margin:0 0 24px;">Parte I · Prof. Baruffa (lec10) · Pagine 279–301</p>
+      
+        <article class="slide-card" id="p279">
+          <div class="slide-header">
+            <h2 class="slide-title">Teoria dell&#x27;Informazione e della Stima - Lezione 10: Information Bottleneck</h2>
+            <span class="slide-num">Pag. 279</span>
+          </div>
+          <div class="slide-body"><p>A.Y. 2022/23 (TIS2223)</p>
+<p>Giuseppe Baruffa (Mod. IT)</p>
+<p>Computer Engineering and Robotics MD</p></div>
+          
+          <div class="fig-wrap"><img src="assets/slides/slide_279.jpg" alt="Slide 279" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p280">
+          <div class="slide-header">
+            <h2 class="slide-title">Rilevanza dell&#x27;informazione</h2>
+            <span class="slide-num">Pag. 280</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Un problema fondamentale dell&#x27;informazione è fornire una nozione quantitativa di informazione &quot;significativa&quot; o &quot;rilevante&quot;.</li>
+<li>Shannon si è concentrato sulla sua trasmissione piuttosto che sul suo significato.</li>
+<li>La compressione con perdita può fornire un approccio quantitativo naturale alla questione delle &quot;informazioni rilevanti&quot;.</li>
+<li>Formuliamo un principio per la rappresentazione di informazioni rilevanti.</li>
+<li>Il problema di estrarre una sintesi rilevante dei dati non è ben posto senza un&#x27;adeguata definizione di rilevanza.</li>
+<li>Questo ci ricorda il problema della comunicazione semantica.</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Un problema fondamentale dell&#x27;informazione è fornire una nozione quantitativa di informazione &quot;significativa&quot; o &quot;rilevante&quot;. Shannon si è concentrato sulla sua trasmissione piuttosto che sul suo significato. La compressione con perdita può fornire un approccio quantitativo naturale alla questione delle &quot;informazioni rilevanti&quot;. Formuliamo un principio per la rappresentazione di informazioni rilevanti. Il problema di estrarre una sintesi rilevante dei dati non è ben posto senza un&#x27;adeguata definizione di rilevanza. Questo ci ricorda il problema della comunicazione semantica.</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 280)</summary><img src="assets/slides/slide_280.jpg" alt="Slide 280" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p281">
+          <div class="slide-header">
+            <h2 class="slide-title">Rilevanza dell&#x27;informazione nella teoria Rate-Distortion</h2>
+            <span class="slide-num">Pag. 281</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Ad esempio, compressione vocale con codifica con perdita.</li>
+<li>In qualsiasi compressione con perdita al di sotto dell&#x27;entropia alcune componenti del segnale vocale non possono essere ricostruite.</li>
+<li>D&#x27;altra parte, una trascrizione ha un&#x27;entropia (ordini di grandezza) molto inferiore rispetto alla forma d&#x27;onda.</li>
+<li>È possibile comprimere senza perdere alcuna informazione sul significato.</li>
+<li>La teoria Rate-Distortion trova il compromesso tra il rate (dimensione della rappresentazione) e la distorsione del segnale ricostruito.</li>
+<li>Il problema principale con la teoria Rate-Distortion riguarda la scelta della funzione di distorsione, che determina le caratteristiche del segnale rilevante.</li>
+<li>Quelle caratteristiche spesso non sono note in modo esplicito, e una scelta arbitraria della funzione di distorsione è una selezione arbitraria delle caratteristiche.</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Ad esempio, compressione vocale con codifica con perdita. In qualsiasi compressione con perdita al di sotto dell&#x27;entropia alcune componenti del segnale vocale non possono essere ricostruite. D&#x27;altra parte, una trascrizione ha un&#x27;entropia (ordini di grandezza) molto inferiore rispetto alla forma d&#x27;onda. È possibile comprimere senza perdere alcuna informazione sul significato. La teoria Rate-Distortion trova il compromesso tra il rate (dimensione della rappresentazione) e la distorsione del segnale ricostruito. Il problema principale con la teoria Rate-Distortion riguarda la scelta della funzione di distorsione, che determina le caratteristiche del segnale rilevante. Queste caratteristiche spesso non sono note in modo esplicito, e una scelta arbitraria della funzione di distorsione è una selezione arbitraria delle caratteristiche.</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 281)</summary><img src="assets/slides/slide_281.jpg" alt="Slide 281" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p282">
+          <div class="slide-header">
+            <h2 class="slide-title">Caratterizzazione della funzione Rate-Distortion</h2>
+            <span class="slide-num">Pag. 282</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Abbiamo definito la funzione Rate-Distortion d&#x27;informazione come</li>
+</ul>
+<p>$$R(D) = \min_{q(\hat{x}|x): \sum_{(x,\hat{x})} p(x)q(\hat{x}|x)d(x,\hat{x}) \le D} I(X; \hat{X}),$$</p>
+<p>minimizzando su tutte le PMF condizionate $q(\hat{x}|x)$ per le quali la PMF congiunta $p(x)q(\hat{x}|x)$ soddisfa il vincolo di distorsione atteso.</p>
+<ul>
+<li>Questo è un problema di minimizzazione convessa su tutte le $q(\hat{x}|x) \ge 0$ soddifacenti $\sum_{\hat{x}} q(\hat{x}|x) = 1$ per tutti gli $x$, e $\sum_{x} q(\hat{x}|x)p(x)d(x,\hat{x}) \le D$.</li>
+<li>Utilizziamo i moltiplicatori di Lagrange per trovare la soluzione:</li>
+</ul>
+<p>$$J(q) = \sum_x \sum_{\hat{x}} p(x)q(\hat{x}|x) \log \frac{q(\hat{x}|x)}{q(\hat{x})} + \lambda \sum_x \sum_{\hat{x}} p(x)q(\hat{x}|x)d(x,\hat{x}) + \sum_x \nu(x) \sum_{\hat{x}} q(\hat{x}|x),$$</p>
+<p>constraint that $q(x|x)$ is a conditional PMF</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Abbiamo definito la funzione Rate-Distortion d&#x27;informazione come minimizzando su tutte le PMF condizionate $q(\hat{x}|x)$ per le quali la PMF soddisfa il vincolo di distorsione atteso. Questo è un problema di minimizzazione convessa su tutte le $q(\hat{x}|x) \ge 0$ soddifacenti. Utilizziamo i moltiplicatori di Lagrange per trovare la soluzione. $q(x) = \sum_x p(x)q(x|x)$ is the PMF on $\mathcal{X}$ induced by $q(\hat{x}|x)$. $q(\hat{x})$ è la densità di prob. discreta (PMF) della sorgente compressa.</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 282)</summary><img src="assets/slides/slide_282.jpg" alt="Slide 282" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p283">
+          <div class="slide-header">
+            <h2 class="slide-title">Caratterizzazione della funzione Rate-Distortion</h2>
+            <span class="slide-num">Pag. 283</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Un lemma ci permette di riscrivere la funzione Rate-Distortion come una doppia minimizzazione:</li>
+</ul>
+<p>$$R(D) = \min_{r(\hat{x})} \min_{q(\hat{x}|x): \sum p(x)q(\hat{x}|x)d(x,\hat{x}) \le D} \sum_x \sum_{\hat{x}} p(x)q(\hat{x}|x) \log \frac{q(\hat{x}|x)}{r(\hat{x})},$$</p>
+<p>where $r(\hat{x}) = \sum_x p(x)q(\hat{x}|x)$.</p>
+<ul>
+<li>Se $\mathcal{A}$ è l&#x27;insieme di tutte le PMF congiunte con $p(x)$ marginale che soddisfano i vincoli di distorsione e se $\mathcal{B}$ è l&#x27;insieme delle PMF prodotto $q(x) = p(x)r(\hat{x})$ con arbitrario $r(\hat{x})$, possiamo vedere questo come un problema di minimizzazione alternata:</li>
+</ul>
+<p>$$R(D) = \min_{q \in \mathcal{B}} \min_{p \in \mathcal{A}} D(p||q).$$</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Un lemma ci permette di riscrivere la funzione Rate-Distortion come una doppia minimizzazione. Se $\mathcal{A}$ è l&#x27;insieme di tutte le PMF congiunte con $p(x)$ marginale che soddisfano i vincoli di distorsione e se $\mathcal{B}$ è l&#x27;insieme delle PMF prodotto con arbitrario $r(\hat{x})$, possiamo vedere questo come un problema di minimizzazione alternata.</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 283)</summary><img src="assets/slides/slide_283.jpg" alt="Slide 283" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p284">
+          <div class="slide-header">
+            <h2 class="slide-title">L&#x27;algoritmo di Blahut-Arimoto</h2>
+            <span class="slide-num">Pag. 284</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>La minimizzazione alternata è chiamata Blahut-Arimoto (BA) algorithm in questo contesto:</li>
+</ul>
+<p>1. Scegli un moltiplicatore $\lambda$ e una PMF iniziale $r(\hat{x})$, e calcola la PMF condizionata $q(\hat{x}|x)$ come</p>
+<p>$$q(\hat{x}|x) = \frac{r(\hat{x})e^{-\lambda d(x,\hat{x})}}{\sum_{\hat{x}} r(\hat{x})e^{-\lambda d(x,\hat{x})}}.$$</p>
+<p>2. Quindi, per questa PMF $q(\hat{x}|x)$, calcola l&#x27;output PMF $r(\hat{x})$ come</p>
+<p>$$r(\hat{x}) = \sum_x p(x)q(\hat{x}|x).$$</p>
+<ul>
+<li>Iterativamente ripeti i passaggi 1-2: ad ogni passaggio, $D(p||q)$ nell&#x27;equazione di doppia minimizzazione viene ridotta.</li>
+<li>BA si occupa solo del partizionamento ottimale di $\mathcal{X}$ data la rappresentazione $\mathcal{X}^n$, not with the optimal choice of $\mathcal{X}^n$.</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> La minimizzazione alternata è chiamata in questo contesto. Scegli un moltiplicatore $\lambda$ e una PMF iniziale e calcola la PMF condizionata $q(\hat{x}|x)$ come. Quindi, per questa PMF $q(\hat{x}|x)$, calcola l&#x27;output PMF $r(\hat{x})$ come. Ripetere iterativamente i passaggi 1-2: ad ogni passaggio, $D(p||q)$ nell&#x27;equazione di doppia minimizzazione viene ridotta. BA si occupa solo del partizionamento ottimale di $\mathcal{X}$ data la rappresentazione $\mathcal{X}^n$, non della scelta ottimale di $\mathcal{X}^n$.</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 284)</summary><img src="assets/slides/slide_284.jpg" alt="Slide 284" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p285">
+          <div class="slide-header">
+            <h2 class="slide-title">Caratterizzazione della funzione Rate-Distortion</h2>
+            <span class="slide-num">Pag. 285</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>The limit of the BA algorithm is the $R(D)$ function, where $D$ and $R(D)$ depend on $\lambda$</li>
+<li>Choosing $\lambda$ appropriately sweeps out the $R(D)$ curve</li>
+<li>$\lambda$ is proportional to the inverse of derivative of the $R(D)$ function wrt. $D$</li>
+</ul>
+<p>![Characterization of the RD function](fig)</p>
+<p>$$\text{Steepness proportional to } 1/\lambda$$</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Il limite dell&#x27;algoritmo BA è la funzione $R(D)$, dove $D$ e $R(D)$ dipendono da $\lambda$.
+La scelta di $\lambda$ spazza in modo appropriato la curva $R(D)$.
+$\lambda$ è proporzionale all&#x27;inverso della derivata della funzione $R(D)$ rispetto a $D$.
+Ogni punto della curva è calcolato utilizzando quel funzionale lagrangiano visto precedentemente, fissato un valore di $\lambda$ trovo il punto. Man mano che $\lambda$ cresce trovo gli altri punti della curva.</div>
+          <div class="fig-wrap"><img src="assets/slides/slide_285.jpg" alt="Slide 285" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p286">
+          <div class="slide-header">
+            <h2 class="slide-title">Rilevanza dell&#x27;informazione</h2>
+            <span class="slide-num">Pag. 286</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>For the speech example, we have partial knowledge of what precise components of the signal are perceived by our ear/brain</li>
+<li>Those relevant components depend also on the sounds and utterances to which we are exposed during our early life</li>
+<li>It is virtually impossible to produce the &quot;correct&quot; distortion function for acoustic signals</li>
+<li>Fundamental problem of feature selection in pattern recognition</li>
+</ul>
+<ul>
+<li>RD theory does not provide a full answer since the choice of the distortion function is not part of the theory</li>
+<li>Let us present an information theoretic principle where the distortion measure comes out &quot;naturally&quot; from the hypotheses on relevance</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Per l&#x27;esempio del parlato, abbiamo una conoscenza parziale di quali componenti precise del segnale vengono percepite dal nostro orecchio/cervello.
+Tali componenti rilevanti dipendono anche dai suoni e dalle espressioni a cui siamo esposti durante i nostri primi anni di vita.
+È praticamente impossibile produrre la funzione di distorsione &quot;corretta&quot; per segnali acustici.
+Problema fondamentale della selezione delle caratteristiche nel riconoscimento dei pattern.
+La teoria RD non fornisce una risposta completa poiché la scelta della funzione di distorsione non fa parte della teoria.
+Presentiamo un principio di teoria dell&#x27;informazione dove la misura della distorsione esce &quot;naturalmente&quot; dalle ipotesi sulla pertinenza.</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 286)</summary><img src="assets/slides/slide_286.jpg" alt="Slide 286" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p287">
+          <div class="slide-header">
+            <h2 class="slide-title">Il principio dell&#x27;Information Bottleneck</h2>
+            <span class="slide-num">Pag. 287</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>The information bottleneck (IB) principle was introduced by Tishby, Pereira, and Bialek for extracting relevant information that an input RV $X$, $x \in \mathcal{X}$, contains about an output RV $Y$, $y \in \mathcal{Y}$</li>
+<li>Given the joint PMF $p(x,y)$, the relevant information is defined as the mutual information $I(X;Y)$, where $X$ statistically depends on $Y$</li>
+<li>In this case, $Y$ implicitly determines the relevant and irrelevant features in $X$</li>
+</ul>
+<ul>
+<li>An optimal representation of $X$ would capture the relevant features, and compresses $X$ by dismissing the irrelevant parts which do not contribute to the prediction of $Y$</li>
+<li>Keep a fixed amount of meaningful information about the relevant $Y$ while minimizing the bits from the original $X$ (maximizing the compression)</li>
+<li>Pass the information that $X$ provides about $Y$ through a bottleneck formed by compact summaries</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Il principio del collo di bottiglia delle informazioni (IB) è stato introdotto da Tishby, Pereira, e Bialek per estrarre informazioni rilevanti contenute in un input su un output.
+Data la PMF congiunta, l&#x27;informazione rilevante è definita come l&#x27;informazione reciproca, dove $X$ dipende statisticamente su $Y$.
+In questo caso, $Y$ determina implicitamente le caratteristiche rilevanti e irrilevanti in $X$.
+Una rappresentazione ottimale di $X$ catturerebbe le caratteristiche rilevanti e comprimerebbe $X$ eliminando le parti irrilevanti che non contribuiscono alla previsione di $Y$.
+Mantieni una quantità fissa di informazioni significative sulla $Y$ pertinente riducendo al minimo i bit della $X$ originale (massimizzando la compressione).
+Passare le informazioni che $X$ fornisce su $Y$ attraverso un collo di bottiglia formato da riassunti compatti.</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 287)</summary><img src="assets/slides/slide_287.jpg" alt="Slide 287" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p288">
+          <div class="slide-header">
+            <h2 class="slide-title">Il principio IB</h2>
+            <span class="slide-num">Pag. 288</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>The relevant part of $X$ with respect to $Y$ (denoted by $\hat{X}$) is a minimal sufficient statistics of $X$ with respect to $Y$</li>
+<li>$\hat{X}$ is the simplest mapping of $X$ that captures the mutual information $I(X;Y)$</li>
+<li>Establish the Markov chain $Y \rightarrow X \rightarrow \hat{X}$ and minimize the mutual information $I(X;\hat{X})$ to obtain the simplest statistics under a constraint on $I(X;Y)$</li>
+</ul>
+<ul>
+<li>Minimize a Lagrangian functional (just like for RD)</li>
+</ul>
+<p>$$\mathcal{L}[p(\hat{x}|x)] = I(X;\hat{X}) - \beta I(\hat{X};Y)$$</p>
+<p>subject to the Markov chain constraint</p>
+<ul>
+<li>$\beta > 0$ trades off between the complexity of the representation, $R=I(X;\hat{X})$, and the preserved relevant information, $I_y=I(\hat{X};Y)$</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> La parte rilevante di $X$ rispetto a $Y$ (indicata con $\hat{X}$) è una statistica minima sufficiente di $X$ rispetto a $Y$.
+$\hat{X}$ è la mappatura più semplice di $X$ che cattura le informazioni reciproche.
+Stabilire la catena di Markov $Y \rightarrow X \rightarrow \hat{X}$ e minimizzare l&#x27;informazione mutua $I(X;\hat{X})$ per ottenere le statistiche più semplici sotto un vincolo su $I(X;Y)$.
+Minimizza un funzionale lagrangiano (proprio come RD).
+Soggetto al vincolo della catena di Markov.
+$\beta &gt; 0$ bilancia tra la complessità della rappresentazione e le informazioni rilevanti conservate.</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 288)</summary><img src="assets/slides/slide_288.jpg" alt="Slide 288" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p289">
+          <div class="slide-header">
+            <h2 class="slide-title">Equazioni di autoconsistenza dell&#x27;IB</h2>
+            <span class="slide-num">Pag. 289</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>If $\hat{Y}$ is the predicted RV, the data processing inequality implies $I(X;Y) \geq I(Y;\hat{Y})$, with equality iff $X$ is a sufficient statistic</li>
+<li>The optimal solution for the nonconvex IB variational problem is an iterative algorithm with 3 steps (fixed $\beta$) instead of 2</li>
+</ul>
+<p>1. $p(\hat{x}|x) = \frac{p(\hat{x})}{Z(x;\beta)} \exp(-\beta D[p(y|x) \parallel p(y|\hat{x})])$</p>
+<p>2. $p(y|\hat{x}) = \sum_x p(y|x) p(x|\hat{x})$</p>
+<p>3. $p(\hat{x}) = \sum_x p(x) p(\hat{x}|x)$</p>
+<p>where $Z(x;\beta)$ is the normalization factor, aka partition function</p>
+<p>$$Z(x, \beta) = \sum_{\tilde{x}} p(\tilde{x}) \exp(-\beta D_{KL}[p(y|x)|p(y|\tilde{x})])$$</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Se $\hat{Y}$ è la var. al. prevista, la disuguaglianza di elaborazione dei dati implica $I(X;Y) \geq I(Y;\hat{Y})$, con uguaglianza se e solo se $X$ è una statistica sufficiente.
+La soluzione ottimale per il problema variazionale IB non convesso è un algoritmo iterativo con 3 passi (fissato $\beta$) invece di 2.
+Si calcola a partire da un risultato della 1.
+Dato un particolare valore compresso, qual è il valore di $Y$ che gli corrisponde in maniera probabilistica?
+Utilizza sempre un risultato della 1.
+dove $Z(x;\beta)$ è il fattore di normalizzazione, noto anche come funzione di partizione.</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 289)</summary><img src="assets/slides/slide_289.jpg" alt="Slide 289" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p290">
+          <div class="slide-header">
+            <h2 class="slide-title">Il principio IB</h2>
+            <span class="slide-num">Pag. 290</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>The IB can be seen as a RD problem with a nonfixed distortion measure that depends on the optimal map, defined as</li>
+</ul>
+<p>$$d_{IB}(x; \hat{x}) = D(p(y|x) \parallel p(y|\hat{x}))$
+
+- With this interpretation, the expected IB distortion is then
+$$D_{IB} = E[d_{IB}(x, \hat{x})] = I(X;Y|\hat{X})$$
+which is the residual information between $X$ and $Y$, namely the relevant information not captured by $\hat{X}$
+- This measure emerged naturally: it is not assumed like in RD
+
+- The variational principle is thus also written as
+$$\tilde{\mathcal{L}}[p(\hat{x}|x)] = I(X;\hat{X}) + \beta I(X;Y|\hat{X})$$</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> L&#x27;IB può essere visto come un problema RD con una misura di distorsione non fissata che dipende dalla mappa ottimale, definita come...
+Con questa interpretazione, la distorsione IB attesa è...
+che è l&#x27;informazione residua tra $X$ e $Y$, ovvero le informazioni rilevanti non acquisite da $\hat{X}$.
+Questa misura è emersa in modo naturale = non è presunta come in RD.
+Il principio variazionale si scrive quindi anche come...</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 290)</summary><img src="assets/slides/slide_290.jpg" alt="Slide 290" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p291">
+          <div class="slide-header">
+            <h2 class="slide-title">La curva IB e il piano dell&#x27;informazione</h2>
+            <span class="slide-num">Pag. 291</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>The optimal tradeoff for this problem is like an RD curve (<strong>black</strong>)</li>
+<li>The IB distortion curve, aka the information curve for the joint PMF $p(x,y)$, may have bifurcation points to sub-optimal curves (<strong>blue</strong>), at critical values of $\beta$</li>
+<li>These correspond to phase transitions, in the information plane, between different topological representations of $X$</li>
+<li>Depend on the joint PMF</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Il compromesso ottimale per questo problema è come una curva RD
+$\beta$ è la pendenza inversa negativa di questa curva, come con le funzioni RD
+La curva di distorsione IB, nota anche come curva di informazione per la PMF congiunta $p(x,y)$, può avere punti di biforcazione verso curve non ottimali (blu), a valori critici di $\beta$
+Corrispondono a transizioni di fase, nel piano informativo, tra diverse rappresentazioni topologiche di $\hat{X}$ (corretto sopra X)
+Dipende dalla PMF congiunta</div>
+          <div class="fig-wrap"><img src="assets/slides/slide_291.jpg" alt="Slide 291" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p292">
+          <div class="slide-header">
+            <h2 class="slide-title">Esempio: legame tra IB e Deep Learning</h2>
+            <span class="slide-num">Pag. 292</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Le Deep Neural Networks (DNNs) e gli algoritmi di Deep Learning (DL) sono diventati il metodo di machine learning di maggior successo per la maggior parte delle attività di apprendimento supervisionato</li>
+<li>Le loro prestazioni superano la maggior parte degli algoritmi concorrenti e il DL vince le principali competizioni di machine learning su sfide con dati reali</li>
+<li>La comprensione teorica del DL è, in parte, insoddisfacente</li>
+<li>Ci sono ancora domande fondamentali</li>
+<li>Principi di progettazione delle reti profonde?</li>
+<li>Architettura ottimale?</li>
+<li>Numero di layer richiesti?</li>
+<li>Complessità campionaria?</li>
+<li>Migliori algoritmi di ottimizzazione?</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> sono diventati il metodo di apprendimento automatico di maggior successo per la maggior parte delle attività di apprendimento supervisionato i.e., like parents teach kids
+le loro prestazioni superano la maggior parte degli algoritmi della concorrenza e DL vince le migliori competizioni di machine learning su sfide di dati reali
+La comprensione teorica del DL è, in parte, insoddisfacente
+Ci sono ancora domande di base</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 292)</summary><img src="assets/slides/slide_292.jpg" alt="Slide 292" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p293">
+          <div class="slide-header">
+            <h2 class="slide-title">Nozioni di base delle DNN (vedi corso di ML)</h2>
+            <span class="slide-num">Pag. 293</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Le DNN sono costituite da più layer di neuroni artificiali (unità)</li>
+<li>Reti feedforward</li>
+<li>Più layer nascosti separano i layer di input e output della DNN</li>
+<li>L&#x27;input $X$ è una RV ad alta dimensione: una rappresentazione di basso livello dei dati</li>
+<li>La RV di output $Y$ ha una dimensione molto inferiore: le categorie predette</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> sono costituiti da più strati di neuroni artificiali
+Reti feedforward
+Più livelli nascosti separano i livelli di input e output del DNN
+l&#x27;input $X$ è una var. al. ad alta dimensione = una rappresentazione di basso livello (images of dogs, dei gatti)
+la var. al. $Y$ di output è molto meno dimensionale = le categorie previste (Breeds of dogs)
+Questo generalmente significa che la maggior parte dell&#x27;entropia di $X$ non è molto informativa su $Y$, e che le caratteristiche rilevanti in $X$ sono altamente distribuite e difficili da estrarre
+Estimated breed for the submitted image</div>
+          <div class="fig-wrap"><img src="assets/slides/slide_293.jpg" alt="Slide 293" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p294">
+          <div class="slide-header">
+            <h2 class="slide-title">Flusso di informazione nelle DNN</h2>
+            <span class="slide-num">Pag. 294</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Ciascun layer elabora gli input provenienti esclusivamente dal layer precedente</li>
+<li>I layer della DNN formano una catena di Markov</li>
+<li>Per la DPI, le informazioni su $Y$ che vanno perdute in un layer non possono essere recuperate nei layer superiori ($i \geq j$)</li>
+</ul>
+<p>$$I(Y;X) \ge I(Y;h_j) \ge I(Y;h_i) \ge I(Y;\hat{Y})$$</p>
+<ul>
+<li>Qui consideriamo $I(Y;\hat{Y})$ come il quantificatore naturale della qualità della DNN, poiché misura con precisione quanta parte delle caratteristiche predittive in $X$ per $Y$ viene catturata dal modello</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Ciascun layer elabora gli input solo dal livello precedente
+I layer della DNN formano una catena di Markov
+Per la data processing inequality, le informazioni su $Y$ perse in uno strato non possono essere recuperate negli strati superiori ($i \ge j$)
+Qui consideriamo $I(Y;\hat{Y})$ come il quantificatore naturale della qualità della DNN, in quanto misura precisamente quanta parte delle caratteristiche predittive in $X$ per $Y$ viene catturata dal modello
+Data proc. in. ci diceva che l&#x27;informazione in un elaborazione dati non si crea ma si può solo distruggere o...</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 294)</summary><img src="assets/slides/slide_294.jpg" alt="Slide 294" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p295">
+          <div class="slide-header">
+            <h2 class="slide-title">DNN e IB</h2>
+            <span class="slide-num">Pag. 295</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Il principio IB fornisce una nuova misura di ottimalità applicata ai layer e alle unità della DNN</li>
+<li>Ciascun layer può essere confrontato con il limite IB ottimale per un certo $\beta$</li>
+</ul>
+<p>$$I(h_{i-1}; h_i) + \beta I(Y; h_{i-1} | h_i)$$</p>
+<ul>
+<li>Questo criterio di ottimalità fornisce anche un&#x27;ottima interpretazione della costruzione di rappresentazioni di livello superiore lungo la DNN</li>
+<li>Poiché ogni punto sulla curva dell&#x27;informazione è definito in modo univoco da $\beta$, il passaggio da rappresentazioni di livello inferiore a livello superiore è analogo a una progressiva diminuzione di $\beta$</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Il principio IB fornisce una nuova misura di ottimalità applicata agli strati e alle unità della DNN
+Ogni strato può essere confrontato con il limite IB ottimale per qualche $\beta$
+Questo criterio di ottimalità fornisce anche una buona interpretazione della costruzione di rappresentazioni di livello superiore lungo la DNN
+Poiché ogni punto sulla curva delle informazioni è definito in modo univoco da $\beta$, il passaggio da rappresentazioni di livello basso a rappresentazioni di livello superiore è analogo alla diminuzione successiva di $\beta$</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 295)</summary><img src="assets/slides/slide_295.jpg" alt="Slide 295" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p296">
+          <div class="slide-header">
+            <h2 class="slide-title">Le DNN nel piano dell&#x27;informazione</h2>
+            <span class="slide-num">Pag. 296</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>La <strong>linea rossa</strong> rappresenta il limite peggiore sulla distorsione IB (informazione mutua su $Y$), durante l&#x27;addestramento a partire da un insieme di campioni finito $X$</li>
+<li>Sebbene la distorsione di training su $X$ possa essere molto bassa (<strong>verde</strong>), la distorsione effettiva può risultare elevata quanto il limite rosso</li>
+<li>Questo è il motivo per cui si vorrebbe spostare i layer della DNN (<strong>verdi</strong>) più vicini alla curva ottimale per ottenere una minore complessità e una migliore generalizzazione</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> La linea rossa è il caso peggiore legato alla distorsione IB (informazioni reciproche su $Y$), durante l&#x27;addestramento da un insieme finito di campioni $X$
+Sebbene la distorsione del training su $X$ possa essere molto bassa (verde), la distorsione effettiva può raggiungere il limite rosso
+Questo è il motivo per cui si vorrebbe spostare i layer DNN (verdi) più vicini alla curva ottimale per ottenere una minore complessità e una migliore generalizzazione
+Compress to obtain lower distortion
+Complexity gap
+Generalization gap
+Optimal point</div>
+          <div class="fig-wrap"><img src="assets/slides/slide_296.jpg" alt="Slide 296" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p297">
+          <div class="slide-header">
+            <h2 class="slide-title">Appendice</h2>
+            <span class="slide-num">Pag. 297</span>
+          </div>
+          <div class="slide-body"><p># APPENDIX</p></div>
+          
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 297)</summary><img src="assets/slides/slide_297.jpg" alt="Slide 297" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p298">
+          <div class="slide-header">
+            <h2 class="slide-title">Interni delle DNN (vedi corso di ML)</h2>
+            <span class="slide-num">Pag. 298</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>L&#x27;unità è spesso modellata come un neurone sigmoidale</li>
+<li>L&#x27;output di ciascun layer è $h_k = \sigma(W_k h_{k-1} + b_k)$, dove $W_k$ è la matrice di connettività (i pesi degli input a $h_k$), $b_k$ è un termine di bias, e $\sigma(u) = 1/(1+e^{-u})$ è la funzione sigmoide.</li>
+<li>Il successo delle DNN nell&#x27;imparare a estrarre caratteristiche è attribuito principalmente all&#x27;elaborazione sequenziale dei dati.</li>
+<li>Ciascun layer nascosto opera come input per quello successivo, il quale permette la costruzione di rappresentazioni distribuite di livello superiore.</li>
+<li>Data un&#x27;architettura, la DNN viene addestrata apprendendo i pesi tra ciascun layer.</li>
+<li>Discesa del gradiente stocastico (Stochastic gradient descent):</li>
+</ul>
+<p>minimizza un certo errore di predizione, o distorsione, tra gli output desiderati e predetti $Y$ e $\hat{Y}$ dato l&#x27;input $X$.</p></div>
+          
+          <div class="fig-wrap"><img src="assets/slides/slide_298.jpg" alt="Slide 298" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p299">
+          <div class="slide-header">
+            <h2 class="slide-title">Significato delle biforcazioni per il Gaussian IB</h2>
+            <span class="slide-num">Pag. 299</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Esempio: sorgente gaussiana con covarianze $K_X, K_Y, K_{XY}$.</li>
+<li>$T$ qui è $X$.</li>
+<li>$\lambda_i$ sono gli autovalori di $K_{X|Y} K_X^{-1}$ (analisi di correlazione canonica).</li>
+<li>Questa è la curva di informazione nel piano dell&#x27;informazione.</li>
+<li>A seconda di quanti autovalori vengono considerati, derivano diverse curve.</li>
+</ul></div>
+          
+          <div class="fig-wrap"><img src="assets/slides/slide_299.jpg" alt="Slide 299" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p300">
+          <div class="slide-header">
+            <h2 class="slide-title">L&#x27;algoritmo di minimizzazione alternata</h2>
+            <span class="slide-num">Pag. 300</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Dati due insiemi convessi $A$ e $B$ in $\mathcal{R}^n$, trovare la distanza minima</li>
+</ul>
+<p>$$\min_{\substack{a \in A, \ b \in B}} d(a, b)$$</p>
+<ul>
+<li>Un algoritmo intuitivo prende un punto $x \in A$ e trova il suo più vicino $y \in B$.</li>
+<li>Quindi, fissa $y$ e trova il $x \in A$ più vicino.</li>
+<li>Itera per diminuire questa distanza.</li>
+<li>Csiszár e Tusnády hanno dimostrato che per insiemi convessi $A$ e $B$ e alcune condizioni su $d(a,b)$, questo algoritmo di minimizzazione alternata convergerà al minimo.</li>
+<li>Se gli insiemi si trovano nel simplesso di probabilità e la distanza è l&#x27;entropia relativa, l&#x27;algoritmo converge alla minima entropia relativa tra i due insiemi di distribuzioni.</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Not all</div>
+          <div class="fig-wrap"><img src="assets/slides/slide_300.jpg" alt="Slide 300" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p301">
+          <div class="slide-header">
+            <h2 class="slide-title">Un lemma sulla minimizzazione della divergenza</h2>
+            <span class="slide-num">Pag. 301</span>
+          </div>
+          <div class="slide-body"><ul>
+<li><strong>Lemma</strong>: Sia $p(x,y) = p(x)p(y|x)$ una PMF congiunta data. Allora la PMF $r(y)$ che minimizza l&#x27;entropia relativa $D(p(x)p(y|x) || p(x)r(y))$ è la distribuzione marginale $r^*(y)$ corrispondente a $p(y|x)$</li>
+</ul>
+<p>$$D(p(x)p(y|x) || p(x)r^*(y)) = \min_{r(y)} D(p(x)p(y|x) || p(x)r(y)),$$</p>
+<p>dove $r^*(y) = \sum_x p(x)p(y|x)$. Inoltre,</p>
+<p>$$\max_{r(x|y)} \sum_{x,y} p(x)p(y|x) \log \frac{r(x|y)}{p(x)} = \sum_{x,y} p(x)p(y|x) \log \frac{r^*(x|y)}{p(x)},$$</p>
+<p>dove</p>
+<p>$$r^*(x|y) = \frac{p(x)p(y|x)}{\sum_x p(x)p(y|x)}.$$</p></div>
+          
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 301)</summary><img src="assets/slides/slide_301.jpg" alt="Slide 301" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+      <div class="nav-bar"><a href="cap09.html">← Capitolo 09</a><a href="index.html">🏠 Indice Generale</a><a href="cap11.html">Capitolo 11 →</a></div>
+    </main>
+  </div>
+  <div class="modal" id="zoomModal" onclick="this.classList.remove('open')"><img id="zoomImg" src="" /></div>
+  <script>function openZoom(src){document.getElementById('zoomImg').src=src;document.getElementById('zoomModal').classList.add('open');}</script>
+</body></html>

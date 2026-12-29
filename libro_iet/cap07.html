@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Capitolo 07 — Entropia Differenziale e Normale Multivariata — Libro IET Italiano</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+  <style>
+    :root { --bg:#0f172a; --panel:#1e293b; --card:#162032; --text:#f1f5f9; --muted:#94a3b8; --accent:#38bdf8; --green:#4ade80; --amber:#fbbf24; --border:#334155; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; background:var(--bg); color:var(--text); line-height:1.65; }
+    a { color:var(--accent); text-decoration:none; }
+    a:hover { text-decoration:underline; }
+    .layout { display:flex; min-height:100vh; }
+    .sidebar { width:310px; flex-shrink:0; background:#0b1220; border-right:1px solid var(--border); padding:20px 16px; position:sticky; top:0; height:100vh; overflow-y:auto; }
+    .sidebar h2 { font-size:14px; text-transform:uppercase; letter-spacing:0.6px; color:var(--accent); margin:0 0 12px; }
+    .toc-link { display:block; padding:6px 10px; border-radius:6px; font-size:13px; color:var(--muted); margin-bottom:2px; }
+    .toc-link:hover { background:var(--panel); color:var(--text); text-decoration:none; }
+    .main { flex:1; max-width:1040px; margin:0 auto; padding:28px 32px 64px; }
+    .nav-bar { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:12px 16px; background:var(--panel); border:1px solid var(--border); border-radius:10px; margin-bottom:24px; flex-wrap:wrap; }
+    .slide-card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:22px 24px; margin-bottom:22px; }
+    .slide-header { display:flex; justify-content:space-between; align-items:baseline; gap:12px; border-bottom:1px solid var(--border); padding-bottom:10px; margin-bottom:14px; }
+    .slide-num { font-family:monospace; font-size:12px; font-weight:700; color:var(--accent); background:rgba(56,189,248,0.12); padding:3px 9px; border-radius:999px; }
+    .slide-title { margin:0; font-size:20px; color:#fff; flex:1; }
+    .slide-body ul { padding-left:22px; margin:8px 0; }
+    .slide-body li { margin:5px 0; }
+    .slide-body p { margin:8px 0; }
+    .note-box { margin-top:14px; padding:12px 14px; background:rgba(251,191,36,0.1); border-left:4px solid var(--amber); border-radius:6px; font-size:14px; color:#fde68a; }
+    .fig-wrap { margin-top:16px; text-align:center; }
+    .fig-wrap img { max-width:100%; max-height:460px; border-radius:8px; border:1px solid var(--border); cursor:zoom-in; }
+    details.orig-slide { margin-top:12px; }
+    details.orig-slide summary { cursor:pointer; font-size:13px; color:var(--muted); user-select:none; }
+    details.orig-slide img { max-width:100%; margin-top:10px; border-radius:8px; border:1px solid var(--border); cursor:zoom-in; }
+    .search-box { width:100%; padding:10px 14px; border-radius:8px; border:1px solid var(--border); background:var(--panel); color:var(--text); font-size:15px; margin-bottom:20px; }
+    .cap-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(300px,1fr)); gap:16px; }
+    .cap-card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:16px 18px; display:block; }
+    .cap-card:hover { border-color:var(--accent); text-decoration:none; }
+    .modal { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.88); z-index:999; align-items:center; justify-content:center; padding:20px; }
+    .modal.open { display:flex; }
+    .modal img { max-width:95vw; max-height:92vh; border-radius:8px; }
+    @media (max-width: 900px) { .sidebar { display:none; } .main { padding:16px; } }
+  </style>
+</head>
+<body>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <div style="margin-bottom:14px;"><a href="index.html"><b>📚 Indice del Libro</b></a></div>
+      <h2>Capitolo 07 — Entropia Differenziale e Normale Multivariata</h2>
+      <a class="toc-link" href="#p172"><b>p.172</b> · Estimation and Information Theory - Lezione 07: Entropia differenziale</a><a class="toc-link" href="#p173"><b>p.173</b> · Variabili casuali continue ed entropia differenziale</a><a class="toc-link" href="#p174"><b>p.174</b> · Entropia differenziale</a><a class="toc-link" href="#p175"><b>p.175</b> · Esempio: pdf uniforme</a><a class="toc-link" href="#p176"><b>p.176</b> · Example: Normal pdf</a><a class="toc-link" href="#p177"><b>p.177</b> · AEP di variabili casuali continue</a><a class="toc-link" href="#p178"><b>p.178</b> · Typical set</a><a class="toc-link" href="#p179"><b>p.179</b> · Teorema dell&#x27;insieme tipico</a><a class="toc-link" href="#p180"><b>p.180</b> · Teorema dell&#x27;insieme tipico (continua dimostrazione)</a><a class="toc-link" href="#p181"><b>p.181</b> · Teorema dell&#x27;insieme a volume minimo</a><a class="toc-link" href="#p182"><b>p.182</b> · Relazione tra DE e entropia</a><a class="toc-link" href="#p183"><b>p.183</b> · Relazione tra DE e entropia</a><a class="toc-link" href="#p184"><b>p.184</b> · Entropia di una v.a. continua quantizzata</a><a class="toc-link" href="#p185"><b>p.185</b> · Esempi</a><a class="toc-link" href="#p186"><b>p.186</b> · DE congiunta e condizionata</a><a class="toc-link" href="#p187"><b>p.187</b> · Entropia di una distribuzione normale multivariata</a><a class="toc-link" href="#p188"><b>p.188</b> · Proof cont&#x27;d</a><a class="toc-link" href="#p189"><b>p.189</b> · Entropia relativa e mutual information</a><a class="toc-link" href="#p190"><b>p.190</b> · Entropia relativa e mutual information</a><a class="toc-link" href="#p191"><b>p.191</b> · Relative entropy and mutual information</a><a class="toc-link" href="#p192"><b>p.192</b> · Example</a><a class="toc-link" href="#p193"><b>p.193</b> · Properties</a><a class="toc-link" href="#p194"><b>p.194</b> · Properties</a><a class="toc-link" href="#p195"><b>p.195</b> · Hadamard&#x27;s inequality</a><a class="toc-link" href="#p196"><b>p.196</b> · Properties</a><a class="toc-link" href="#p197"><b>p.197</b> · Theorem on multivariate normal as DE bound</a><a class="toc-link" href="#p198"><b>p.198</b> · Estimation error and differential entropy</a>
+    </aside>
+    <main class="main">
+      <div class="nav-bar"><a href="cap06.html">← Capitolo 06</a><a href="index.html">🏠 Indice Generale</a><a href="cap08.html">Capitolo 08 →</a></div>
+      <h1 style="margin:0 0 6px;">Capitolo 07 — Entropia Differenziale e Normale Multivariata</h1>
+      <p style="color:var(--muted); margin:0 0 24px;">Parte I · Prof. Baruffa (lec07) · Pagine 172–198</p>
+      
+        <article class="slide-card" id="p172">
+          <div class="slide-header">
+            <h2 class="slide-title">Estimation and Information Theory - Lezione 07: Entropia differenziale</h2>
+            <span class="slide-num">Pag. 172</span>
+          </div>
+          <div class="slide-body"><p># Estimation and Information Theory</p>
+<h3>Lezione 07: Entropia differenziale</h3>
+<p>A.A. 2022/23 (TIS2223)</p>
+<p>Giuseppe Baruffa (Mod. IT)</p>
+<p>Computer Engineering and Robotics MD</p></div>
+          
+          <div class="fig-wrap"><img src="assets/slides/slide_172.jpg" alt="Slide 172" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p173">
+          <div class="slide-header">
+            <h2 class="slide-title">Variabili casuali continue ed entropia differenziale</h2>
+            <span class="slide-num">Pag. 173</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>L&#x27;entropia differenziale è l&#x27;entropia di una variabile casuale continua</li>
+<li>È anche correlata alla lunghezza della descrizione più breve ed è simile all&#x27;entropia di una variabile casuale discreta</li>
+<li>Ci sono alcune differenze importanti e bisogna prestare una certa attenzione</li>
+<li>Sia $X$ una variabile casuale con funzione di ripartizione (CDF)</li>
+</ul>
+<p>$$F(x) = \Pr(X \le x)$$</p>
+<ul>
+<li>Se $F(x)$ è continua, la variabile casuale è continua</li>
+<li>Sia $f(x) = F'(x)$ quando la derivata è definita</li>
+<li>Se $\int_{-\infty}^{\infty} f(x) = 1$, $f(x)$ è detta <strong>funzione di densità di probabilità (pdf)</strong> per $X$</li>
+<li>L&#x27;insieme in cui $f(x)>0$ è chiamato <strong>insieme di supporto</strong> di $X$</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> L&#x27;entropia diff. è l&#x27;entropia di una var. al. continua. Rappresenta il grado di incertezza della sorg. aleatoria (Gaussiane è v. al. cont.)
+E&#x27; anche correlato alla lunghezza della descrizione più breve ed è simile all&#x27;entropia di una var. al. discreta
+Ci sono alcune importanti differenze
+Quando una v.a. è continua?
+Sia $X$ una var. al. con funzione di distribuzione cumulativa
+Se è continua, la var. al. è continua
+quando la derivata è definita
+è chiamata
+L&#x27;insieme dove $f(x)&gt;0$ è chiamato insieme di supporto di $X$
+Il supporto è l&#x27;insieme di partenza dove la probabilità è positiva.</div>
+          <div class="fig-wrap"><img src="assets/slides/slide_173.jpg" alt="Slide 173" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p174">
+          <div class="slide-header">
+            <h2 class="slide-title">Entropia differenziale</h2>
+            <span class="slide-num">Pag. 174</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>L&#x27;<strong>entropia differenziale (DE)</strong> $h(X)$ di una variabile casuale continua $X$ con pdf $f(x)$ è definita come</li>
+</ul>
+<p>$$h(X) = - \int_S f(x) \log f(x) \, dx,$$</p>
+<p>dove $S$ è l&#x27;insieme di supporto della variabile casuale</p>
+<ul>
+<li>Come nel caso discreto, la DE dipende solo dalla pdf della variabile casuale, e talvolta la DE viene scritta come $h(f)$ anziché $h(X)$</li>
+<li>Come in ogni esempio che coinvolge un integrale, o anche una pdf, dovremmo includere la dicitura &quot;se esiste&quot;</li>
+<li>È facile costruire esempi di variabili casuali per le quali non esiste una funzione pdf o per le quali l&#x27;integrale precedente non esiste</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> L&#x27;entropia differenziale (DE) $h(X)$ di una var. al. $X$ con f. di densità di prob. $f(x)$
+è definita come
+h piccolo fa pensare all&#x27;entropia differenziale
+dove $S$ è l&#x27;insieme di supporto della var. al.
+Come nel caso discreto, la DE dipende solo dalla pdf della var. al., e talvolta DE è scritta come $h(f)$ piuttosto che $h(X)$
+Come in ogni esempio che coinvolge un integrale, o anche una pdf, dovremmo includere l&#x27;affermazione &quot;se esiste&quot;
+È facile costruire esempi di var. al. per i quali la pdf non esiste o per i quali il precedente integrale non esiste
+Continuous-discrete mixed distributions
+L&#x27;esempio tipico è quello di una distrib. di prob. detta mista, assume tutti i valori con continuità della var. al. ma ci sono dei valori in cui si fissa</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 174)</summary><img src="assets/slides/slide_174.jpg" alt="Slide 174" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p175">
+          <div class="slide-header">
+            <h2 class="slide-title">Esempio: pdf uniforme</h2>
+            <span class="slide-num">Pag. 175</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Consideriamo una variabile casuale distribuita uniformemente da 0 ad $a$, in modo che la sua pdf sia $1/a$ da 0 ad $a$ e $0$ altrove</li>
+<li>Allora la sua DE è</li>
+</ul>
+<p>$$h(X) = - \int_0^a \frac{1}{a} \log \frac{1}{a} \, dx = \log a.$$</p>
+<p><em>(logaritmo in base 2)</em></p>
+<ul>
+<li>Nota: Per $a<1$, $\log(a)<0$ e la DE è negativa</li>
+<li>Di conseguenza, a differenza dell&#x27;entropia discreta, la DE può essere negativa</li>
+<li>Tuttavia, $2^{h(X)} = 2^{\log a} = a$ è il volume dell&#x27;insieme di supporto, che è sempre non negativo, come ci aspettiamo</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Considera una var. al. distribuita uniformemente da $0$ ad $a$ in modo che la sua pdf sia
+$1/a$ da $0$ ad $a$ e $0$ altrove
+Allora la sua DE è
+Nota = Per $a&lt;1$, $\log(a)&lt;0$, e la DE è negativa
+A differenza dell&#x27;entropia discreta, DE può essere negativa
+Tuttavia, è il volume dell&#x27;insieme di supporto, che è sempre non negativo, come ci aspettiamo (anche se l&#x27;entropia è negativa)</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 175)</summary><img src="assets/slides/slide_175.jpg" alt="Slide 175" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p176">
+          <div class="slide-header">
+            <h2 class="slide-title">Example: Normal pdf</h2>
+            <span class="slide-num">Pag. 176</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Let $X \sim \phi(x) = \mathcal{N}(0,\sigma^2) = \frac{1}{\sqrt{2\pi\sigma^2}} e^{-x^2/(2\sigma^2)}$. Then the DE in nats is</li>
+</ul>
+<p>$$\begin{aligned}
+h(\phi) &= - \int \phi \ln \phi = - \int \phi(x) \left[ - \frac{x^2}{2\sigma^2} - \ln \sqrt{2\pi\sigma^2} \right] = \frac{E X^2}{2\sigma^2} + \frac{1}{2} \ln 2\pi\sigma^2 \\
+&= \frac{1}{2} + \frac{1}{2} \ln 2\pi\sigma^2 = \frac{1}{2} \ln e + \frac{1}{2} \ln 2\pi\sigma^2 = \frac{1}{2} \ln 2\pi e \sigma^2 \quad \text{nats.}
+\end{aligned}$$</p>
+<ul>
+<li>Or in bits</li>
+</ul>
+<p>$$h(\phi) = \frac{1}{2} \log 2\pi e \sigma^2 \quad \text{bits.}$</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Sia
+Allora l&#x27;entropia discreta in nats è
+valore atteso
+$E\{(X-\mu)^2\} \equiv E\{X^2\} = \sigma^2$
+$\mu=0$
+proprietà log</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 176)</summary><img src="assets/slides/slide_176.jpg" alt="Slide 176" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p177">
+          <div class="slide-header">
+            <h2 class="slide-title">AEP di variabili casuali continue</h2>
+            <span class="slide-num">Pag. 177</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Un ruolo importante dell&#x27;entropia delle variabili casuali discrete si ha nell&#x27;AEP</li>
+<li>Per una sequenza di variabili casuali i.i.d., $p(X_1, X_2, ..., X_n)$ è vicina a $2^{-nH(X)}$ con alta probabilità</li>
+<li>Questo ci permette di definire l&#x27;insieme tipico e caratterizzare il comportamento delle sequenze tipiche</li>
+<li><strong>Teorema:</strong> Siano $X_1, X_2, ..., X_n$ una sequenza di variabili casuali i.i.d. $\sim f(x)$. Allora</li>
+</ul>
+<p>$$-\frac{1}{n} \log f(X_1, X_2, ..., X_n) \to E[-\log f(X)] = h(X) \quad \text{in probabilità.}
+= - \int_S f(x) \log f(x) \, dx$$</p>
+<ul>
+<li><strong>Dimostrazione:</strong> La dimostrazione discende direttamente dalla legge debole dei grandi numeri</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Un ruolo importante dell&#x27;entropia di var. al. discreta è nell&#x27;AEP
+Per una sequenza di è vicino a con prob. alta
+Esiste un set per le v.a. tipico Ci permette di definire l&#x27;insieme tipico e caratterizzare il comportamento delle sequenze tipiche
+Sia $X_1, X_2, ..., X_n$ una successione di var. al. i.i.d. $\sim f(x)$. Allora
+tende con elevata probabilità
+cioè se prendo un insieme molto grande di var. al. e faccio la media sui campioni, quella media tende a diventare la media statistica delle var. al.</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 177)</summary><img src="assets/slides/slide_177.jpg" alt="Slide 177" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p178">
+          <div class="slide-header">
+            <h2 class="slide-title">Typical set</h2>
+            <span class="slide-num">Pag. 178</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Per $\varepsilon>0$ e qualunque $n$, definiamo il set tipico $A_\varepsilon^{(n)}$ rispetto a $f(x)$ come:</li>
+</ul>
+<p>$$A_\varepsilon^{(n)} = \left\{ (x_1, x_2, \dots, x_n) \in S^n : \left| -\frac{1}{n} \log f(x_1, x_2, \dots, x_n) - h(X) \right| \le \varepsilon \right\},$$</p>
+<p>dove $f(x_1, x_2, \dots, x_n) = \prod_{i=1}^n f(x_i)$.</p>
+<ul>
+<li>Le proprietà dell&#x27;insieme tipico per var. el. continue sono parallele a quelle per var. el. discrete.</li>
+<li>L&#x27;analogo della cardinalità dell&#x27;insieme tipico per il caso discreto è il volume dell&#x27;insieme tipico per var. el. continue.</li>
+<li>Il volume $\text{Vol}(A)$ di un set $A \subset \mathcal{R}^n$ è definito come:</li>
+</ul>
+<p>$$\text{Vol}(A) = \int_A dx_1 dx_2 \dots dx_n.$$</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Per $\varepsilon&gt;0$ e qualunque $n$, definiamo il set tipico $A_\varepsilon^{(n)}$ rispetto a $f(x)$ come: 
+dove: 
+set delle sequenze tipiche 
+Le proprietà dell&#x27;insieme tipico per var. el. continue sono parallele a quelle per var. el. discrete 
+L&#x27;analogo della cardinalità dell&#x27;insieme tipico per il caso discreto è il volume dell&#x27;insieme tipico per var. el. continue 
+Il volume $\text{Vol}(A)$ di un set $A \subset \mathcal{R}^n$ è definito come</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 178)</summary><img src="assets/slides/slide_178.jpg" alt="Slide 178" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p179">
+          <div class="slide-header">
+            <h2 class="slide-title">Teorema dell&#x27;insieme tipico</h2>
+            <span class="slide-num">Pag. 179</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Teorema: L&#x27;insieme tipico $A_\varepsilon^{(n)}$ ha le seguenti proprietà:</li>
+</ul>
+<p>1. $\Pr(A_\varepsilon^{(n)}) > 1 - \varepsilon$ per $n$ sufficientemente grande</p>
+<p>2. $\text{Vol}(A_\varepsilon^{(n)}) \le 2^{n(h(X)+\varepsilon)}$ per ogni $n$</p>
+<p>3. $\text{Vol}(A_\varepsilon^{(n)}) \ge (1-\varepsilon) 2^{n(h(X)-\varepsilon)}$ per $n$ sufficientemente grande</p>
+<ul>
+<li>Dimostrazione: per la proprietà 1, si usi il teorema precedente</li>
+</ul>
+<p>$$-\frac{1}{n} \log f(X^n) = -\frac{1}{n} \sum \log f(X_i) \to h(X)$$</p>
+<ul>
+<li>Per la proprietà 2</li>
+</ul>
+<p>$$1 = \int_{S^n} f(x_1, x_2, \dots, x_n) dx_1 dx_2 \dots dx_n \ge \int_{A_\varepsilon^{(n)}} f(x_1, x_2, \dots, x_n) dx_1 dx_2 \dots dx_n$$</p>
+<p>$$\ge \int_{A_\varepsilon^{(n)}} 2^{-n(h(X)+\varepsilon)} dx_1 dx_2 \dots dx_n = 2^{-n(h(X)+\varepsilon)} \int_{A_\varepsilon^{(n)}} dx_1 dx_2 \dots dx_n$$</p>
+<p>$$= 2^{-n(h(X)+\varepsilon)} \text{Vol}(A_\varepsilon^{(n)}).$</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Il set tipico $A_\varepsilon^{(n)}$ ha le seguenti proprietà: 
+1. per $n$ sufficientemente grande 
+2. per tutti gli $n$ 
+3. per $n$ sufficientemente grande 
+Nel caso del discreto utilizzavamo la cardinalità 
+Proof: for property 1, use the previous theorem 
+non integro su tutto il supporto</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 179)</summary><img src="assets/slides/slide_179.jpg" alt="Slide 179" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p180">
+          <div class="slide-header">
+            <h2 class="slide-title">Teorema dell&#x27;insieme tipico (continua dimostrazione)</h2>
+            <span class="slide-num">Pag. 180</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Sosteniamo che il volume dell&#x27;insieme tipico sia almeno così grande</li>
+<li>Se $n$ è sufficientemente grande affinché la proprietà 1 sia soddisfatta, allora si applica la proprietà 3</li>
+</ul>
+<p>$$1 - \varepsilon \le \int_{A_\varepsilon^{(n)}} f(x_1, x_2, \dots, x_n) dx_1 dx_2 \dots dx_n \le \int_{A_\varepsilon^{(n)}} 2^{-n(h(X)-\varepsilon)} dx_1 dx_2 \dots dx_n$$</p>
+<p>$$= 2^{-n(h(X)-\varepsilon)} \int_{A_\varepsilon^{(n)}} dx_1 dx_2 \dots dx_n = 2^{-n(h(X)-\varepsilon)} \text{Vol}(A_\varepsilon^{(n)}),$$</p>
+<ul>
+<li>Pertanto, per $n$ sufficientemente grande, abbiamo</li>
+</ul>
+<p>$$(1 - \varepsilon) 2^{n(h(X)-\varepsilon)} \le \text{Vol}(A_\varepsilon^{(n)}) \le 2^{n(h(X)+\varepsilon)}.$$</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Sosteniamo che il volume dell&#x27;insieme tipico è almeno così grande 
+se $n$ è sufficientemente grande da soddisfare la proprietà 1, allora viene la proprietà 3 
+Quindi, per $n$ sufficientemente grande, abbiamo 
+Quest&#x27;insieme tipico ha un volume limitato tra</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 180)</summary><img src="assets/slides/slide_180.jpg" alt="Slide 180" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p181">
+          <div class="slide-header">
+            <h2 class="slide-title">Teorema dell&#x27;insieme a volume minimo</h2>
+            <span class="slide-num">Pag. 181</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Teorema: L&#x27;insieme $A_\varepsilon^{(n)}$ è l&#x27;insieme con il volume più piccolo tale che $\text{prob.} \ge 1-\varepsilon$, al primo ordine nell&#x27;esponente</li>
+<li>Dimostrazione: Analoga al caso discreto</li>
+<li>Dunque, il volume dell&#x27;insieme più piccolo che contiene la maggior parte della probabilità è approssimativamente $2^{nh}$</li>
+<li>Questo è un volume $n$-dimensionale, per cui la lunghezza del lato è $(2^{nh})^{1/n} = 2^h$</li>
+<li>Un&#x27;interpretazione della DE: il logaritmo della lunghezza del lato equivalente dell&#x27;insieme più piccolo che contiene la maggior parte della probabilità</li>
+<li>Bassa entropia $\to$ la variabile casuale è confinata in un piccolo volume effettivo</li>
+<li>Alta entropia $\to$ la variabile casuale è ampiamente dispersa</li>
+<li>Nota: Proprio come l&#x27;entropia è correlata al volume dell&#x27;insieme tipico, l&#x27;informazione di Fisher è correlata alla sua superficie</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> L&#x27;insieme $A_\varepsilon^{(n)}$ è il set con volume più piccolo con $\text{prob.} \ge 1-\varepsilon$, al primo ordine nell&#x27;esponente 
+Dim = Come nel caso discreto 
+Quindi, il volume dell&#x27;insieme più piccolo che contiene la maggior parte delle prob. è di circa $2^{nh}$ 
+Questo è un volume $n$-dim., quindi la lunghezza del lato è $(2^{nh})^{1/n} = 2^h$ 
+il logaritmo della lunghezza del lato dell&#x27;insieme più piccolo che contiene la maggior parte della prob. 
+è confinato a un piccolo volume efficace 
+L&#x27;entropia diff. è collegata alla lunghezza di un cubo 
+è ampiamente dispersa 
+proprio come l&#x27;entropia è correlata al volume dell&#x27;insieme tipico, l&#x27;informazione di Fisher è correlata alla sua superficie</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 181)</summary><img src="assets/slides/slide_181.jpg" alt="Slide 181" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p182">
+          <div class="slide-header">
+            <h2 class="slide-title">Relazione tra DE e entropia</h2>
+            <span class="slide-num">Pag. 182</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Consideriamo una v.a. $X \sim f(x)$</li>
+<li>Dividiamo il dominio di $X$ in intervalli (bin) di ampiezza $\Delta$</li>
+<li>Supponiamo che la pdf sia continua all&#x27;interno dei bin</li>
+<li>Allora, per il teorema del valore medio, esiste un valore $x_i$ all&#x27;interno di ciascun bin tale che</li>
+</ul>
+<p>$$f(x_i) \Delta = \int_{i \Delta}^{(i+1)\Delta} f(x) dx.$$</p>
+<ul>
+<li>Consideriamo la v.a. quantizzata $X^\Delta = x_i$ se $i\Delta \le X < (i+1)\Delta$.</li>
+<li>Allora la probabilità che $X^\Delta = x_i$ è</li>
+</ul>
+<p>$$p_i = \int_{i \Delta}^{(i+1)\Delta} f(x) dx = f(x_i) \Delta.$$</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Per discretizzare una prob. continua faccio un istogramma. 
+Dividi l&#x27;intervallo di $X$ in secchi di larghezza $\Delta$ 
+Assumiamo pdf continua all&#x27;interno dei secchi 
+Quindi, dal teorema del valore medio, esiste un valore all&#x27;interno di ogni bin tale che $x_i$ 
+integrale della probabilità fra i due punti 
+Si consideri v.a. quantizzata 
+v.a. continua 
+Allora la prob. che $X^\Delta = x_i$ è</div>
+          <div class="fig-wrap"><img src="assets/slides/slide_182.jpg" alt="Slide 182" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p183">
+          <div class="slide-header">
+            <h2 class="slide-title">Relazione tra DE e entropia</h2>
+            <span class="slide-num">Pag. 183</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>L&#x27;entropia della versione quantizzata è</li>
+</ul>
+<p>$$H(X^\Delta) = -\sum_{-\infty}^\infty p_i \log p_i = -\sum_{-\infty}^\infty f(x_i)\Delta \log (f(x_i)\Delta)$$</p>
+<p>$$= -\sum \Delta f(x_i) \log f(x_i) - \sum f(x_i)\Delta \log \Delta$$</p>
+<p>$$= \left[ -\sum \Delta f(x_i) \log f(x_i) \right] - \log \Delta,$$</p>
+<p>$$\text{poiché } \sum f(x_i)\Delta = \int f(x) = 1$$</p>
+<ul>
+<li>Se $f(x)\log f(x)$ è integrabile secondo Riemann (una condizione per garantire che il limite sia ben definito), il $1^{\circ}$ termine tende all&#x27;integrale di $-f(x)\log f(x)$ per $\Delta \to 0$ per definizione di integrabilità di Riemann</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> L&#x27;entropia della versione quantizzata è 
+log del prodotto = somma dei logaritmi 
+integrale discreto 
+la prob. che la discreta sia pari ad $x_i$ è proprio $f(x_i)\Delta$ 
+è integrabile secondo Riemann (una condizione che garantisce che il limite sia ben definito) 
+il limite si avvicina all&#x27;integrale di $-f(x)\log f(x)$ come $\Delta \to 0$ per definizione di integrabilità di Riemann</div>
+          <div class="fig-wrap"><img src="assets/slides/slide_183.jpg" alt="Slide 183" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p184">
+          <div class="slide-header">
+            <h2 class="slide-title">Entropia di una v.a. continua quantizzata</h2>
+            <span class="slide-num">Pag. 184</span>
+          </div>
+          <div class="slide-body"><ul>
+<li><strong>Teorema</strong>: Se la pdf $f(x)$ della v.a. $X$ è integrabile secondo Riemann, allora</li>
+</ul>
+<p>$$H(X^\Delta) - \log \Delta \to -\int f(x)\log f(x) = h(f) = h(X)$$</p>
+<p>$$H(X^\Delta) + \log \Delta \to h(f) = h(X), \quad \text{per } \Delta \to 0.$$</p>
+<ul>
+<li><strong>Quindi, l&#x27;entropia di una quantizzazione a $n$ bit di una v.a. continua $X$ è approssimativamente $h(X)+n$</strong></li>
+</ul>
+<ul>
+<li><strong>Dimostrazione</strong>: vedi sopra</li>
+</ul>
+<ul>
+<li><strong>In generale, $h(X)+n$ è il numero medio di bit necessari per descrivere $X$ con un&#x27;accuratezza di $n$ bit</strong></li>
+</ul>
+<ul>
+<li><strong>La DE di una v.a. discreta può essere considerata $-\infty$</strong></li>
+</ul>
+<ul>
+<li><strong>Si noti che $2^{-\infty} = 0$, in accordo con l&#x27;idea che il volume dell&#x27;insieme di supporto di una v.a. discreta sia $0$</strong></li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Se la pdf $f(x)$ della var. al. $X$ è integr. secondo Riemann, allora
+Pertanto, l&#x27;entropia di una quantizzazione a $n$ bit di una var. al. $X$ continua è approssimativamente
+Dim = vedi prima
+In generale, $h(X)+n$ è il numero di bit richiesti in media per descrivere la precisione da $X$ a $n$-bit
+L&#x27;entropia differ. di una var. al. discreta può essere considerata $-\infty$
+Notare che $2^{-\infty}=0$ concordando con l&#x27;idea che il volume dell&#x27;insieme di supporto di una var. al. discreta è $0$</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 184)</summary><img src="assets/slides/slide_184.jpg" alt="Slide 184" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p185">
+          <div class="slide-header">
+            <h2 class="slide-title">Esempi</h2>
+            <span class="slide-num">Pag. 185</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Se $X \sim \mathcal{U}\{0,1\}$ e $\Delta = 2^{-n}$, allora $h=0$, $H(X^\Delta)=n$, e $n$ bit sono sufficienti per descrivere $X$ con un&#x27;accuratezza di $n$ bit</li>
+</ul>
+<ul>
+<li>Se $X \sim \mathcal{U}\{0,1/8\}$, i primi 3 bit a destra del punto decimale devono essere $0$</li>
+<li>Per descrivere $X$ con un&#x27;accuratezza di $n$ bit sono necessari solo $n-3$ bit, il che concorda con $h(X)=-3$</li>
+</ul>
+<ul>
+<li>Se $X \sim \mathcal{N}(0,\sigma^2)$ con $\sigma^2=100$, descrivere $X$ con un&#x27;accuratezza di $n$ bit richiederebbe in media $n+(1/2)\log(2\pi e \sigma^2) = n+5.37$ bit</li>
+</ul>
+<ul>
+<li>Una v.a. gaussiana richiede un&#x27;accuratezza di $1$ bit se $\sigma = \sqrt{(1/(2\pi e))} = 0.2420$</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> sono sufficienti per descrivere la precisione di $X$ a $n$ bit
+a destra della virgola decimale devono essere $0$
+Per descrivere l&#x27;accuratezza da $X$ a $n$ bit sono necessari solo $n-3$ bits, il che è d&#x27;accordo con $h(X)=-3$
+interpretate come quantità informativa
+descrivere la precisione da $X$ a $n$ bit richiederebbe in media
+Se poniamo $n=1$ e rovesciamo la formula otteniamo un $\sigma$ di $0.25$</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 185)</summary><img src="assets/slides/slide_185.jpg" alt="Slide 185" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p186">
+          <div class="slide-header">
+            <h2 class="slide-title">DE congiunta e condizionata</h2>
+            <span class="slide-num">Pag. 186</span>
+          </div>
+          <div class="slide-body"><ul>
+<li><strong>La DE congiunta di un insieme $X_1, X_2, \dots, X_n$ di v.a. con pdf $f(x_1, x_2, \dots, x_n)$ è</strong></li>
+</ul>
+<p>$$h(X_1, X_2, \dots, X_n) = -\int f(x^n)\log f(x^n) \, dx^n.$$</p>
+<p>$$h(X, Y) = -\iint f(x,y)\log f(x,y) \, dx \, dy = -\mathbb{E}\{\log f(x,y)\}$$</p>
+<ul>
+<li><strong>Se $X, Y$ hanno una pdf congiunta $f(x,y)$, definiamo la DE condizionata</strong></li>
+</ul>
+<p>$$h(X|Y) = -\int f(x, y) \log f(x|y) \, dx \, dy.$$</p>
+<ul>
+<li><strong>Poiché in generale $f(x|y) = f(x,y)/f(y)$, possiamo anche scrivere</strong></li>
+</ul>
+<p>$$h(X|Y) = h(X, Y) - h(Y).$$</p>
+<ul>
+<li><strong>Prestare attenzione se una qualsiasi delle DE è infinita</strong></li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> L&#x27;entropia discr. congiunta di un set $X_1, X_2, \dots, X_n$ di var. al. con pdf $f(x_1, x_2, \dots, x_n)$ è
+Se $X, Y$ hanno pdf congiunta $f(x,y)$, definiamo l&#x27;entropia discreta condizionata
+Poiché in generale $f(x|y) = f(x,y)/f(y)$ possiamo anche scrivere
+Prestare attenzione se una qualsiasi delle entropie discr. è infinita</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 186)</summary><img src="assets/slides/slide_186.jpg" alt="Slide 186" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p187">
+          <div class="slide-header">
+            <h2 class="slide-title">Entropia di una distribuzione normale multivariata</h2>
+            <span class="slide-num">Pag. 187</span>
+          </div>
+          <div class="slide-body"><ul>
+<li><strong>Teorema: Siano $X_1, X_2, \dots, X_n$ dotate di una pdf normale multivariata con vettore delle medie $\mu$ e matrice di covarianza $K$. Allora</strong></li>
+</ul>
+<p>$$h(X_1, X_2, \dots, X_n) = h(\mathcal{N}_n(\mu, K)) = \frac{1}{2}\log(2\pi e)^n |K| \quad \text{bit,}$$</p>
+<p>dove $|K$| denota il determinante di $K$</p>
+<ul>
+<li><strong>Dimostrazione: La pdf di $X_1, X_2, \dots, X_n$ è</strong></li>
+</ul>
+<p>$$f(\mathbf{x}) = \frac{1}{(\sqrt{2\pi})^n |K|^{\frac{1}{2}}} e^{-\frac{1}{2}(\mathbf{x}-\mu)^T K^{-1} (\mathbf{x}-\mu)}$$</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> una pdf normale multivariata con vettore medio $\mu$ e matrice di covarianza $K$. Allora
+vettore delle medie
+matrice delle covarianze
+dove $|K|$ indica il determinante di $K$
+Dim. = La pdf di $X_1, X_2, \dots, X_n$ è
+gaussiana bidimensionale
+riga
+colonna
+matrice
+scalare</div>
+          <div class="fig-wrap"><img src="assets/slides/slide_187.jpg" alt="Slide 187" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p188">
+          <div class="slide-header">
+            <h2 class="slide-title">Proof cont&#x27;d</h2>
+            <span class="slide-num">Pag. 188</span>
+          </div>
+          <div class="slide-body"><p>$$h(f) = -\int f(\mathbf{x}) \left[ -\frac{1}{2}(\mathbf{x}-\mu)^T K^{-1} (\mathbf{x}-\mu) - \ln\left((\sqrt{2\pi})^n |K|^{\frac{1}{2}}\right) \right] dx$$</p>
+<p>$$= \frac{1}{2} \mathbb{E}\left[ \sum_{i,j} (X_i - \mu_i) \left(K^{-1}\right)_{ij} (X_j - \mu_j) \right] + \frac{1}{2}\ln(2\pi)^n |K|$$</p>
+<p>$$= \frac{1}{2} \mathbb{E}\left[ \sum_{i,j} (X_i - \mu_i)(X_j - \mu_j) \left(K^{-1}\right)_{ij} \right] + \frac{1}{2}\ln(2\pi)^n |K|$$</p>
+<p>$$= \frac{1}{2} \sum_{i,j} \mathbb{E}[(X_j - \mu_j)(X_i - \mu_i)] \left(K^{-1}\right)_{ij} + \frac{1}{2}\ln(2\pi)^n |K|$$</p>
+<p>$$= \frac{1}{2} \sum_{j} \sum_{i} K_{ji} \left(K^{-1}\right)_{ij} + \frac{1}{2}\ln(2\pi)^n |K| = \frac{1}{2} \sum_{j} \left(K K^{-1}\right)_{jj} + \frac{1}{2}\ln(2\pi)^n |K|$$</p>
+<p>$$= \frac{1}{2} \sum_{j} I_{jj} + \frac{1}{2}\ln(2\pi)^n |K| = \left(\frac{n}{2}\right) + \frac{1}{2}\ln(2\pi)^n |K| = \frac{1}{2} \log(2\pi e)^n |K| \quad \text{bits.}$$</p>
+<p>$$\text{row1xcol1} + \text{row2xcol2} + \dots = \text{sum along diagonal of product}$$</p>
+<p>$$\sum_{j} \sum_{i} A_{ji} B_{ij}$$</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> 2 sums
+non dipende dal valore atteso
+fisso la colonna e cambio la riga
+fisso la riga e cambio colonna
+cov. tra var. $i$ e var. $j$
+matrice identità $I$
+$\frac{1}{2} \ln e^n$
+$n$
+stesso ris. con $\log$ (in base 2)</div>
+          <div class="fig-wrap"><img src="assets/slides/slide_188.jpg" alt="Slide 188" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p189">
+          <div class="slide-header">
+            <h2 class="slide-title">Entropia relativa e mutual information</h2>
+            <span class="slide-num">Pag. 189</span>
+          </div>
+          <div class="slide-body"><ul>
+<li><strong>L&#x27;entropia relativa (o distanza di Kullback–Leibler) $D(f||g)$ tra due pdf $f$ e $g$ è</strong></li>
+</ul>
+<p>$$D(f||g) = \int f \log \frac{f}{g}.$$</p>
+<ul>
+<li><strong>Si noti che $D(f||g)$ è finita solo se l&#x27;insieme di supporto di $f$ è contenuto nell&#x27;insieme di supporto di $g$</strong></li>
+<li><strong>Motivati dalla continuità, poniamo $0 \log(0/0) = 0$</strong></li>
+</ul>
+<ul>
+<li><strong>La mutual information $I(X;Y)$ tra due v.a. con pdf congiunta $f(x,y)$ è</strong></li>
+</ul>
+<p>$$* \quad I(X;Y) = \int f(x,y) \log \frac{f(x,y)}{f(x)f(y)} \, dx \, dy.$$</p>
+<p>$$I(X;Y) = h(X) - h(X|Y) = h(Y) - h(Y|X) = h(X) + h(Y) - h(X,Y)$$</p>
+<p>$$I(X;Y) = D(f(x,y) || f(x)f(y)).$$</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> L&#x27;entropia relativa
+fra due pdf
+$g$ must be $&gt;0$ where $f$ is $&gt;0$
+Notiamo che è finita solo se l&#x27;insieme di supporto di $f$ è contenuto nell&#x27;insieme di supporto di $g$ altrimenti viene infinita
+Motivato dalla continuità impostiamo
+L&#x27;informazione mutua fra due var. al. con pdf congiunta
+L&#x27;informazione mutua è una divergenza tra una congiunta di due var. al. e il prodotto del...</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 189)</summary><img src="assets/slides/slide_189.jpg" alt="Slide 189" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p190">
+          <div class="slide-header">
+            <h2 class="slide-title">Entropia relativa e mutual information</h2>
+            <span class="slide-num">Pag. 190</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Le proprietà di $D(f \parallel g)$ e $I(X;Y)$ sono analoghe al caso discreto</li>
+<li>In particolare, la mutual information tra due v.a. è il limite della mutual information tra le loro versioni quantizzate</li>
+</ul>
+<p>$$I(X^\Delta; Y^\Delta) = H(X^\Delta) - H(X^\Delta|Y^\Delta) \approx h(X) - \log \Delta - (h(X|Y) - \log \Delta) = I(X;Y).$$</p>
+<ul>
+<li>Più in generale, possiamo definire la mutual information in termini di partizioni finite del dominio della v.a.</li>
+<li>Sia $X$ il dominio di una v.a. $X$. Una partizione $\mathcal{P}$ di $X$ è una collezione finita di insiemi disgiunti $P_i$ tali che $\cup_i P_i = X$</li>
+<li>La quantizzazione di $X$ tramite $\mathcal{P}$ (indicata con $[X]_{\mathcal{P}}$) è la v.a. discreta</li>
+</ul>
+<p>$$\Pr([X]_{\mathcal{P}} = i) = \Pr(X \in P_i) = \int_{P_i} dF(x).​$$</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Le proprietà di $D(f \parallel g)$ e $I(X;Y)$ sono come nel caso discreto.
+In particolare, l&#x27;informazione mutua fra due var. al. è il limite dell&#x27;informazione mutua fra le sue versioni quantizzate.
+Più in generale, possiamo definire l&#x27;informazione mutua in termini di partizioni finite dell&#x27;intervallo della var. al.
+Sia $X$ l&#x27;intervallo di una var. al. $X$. Una partizione $\mathcal{P}$ di $X$ è una collezione finita di insiemi disgiunti $P_i$ tale che $\cup_i P_i = X$.
+La quantizzazione di $X$ da parte di $\mathcal{P}$ (indicata con $[X]_{\mathcal{P}}$) è la var. al. discreta</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 190)</summary><img src="assets/slides/slide_190.jpg" alt="Slide 190" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p191">
+          <div class="slide-header">
+            <h2 class="slide-title">Relative entropy and mutual information</h2>
+            <span class="slide-num">Pag. 191</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Per due var. al. $X$ e $Y$ con partizioni $\mathcal{P}$ e $\mathcal{Q}$, possiamo calcolare l&#x27;informazione mutua fra le versioni quantizzate di $X$ e $Y$</li>
+<li>L&#x27;informazione mutua fra due var. al. $X$ e $Y$ è data da</li>
+</ul>
+<p>$$I(X;Y) = \sup_{\mathcal{P}, \mathcal{Q}} I([X]_{\mathcal{P}}; [Y]_{\mathcal{Q}}),$$</p>
+<p>dove il supremo è inteso su tutte le partizioni finite $\mathcal{P}$ e $\mathcal{Q}$</p>
+<ul>
+<li>Questa è la definizione principale di informazione mutua che si applica sempre alle pdf congiunte con atoms, densità e parti singolari</li>
+<li>Inoltre, continuando a raffinare le partizioni $\mathcal{P}$ e $\mathcal{Q}$, si trova una sequenza monotonicamente crescente $I([X]_{\mathcal{P}}; [Y]_{\mathcal{Q}}) \uparrow I$</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Per due var. al. $X$ e $Y$ con partizioni $\mathcal{P}$ e $\mathcal{Q}$, possiamo calcolare l&#x27;informazione mutua fra le versioni quantizzate di $X$ e $Y$.
+L&#x27;informazione mutua fra due var. al. $X$ e $Y$ è data da:
+Per definizione, un max è nel set, mentre il sup può essere fuori.
+dove il supremo è su tutte le partizioni finite.
+Questa è la definizione principale di informazione mutua che si applica sempre alle pdf congiunte con atoms, densità, e parti singolari.
+Funzione di Cantor = continua ovunque, ha derivate nulle quasi ovunque; ma crescente monotonicamente (Cantor function: continuous everywhere, has a null derivative almost everywhere, but grows monotonically).
+Atom = mass value.
+vado a fare partizioni più piccole.
+Inoltre, continuando a raffinare le partizioni si trova una sequenza monotonicamente crescente. Il sup. può essere rappresentato come limite $\rightarrow$ indica il limite da sinistra.
+Informazione mutua con le somme (Limit approaching from the left)</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 191)</summary><img src="assets/slides/slide_191.jpg" alt="Slide 191" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p192">
+          <div class="slide-header">
+            <h2 class="slide-title">Example</h2>
+            <span class="slide-num">Pag. 192</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Informazione mutua tra var. al. Gaussiane correlate con correlazione $\rho$</li>
+<li>Sia $(X, Y) \sim \mathcal{N}(0,K)$, dove</li>
+</ul>
+<p>$$K = \begin{bmatrix} \sigma^2 & \rho \sigma^2 \\ \rho \sigma^2 & \sigma^2 \end{bmatrix}.$$</p>
+<ul>
+<li>Allora $h(X) = h(Y) = \frac{1}{2} \log(2 \pi e) \sigma^2$ e</li>
+</ul>
+<p>$$h(X,Y) = \frac{1}{2} \log(2 \pi e)^2 |K| = \frac{1}{2} \log(2 \pi e)^2 \sigma^4 (1 - \rho^2) \text{, pertanto}$$</p>
+<p>$$I(X;Y) = h(X) + h(Y) - h(X,Y) = -\frac{1}{2} \log(1 - \rho^2).$$</p>
+<ul>
+<li>Se $\rho=0$, $X$ e $Y$ sono indipendenti, e l&#x27;informazione mutua è $0$</li>
+<li>Se $\rho=\pm 1$, $X$ e $Y$ sono perfettamente correlate, e l&#x27;informazione mutua è $\infty$</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> L&#x27;informazione mutua fra var. al. Gaussiane correlate con correlazione $\rho$.
+Sia $(X,Y) \sim \mathcal{N}(0,K)$ dove:
+[Disegno di due insiemi sovrapposti in stile diagramma di Venn con $h(X)$, $h(Y)$, $I(X;Y)$, $h(X|Y)$, $h(Y|X)$, $h(X,Y)$ e la scritta &quot;confine dei due cerchi&quot; e un asterisco rosso in alto a destra]
+Allora $h(X) = h(Y) = \frac{1}{2}\log(2\pi e)\sigma^2$ e $h(X,Y) = \frac{1}{2}\log(2\pi e)^2|K| = \frac{1}{2}\log(2\pi e)^2\sigma^4(1-\rho^2)$, quindi...
+Se $X$ e $Y$ sono indipendenti, e l&#x27;informazione mutua è [0]. Se scorrelate non si scambiano informazioni.
+Se $X$ e $Y$ sono perfettamente correlate, e l&#x27;informazione mutua è [$\infty$].</div>
+          <div class="fig-wrap"><img src="assets/slides/slide_192.jpg" alt="Slide 192" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p193">
+          <div class="slide-header">
+            <h2 class="slide-title">Properties</h2>
+            <span class="slide-num">Pag. 193</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Teorema: $D(f \parallel g) \ge 0$ con uguaglianza se e solo se $f=g$ quasi ovunque (q.o.)</li>
+<li>Dimostrazione: Sia $S$ l&#x27;insieme di supporto di $f$. Allora</li>
+</ul>
+<p>$$-D(f \parallel g) = \int_S f \log \frac{g}{f} \le \log \int_S f \frac{g}{f} \quad \text{(per la disuguaglianza di Jensen)}$$</p>
+<p>$$= \log \int_S g \le \log 1 = 0.$$</p>
+<ul>
+<li>Abbiamo uguaglianza se e solo se abbiamo uguaglianza nella disuguaglianza di Jensen, il che si verifica se e solo se $f=g$ q.o.</li>
+<li>Corollario: $I(X;Y) \ge 0$ con uguaglianza se e solo se $X$ e $Y$ sono indipendenti</li>
+<li>Corollario: $h(X|Y) \le h(X)$ con uguaglianza se e solo se $X$ e $Y$ sono indipendenti</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Rispetto al caso discreto questa proprietà è valida quasi ovunque. Con uguaglianza se e solo se $f=g$ quasi ovunque.
+Sia $S$ l&#x27;insieme di supporto di $f$. Allora:
+Nel nostro caso la funzione che vogliamo maggiorare è $\log g$ che però è concava. In realtà è invertita la disuguaglianza di Jensen, diventa una minorazione.
+$E\{ \log(g/f) \} \le \log(E\{g/f\})$ since log is concave (-convex).
+Abbiamo uguaglianza se e solo se abbiamo uguaglianza nella disuguaglianza di Jensen, che occorre se e solo se $f=g$ a.e.
+Divergenza $\ge 0$.
+con uguaglianza se e solo se $X$ e $Y$ sono indipendenti.
+con uguaglianza se e solo se $X$ e $Y$ sono indipendenti.</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 193)</summary><img src="assets/slides/slide_193.jpg" alt="Slide 193" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p194">
+          <div class="slide-header">
+            <h2 class="slide-title">Properties</h2>
+            <span class="slide-num">Pag. 194</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Teorema: Regola della catena per la DE</li>
+</ul>
+<p>$$h(X_1, X_2, \dots, X_n) = \sum_{i=1}^n h(X_i|X_1, X_2, \dots, X_{i-1}).$$</p>
+<ul>
+<li>Dimostrazione: Segue direttamente dalle definizioni di pdf congiunte e condizionate</li>
+<li>Corollario: $h(X_1,X_2,...,X_n) \le \sum_i h(X_i)$ con uguaglianza se e solo se $X_1,X_2,...,X_n$ sono indipendenti</li>
+<li>Dimostrazione: Segue direttamente da $h(X_i|X_j, \dots) \le h(X_i)$</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> entr. differ. ci dice che l&#x27;entropia congiunta di tante variabili aleatorie si può fare come una somma di entropie parziali condizionate.
+Per dimostrarla basta ricordare la regola della catena delle probabilità o delle pdf.
+Deriva direttamente dalle definizioni di pdf congiunta e condizionata.
+$= h(X_1) + h(X_2|X_1) + h(X_3|X_1, X_2) + \dots$
+con uguaglianza se e solo se $X_1, X_2, \dots, X_n$ sono indipendenti.
+Segue direttamente da $h(X_i|X_j, \dots) \le h(X_i)$.</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 194)</summary><img src="assets/slides/slide_194.jpg" alt="Slide 194" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p195">
+          <div class="slide-header">
+            <h2 class="slide-title">Hadamard&#x27;s inequality</h2>
+            <span class="slide-num">Pag. 195</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Se poniamo $X \sim \mathcal{N}(0,K)$ come una var. al. normale multivariata, il calcolo dell&#x27;entropia nella disuguaglianza precedente ci fornisce la disuguaglianza di Hadamard</li>
+</ul>
+<p>$$|K| \le \prod_{i=1}^n K_{ii},$$</p>
+<ul>
+<li>Diverse disuguaglianze basate sui determinanti possono essere derivate in questo modo a partire da disuguaglianze della teoria dell&#x27;informazione</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Se poniamo che $X \sim \mathcal{N}(0,K)$ sia una var. al. normale multivariata, il calcolo dell&#x27;entropia nella disuguaglianza precedente ci dà la disuguaglianza di Hadamard.
+$K_{ii} = E\{x_i^2\} = \sigma_i^2$ varianza di ognuna delle singole variabili aleatorie che stiamo studiando.
+Determinant of the covariance matrix is upper bounded by the product of the variances.
+questo modo da disuguaglianze della teoria dell&#x27;informazione.
+[Riquadro verde con formule ed evidenziazioni]
+entropia
+$\sum \frac{1}{2} \log 2\pi e \sigma_i^2 \le \log \prod 2\pi e K_{ii}$
+$(2\pi e)^n |K| \le (2\pi e)^n \prod_{i=1}^n K_{ii}$
+Vale se le var. al. sono congiuntamente Gaussiane.</div>
+          <div class="fig-wrap"><img src="assets/slides/slide_195.jpg" alt="Slide 195" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p196">
+          <div class="slide-header">
+            <h2 class="slide-title">Properties</h2>
+            <span class="slide-num">Pag. 196</span>
+          </div>
+          <div class="slide-body"><ul>
+<li><strong>Teorema</strong>: La traslazione non modifica la DE</li>
+</ul>
+<p>$$h(X + c) = h(X).$$</p>
+<ul>
+<li><strong>Dimostrazione</strong>: Segue direttamente dalla definizione di DE</li>
+<li><strong>Teorema</strong>: $h(aX) = h(X) + \log |a|$</li>
+<li><strong>Dimostrazione</strong>: Sia $Y = aX$. Allora $f_Y(y) = (1/|a|) f_X(y/a)$, e</li>
+</ul>
+<p>$$\begin{aligned}
+h(aX) &= - \int f_Y(y) \log f_Y(y) \, dy = - \int \frac{1}{|a|} f_X\left(\frac{y}{a}\right) \log \left(\frac{1}{|a|} f_X\left(\frac{y}{a}\right)\right) \, dy \\
+&= - \int f_X(x) \log f_X(x) \, dx + \log |a| = h(X) + \log |a|,
+\end{aligned}$$</p>
+<ul>
+<li><strong>Corollario</strong>: $h(AX) = h(X) + \log |\det(A)|$</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Le traslazioni non modificano l&#x27;entropia differenziale. $y=x+c$ and $dy=dx$. Se la forma rimane la stessa l&#x27;entropia differenziale non cambia. Segue direttamente dalla definizione di entropia differenziale. $|\_|$ indica il modulo, qui e successivamente. $dy = a\ dx$. Cov di $X = K$. Matrice di covarianza $Q = E\{YY^T\} = E\{AX(AX)^T\} = E\{AXX^T A^T\} = A E\{XX^T\} A^T = A K A^T$. Abbiamo una matrice quadrata. Note that $A$ here is a matrix. Trasformazioni lineari di var. al. $A$ indica una matrice quadrata di rango massimo e $E\{YY^T\} = E\{XX^T A^T\}$ (o $A E\{XX^T\} A^T$).</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 196)</summary><img src="assets/slides/slide_196.jpg" alt="Slide 196" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p197">
+          <div class="slide-header">
+            <h2 class="slide-title">Theorem on multivariate normal as DE bound</h2>
+            <span class="slide-num">Pag. 197</span>
+          </div>
+          <div class="slide-body"><ul>
+<li><strong>Teorema</strong>: La pdf normale multivariata massimizza l&#x27;entropia tra tutte le pdf con la stessa covarianza $\to$ Sia il vettore casuale $X \in \mathbb{R}^n$ con media $0$ e covarianza $K = E\{XX^t\}$, ovvero $K_{ij} = E[X_i X_j]$, $1 \le i, j \le n$. Allora $h(X) \le (1/2)\log[(2\pi e)^n |K|]$, con uguaglianza se e solo se $X \sim \mathcal{N}(0, K)$</li>
+<li><strong>Dimostrazione</strong>: Sia $g(x)$ una qualsiasi pdf che soddisfa $\int g(x) x_i x_j \, dx = K_{ij}$ $\forall i,j$. Sia $\varphi_K$ la pdf di un vettore $\mathcal{N}(0,K)$ con $\mu = 0$. Si noti che $\log \varphi_K(x)$ è una forma quadratica e $\int x_i x_j \varphi_K(x) \, dx = K_{ij}$. Allora</li>
+</ul>
+<p>$$\begin{aligned}
+  0 \le D(g || \varphi_K) &= \int g \log(g / \varphi_K) = -h(g) - \int g \log \varphi_K = -h(g) - \int \varphi_K \log \varphi_K \\
+  &= -h(g) + h(\varphi_K),
+  \end{aligned}$$</p>
+<ul>
+<li><strong>Ripetiamo per noi poveri mortali</strong>: la distribuzione Gaussiana massimizza l&#x27;entropia tra tutte le distribuzioni con la stessa varianza</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> La pdf normale multivariata massimizza l&#x27;entropia. su tutte le pdf con la stessa covarianza. $\to$ Sia il vettore casuale. con media $0$ e covarianza $K$, cioè $K_{ij} = E[X_i X_j]$, $1 \le i, j \le n$, con equival. se e solo se $X \sim \mathcal{N}(0,K)$. Sia $g(x)$ qualsiasi pdf che soddisfi same covariance of multivariate normal. Sia la pdf di un vettore. $\log e = \ln e^x = \frac{1}{\ln 2} x$ (in base 2). $h(\varphi_K) \ge h(g)$. $E_g \{x^T K^{-1} x\} = E_{\varphi} \{x^T K^{-1} x\}$. $E(X^T A X) = \text{tr}(A\Sigma) + \mu^T A \mu$. same moments of the quadratic form. L&#x27;entropia differenziale della Gaussiana massimizza qualsiasi altra entropia differenziale. massimizza l&#x27;entropia su tutte le distribuzioni con la stessa varianza. Dicesi forma quadratica un&#x27;espressione del tipo $Q(x) = x^T A x = \sum_{i=1}^n \sum_{j=1}^n a_{ij} x_i x_j$. Se $E(X) = \mu$ e $\text{Var}(X) = \Sigma$ allora $E(X^T A X) = \text{tr}(A \Sigma) + \mu^T A \mu$. traccia = somma degli elementi sulla diagonale.</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 197)</summary><img src="assets/slides/slide_197.jpg" alt="Slide 197" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p198">
+          <div class="slide-header">
+            <h2 class="slide-title">Estimation error and differential entropy</h2>
+            <span class="slide-num">Pag. 198</span>
+          </div>
+          <div class="slide-body"><ul>
+<li><strong>Teorema</strong>: Per qualsiasi var. al. $X$ e stimatore $\hat{X}$,</li>
+</ul>
+<p>$$E(X - \hat{X})^2 \ge \frac{1}{2\pi e} e^{2h(X)},$$</p>
+<p>con uguaglianza se e solo se $X$ è Gaussiana e $\hat{X}$ è la media di $X$</p>
+<ul>
+<li><strong>Dimostrazione</strong>:</li>
+</ul>
+<p>$$E(X - \hat{X})^2 \ge \min_{\hat{X}} E(X - \hat{X})^2 = E(X - E(X))^2 = \text{var}(X) \ge \frac{1}{2\pi e} e^{2h(X)},$$</p>
+<ul>
+<li><strong>Corollario</strong>: Data un&#x27;informazione laterale $Y$ e uno stimatore $\hat{X}(Y)$,</li>
+</ul>
+<p>$$E(X - \hat{X}(Y))^2 \ge \frac{1}{2\pi e} e^{2h(X|Y)}.$$</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Per ogni var. al. $X$ e stimatore $\hat{X}$. errore di stima. con uguaglianza se e solo se $X$ è Gaussiana e $\hat{X}$ è la media di $X$. Differentiate w.r.t. $\hat{X}$. dove utilizziamo la media di $X$ come miglior stimatore per $X$ e la pdf Gaussiana ha entropia massima per una data varianza. Abbiamo uguaglianza se $\hat{X}$ è lo stimatore migliore, cioè $\hat{X}$ è la media di $X$, e se $X$ è Gaussiana. Uno stimatore $\hat{X}$ poteva far parte di una catena di Markov. Se devo osservare $X$ lo osservo tramite var. al. $Y$ e poi applico a questa funz. $Y$ uno stimatore. Sostituisce $f(x)$ con $f(x|y)$. Achieves the minimum with the conditional mean.</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 198)</summary><img src="assets/slides/slide_198.jpg" alt="Slide 198" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+      <div class="nav-bar"><a href="cap06.html">← Capitolo 06</a><a href="index.html">🏠 Indice Generale</a><a href="cap08.html">Capitolo 08 →</a></div>
+    </main>
+  </div>
+  <div class="modal" id="zoomModal" onclick="this.classList.remove('open')"><img id="zoomImg" src="" /></div>
+  <script>function openZoom(src){document.getElementById('zoomImg').src=src;document.getElementById('zoomModal').classList.add('open');}</script>
+</body></html>

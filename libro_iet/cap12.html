@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Capitolo 12 — Detection Theory — Libro IET Italiano</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+  <style>
+    :root { --bg:#0f172a; --panel:#1e293b; --card:#162032; --text:#f1f5f9; --muted:#94a3b8; --accent:#38bdf8; --green:#4ade80; --amber:#fbbf24; --border:#334155; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; background:var(--bg); color:var(--text); line-height:1.65; }
+    a { color:var(--accent); text-decoration:none; }
+    a:hover { text-decoration:underline; }
+    .layout { display:flex; min-height:100vh; }
+    .sidebar { width:310px; flex-shrink:0; background:#0b1220; border-right:1px solid var(--border); padding:20px 16px; position:sticky; top:0; height:100vh; overflow-y:auto; }
+    .sidebar h2 { font-size:14px; text-transform:uppercase; letter-spacing:0.6px; color:var(--accent); margin:0 0 12px; }
+    .toc-link { display:block; padding:6px 10px; border-radius:6px; font-size:13px; color:var(--muted); margin-bottom:2px; }
+    .toc-link:hover { background:var(--panel); color:var(--text); text-decoration:none; }
+    .main { flex:1; max-width:1040px; margin:0 auto; padding:28px 32px 64px; }
+    .nav-bar { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:12px 16px; background:var(--panel); border:1px solid var(--border); border-radius:10px; margin-bottom:24px; flex-wrap:wrap; }
+    .slide-card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:22px 24px; margin-bottom:22px; }
+    .slide-header { display:flex; justify-content:space-between; align-items:baseline; gap:12px; border-bottom:1px solid var(--border); padding-bottom:10px; margin-bottom:14px; }
+    .slide-num { font-family:monospace; font-size:12px; font-weight:700; color:var(--accent); background:rgba(56,189,248,0.12); padding:3px 9px; border-radius:999px; }
+    .slide-title { margin:0; font-size:20px; color:#fff; flex:1; }
+    .slide-body ul { padding-left:22px; margin:8px 0; }
+    .slide-body li { margin:5px 0; }
+    .slide-body p { margin:8px 0; }
+    .note-box { margin-top:14px; padding:12px 14px; background:rgba(251,191,36,0.1); border-left:4px solid var(--amber); border-radius:6px; font-size:14px; color:#fde68a; }
+    .fig-wrap { margin-top:16px; text-align:center; }
+    .fig-wrap img { max-width:100%; max-height:460px; border-radius:8px; border:1px solid var(--border); cursor:zoom-in; }
+    details.orig-slide { margin-top:12px; }
+    details.orig-slide summary { cursor:pointer; font-size:13px; color:var(--muted); user-select:none; }
+    details.orig-slide img { max-width:100%; margin-top:10px; border-radius:8px; border:1px solid var(--border); cursor:zoom-in; }
+    .search-box { width:100%; padding:10px 14px; border-radius:8px; border:1px solid var(--border); background:var(--panel); color:var(--text); font-size:15px; margin-bottom:20px; }
+    .cap-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(300px,1fr)); gap:16px; }
+    .cap-card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:16px 18px; display:block; }
+    .cap-card:hover { border-color:var(--accent); text-decoration:none; }
+    .modal { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.88); z-index:999; align-items:center; justify-content:center; padding:20px; }
+    .modal.open { display:flex; }
+    .modal img { max-width:95vw; max-height:92vh; border-radius:8px; }
+    @media (max-width: 900px) { .sidebar { display:none; } .main { padding:16px; } }
+  </style>
+</head>
+<body>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <div style="margin-bottom:14px;"><a href="index.html"><b>📚 Indice del Libro</b></a></div>
+      <h2>Capitolo 12 — Detection Theory</h2>
+      <a class="toc-link" href="#p406"><b>p.406</b> · Teoria della Rilevazione (Detection Theory)</a><a class="toc-link" href="#p407"><b>p.407</b> · Indice</a><a class="toc-link" href="#p408"><b>p.408</b> · Riferimenti bibliografici</a><a class="toc-link" href="#p409"><b>p.409</b> · Parte 1: Detection Theory</a><a class="toc-link" href="#p410"><b>p.410</b> · Motivazione</a><a class="toc-link" href="#p411"><b>p.411</b> · Cos&#x27;è un rilevatore?</a><a class="toc-link" href="#p412"><b>p.412</b> · Cos&#x27;è un rivelatore?</a><a class="toc-link" href="#p413"><b>p.413</b> · Tipi di problemi di rivelazione</a><a class="toc-link" href="#p414"><b>p.414</b> · Esempio: test di ipotesi binaria</a><a class="toc-link" href="#p415"><b>p.415</b> · Esempio: test di ipotesi multipla</a><a class="toc-link" href="#p416"><b>p.416</b> · Esempio: test di ipotesi parametrico</a><a class="toc-link" href="#p417"><b>p.417</b> · Esempio: test di ipotesi non parametrico</a><a class="toc-link" href="#p418"><b>p.418</b> · Esempio: test di ipotesi semplice</a><a class="toc-link" href="#p419"><b>p.419</b> · Esempio: test di ipotesi composto</a><a class="toc-link" href="#p420"><b>p.420</b> · Esempio: approccio deterministico</a><a class="toc-link" href="#p421"><b>p.421</b> · Esempio: approccio Bayesiano</a><a class="toc-link" href="#p422"><b>p.422</b> · Binary Hypothesis Testing</a><a class="toc-link" href="#p423"><b>p.423</b> · Binary hypothesis testing</a><a class="toc-link" href="#p424"><b>p.424</b> · Test di ipotesi binario (Binary hypothesis testing)</a><a class="toc-link" href="#p425"><b>p.425</b> · Test di ipotesi binario (Binary hypothesis testing)</a><a class="toc-link" href="#p426"><b>p.426</b> · 1.2 Criterio di Neyman-Pearson (Neyman-Pearson Criterion)</a><a class="toc-link" href="#p427"><b>p.427</b> · Criterio di Neyman-Pearson (Neyman-Pearson criterion)</a><a class="toc-link" href="#p428"><b>p.428</b> · Teorema di Neyman-Pearson (Neyman-Pearson theorem)</a><a class="toc-link" href="#p429"><b>p.429</b> · Dimostrazione del teorema di Neyman-Pearson (Proof of Neyman-Pearson theorem)</a><a class="toc-link" href="#p430"><b>p.430</b> · Esempio: LRT per livello DC con AWGN</a><a class="toc-link" href="#p431"><b>p.431</b> · Esempio: LRT per livello DC con AWGN</a><a class="toc-link" href="#p432"><b>p.432</b> · Esempio: LRT per livello DC con AWGN</a><a class="toc-link" href="#p433"><b>p.433</b> · Esempio: LRT per livello DC con AWGN</a><a class="toc-link" href="#p434"><b>p.434</b> · 1.3 Receiver Operating Characteristic (ROC)</a><a class="toc-link" href="#p435"><b>p.435</b> · Receiver Operating Characteristic (ROC)</a><a class="toc-link" href="#p436"><b>p.436</b> · Proprietà della ROC</a><a class="toc-link" href="#p437"><b>p.437</b> · Esempio: ROC del test LRT (Livello DC con AWGN)</a><a class="toc-link" href="#p438"><b>p.438</b> · Dimostrazione di $\frac{\partial P_{\text{D}}}{\partial P_{\text{FA}}} = \gamma$ per il test LRT</a><a class="toc-link" href="#p439"><b>p.439</b> · 1.4 Minimum Probability of Error</a><a class="toc-link" href="#p440"><b>p.440</b> · Probabilità di errore</a><a class="toc-link" href="#p441"><b>p.441</b> · Minima probabilità di errore</a><a class="toc-link" href="#p442"><b>p.442</b> · Minimum probability of error</a><a class="toc-link" href="#p443"><b>p.443</b> · Example: minimum probability of error (DC level with AWGN)</a><a class="toc-link" href="#p444"><b>p.444</b> · Example: minimum probability of error (DC level with AWGN)</a><a class="toc-link" href="#p445"><b>p.445</b> · Bayes Risk</a><a class="toc-link" href="#p446"><b>p.446</b> · Bayes risk</a><a class="toc-link" href="#p447"><b>p.447</b> · Rischio Bayesiano minimo</a><a class="toc-link" href="#p448"><b>p.448</b> · Rischio Bayesiano minimo</a><a class="toc-link" href="#p449"><b>p.449</b> · Minimum Bayes risk</a><a class="toc-link" href="#p450"><b>p.450</b> · Multiple Hypothesis Testing</a><a class="toc-link" href="#p451"><b>p.451</b> · Multiple hypothesis testing</a><a class="toc-link" href="#p452"><b>p.452</b> · Example: multiple DC levels with AWGN</a><a class="toc-link" href="#p453"><b>p.453</b> · Example: multiple DC levels with AWGN</a><a class="toc-link" href="#p454"><b>p.454</b> · Esempio: livelli DC multipli con AWGN</a><a class="toc-link" href="#p455"><b>p.455</b> · Esempio: livelli DC multipli con AWGN</a><a class="toc-link" href="#p456"><b>p.456</b> · Esempio: livelli DC multipli con AWGN</a><a class="toc-link" href="#p457"><b>p.457</b> · Esempio: livelli DC multipli con AWGN</a><a class="toc-link" href="#p458"><b>p.458</b> · Esempio: livelli DC multipli con AWGN</a><a class="toc-link" href="#p459"><b>p.459</b> · Esempio: livelli DC multipli con AWGN</a><a class="toc-link" href="#p460"><b>p.460</b> · Generalized Likelihood Ratio Test (GLRT)</a><a class="toc-link" href="#p461"><b>p.461</b> · Composite hypothesis testing</a><a class="toc-link" href="#p462"><b>p.462</b> · Generalized Likelihood Ratio Test (GLRT)</a><a class="toc-link" href="#p463"><b>p.463</b> · Generalized Likelihood Ratio Test (GLRT)</a><a class="toc-link" href="#p464"><b>p.464</b> · Esempio: GLRT per livello DC sconosciuto con AWGN</a><a class="toc-link" href="#p465"><b>p.465</b> · LRT con approccio Bayesiano</a>
+    </aside>
+    <main class="main">
+      <div class="nav-bar"><a href="cap11.html">← Capitolo 11</a><a href="index.html">🏠 Indice Generale</a><a href="cap13.html">Capitolo 13 →</a></div>
+      <h1 style="margin:0 0 6px;">Capitolo 12 — Detection Theory</h1>
+      <p style="color:var(--muted); margin:0 0 24px;">Parte II · Prof. Ruggini (lec12) · Pagine 406–465</p>
+      
+        <article class="slide-card" id="p406">
+          <div class="slide-header">
+            <h2 class="slide-title">Teoria della Rilevazione (Detection Theory)</h2>
+            <span class="slide-num">Pag. 406</span>
+          </div>
+          <div class="slide-body"><p>Ingegneria Informatica e Robotica</p>
+<p>Estimation and Information Theory</p>
+<p># DETECTION THEORY</p>
+<p>Luca Rugini</p>
+<p>A.A. 2022/23</p></div>
+          
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 406)</summary><img src="assets/slides/slide_406.jpg" alt="Slide 406" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p407">
+          <div class="slide-header">
+            <h2 class="slide-title">Indice</h2>
+            <span class="slide-num">Pag. 407</span>
+          </div>
+          <div class="slide-body"><h3>Content</h3>
+<h4>1. Detection Theory</h4>
+<ul>
+<li>1.1 Binary Hypothesis Testing</li>
+<li>1.2 Neyman-Pearson Criterion</li>
+<li>1.3 Receiver Operating Characteristic (ROC)</li>
+<li>1.4 Minimum Probability of Error</li>
+<li>1.5 Bayes Risk</li>
+<li>1.6 Multiple Hypothesis Testing</li>
+<li>1.7 Generalized Likelihood Ratio Test (GLRT)</li>
+</ul></div>
+          
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 407)</summary><img src="assets/slides/slide_407.jpg" alt="Slide 407" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p408">
+          <div class="slide-header">
+            <h2 class="slide-title">Riferimenti bibliografici</h2>
+            <span class="slide-num">Pag. 408</span>
+          </div>
+          <div class="slide-body"><h3>References</h3>
+<h4>Textbook</h4>
+<p>S. Kay, Fundamentals of Statistical Signal Processing Vol. II: Detection Theory, Prentice Hall, 1998</p>
+<h4>These slides</h4>
+<p>Disponibili nel repository di Unistudium</p>
+<h4>Additional reading</h4>
+<ul>
+<li>L. L. Scharf, Statistical Signal Processing, Addison-Wesley, 1991</li>
+</ul>
+<p>Disponibile presso la biblioteca di Ingegneria UniPG</p></div>
+          
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 408)</summary><img src="assets/slides/slide_408.jpg" alt="Slide 408" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p409">
+          <div class="slide-header">
+            <h2 class="slide-title">Parte 1: Detection Theory</h2>
+            <span class="slide-num">Pag. 409</span>
+          </div>
+          <div class="slide-body"><p># PART 1</p>
+<p>Detection Theory</p></div>
+          
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 409)</summary><img src="assets/slides/slide_409.jpg" alt="Slide 409" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p410">
+          <div class="slide-header">
+            <h2 class="slide-title">Motivazione</h2>
+            <span class="slide-num">Pag. 410</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Dato un insieme di dati rumorosi (osservazioni), un rilevatore tenta di identificare se un evento di interesse si verifica o meno, utilizzando tecniche di elaborazione del segnale</li>
+</ul>
+<ul>
+<li>Le applicazioni sono molteplici; alcune di esse sono</li>
+<li>Radar (identifica se c&#x27;è un aereo o no)</li>
+<li>Elaborazione delle immagini</li>
+<li>Comunicazioni</li>
+<li>Biomedicina</li>
+<li>Voce</li>
+<li>Controllo</li>
+<li>Sonar</li>
+<li>Sismologia</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Dato un insieme di dati rumorosi (osservazioni), un rilevatore tenta di identificare, se si verifica o meno, un evento di interesse, utilizzando tecniche di elaborazione del segnale.</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 410)</summary><img src="assets/slides/slide_410.jpg" alt="Slide 410" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p411">
+          <div class="slide-header">
+            <h2 class="slide-title">Cos&#x27;è un rilevatore?</h2>
+            <span class="slide-num">Pag. 411</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Da un vettore di dati osservato $\mathbf{x} = [x[0], \dots, x[N-1]]^T$, un rilevatore decide tra due ipotesi $H_0$ e $H_1$ $\rightarrow$ questo è un <strong>binary hypothesis test</strong></li>
+</ul>
+<ul>
+<li>Questa decisione viene presa sfruttando le due pdf del vettore di dati $\mathbf{x}$ sotto le due ipotesi</li>
+</ul>
+<p>$$f_x(\mathbf{x}; H_0) \qquad f_x(\mathbf{x}; H_1)$$</p>
+<ul>
+<li>Un rilevatore utilizza spesso una funzione scalare $T(\mathbf{x})$ dei dati e una threshold scalare $\gamma$, entrambe calcolate utilizzando le pdf di cui sopra</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Dato un vettore di dati osservato, un rilevatore decide tra due ipotesi $H_0$ e $H_1 \rightarrow$ questo è un test di ipotesi binaria.
+
+Questa decisione viene presa sfruttando le due pdf del vettore di dati $\mathbf{x}$ sotto le due ipotesi.
+
+Un rilevatore utilizza spesso una funzione scalare $T(\mathbf{x})$ dei dati e una threshold scalare $\gamma$, entrambi calcolati utilizzando le pdf di cui sopra.</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 411)</summary><img src="assets/slides/slide_411.jpg" alt="Slide 411" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p412">
+          <div class="slide-header">
+            <h2 class="slide-title">Cos&#x27;è un rivelatore?</h2>
+            <span class="slide-num">Pag. 412</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Di solito la decisione viene presa confrontando la funzione di test $T(\mathbf{x})$ con la threshold $\gamma$</li>
+<li>Esempio:</li>
+</ul>
+<p>$$\text{se } T(\mathbf{x}) > \gamma, \text{ allora decidi } \hat{H} = H_1, \text{ altrimenti decidi } \hat{H} = H_0$$</p>
+<ul>
+<li>Il test $T$ e la threshold $\gamma$ possono essere scelti secondo alcuni criteri prestazionali</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Di solito la decisione viene presa confrontando la funzione di test con la threshold $\gamma$. altrimenti. Il test $T$ e la threshold $\gamma$ possono essere scelti secondo alcuni criteri prestazionali.</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 412)</summary><img src="assets/slides/slide_412.jpg" alt="Slide 412" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p413">
+          <div class="slide-header">
+            <h2 class="slide-title">Tipi di problemi di rivelazione</h2>
+            <span class="slide-num">Pag. 413</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>A detection problem can be either a <strong>binary</strong> hypothesis test or a <strong>multiple</strong> hypothesis test</li>
+<li>A detection problem can be either a <strong>parametric</strong> hypothesis test or a <strong>non-parametric</strong> hypothesis test</li>
+<li>A detection problem can be either a <strong>simple</strong> hypothesis test or a <strong>composite</strong> hypothesis test</li>
+<li>A detection problem can be either deterministic or <strong>Bayesian</strong></li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Un problema di rilevamento può essere un test di: ipotesi binaria o un test di ipotesi multipla. Un problema di rilevamento può essere un test di ipotesi parametrico o un test di ipotesi non parametrico. Un problema di rilevamento può essere un semplice test di ipotesi o un test di ipotesi composto. Un problema di rilevamento può essere deterministico o Bayesiano.</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 413)</summary><img src="assets/slides/slide_413.jpg" alt="Slide 413" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p414">
+          <div class="slide-header">
+            <h2 class="slide-title">Esempio: test di ipotesi binaria</h2>
+            <span class="slide-num">Pag. 414</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Spesso il problema di rilevamento è un test di ipotesi tra <strong>due ipotesi</strong> $H_0$ (ipotesi nulla) e $H_1$ (ipotesi alternativa)</li>
+<li>Esempio: la pdf di un campione $x = A + w$ è data da</li>
+</ul>
+<p>$$f_x(x; A) = \frac{1}{\sqrt{2\pi \sigma_w^2}} \exp \left[ -\frac{(x-A)^2}{2\sigma_w^2} \right]$$</p>
+<p>dove il parametro $A$ può essere $0$ oppure $1$ $\rightarrow$ questo è un problema di <strong>binary</strong> hypothesis testing:</p>
+<p>$$\begin{aligned}
+&H_0: A = 0 \\
+&H_1: A = 1
+\end{aligned}$$</p>
+<p>$$</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Spesso il problema di rilevamento è un test di ipotesi tra due ipotesi $H_0$ (ipotesi nulla) e $H_1$ (ipotesi alternativa). la pdf di un campione è data da dove il parametro $A$ può essere $0$ o $1$ $\rightarrow$ questo è un problema di verifica di ipotesi binaria.</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 414)</summary><img src="assets/slides/slide_414.jpg" alt="Slide 414" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p415">
+          <div class="slide-header">
+            <h2 class="slide-title">Esempio: test di ipotesi multipla</h2>
+            <span class="slide-num">Pag. 415</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>A volte il problema di rilevamento è un test di ipotesi tra <strong>più di due ipotesi</strong></li>
+<li>Esempio: la pdf di un campione $x = A + w$ è data da</li>
+</ul>
+<p>$$f_x(x; A) = \frac{1}{\sqrt{2\pi \sigma_w^2}} \exp \left[ -\frac{(x-A)^2}{2\sigma_w^2} \right]$$</p>
+<p>dove $A$ può essere $-3$, $-1$, $1$ oppure $3$ $\rightarrow$ questo è un problema di <strong>multiple</strong> hypothesis testing:</p>
+<p>$$\begin{aligned}
+&H_0: A = -3 \\
+&H_1: A = -1 \\
+&H_2: A = 1 \\
+&H_3: A = 3
+\end{aligned}$$</p>
+<p>$$</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> A volte il problema di rilevamento è un test di ipotesi tra più di due ipotesi. la pdf di un campione è data da dove $A$ può essere $-3$ o $-1$ o $1$ o $3$ $\rightarrow$ questo è un problema di verifica di ipotesi multipla.</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 415)</summary><img src="assets/slides/slide_415.jpg" alt="Slide 415" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p416">
+          <div class="slide-header">
+            <h2 class="slide-title">Esempio: test di ipotesi parametrico</h2>
+            <span class="slide-num">Pag. 416</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Un test di ipotesi è <strong>parametrico</strong> quando le pdf dei dati $f_x(x; H_0)$ e $f_x(x; H_1)$ hanno la stessa forma e differiscono solo per un parametro</li>
+<li>Esempio: la pdf di un campione $x = A + w$ è data da</li>
+</ul>
+<p>$$f_x(x; A) = \frac{1}{\sqrt{2\pi \sigma_w^2}} \exp \left[ -\frac{(x-A)^2}{2\sigma_w^2} \right]$$</p>
+<p>dove il parametro $A$ può essere $0$ oppure $1$ $\rightarrow$ questo è un problema di <strong>parametric</strong> hypothesis testing:</p>
+<p>$$\begin{aligned}
+&H_0: A = 0 \\
+&H_1: A = 1
+\end{aligned}$$</p>
+<p>$$</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Un test di ipotesi è parametrico quando le pdf dei dati $f_x(x; H_0)$ e $f_x(x; H_1)$ hanno la stessa forma e differiscono solo di un parametro. la pdf di un campione è data da dove il parametro $A$ può essere $0$ o $1$ $\rightarrow$ questo è un problema di verifica di ipotesi parametriche.</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 416)</summary><img src="assets/slides/slide_416.jpg" alt="Slide 416" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p417">
+          <div class="slide-header">
+            <h2 class="slide-title">Esempio: test di ipotesi non parametrico</h2>
+            <span class="slide-num">Pag. 417</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Un test di ipotesi è <strong>non parametrico</strong> quando le pdf dei dati $f_x(x; H_0)$ e $f_x(x; H_1)$ hanno forme diverse</li>
+<li>Esempio: la pdf di $x[n] = w[n]$ è data da</li>
+</ul>
+<p>$$f_x(x; H_0) = \frac{1}{\sqrt{2\pi \sigma_w^2}} \exp \left[ -\frac{(x-\mu_w)^2}{2\sigma_w^2} \right] \quad f_x(x; H_1) \neq \frac{1}{\sqrt{2\pi \sigma_w^2}} \exp \left[ -\frac{(x-\mu_w)^2}{2\sigma_w^2} \right]$$</p>
+<p>$\rightarrow$ questo è un problema di <strong>non-parametric</strong> hypothesis testing:</p>
+<p>$$\begin{aligned}
+&H_0: w \text{ è Gaussiano} \\
+&H_1: w \text{ non è Gaussiano}
+\end{aligned}$$</p>
+<p>$$</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Un test di ipotesi è non parametrico quando le pdf dei dati $f_x(x; H_0)$ e $f_x(x; H_1)$ hanno forme differenti. la pdf di è data da questo è un problema di test di ipotesi non parametrico.</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 417)</summary><img src="assets/slides/slide_417.jpg" alt="Slide 417" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p418">
+          <div class="slide-header">
+            <h2 class="slide-title">Esempio: test di ipotesi semplice</h2>
+            <span class="slide-num">Pag. 418</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Un test di ipotesi è <strong>semplice</strong> quando le pdf dei dati $f_x(x; H_0)$ e $f_x(x; H_1)$ sono completamente note</li>
+<li>Esempio: la pdf di un campione $x = A + w$ è data da</li>
+</ul>
+<p>$$f_x(x; A) = \frac{1}{\sqrt{2\pi\sigma_w^2}}\exp\left[-\frac{(x-A)^2}{2\sigma_w^2}\right]$$</p>
+<p>dove il parametro $A$ può essere $0$ oppure $1$ $\rightarrow$ questo è un problema di <strong>simple</strong> hypothesis testing:</p>
+<p>$$\begin{aligned}</p>
+<p>H_0 &amp;: A = 0 \\</p>
+<p>H_1 &amp;: A = 1</p>
+<p>\end{aligned}$</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Un test di ipotesi è semplice quando le pdf dei dati sono completamente conosciute.
+le pdf di un campione è dato da
+dove il parametro A può essere 0 o 1 $\rightarrow$ questo è un semplice problema di verifica di ipotesi:</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 418)</summary><img src="assets/slides/slide_418.jpg" alt="Slide 418" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p419">
+          <div class="slide-header">
+            <h2 class="slide-title">Esempio: test di ipotesi composto</h2>
+            <span class="slide-num">Pag. 419</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Un test di ipotesi è <strong>composto</strong> quando almeno una delle pdf $f_x(x; H_0)$ e $f_x(x; H_1)$ è <strong>parzialmente sconosciuta</strong></li>
+<li>Esempio: la pdf di un campione $x = A + w$ è data da</li>
+</ul>
+<p>$$f_x(x; A) = rac{1}{\sqrt{2\pi\sigma_w^2}}\exp\left[-rac{(x-A)^2}{2\sigma_w^2}ight]$$</p>
+<p>dove il parametro $A$ può essere $0$ oppure diverso da zero $\rightarrow$ questo è un test di ipotesi <strong>composto</strong>:</p>
+<p>$$egin{aligned}
+H_0 &: A = 0 \\
+H_1 &: A 
+eq 0
+\end{aligned}$$</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Un test di ipotesi è composto quando almeno una delle pdf $f_x(x; H_0)$ e $f_x(x; H_1)$ è parzialmente sconosciuta.
+le pdf di un campione è dato da
+dove il parametro A può essere 0 o diverso da zero
+questo è un test di ipotesi composto</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 419)</summary><img src="assets/slides/slide_419.jpg" alt="Slide 419" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p420">
+          <div class="slide-header">
+            <h2 class="slide-title">Esempio: approccio deterministico</h2>
+            <span class="slide-num">Pag. 420</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Un problema di rilevamento è <strong>deterministico</strong> quando <strong>non c&#x27;è alcuna conoscenza probabilistica</strong> circa il verificarsi delle ipotesi: $\Pr\{H_0\}$ e $\Pr\{H_1\}$ sono sconosciute o non definite</li>
+<li>Esempio: la pdf di un campione $x = A + w$ è data da</li>
+</ul>
+<p>$$f_x(x; A) = rac{1}{\sqrt{2\pi\sigma_w^2}}\exp\left[-rac{(x-A)^2}{2\sigma_w^2}ight]$$</p>
+<p>dove $A$ può essere $0$ o $1$, ma $\Pr\{A=0\} \equiv \Pr\{H_0\}$ e $\Pr\{A=1\} = \Pr\{H_1\} = 1-\Pr\{H_0\}$ sono sconosciute:</p>
+<p>$$egin{aligned}
+H_0 &: A = 0 \\
+H_1 &: A = 1
+\end{aligned}$$</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Un problema di rilevamento è deterministico quando non c&#x27;è conoscenza probabilistica circa il verificarsi delle ipotesi: $\Pr\{H_0\}$ e $\Pr\{H_1\}$ sono sconosciuti o indefiniti.
+le pdf di un campione è dato da
+dove A può essere 0 o 1, ma $\Pr\{A=0\} \equiv \Pr\{H_0\}$ e $\Pr\{A=1\} = \Pr\{H_1\} = 1-\Pr\{H_0\}$ sono sconosciuti:</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 420)</summary><img src="assets/slides/slide_420.jpg" alt="Slide 420" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p421">
+          <div class="slide-header">
+            <h2 class="slide-title">Esempio: approccio Bayesiano</h2>
+            <span class="slide-num">Pag. 421</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Un problema di rilevamento è <strong>Bayesiano</strong> quando <strong>esiste una certa conoscenza probabilistica</strong> circa il verificarsi delle ipotesi: $\Pr\{H_0\}$ e $\Pr\{H_1\}$ sono note in anticipo</li>
+<li>Esempio: la pdf di un campione $x = A + w$ è data da</li>
+</ul>
+<p>$$f_x(x; A) = rac{1}{\sqrt{2\pi\sigma_w^2}}\exp\left[-rac{(x-A)^2}{2\sigma_w^2}ight]$$</p>
+<p>dove $A$ può essere $0$ o $1$, con $\Pr\{A=0\} = \Pr\{H_0\}$ e $\Pr\{A=1\} = \Pr\{H_1\} = 1-\Pr\{H_0\}$ note a priori:</p>
+<p>$$egin{aligned}
+H_0 &: A = 0 \\
+H_1 &: A = 1
+\end{aligned}$$</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Un problema di rilevamento è Bayesiano quando c&#x27;è qualche conoscenza probabilistica circa il verificarsi delle ipotesi: $\Pr\{H_0\}$ e $\Pr\{H_1\}$ sono noti in anticipo.
+le pdf di un campione è dato da
+dove A può essere 0 o 1, con $\Pr\{A=0\} = \Pr\{H_0\}$ and $\Pr\{A=1\} = \Pr\{H_1\} = 1-\Pr\{H_0\}$ noti a priori:</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 421)</summary><img src="assets/slides/slide_421.jpg" alt="Slide 421" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p422">
+          <div class="slide-header">
+            <h2 class="slide-title">Binary Hypothesis Testing</h2>
+            <span class="slide-num">Pag. 422</span>
+          </div>
+          <div class="slide-body"><p>1.1</p>
+<p>Binary Hypothesis Testing</p></div>
+          
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 422)</summary><img src="assets/slides/slide_422.jpg" alt="Slide 422" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p423">
+          <div class="slide-header">
+            <h2 class="slide-title">Binary hypothesis testing</h2>
+            <span class="slide-num">Pag. 423</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Esempio di test di ipotesi binarie semplice (campione singolo)</li>
+</ul>
+<p>$$egin{aligned}
+H_0 &: x[0] = w[0] \\
+H_1 &: x[0] = 1 + w[0]
+\end{aligned}$$</p>
+<ul>
+<li>L&#x27;obiettivo è identificare due regioni $\rightarrow$ il rilevatore decide $\hat{H}_0$ quando $x[0] \in R_0 = \{x\colon x[0] < \gamma\}$, mentre decide $\hat{H}_1$ quando $x[0] \in R_1 = \{x\colon x[0] > \gamma\}$</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Esempi di test di ipotesi binarie semplici (campione singolo)
+L&#x27;obiettivo è identificare due regioni $\rightarrow$ in cui il rilevatore decide $\hat{H}_0$ quando $x[0] \in R_0 = \{x\colon x[0] &lt; \gamma\}$, mentre decide $\hat{H}_1$ quando $x[0] \in R_1 = \{x\colon x[0] &gt; \gamma\}$</div>
+          <div class="fig-wrap"><img src="assets/slides/slide_423.jpg" alt="Slide 423" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p424">
+          <div class="slide-header">
+            <h2 class="slide-title">Test di ipotesi binario (Binary hypothesis testing)</h2>
+            <span class="slide-num">Pag. 424</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Vi sono due tipi di errori: un mancato rilevamento (grigio chiaro) e un falso allarme (grigio scuro)</li>
+</ul>
+<p>$$H_0:\quad x[0] = w[0]$$</p>
+<p>$$H_1:\quad x[0] = 1 + w[0]$$</p>
+<ul>
+<li>Le probabilità sono:</li>
+</ul>
+<p>$$P_{	ext{M}} = \Pr\{\hat{H}_0; H_1\} = \int_{R_0} f_x(x; H_1)dx$$</p>
+<p>$$P_{	ext{FA}} = \Pr\{\hat{H}_1; H_0\} = \int_{R_1} f_x(x; H_0)dx$$</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Ci sono due tipi di errori = un mancato rilevamento (grigio chiaro) e un falso allarme (grigio scuro)
+Le probabilità sono:
+$P_{	ext{M}} = \Pr\{\hat{H}_0; H_1\}$
+$P_{	ext{FA}} = \Pr\{\hat{H}_1; H_0\}$
+$\rightarrow d_e \gamma = -\infty$
+$\rightarrow d_e \gamma = +\infty$</div>
+          <div class="fig-wrap"><img src="assets/slides/slide_424.jpg" alt="Slide 424" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p425">
+          <div class="slide-header">
+            <h2 class="slide-title">Test di ipotesi binario (Binary hypothesis testing)</h2>
+            <span class="slide-num">Pag. 425</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Regolando la soglia, non è possibile ridurre entrambe le probabilità di errore</li>
+<li>Aumentando la soglia $\rightarrow$ la probabilità di falso allarme si riduce, ma la probabilità di mancato rilevamento aumenta</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Regolando la threshold non è possibile ridurre entrambe le probabilità di errore
+&#x27;Type II error&#x27;, $P_{	ext{M}}$
+&#x27;Type I error&#x27;, $P_{	ext{FA}}$
+$P_{	ext{M}}$
+$P_{	ext{FA}}$
+Aumentando la soglia $\rightarrow$ si riduce la probabilità di falsi allarmi, ma aumenta la probabilità di mancato rilevamento</div>
+          <div class="fig-wrap"><img src="assets/slides/slide_425.jpg" alt="Slide 425" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p426">
+          <div class="slide-header">
+            <h2 class="slide-title">1.2 Criterio di Neyman-Pearson (Neyman-Pearson Criterion)</h2>
+            <span class="slide-num">Pag. 426</span>
+          </div>
+          <div class="slide-body"></div>
+          
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 426)</summary><img src="assets/slides/slide_426.jpg" alt="Slide 426" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p427">
+          <div class="slide-header">
+            <h2 class="slide-title">Criterio di Neyman-Pearson (Neyman-Pearson criterion)</h2>
+            <span class="slide-num">Pag. 427</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>È ragionevole minimizzare un tipo di errore e mantenere costante la probabilità dell&#x27;altro errore</li>
+</ul>
+<p>$$P_{	ext{D}} = \int_{R_1} f_x(x; H_1)dx$$</p>
+<p>$$P_{	ext{FA}} = \int_{R_1} f_x(x; H_0)dx$$</p>
+<ul>
+<li>Criterio di Neyman-Pearson $\rightarrow$ massimizza la probabilità di rilevamento $P_{	ext{D}} = 1 - P_{	ext{M}}$ per una probabilità fissa di falso allarme $P_{	ext{FA}} = \alpha$</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> È ragionevole ridurre al minimo un tipo di errore e mantenere costante la probabilità dell&#x27;altro errore
+$R_x$ assunto che $H_1$ sia vero $\downarrow$ (è in un certo senso il nostro equivalente deterministico del condizionamento)
+Criterio di Neyman-Pearson $\rightarrow$ massimizza la probabilità di rilevamento per una probabilità fissa di falso allarme</div>
+          <div class="fig-wrap"><img src="assets/slides/slide_427.jpg" alt="Slide 427" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p428">
+          <div class="slide-header">
+            <h2 class="slide-title">Teorema di Neyman-Pearson (Neyman-Pearson theorem)</h2>
+            <span class="slide-num">Pag. 428</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Il rilevatore che massimizza la probabilità di rilevamento per una probabilità fissa di falso allarme $\alpha$ è il likelihood ratio test (LRT) confrontato con una soglia $\gamma$ scelta per soddisfare il vincolo sul falso allarme</li>
+<li>$	ext{LRT}\quad ightarrow \quad T(x) = L(x) = rac{f_x(x; H_1)}{f_x(x; H_0)} > \gamma$</li>
+<li>La soglia soddisfa $\quad P_{	ext{FA}} = \int_{R_1(\gamma)} f_x(x; H_0)dx = \alpha$</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Il rilevatore che massimizza la probabilità di rilevamento per una probabilità fissa di falso allarme $\alpha$ è il likelihood ratio test (LRT) confrontato con una soglia $\gamma$ scelta per soddisfare il vincolo di falso allarme.
+La threshold soddisfa</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 428)</summary><img src="assets/slides/slide_428.jpg" alt="Slide 428" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p429">
+          <div class="slide-header">
+            <h2 class="slide-title">Dimostrazione del teorema di Neyman-Pearson (Proof of Neyman-Pearson theorem)</h2>
+            <span class="slide-num">Pag. 429</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Criterio di Neyman-Pearson $\rightarrow \max P_{\text{D}}\quad \text{s.t.}\quad P_{\text{FA}} = \alpha$</li>
+<li>Metodo dei moltiplicatori di Lagrange</li>
+</ul>
+<p>$$F(\lambda) = P_{\text{D}} + \lambda(P_{\text{FA}} - \alpha)$$</p>
+<p>$$= \int_{R_1} f_x(x; H_1)dx + \lambda \left[ \int_{R_1} f_x(x; H_0)dx - \alpha \right]$$</p>
+<p>$$= \int_{R_1} [f_x(x; H_1) + \lambda f_x(x; H_0)]dx - \lambda \alpha$$</p>
+<p>$$\Rightarrow f_x(x; H_1) + \lambda f_x(x; H_0) > 0$$</p>
+<p>$$\Rightarrow \frac{f_x(x; H_1)}{f_x(x; H_0)} > -\lambda = \gamma$$</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Criterio di Neyman-Pearson
+Metodo dei moltiplicatori di Lagrange</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 429)</summary><img src="assets/slides/slide_429.jpg" alt="Slide 429" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p430">
+          <div class="slide-header">
+            <h2 class="slide-title">Esempio: LRT per livello DC con AWGN</h2>
+            <span class="slide-num">Pag. 430</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Ipotesi $\rightarrow$</li>
+</ul>
+<p>$$\begin{aligned}
+H_0 &: x[n] = w[n] \\
+H_1 &: x[n] = A + w[n]
+\end{aligned}\quad \rightarrow \quad
+\begin{aligned}
+H_0 &: \bm{\mu} = \mathbf{0}_N \\
+H_1 &: \bm{\mu} = A\mathbf{1}_N
+\end{aligned}$ 
+
+- Il LRT è $L(\mathbf{x}) = \frac{f_x(\mathbf{x}; \bm{\mu} = A\mathbf{1})}{f_x(\mathbf{x}; \bm{\mu} = \mathbf{0})} = \frac{\frac{1}{(2\pi\sigma_w^2)^{N/2}} \exp\left[ -\frac{1}{2\sigma_w^2} \sum_{n=0}^{N-1} (x[n] - A)^2 \right]}{\frac{1}{(2\pi\sigma_w^2)^{N/2}} \exp\left[ -\frac{1}{2\sigma_w^2} \sum_{n=0}^{N-1} x^2[n] \right]}$
+
+$$= \frac{\exp\left[ -\frac{1}{2\sigma_w^2} \left( \sum_{n=0}^{N-1} x^2[n] - 2A \sum_{n=0}^{N-1} x[n] + NA^2 \right) \right]}{\exp\left[ -\frac{1}{2\sigma_w^2} \sum_{n=0}^{N-1} x^2[n] \right]}$$
+
+$$= \exp\left[ \frac{A}{\sigma_w^2} \sum_{n=0}^{N-1} x[n] - \frac{NA^2}{2\sigma_w^2} \right]$$</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Ipotesi, LRT è</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 430)</summary><img src="assets/slides/slide_430.jpg" alt="Slide 430" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p431">
+          <div class="slide-header">
+            <h2 class="slide-title">Esempio: LRT per livello DC con AWGN</h2>
+            <span class="slide-num">Pag. 431</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Ma $\rightarrow$ $\exp\left[ \frac{A}{\sigma_w^2} \sum_{n=0}^{N-1} x[n] - \frac{NA^2}{2\sigma_w^2} \right] > \gamma$</li>
+</ul>
+<p>$$\frac{A}{\sigma_w^2} \sum_{n=0}^{N-1} x[n] - \frac{NA^2}{2\sigma_w^2} > \ln \gamma$$</p>
+<p>$$\frac{1}{N} \sum_{n=0}^{N-1} x[n] > \frac{\sigma_w^2}{NA} \ln \gamma + \frac{A}{2} = \gamma'$$</p>
+<ul>
+<li>Quindi il rilevatore di Neyman-Pearson confronta la media campionaria con una soglia modificata $\gamma'$</li>
+</ul>
+<ul>
+<li>$\frac{1}{N} \sum_{n=0}^{N-1} x[n]$ è Gaussiano con media $0$ (sotto $H_0$) o $A$ (under $H_1$), con varianza $\sigma_w^2 / N \rightarrow$</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Likelihood ratio test
+Ma
+La soglia è legata alla prob. di falso allarme, la posizioniamo in modo che quest&#x27;area faccia 1 centesimo dell&#x27;area totale
+Quindi il rilevatore di Neyman-Pearson confronta la media campionaria con una soglia modificata
+è Gaussiano con media 0 (sotto H_0) o A (sotto H_1) con varianza</div>
+          <div class="fig-wrap"><img src="assets/slides/slide_431.jpg" alt="Slide 431" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p432">
+          <div class="slide-header">
+            <h2 class="slide-title">Esempio: LRT per livello DC con AWGN</h2>
+            <span class="slide-num">Pag. 432</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Pertanto $\rightarrow$ $P_{\text{FA}} = \Pr\left\{ \frac{1}{N} \sum_{n=0}^{N-1} x[n] > \gamma' ; H_0 \right\} = Q\left( \frac{\gamma'}{\sqrt{\sigma_w^2 / N}} \right)$</li>
+</ul>
+<p>$$Q(v) = \int_{v}^{+\infty} \frac{1}{\sqrt{2\pi}} e^{-\frac{v^2}{2}} dv$$</p>
+<p>$$\rightarrow \gamma' = \sqrt{\frac{\sigma_w^2}{N}} Q^{-1}(P_{\text{FA}})$$</p>
+<p>$$P_D = \Pr\left\{ \frac{1}{N} \sum_{n=0}^{N-1} x[n] > \gamma' ; H_1 \right\} = Q\left( \frac{\gamma' - A}{\sqrt{\sigma_w^2 / N}} \right) = Q\left( Q^{-1}(P_{\text{FA}}) - \sqrt{\frac{NA^2}{\sigma_w^2}} \right)$$</p>
+<ul>
+<li>Se la probabilità di falso allarme aumenta $\rightarrow$ la threshold si riduce $\rightarrow$ la probabilità di rilevamento aumenta</li>
+</ul>
+<ul>
+<li>$d^2 = \frac{(A - 0)^2}{\sigma_w^2 / N} = \frac{NA^2}{\sigma_w^2}$ coefficiente di deflessione o SNR</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Likelihood ratio test
+Quindi
+Un aumento della soglia porta una riduzione di entrambe P_FA e P_D
+Se la probabilità di falsi allarmi aumenta $\rightarrow$ la threshold si riduce $\rightarrow$ la probabilità di rilevamento aumenta
+coefficiente di deflessione o SNR</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 432)</summary><img src="assets/slides/slide_432.jpg" alt="Slide 432" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p433">
+          <div class="slide-header">
+            <h2 class="slide-title">Esempio: LRT per livello DC con AWGN</h2>
+            <span class="slide-num">Pag. 433</span>
+          </div>
+          <div class="slide-body"><p>$$P_D = Q\left( Q^{-1}(P_{\text{FA}}) - \sqrt{\frac{NA^2}{\sigma_w^2}} \right)$$</p>
+<p>$$Q(x) = \frac{1}{\sqrt{2\pi}} \int_{x}^{+\infty} e^{-u^2/2} du$$</p>
+<p>$$10 \log_{10} \frac{NA^2}{\sigma_w^2}$$</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Likelihood ratio test
+coefficiente di deviazione espresso in dB</div>
+          <div class="fig-wrap"><img src="assets/slides/slide_433.jpg" alt="Slide 433" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p434">
+          <div class="slide-header">
+            <h2 class="slide-title">1.3 Receiver Operating Characteristic (ROC)</h2>
+            <span class="slide-num">Pag. 434</span>
+          </div>
+          <div class="slide-body"><p>1.3</p>
+<p>Receiver Operating Characteristic (ROC)</p></div>
+          
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 434)</summary><img src="assets/slides/slide_434.jpg" alt="Slide 434" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p435">
+          <div class="slide-header">
+            <h2 class="slide-title">Receiver Operating Characteristic (ROC)</h2>
+            <span class="slide-num">Pag. 435</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>La curva ROC traccia la probabilità di rilevamento in funzione della probabilità di falso allarme, per tutti i possibili valori della soglia</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> La ROC curve traccia la probabilità di rilevamento in funzione della probabilità di falso allarme, per tutti i possibili valori della soglia</div>
+          <div class="fig-wrap"><img src="assets/slides/slide_435.jpg" alt="Slide 435" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p436">
+          <div class="slide-header">
+            <h2 class="slide-title">Proprietà della ROC</h2>
+            <span class="slide-num">Pag. 436</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>La ROC è non decrescente</li>
+<li>La peggior ROC è $P_{\text{D}} = P_{\text{FA}}$</li>
+<li>La miglior ROC è quella dell&#x27;LRT</li>
+<li>La ROC dell&#x27;LRT è concava</li>
+<li>La pendenza della ROC dell&#x27;LRT è la soglia $\gamma$</li>
+</ul>
+<p>$\rightarrow$ la tangente in $(P_{\text{FA}}, P_{\text{D}}) = (\alpha, \beta)$ è $P_{\text{D}} = \gamma P_{\text{FA}} + \beta - \gamma\alpha$</p>
+<p>$$\frac{\partial P_{\text{D}}}{\partial P_{\text{FA}}} = \gamma$$</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> La ROC è decrescente
+La peggior ROC è
+La miglior ROC è quella dell&#x27;LRT
+La ROC dell&#x27;LRT è concava
+La pendenza della ROC dell&#x27;LRT è la soglia
+la tangente in</div>
+          <div class="fig-wrap"><img src="assets/slides/slide_436.jpg" alt="Slide 436" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p437">
+          <div class="slide-header">
+            <h2 class="slide-title">Esempio: ROC del test LRT (Livello DC con AWGN)</h2>
+            <span class="slide-num">Pag. 437</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>$P_{\text{D}} = Q\left(Q^{-1}(P_{\text{FA}}) - \sqrt{d^2}\right)$</li>
+<li>$d^2 = \frac{N A^2}{\sigma_w^2}$</li>
+<li>La ROC aumenta con il coefficiente di deflessione</li>
+</ul>
+<p>$\rightarrow$ le prestazioni migliorano con la dimensione del campione</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> La ROC aumenta con il coefficiente di deflessione
+le prestazioni migliorano con la dimensione del campione</div>
+          <div class="fig-wrap"><img src="assets/slides/slide_437.jpg" alt="Slide 437" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p438">
+          <div class="slide-header">
+            <h2 class="slide-title">Dimostrazione di $\frac{\partial P_{\text{D}}}{\partial P_{\text{FA}}} = \gamma$ per il test LRT</h2>
+            <span class="slide-num">Pag. 438</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>LRT $l = L(x) = \frac{f_x(x; H_1)}{f_x(x; H_0)}$</li>
+<li>$E\{l^n; H_1\} = \int \frac{f_x^n(x; H_1)}{f_x^n(x; H_0)} f_x(x; H_1)dx = \int \frac{f_x^n(x; H_1)}{f_x^n(x; H_0)} \frac{f_x(x; H_0)}{f_x(x; H_0)} f_x(x; H_1)dx = \int \frac{f_x^{n+1}(x; H_1)}{f_x^{n+1}(x; H_0)} f_x(x; H_0)dx = E\{l^{n+1}; H_0\}$</li>
+<li>$\int^{+\infty} l^n f_l(l; H_1)dl = \int^{+\infty} l^{n+1} f_l(l; H_0)dl \Rightarrow f_l(l; H_1) = l f_l(l; H_0) \Rightarrow \frac{f_l(l; H_1)}{f_l(l; H_0)} = l$</li>
+<li>$\left.\begin{matrix} P_{\text{D}} = \int_{\gamma}^{+\infty} f_l(l; H_1)dl \Rightarrow \frac{\partial P_{\text{D}}}{\partial \gamma} = -f_l(\gamma; H_1)\\ P_{\text{FA}} = \int_{\gamma}^{+\infty} f_l(l; H_0)dl \Rightarrow \frac{\partial P_{\text{FA}}}{\partial \gamma} = -f_l(\gamma; H_0) \end{matrix}\right\} \frac{\partial P_{\text{D}}}{\partial P_{\text{FA}}} = \frac{\partial P_{\text{D}}}{\partial \gamma} \frac{\partial \gamma}{\partial P_{\text{FA}}} = \frac{-f_l(\gamma; H_1)}{-f_l(\gamma; H_0)} = \gamma$</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> coincidono</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 438)</summary><img src="assets/slides/slide_438.jpg" alt="Slide 438" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p439">
+          <div class="slide-header">
+            <h2 class="slide-title">1.4 Minimum Probability of Error</h2>
+            <span class="slide-num">Pag. 439</span>
+          </div>
+          <div class="slide-body"></div>
+          
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 439)</summary><img src="assets/slides/slide_439.jpg" alt="Slide 439" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p440">
+          <div class="slide-header">
+            <h2 class="slide-title">Probabilità di errore</h2>
+            <span class="slide-num">Pag. 440</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Approccio Bayesiano $\rightarrow$ note $\Pr\{H_0\}$ e $\Pr\{H_1\}$</li>
+<li>Probabilità di errore</li>
+</ul>
+<p>$$P_{\text{e}} = \Pr\{\hat{H}_0, H_1\} + \Pr\{\hat{H}_1, H_0\}$$</p>
+<p>$$= \Pr\{\hat{H}_0 \mid H_1\} \Pr\{H_1\} + \Pr\{\hat{H}_1 \mid H_0\} \Pr\{H_0\}$$</p>
+<p>$$= P_{\text{M}} \Pr\{H_1\} + P_{\text{FA}} \Pr\{H_0\}$$</p>
+<ul>
+<li>Media ponderata delle probabilità di mancato rilevamento e falso allarme $\rightarrow$ i pesi sono le probabilità delle ipotesi corrispondenti</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Prob. a priori
+Approccio Bayesiano $\rightarrow$ noto e
+Probabilità di errore
+Media ponderata delle probabilità di mancato rilevamento e falso allarme $\rightarrow$ i pesi sono le probabilità delle ipotesi corrispondenti.</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 440)</summary><img src="assets/slides/slide_440.jpg" alt="Slide 440" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p441">
+          <div class="slide-header">
+            <h2 class="slide-title">Minima probabilità di errore</h2>
+            <span class="slide-num">Pag. 441</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>$P_{\text{e}} = (1 - P_{\text{D}}) \Pr\{H_1\} + P_{\text{FA}} \Pr\{H_0\}$</li>
+</ul>
+<p>$$= \left(1 - \int_{R_1} f_x(x \mid H_1)dx\right)\Pr\{H_1\} + \left(\int_{R_1} f_x(x \mid H_0)dx\right)\Pr\{H_0\}$$</p>
+<p>$$= \Pr\{H_1\} - \int_{R_1} [f_x(x \mid H_1)\Pr\{H_1\} - f_x(x \mid H_0)\Pr\{H_0\}]dx$$</p>
+<ul>
+<li>Di conseguenza $f_x(x \mid H_1)\Pr\{H_1\} > f_x(x \mid H_0)\Pr\{H_0\}$ o equivalentemente la regione critica $R_1$ è data da</li>
+</ul>
+<p>$$L(x) = \frac{f_x(x \mid H_1)}{f_x(x \mid H_0)} > \frac{\Pr\{H_0\}}{\Pr\{H_1\}} = \gamma$$</p>
+<p>$\rightarrow$ il rivelatore con minima probabilità di errore è l&#x27;LRT con soglia $\gamma = \Pr\{H_0\} / \Pr\{H_1\}$</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Quindi dobbiamo scegliere $H_1$ ogni qualvolta il termine tra parentesi tonda è $&gt;0$
+l&#x27;importante è scegliere di mettere in $R_1$, scegliere $H_1$ ogni qual volta
+equivalentemente la regione critica $R_1$ è data da
+il rivelatore con minima probabilità di errore
+è l&#x27;LRT con soglia</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 441)</summary><img src="assets/slides/slide_441.jpg" alt="Slide 441" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p442">
+          <div class="slide-header">
+            <h2 class="slide-title">Minimum probability of error</h2>
+            <span class="slide-num">Pag. 442</span>
+          </div>
+          <div class="slide-body"><p>Poiché $\Pr\{H_i\mid x\} = \frac{f_x(x\mid H_i)\Pr\{H_i\}}{f_x(x)}$, la condizione $f_x(x\mid H_1)\Pr\{H_1\} > f_x(x\mid H_0)\Pr\{H_0\}$ è equivalente a $\Pr\{H_1\mid x\} > \Pr\{H_0\mid x\}$ $\rightarrow$ <strong>maximum a posteriori probability (MAP) detector</strong> (rivelatore di massima probabilità a posteriori)</p>
+<ul>
+<li>When $\Pr\{H_0\} = \Pr\{H_1\}$ $\rightarrow$ $f_x(x\mid H_1) > f_x(x\mid H_0)$ $\rightarrow$ MAP detector becomes the maximum likelihood (ML) detector $\rightarrow$ this is the LRT with threshold equal to 1 (quando il rivelatore MAP diventa il rivelatore di massima verosimiglianza (ML), questo è l&#x27;LRT con soglia pari a 1)</li>
+</ul>
+<p>$$\text{Likelihood ratio test}$$</p>
+<p>$$L(x) = \frac{f_x(x\mid H_1)}{f_x(x\mid H_0)} > 1$$</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Poiché / la condizione / è equivalente a / rivelatore di massima probabilità a posteriori (MAP) / Quando / il rivelatore MAP diventa il rivelatore di massima verosimiglianza (ML) $\rightarrow$ questo è l&#x27;LRT con soglia pari a 1 / Likelihood ratio test</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 442)</summary><img src="assets/slides/slide_442.jpg" alt="Slide 442" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p443">
+          <div class="slide-header">
+            <h2 class="slide-title">Example: minimum probability of error (DC level with AWGN)</h2>
+            <span class="slide-num">Pag. 443</span>
+          </div>
+          <div class="slide-body"><p>$$\begin{aligned} H_0 &:\ x[n] = w[n] \\ H_1 &:\ x[n] = A + w[n] \end{aligned} \rightarrow \begin{aligned} H_0 &:\ \boldsymbol{\mu} = \mathbf{0}_N \\ H_1 &:\ \boldsymbol{\mu} = A\mathbf{1}_N \end{aligned} \quad \Pr\{H_0\} = \Pr\{H_1\} = \frac{1}{2}$$</p>
+<p>$$\text{Likelihood ratio test}$$</p>
+<ul>
+<li>$\text{LRT} > 1 \rightarrow L(x) = \frac{f_x(\mathbf{x}; \boldsymbol{\mu} = A\mathbf{1})}{f_x(\mathbf{x}; \boldsymbol{\mu} = \mathbf{0})} = \exp\left[\frac{A}{\sigma_w^2}\sum_{n=0}^{N-1} x[n] - \frac{NA^2}{2\sigma_w^2}\right] > \gamma = 1$</li>
+<li>This corresponds to $t = T'(\mathbf{x}) = \frac{1}{N}\sum_{n=0}^{N-1} x[n] > \frac{A}{2} = \gamma'$ (questo corrisponde a)</li>
+</ul>
+<p><em>(Inserire grafico delle densità di probabilità $f_t(t\mid H_0)$ e $f_t(t\mid H_1)$)</em></p>
+<p>$\rightarrow$ The threshold $\gamma'$ is chosen such that $P_{\text{M}} = P_{\text{FA}}$ (la threshold $\gamma'$ è scelta in modo che $P_{\text{M}} = P_{\text{FA}}$)</p>
+<p><em>(Appunto manoscritto in basso)</em>: La soglia nuova è modificata, è funzione della soglia originale</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Likelihood ratio test / Questo corrisponde a / La threshold $\gamma&#x27;$ è scelta in modo che $P_{\text{M}} = P_{\text{FA}}$ / La soglia nuova è modificata, è funzione della soglia originale</div>
+          <div class="fig-wrap"><img src="assets/slides/slide_443.jpg" alt="Slide 443" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p444">
+          <div class="slide-header">
+            <h2 class="slide-title">Example: minimum probability of error (DC level with AWGN)</h2>
+            <span class="slide-num">Pag. 444</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>$P_{\text{M}} = P_{\text{FA}} \rightarrow P_e = P_{\text{M}}\Pr\{H_1\} + P_{\text{FA}}\Pr\{H_0\} = \frac{P_{\text{M}} + P_{\text{FA}}}{2} = P_{\text{FA}}$</li>
+<li>Hence the minimum probability of error is (quindi la minima probabilità di errore è)</li>
+</ul>
+<p>$$P_e = P_{\text{FA}} = Q\left(\frac{A}{2}\sqrt{\frac{N}{\sigma_w^2}}\right)$$</p>
+<ul>
+<li>Other <strong>thresholds</strong> would produce a larger $P_e$ (altre soglie produrrebbero un $P_e$ maggiore)</li>
+</ul>
+<p><em>(Inseriti due grafici con le curve di densità di probabilità $f_t(t\mid H_0)$ e $f_t(t\mid H_1)$ per il confronto delle soglie)</em></p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Quindi la minima probabilità di errore è / Altre soglie produrrebbero un $P_e$ maggiore</div>
+          <div class="fig-wrap"><img src="assets/slides/slide_444.jpg" alt="Slide 444" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p445">
+          <div class="slide-header">
+            <h2 class="slide-title">Bayes Risk</h2>
+            <span class="slide-num">Pag. 445</span>
+          </div>
+          <div class="slide-body"><p>$$1.5$$</p>
+<p>$$\text{Bayes Risk}$$</p></div>
+          
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 445)</summary><img src="assets/slides/slide_445.jpg" alt="Slide 445" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p446">
+          <div class="slide-header">
+            <h2 class="slide-title">Bayes risk</h2>
+            <span class="slide-num">Pag. 446</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>The Bayes risk is a Bayesian detection approach that assign given costs to each type of error (il Bayes risk è un approccio di rilevamento bayesiano che assegna determinati costi a ciascun tipo di errore)</li>
+<li>We define $C_{ij}$ the cost of deciding $\hat{H} = H_i$ when the true hypothesis is $H_j$ (definiamo $C_{ij}$ il costo per decidere $\hat{H} = H_i$ quando la vera ipotesi è $H_j$)</li>
+<li>The Bayes risk is the average cost, given by (il Bayes risk è il costo medio, dato da)</li>
+</ul>
+<p>$$R = \sum_{i=0}^1 \sum_{j=0}^1 C_{ij}\Pr\{\hat{H}_i, H_j\} = \sum_{i=0}^1 \sum_{j=0}^1 C_{ij}\Pr\{\hat{H}_i \mid H_j\}\Pr\{H_j\}$$</p>
+<ul>
+<li>Usually there is no cost for a correct decision $\rightarrow$ $C_{00} = C_{11} = 0$ (di solito non ci sono costi per una decisione corretta $\rightarrow$ $C_{00} = C_{11} = 0$)</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Il Bayes risk è un approccio di rilevamento bayesiano che assegna determinati costi a ciascun tipo di errore / Definiamo $C_{ij}$ il costo per decidere $\hat{H} = H_i$ quando la vera ipotesi è $H_j$ / Il Bayes risk è il costo medio, dato da / Di solito non ci sono costi per una decisione corretta</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 446)</summary><img src="assets/slides/slide_446.jpg" alt="Slide 446" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p447">
+          <div class="slide-header">
+            <h2 class="slide-title">Rischio Bayesiano minimo</h2>
+            <span class="slide-num">Pag. 447</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>L&#x27;obiettivo è minimizzare il rischio Bayesiano</li>
+</ul>
+<p>$$\begin{aligned}
+R &= C_{00}\Pr\{\hat{H}_0\mid H_0\}\Pr\{H_0\} + C_{10}\Pr\{\hat{H}_1\mid H_0\}\Pr\{H_0\} + \\
+&\quad + C_{01}\Pr\{\hat{H}_0\mid H_1\}\Pr\{H_1\} + C_{11}\Pr\{\hat{H}_1\mid H_1\}\Pr\{H_1\} = \\
+&= C_{00}(1 - P_{\text{FA}})\Pr\{H_0\} + C_{10}P_{\text{FA}}\Pr\{H_0\} + \\
+&\quad + C_{01}(1 - P_{\text{D}})\Pr\{H_1\} + C_{11}P_{\text{D}}\Pr\{H_1\} = \\
+&= K + (C_{10} - C_{00})P_{\text{FA}}\Pr\{H_0\} - (C_{01} - C_{11})P_{\text{D}}\Pr\{H_1\}
+\end{aligned}$$</p>
+<p>dove $K = C_{00}\Pr\{H_0\} + C_{01}\Pr\{H_1\}$ è costante</p>
+<ul>
+<li>Supponendo che $C_{10} > C_{00}$ e $C_{01} > C_{11}$ $\rightarrow$ abbiamo</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> L&#x27;obiettivo è minimizzare il Bayes risk / dove $K$ è costante / Supponendo che $C_{10} &gt; C_{00}$ e $C_{01} &gt; C_{11}$ abbiamo</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 447)</summary><img src="assets/slides/slide_447.jpg" alt="Slide 447" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p448">
+          <div class="slide-header">
+            <h2 class="slide-title">Rischio Bayesiano minimo</h2>
+            <span class="slide-num">Pag. 448</span>
+          </div>
+          <div class="slide-body"><p>$$\begin{aligned} R &= K + (C_{10} - C_{00}) \left( \int_{R_1} f_x(x \mid H_0) dx \right) \operatorname{Pr}\{H_0\} - (C_{01} - C_{11}) \left( \int_{R_1} f_x(x \mid H_1) dx \right) \operatorname{Pr}\{H_1\} = \\ &= K + \int_{R_1} [f_x(x \mid H_0)(C_{10} - C_{00}) \operatorname{Pr}\{H_0\} - f_x(x \mid H_1)(C_{01} - C_{11}) \operatorname{Pr}\{H_1\}] dx \end{aligned}$$</p>
+<ul>
+<li>Pertanto</li>
+</ul>
+<p>$f_x(x \mid H_0)(C_{10} - C_{00}) \operatorname{Pr}\{H_0\} - f_x(x \mid H_1)(C_{01} - C_{11}) \operatorname{Pr}\{H_1\} < 0$</p>
+<p>o equivalentemente la regione critica $R_1$ è data da</p>
+<p>$$L(x) = \frac{f_x(x \mid H_1)}{f_x(x \mid H_0)} > \frac{(C_{10} - C_{00}) \operatorname{Pr}\{H_0\}}{(C_{01} - C_{11}) \operatorname{Pr}\{H_1\}} = \gamma$$</p>
+<p>$\Rightarrow$ il rivelatore con rischio Bayesiano minimo è l&#x27;LRT con soglia $\gamma$ come espresso sopra</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Quindi; o equivalentemente la regione critica R₁ è data da; il rivelatore con minimo rischio di Bayes è l&#x27;LRT con soglia come espresso sopra; Per minimizzare l&#x27;integrale dobbiamo scegliere R₁ di x per tutti gli x per le quali l&#x27;argomento dell&#x27;integrale è negativo, man mano che andiamo a decidere la nostra regione di integrazione andiamo a togliere cose</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 448)</summary><img src="assets/slides/slide_448.jpg" alt="Slide 448" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p449">
+          <div class="slide-header">
+            <h2 class="slide-title">Minimum Bayes risk</h2>
+            <span class="slide-num">Pag. 449</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>La probabilità di errore è un caso particolare del rischio di Bayes con $C_{00} = C_{11} = 0$ e $C_{10} = C_{01} = 1$ $\Rightarrow$ in questo caso, il rilevatore che minimizza il rischio di Bayes è identico al rilevatore che minimizza la probabilità di errore</li>
+</ul>
+<ul>
+<li>Il rilevatore di minimo rischio di Bayes è equivalente a</li>
+</ul>
+<p>$$\frac{\operatorname{Pr}\{H_1 \mid x\}}{\operatorname{Pr}\{H_0 \mid x\}} = \frac{f_x(x \mid H_1)\operatorname{Pr}\{H_1\}}{f_x(x \mid H_0)\operatorname{Pr}\{H_0\}} \;\; \stackrel{H_1}{\underset{H_0}{\gtrless}} \;\; \frac{C_{10} - C_{00}}{C_{01} - C_{11}}$$</p>
+<p>$\Rightarrow$ questa è una generalizzazione del rivelatore MAP</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> La probabilità di errore è un caso particolare del rischio di Bayes con C00=C11=0 e C10=C01=1 $\rightarrow$ in questo caso, il rilevatore che minimizza il rischio di Bayes è identico al rilevatore che minimizza la probabilità di errore; Il rilevatore di minimo rischio di Bayes è equivalente a; questa è una generalizzazione del rivelatore MAP</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 449)</summary><img src="assets/slides/slide_449.jpg" alt="Slide 449" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p450">
+          <div class="slide-header">
+            <h2 class="slide-title">Multiple Hypothesis Testing</h2>
+            <span class="slide-num">Pag. 450</span>
+          </div>
+          <div class="slide-body"><p>1.6</p>
+<p>Multiple Hypothesis Testing</p></div>
+          
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 450)</summary><img src="assets/slides/slide_450.jpg" alt="Slide 450" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p451">
+          <div class="slide-header">
+            <h2 class="slide-title">Multiple hypothesis testing</h2>
+            <span class="slide-num">Pag. 451</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Un rilevatore bayesiano per testare $M > 2$ ipotesi può utilizzare un rischio di Bayes definito come</li>
+</ul>
+<p>$$R = \sum_{i=0}^{M-1} \sum_{j=0}^{M-1} C_{ij} \operatorname{Pr}\{\hat{H}_i \mid H_j\} \operatorname{Pr}\{H_j\}$$</p>
+<p>con costi $C_{ij} > C_{jj}, \; \forall i \neq j$</p>
+<ul>
+<li>Un caso particolare ma interessante è quando $C_{jj} = 0$ e $C_{ij} = 1, \; \forall i \neq j$ $\Rightarrow$ il rischio di Bayes coincide con la probabilità di errore $\Rightarrow$ la minimizzazione porta al rilevatore MAP che decide $\hat{H} = H_k$ se</li>
+</ul>
+<p>$$\operatorname{Pr}\{H_k \mid x\} > \operatorname{Pr}\{H_i \mid x\}, \; \forall i \neq k$$</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Un rilevatore bayesiano per testare ipotesi M&gt;2 può utilizzare un rischio Bayes definito come; con costi; Un caso particolare ma interessante è quando Cjj=0 e Cij=1, ∀i≠j $\rightarrow$ il Bayes risk coincide con la probabilità di errore $\rightarrow$ la minimizzazione porta al rilevatore MAP che decide Ĥ = Hk se</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 451)</summary><img src="assets/slides/slide_451.jpg" alt="Slide 451" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p452">
+          <div class="slide-header">
+            <h2 class="slide-title">Example: multiple DC levels with AWGN</h2>
+            <span class="slide-num">Pag. 452</span>
+          </div>
+          <div class="slide-body"><p>$$\begin{aligned} H_0 &: \; x[n] = -A + w[n] \\ H_1 &: \; x[n] = w[n] \\ H_2 &: \; x[n] = A + w[n] \end{aligned} \quad \rightarrow \quad \begin{aligned} H_0 &: \; \boldsymbol{\mu} = A_0 \mathbf{1}_N = -A \mathbf{1}_N \\ H_1 &: \; \boldsymbol{\mu} = A_1 \mathbf{1}_N = 0 \mathbf{1}_N \\ H_2 &: \; \boldsymbol{\mu} = A_2 \mathbf{1}_N = A \mathbf{1}_N \end{aligned}$$</p>
+<ul>
+<li>Rilevatore MAP $\Rightarrow \max_{i \in \{0,1,2\}} \operatorname{Pr}\{H_i \mid \mathbf{x}\} = \max_{i \in \{0,1,2\}} \frac{f_{x \mid H_i}(\mathbf{x} \mid H_i) \operatorname{Pr}\{H_i\}}{f_x(\mathbf{x})}$</li>
+</ul>
+<ul>
+<li>$H_i$ egualmente probabili $\Rightarrow$ MAP corrisponde a ML</li>
+</ul>
+<p>$$\max_{i \in \{0,1,2\}} f_{x \mid H_i}(\mathbf{x} \mid H_i) = \max_{i \in \{0,1,2\}} f_{\mathbf{x} \mid \boldsymbol{\mu}}(\mathbf{x} \mid \boldsymbol{\mu} = A_i \mathbf{1}_N)$$</p>
+<ul>
+<li>Il rilevatore deve partizionare lo spazio in tre regioni: $R_0, R_1, R_2$ (una per ciascuna ipotesi)</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> $\operatorname{Pr}\{H_i\} = \frac{1}{3}$, $\bar{x} = \frac{1}{N} \sum_{n=0}^{N-1} x[n] = \frac{1}{N} (\mathbf{1}_N^T \mathbf{x})$ osservazioni; Rilevatore MAP; H_i egualmente probabile $\rightarrow$ MAP corrisponde a ML; Il rilevatore deve suddividere lo spazio in tre regioni (una per ogni ipotesi)</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 452)</summary><img src="assets/slides/slide_452.jpg" alt="Slide 452" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p453">
+          <div class="slide-header">
+            <h2 class="slide-title">Example: multiple DC levels with AWGN</h2>
+            <span class="slide-num">Pag. 453</span>
+          </div>
+          <div class="slide-body"><p>$$\max f_{\mathbf{x} \mid \boldsymbol{\mu}}(\mathbf{x} \mid \boldsymbol{\mu} = A_i \mathbf{1}_N) = \frac{1}{(2\pi \sigma_w^2)^{N/2}} \exp \left[ -\frac{1}{2\sigma_w^2} \sum_{n=0}^{N-1} (x[n] - A_i)^2 \right]$$</p>
+<p>$$\min \sum_{n=0}^{N-1} (x[n] - A_i)^2 = \sum_{n=0}^{N-1} x^2[n] - 2A_i \sum_{n=0}^{N-1} x[n] + N A_i^2$$</p>
+<p>$$\min \left[ -2A_i \left( \frac{1}{N} \sum_{n=0}^{N-1} x[n] \right) + A_i^2 \right]$$</p>
+<p>$$\min \left[ \left( \frac{1}{N} \sum_{n=0}^{N-1} x[n] \right)^2 - 2A_i \left( \frac{1}{N} \sum_{n=0}^{N-1} x[n] \right) + A_i^2 \right] = \left[ \left( \frac{1}{N} \sum_{n=0}^{N-1} x[n] \right) - A_i \right]^2$$</p>
+<ul>
+<li>Il rilevatore decide per l&#x27;ipotesi $\hat{H} = H_i$ tale per cui il corrispondente $A_i$ sia quello più vicino alla media campionaria</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> massimizzare la verosimiglianza significa minimizzare il contenuto della sommatoria; dividiamo tutti per N; aggiungiamo un termine quadratico con un metodo &quot;per completare il quadrato&quot;; Il rilevatore decide per l&#x27;ipotesi tale che il corrispondente sia il più vicino alla media campionaria</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 453)</summary><img src="assets/slides/slide_453.jpg" alt="Slide 453" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p454">
+          <div class="slide-header">
+            <h2 class="slide-title">Esempio: livelli DC multipli con AWGN</h2>
+            <span class="slide-num">Pag. 454</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Sono presenti due soglie $\rightarrow \pm A / 2$</li>
+<li>Le tre regioni sono $\begin{cases} R_0 = \{x: \; x < -A/2\} \\ R_1 = \{x: \; -A/2 < x < A/2\} \\ R_2 = \{x: \; x > A/2\} \end{cases}$</li>
+</ul>
+<p>$$t = \frac{1}{N} \sum_{n=0}^{N-1} x[n]$$</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Sono previste due soglie
+Le tre regioni sono</div>
+          <div class="fig-wrap"><img src="assets/slides/slide_454.jpg" alt="Slide 454" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p455">
+          <div class="slide-header">
+            <h2 class="slide-title">Esempio: livelli DC multipli con AWGN</h2>
+            <span class="slide-num">Pag. 455</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>The error probability is</li>
+</ul>
+<p>$$P_e = \sum_{j=0}^{2} \Pr\{\hat{H} \neq H_j \mid H_j\} \Pr\{H_j\} = \frac{1}{3} \sum_{j=0}^{2} \Pr\{\hat{H} \neq H_j \mid H_j\}$$</p>
+<p>$$t = \frac{1}{N} \sum_{n=0}^{N-1} x[n]$$</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> La probabilità di errore è</div>
+          <div class="fig-wrap"><img src="assets/slides/slide_455.jpg" alt="Slide 455" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p456">
+          <div class="slide-header">
+            <h2 class="slide-title">Esempio: livelli DC multipli con AWGN</h2>
+            <span class="slide-num">Pag. 456</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>The error probability is</li>
+</ul>
+<p>$$P_e = \sum_{j=0}^{2} \Pr\{\hat{H} \neq H_j \mid H_j\} \Pr\{H_j\} = \frac{1}{3} \sum_{j=0}^{2} \Pr\{\hat{H} \neq H_j \mid H_j\}$$</p>
+<p>$$= \frac{1}{3} \left[ \Pr\{\hat{H} \neq H_0 \mid H_0\} + \Pr\{\hat{H} \neq H_1 \mid H_1\} + \Pr\{\hat{H} \neq H_2 \mid H_2\} \right]$$</p>
+<p>$$Q\left(\frac{A}{2} \sqrt{\frac{N}{\sigma_w^2}}\right)$$</p>
+<p>$$t = \frac{1}{N} \sum_{n=0}^{N-1} x[n]$$</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> La probabilità di errore è</div>
+          <div class="fig-wrap"><img src="assets/slides/slide_456.jpg" alt="Slide 456" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p457">
+          <div class="slide-header">
+            <h2 class="slide-title">Esempio: livelli DC multipli con AWGN</h2>
+            <span class="slide-num">Pag. 457</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>The error probability is</li>
+</ul>
+<p>$$P_e = \sum_{j=0}^{2} \Pr\{\hat{H} \neq H_j \mid H_j\} \Pr\{H_j\} = \frac{1}{3} \sum_{j=0}^{2} \Pr\{\hat{H} \neq H_j \mid H_j\}$$</p>
+<p>$$= \frac{1}{3} \left[ \Pr\{\hat{H} \neq H_0 \mid H_0\} + \Pr\{\hat{H} \neq H_1 \mid H_1\} + \Pr\{\hat{H} \neq H_2 \mid H_2\} \right]$$</p>
+<p>$$2Q\left(\frac{A}{2} \sqrt{\frac{N}{\sigma_w^2}}\right)$$</p>
+<p>$$t = \frac{1}{N} \sum_{n=0}^{N-1} x[n]$$</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> La probabilità di errore è</div>
+          <div class="fig-wrap"><img src="assets/slides/slide_457.jpg" alt="Slide 457" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p458">
+          <div class="slide-header">
+            <h2 class="slide-title">Esempio: livelli DC multipli con AWGN</h2>
+            <span class="slide-num">Pag. 458</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>The error probability is</li>
+</ul>
+<p>$$P_e = \sum_{j=0}^{2} \Pr\{\hat{H} \neq H_j \mid H_j\} \Pr\{H_j\} = \frac{1}{3} \sum_{j=0}^{2} \Pr\{\hat{H} \neq H_j \mid H_j\}$$</p>
+<p>$$= \frac{1}{3} \left[ \Pr\{\hat{H} \neq H_0 \mid H_0\} + \Pr\{\hat{H} \neq H_1 \mid H_1\} + \Pr\{\hat{H} \neq H_2 \mid H_2\} \right]$$</p>
+<p>$$Q\left(\frac{A}{2} \sqrt{\frac{N}{\sigma_w^2}}\right)$$</p>
+<p>$$t = \frac{1}{N} \sum_{n=0}^{N-1} x[n]$$</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> La probabilità di errore è</div>
+          <div class="fig-wrap"><img src="assets/slides/slide_458.jpg" alt="Slide 458" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p459">
+          <div class="slide-header">
+            <h2 class="slide-title">Esempio: livelli DC multipli con AWGN</h2>
+            <span class="slide-num">Pag. 459</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>The error probability is</li>
+</ul>
+<p>$$P_e = \sum_{j=0}^{2} \Pr\{\hat{H} \neq H_j \mid H_j\} \Pr\{H_j\} = \frac{1}{3} \sum_{j=0}^{2} \Pr\{\hat{H} \neq H_j \mid H_j\}$$</p>
+<p>$$= \frac{1}{3} \left[ Q\left(\frac{A}{2} \sqrt{\frac{N}{\sigma_w^2}}\right) + 2Q\left(\frac{A}{2} \sqrt{\frac{N}{\sigma_w^2}}\right) + Q\left(\frac{A}{2} \sqrt{\frac{N}{\sigma_w^2}}\right) \right] = \boxed{\frac{4}{3} Q\left(\frac{A}{2} \sqrt{\frac{N}{\sigma_w^2}}\right)}$$</p>
+<p>$$t = \frac{1}{N} \sum_{n=0}^{N-1} x[n]$$</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> La probabilità di errore è</div>
+          <div class="fig-wrap"><img src="assets/slides/slide_459.jpg" alt="Slide 459" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p460">
+          <div class="slide-header">
+            <h2 class="slide-title">Generalized Likelihood Ratio Test (GLRT)</h2>
+            <span class="slide-num">Pag. 460</span>
+          </div>
+          <div class="slide-body"><p>$$1.7$$</p>
+<h3>Generalized Likelihood Ratio Test (GLRT)</h3></div>
+          
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 460)</summary><img src="assets/slides/slide_460.jpg" alt="Slide 460" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p461">
+          <div class="slide-header">
+            <h2 class="slide-title">Composite hypothesis testing</h2>
+            <span class="slide-num">Pag. 461</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Verifica di ipotesi composite: le pdf dei dati sono parzialmente sconosciute $\rightarrow$ nel caso parametrico, abbiamo $f_x(x; \theta_0, H_0)$ e $f_x(x; \theta_1, H_1)$ dove $\theta_0$ o $\theta_1$ (o entrambi) sono sconosciuti</li>
+<li>Se il LRT non dipende dal parametro sconosciuto $\rightarrow$ utilizzare il LRT</li>
+<li>Se il LRT dipende dai parametri sconosciuti $\rightarrow$ GLRT (Generalized Likelihood Ratio Test)</li>
+<li>Se è disponibile la conoscenza statistica dei parametri sconosciuti $\rightarrow$ LRT con approccio bayesiano</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Verifica di ipotesi composite = le pdf dei dati sono parzialmente sconosciute (nel caso parametrico) abbiamo dove entrambi sono sconosciuti
+Se l&#x27;LRT non dipende dal parametro sconosciuto $\rightarrow$ utilizzare LRT
+Se l&#x27;LRT dipende dai parametri sconosciuti $\rightarrow$ test del rapporto di verosimiglianza generalizzato
+Se è disponibile la conoscenza statistica dei parametri sconosciuti con approccio Bayesiano</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 461)</summary><img src="assets/slides/slide_461.jpg" alt="Slide 461" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p462">
+          <div class="slide-header">
+            <h2 class="slide-title">Generalized Likelihood Ratio Test (GLRT)</h2>
+            <span class="slide-num">Pag. 462</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>L&#x27;approccio GLRT prevede due passaggi</li>
+<li>Primo passaggio $\rightarrow$ valutazione del LRT, che è funzione dei parametri sconosciuti $\theta_0$ e $\theta_1$</li>
+</ul>
+<p>$$L(x) = \frac{f_x(x; \theta_1, H_1)}{f_x(x; \theta_0, H_0)}$$</p>
+<ul>
+<li>Secondo passaggio $\rightarrow$ sostituire i parametri sconosciuti con i valori MLE $\hat{\theta}_0 = \hat{\theta}_{0,\text{MLE}; H_0}$ e $\hat{\theta}_1 = \hat{\theta}_{1,\text{MLE}; H_1} \rightarrow$ il GLRT è:</li>
+</ul>
+<p>$$L_G(x) = \frac{f_x(x; \hat{\theta}_1, H_1)}{f_x(x; \hat{\theta}_0, H_0)}$$</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> L&#x27;approccio GLRT prevede due fasi
+Primo step $\rightarrow$ valutazione del LRT, che è funzione dei parametri sconosciuti $\theta_0$ e $\theta_1$
+Secondo step $\rightarrow$ sostituisci i parametri sconosciuti con i valori MLE $\hat{\theta}_0 = \hat{\theta}_{0,\text{MLE}; H_0}$ e $\hat{\theta}_1 = \hat{\theta}_{1,\text{MLE}; H_1} \rightarrow$ il GLRT è:</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 462)</summary><img src="assets/slides/slide_462.jpg" alt="Slide 462" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p463">
+          <div class="slide-header">
+            <h2 class="slide-title">Generalized Likelihood Ratio Test (GLRT)</h2>
+            <span class="slide-num">Pag. 463</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Il GLRT non presenta proprietà di ottimalità, ma funziona piuttosto bene nella pratica</li>
+<li>Il GLRT fornisce informazioni sui parametri sconosciuti, poiché il primo passaggio comporta la stima di tali parametri</li>
+<li>Il GLRT è piuttosto semplice da applicare, poiché il MLE è uno dei metodi di stima più semplici</li>
+<li>Il GLRT può essere semplificato quando una delle ipotesi non presenta parametri sconosciuti</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Il GLRT non ha proprietà di optimalità ma nella pratica funziona piuttosto bene
+Il GLRT fornisce informazioni sui parametri sconosciuti, poiché il primo passaggio comporta la stima dei parametri sconosciuti
+Il GLRT è abbastanza facile da applicare, perché il MLE è uno dei metodi di stima più semplici
+Il GLRT può essere semplificato quando una delle ipotesi non ha parametri sconosciuti</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 463)</summary><img src="assets/slides/slide_463.jpg" alt="Slide 463" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p464">
+          <div class="slide-header">
+            <h2 class="slide-title">Esempio: GLRT per livello DC sconosciuto con AWGN</h2>
+            <span class="slide-num">Pag. 464</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Ipotesi $\rightarrow$ $\begin{cases} H_0: x[n] = w[n] \\ H_1: x[n] = A + w[n] \end{cases} \rightarrow \begin{cases} H_0: \boldsymbol{\mu} = \mathbf{0}_N \\ H_1: \boldsymbol{\mu} = A\mathbf{1}_N \end{cases} A \neq 0$</li>
+<li>L&#x27; MLE è $\hat{A}_{\text{MLE}} = \frac{\mathbf{1}_N^T \mathbf{x}}{N} = \frac{1}{N} \sum_{n=0}^{N-1} x[n]$</li>
+<li>Il GLRT è $L_G(\mathbf{x}) = \frac{f_x(\mathbf{x}; \boldsymbol{\mu} = \hat{A}_{\text{MLE}} \mathbf{1})}{f_x(\mathbf{x}; \boldsymbol{\mu} = \mathbf{0})} = \frac{\exp\left[-\frac{1}{2\sigma_w^2} \sum_{n=0}^{N-1} (x[n] - \hat{A}_{\text{MLE}})^2\right]}{\exp\left[-\frac{1}{2\sigma_w^2} \sum_{n=0}^{N-1} x^2[n]\right]}$</li>
+</ul>
+<p>$$= \exp\left[\frac{\hat{A}_{\text{MLE}}}{\sigma_w^2} \sum_{n=0}^{N-1} x[n] - \frac{N\hat{A}_{\text{MLE}}^2}{2\sigma_w^2}\right] = \exp\left[\frac{N\hat{A}_{\text{MLE}}^2}{2\sigma_w^2}\right] > \gamma \rightarrow \hat{A}_{\text{MLE}}^2 > \gamma'$$</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> vale per entrambe le ipotesi
+dal quadrato ottengo tre contributi, il primo si semplifica con il denom.
+la sommatoria diventa $N$
+applico il $\ln$</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 464)</summary><img src="assets/slides/slide_464.jpg" alt="Slide 464" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p465">
+          <div class="slide-header">
+            <h2 class="slide-title">LRT con approccio Bayesiano</h2>
+            <span class="slide-num">Pag. 465</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Se le pdf dei parametri sconosciuti $f_{\theta_0}(\theta_0; H_0)$ e $f_{\theta_1}(\theta_1; H_1)$ sono note $\rightarrow$ approccio Bayesiano applicato al LRT per il test di ipotesi composite</li>
+<li>$\text{LRT} \rightarrow \frac{f_x(x; H_1)}{f_x(x; H_0)} = \frac{\int f_x(x | \theta_1; H_1) f_{\theta_1}(\theta_1; H_1) d\theta_1}{\int f_x(x | \theta_0; H_0) f_{\theta_0}(\theta_0; H_0) d\theta_0} > \gamma$</li>
+<li>Ciò richiede un&#x27;integrazione (multidimensionale), quindi la complessità può essere elevata</li>
+<li>La conoscenza di $\Pr\{H_0\}$ e $\Pr\{H_1\}$ potrebbe anche essere incorporata, se disponibile, per impostare la soglia</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Se le pdf dei parametri sconosciuti sono noti $\rightarrow$ approccio Bayesiano applicato per il test di ipotesi composite
+invece di prendere un valore MLE, mediamo sulle prob. dei vari valori
+Ciò richiede l&#x27;integrazione (multidimensionale), quindi la complessità può essere grande
+Stanno fuori dagli integrali, li facciamo andare dentro la soglia
+La conoscenza di $\Pr\{H_0\}$ e $\Pr\{H_1\}$ potrebbe anche essere incorporata, se disponibile, per impostare la soglia</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 465)</summary><img src="assets/slides/slide_465.jpg" alt="Slide 465" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+      <div class="nav-bar"><a href="cap11.html">← Capitolo 11</a><a href="index.html">🏠 Indice Generale</a><a href="cap13.html">Capitolo 13 →</a></div>
+    </main>
+  </div>
+  <div class="modal" id="zoomModal" onclick="this.classList.remove('open')"><img id="zoomImg" src="" /></div>
+  <script>function openZoom(src){document.getElementById('zoomImg').src=src;document.getElementById('zoomModal').classList.add('open');}</script>
+</body></html>

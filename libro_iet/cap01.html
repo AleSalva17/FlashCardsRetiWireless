@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Capitolo 01 — Introduzione alla Teoria dell&#x27;Informazione — Libro IET Italiano</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+  <style>
+    :root { --bg:#0f172a; --panel:#1e293b; --card:#162032; --text:#f1f5f9; --muted:#94a3b8; --accent:#38bdf8; --green:#4ade80; --amber:#fbbf24; --border:#334155; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; background:var(--bg); color:var(--text); line-height:1.65; }
+    a { color:var(--accent); text-decoration:none; }
+    a:hover { text-decoration:underline; }
+    .layout { display:flex; min-height:100vh; }
+    .sidebar { width:310px; flex-shrink:0; background:#0b1220; border-right:1px solid var(--border); padding:20px 16px; position:sticky; top:0; height:100vh; overflow-y:auto; }
+    .sidebar h2 { font-size:14px; text-transform:uppercase; letter-spacing:0.6px; color:var(--accent); margin:0 0 12px; }
+    .toc-link { display:block; padding:6px 10px; border-radius:6px; font-size:13px; color:var(--muted); margin-bottom:2px; }
+    .toc-link:hover { background:var(--panel); color:var(--text); text-decoration:none; }
+    .main { flex:1; max-width:1040px; margin:0 auto; padding:28px 32px 64px; }
+    .nav-bar { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:12px 16px; background:var(--panel); border:1px solid var(--border); border-radius:10px; margin-bottom:24px; flex-wrap:wrap; }
+    .slide-card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:22px 24px; margin-bottom:22px; }
+    .slide-header { display:flex; justify-content:space-between; align-items:baseline; gap:12px; border-bottom:1px solid var(--border); padding-bottom:10px; margin-bottom:14px; }
+    .slide-num { font-family:monospace; font-size:12px; font-weight:700; color:var(--accent); background:rgba(56,189,248,0.12); padding:3px 9px; border-radius:999px; }
+    .slide-title { margin:0; font-size:20px; color:#fff; flex:1; }
+    .slide-body ul { padding-left:22px; margin:8px 0; }
+    .slide-body li { margin:5px 0; }
+    .slide-body p { margin:8px 0; }
+    .note-box { margin-top:14px; padding:12px 14px; background:rgba(251,191,36,0.1); border-left:4px solid var(--amber); border-radius:6px; font-size:14px; color:#fde68a; }
+    .fig-wrap { margin-top:16px; text-align:center; }
+    .fig-wrap img { max-width:100%; max-height:460px; border-radius:8px; border:1px solid var(--border); cursor:zoom-in; }
+    details.orig-slide { margin-top:12px; }
+    details.orig-slide summary { cursor:pointer; font-size:13px; color:var(--muted); user-select:none; }
+    details.orig-slide img { max-width:100%; margin-top:10px; border-radius:8px; border:1px solid var(--border); cursor:zoom-in; }
+    .search-box { width:100%; padding:10px 14px; border-radius:8px; border:1px solid var(--border); background:var(--panel); color:var(--text); font-size:15px; margin-bottom:20px; }
+    .cap-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(300px,1fr)); gap:16px; }
+    .cap-card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:16px 18px; display:block; }
+    .cap-card:hover { border-color:var(--accent); text-decoration:none; }
+    .modal { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.88); z-index:999; align-items:center; justify-content:center; padding:20px; }
+    .modal.open { display:flex; }
+    .modal img { max-width:95vw; max-height:92vh; border-radius:8px; }
+    @media (max-width: 900px) { .sidebar { display:none; } .main { padding:16px; } }
+  </style>
+</head>
+<body>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <div style="margin-bottom:14px;"><a href="index.html"><b>📚 Indice del Libro</b></a></div>
+      <h2>Capitolo 01 — Introduzione alla Teoria dell&#x27;Informazione</h2>
+      <a class="toc-link" href="#p1"><b>p.1</b> · Teoria della Stima e dell&#x27;Informazione - Lezione 01: Introduzione alla Teoria dell&#x27;Informazione</a><a class="toc-link" href="#p2"><b>p.2</b> · Il modulo in breve</a><a class="toc-link" href="#p3"><b>p.3</b> · Una panoramica</a><a class="toc-link" href="#p4"><b>p.4</b> · Ingegneria Elettrica (Teoria della Comunicazione)</a><a class="toc-link" href="#p5"><b>p.5</b> · Informatica (Complessità di Kolmogorov)</a><a class="toc-link" href="#p6"><b>p.6</b> · Fisica e Matematica</a><a class="toc-link" href="#p7"><b>p.7</b> · Filosofia della Scienza (Rasoio di Occam)</a><a class="toc-link" href="#p8"><b>p.8</b> · Economia e Calcolo</a><a class="toc-link" href="#p9"><b>p.9</b> · Argomenti della Teoria dell&#x27;Informazione</a><a class="toc-link" href="#p10"><b>p.10</b> · Crediti Aggiuntivi</a>
+    </aside>
+    <main class="main">
+      <div class="nav-bar"><span></span><a href="index.html">🏠 Indice Generale</a><a href="cap02.html">Capitolo 02 →</a></div>
+      <h1 style="margin:0 0 6px;">Capitolo 01 — Introduzione alla Teoria dell&#x27;Informazione</h1>
+      <p style="color:var(--muted); margin:0 0 24px;">Parte I · Prof. Baruffa (lec01) · Pagine 1–10</p>
+      
+        <article class="slide-card" id="p1">
+          <div class="slide-header">
+            <h2 class="slide-title">Teoria della Stima e dell&#x27;Informazione - Lezione 01: Introduzione alla Teoria dell&#x27;Informazione</h2>
+            <span class="slide-num">Pag. 1</span>
+          </div>
+          <div class="slide-body"><p># Estimation and Information Theory</p>
+<h3>Lezione 01: Introduzione alla Teoria dell&#x27;Informazione</h3>
+<ul>
+<li>A.A. 2022/23 (TIS2223)</li>
+<li>Giuseppe Baruffa (Mod. IT)</li>
+<li>Laurea Magistrale in Ingegneria Informatica e della Robotica (Computer Engineering and Robotics MD)</li>
+</ul></div>
+          
+          <div class="fig-wrap"><img src="assets/slides/slide_001.jpg" alt="Slide 1" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p2">
+          <div class="slide-header">
+            <h2 class="slide-title">Il modulo in breve</h2>
+            <span class="slide-num">Pag. 2</span>
+          </div>
+          <div class="slide-body"><ul>
+<li><strong>Programma per il Modulo «Teoria dell&#x27;Informazione» (IT) di TIS2223</strong></li>
+<li><strong>Introduzione alla teoria dell&#x27;informazione</strong></li>
+<li>Misura dell&#x27;informazione. Entropia, entropia relativa e mutua informazione. Relazione tra entropia e mutua informazione. Chain rule per entropia, entropia relativa e mutua informazione. Disuguaglianze di Jensen, data processing e log-sum. Disuguaglianza di Fano. Asymptotic equipartition property. Entropy Rate per processi stocastici discreti. Entropia differenziale.</li>
+<li><strong>Codici di sorgente</strong></li>
+<li>Classi di codici di sorgente. Disuguaglianza di Kraft e sue conseguenze. Codici ottimali: codici di Huffman. Codici di Shannon-Fano-Elias. Codici universali: codifica aritmetica, codifica Lempel-Ziv. Elementi di teoria del Rate-Distortion (RD): definizione, funzioni RD.</li>
+<li><strong>Bibliografia di riferimento</strong></li>
+</ul>
+<p><em> Thomas, M. Cover and Joy A. Thomas. </em>Elements of information theory* (2ª ed.). Wiley-Interscience, 2006</p></div>
+          
+          <div class="fig-wrap"><img src="assets/slides/slide_002.jpg" alt="Slide 2" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p3">
+          <div class="slide-header">
+            <h2 class="slide-title">Una panoramica</h2>
+            <span class="slide-num">Pag. 3</span>
+          </div>
+          <div class="slide-body"><ul>
+<li><strong>La teoria dell&#x27;informazione risponde a due domande fondamentali</strong></li>
+<li>Qual è la compressione dati limite? (<strong>entropia $H$</strong>)</li>
+<li>Qual è la velocità di comunicazione limite? (<strong>capacità $C$</strong>)</li>
+<li><strong>Contributi fondamentali a</strong></li>
+</ul>
+<p><em> fisica statistica (</em>termodinamica<em>), informatica (</em>Kolmogorov<em>), inferenza statistica (</em>Rasoio di Occam<em>), probabilità e statistica (</em>hypothesis testing*)</p>
+<ul>
+<li><strong>Si interseca con:</strong> fisica (meccanica statistica), matematica (teoria della probabilità), ingegneria elettrica (teoria della comunicazione) e informatica (complessità algoritmica)</li>
+</ul></div>
+          
+          <div class="fig-wrap"><img src="assets/slides/slide_003.jpg" alt="Slide 3" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p4">
+          <div class="slide-header">
+            <h2 class="slide-title">Ingegneria Elettrica (Teoria della Comunicazione)</h2>
+            <span class="slide-num">Pag. 4</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Negli anni &#x27;40, Shannon dimostrò che la probabilità di errore poteva essere quasi annullata per velocità di comunicazione al di sotto della capacità del canale $C = I(X;Y)$, che dipende dal rumore del canale</li>
+<li>Shannon sostenne che i processi casuali (ad es. l&#x27;audio) hanno un limite di complessità al di sotto del quale il segnale non può essere compresso: l&#x27;entropia $H = I(X;\hat{X})$, con riferimento alla termodinamica</li>
+<li>Se l&#x27;entropia è inferiore alla capacità, si può ottenere una comunicazione asintoticamente priva di errori</li>
+</ul>
+<p>$$\min I(X; \hat{X}) \qquad \text{Limite compressione dati}$$</p>
+<p>$$\max I(X; Y) \qquad \text{Limite trasmissione dati}$$</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> dimostrò che la probabilità di errore poteva essere quasi annullata per velocità di comunicazione al di sotto della capacità del canale che dipende dal rumore del canale
+sostenne che i processi casuali hanno un limite di complessità al di sotto del quale il segnale non può essere compresso: l&#x27;entropia con riferimento alla termodinamica
+Se l&#x27;entropia è inferiore alla capacità, si può ottenere una comunicazione asintoticamente priva di errori.</div>
+          <div class="fig-wrap"><img src="assets/slides/slide_004.jpg" alt="Slide 4" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p5">
+          <div class="slide-header">
+            <h2 class="slide-title">Informatica (Complessità di Kolmogorov)</h2>
+            <span class="slide-num">Pag. 5</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Kolmogorov, Chaitin e Solomonoff proposero che la complessità $K$ di una stringa di dati sia la lunghezza del più breve programma per computer binario per calcolare l&#x27;array</li>
+<li>Questa definizione di complessità (lunghezza minima della descrizione) è universale (ad es., indipendente dal computer) e fondamentale</li>
+<li>Questa complessità $K$ approssima l&#x27;entropia $H$ se la sequenza è estratta a caso da una distribuzione che ha entropia $H$</li>
+<li>La complessità di Kolmogorov $K$ è più fondamentale dell&#x27;entropia $H$</li>
+<li>Massima compressione dei dati e procedura di inferenza logicamente coerente</li>
+<li>La complessità computazionale $O$ (complessità temporale) e la complessità di Kolmogorov $K$ (complessità descrittiva) sono due assi corrispondenti al tempo di esecuzione e alla lunghezza del programma</li>
+<li>La complessità di Kolmogorov si concentra sulla minimizzazione lungo il 2° asse, e la complessità computazionale si concentra sulla minimizzazione lungo il 1° asse</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> proposero che la complessità K di una stringa di dati sia la lunghezza del computer program per calcolare l&#x27;array.
+Questa definizione di complessità (lunghezza minima della descrizione) è universale (es. indipendente dal computer) e fondamentale
+Questa complessità K approssima l&#x27;entropia H se la sequenza è estratta a caso da una distribuzione che ha entropia H.
+La complessità K di Kolmogorov è più fondamentale dell&#x27;entropia H
+Massima compressione dei dati e procedura di inferenza logicamente coerente
+La complessità computazionale O (complessità temporale) e la complessità di Kolmogorov K (complessità descrittiva) sono due assi corrispondenti al tempo di esecuzione e alla lunghezza del programma.
+La complessità di Kolmogorov si concentra sulla minimizzazione lungo il 2° asse e la complessità computazionale si concentra sulla minimizzazione lungo il 1° asse.</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 5)</summary><img src="assets/slides/slide_005.jpg" alt="Slide 5" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p6">
+          <div class="slide-header">
+            <h2 class="slide-title">Fisica e Matematica</h2>
+            <span class="slide-num">Pag. 6</span>
+          </div>
+          <div class="slide-body"><ul>
+<li><strong>Termodinamica</strong></li>
+<li>La meccanica statistica è la culla dell&#x27;entropia e della seconda legge della termodinamica</li>
+<li>L&#x27;entropia aumenta sempre</li>
+<li>La seconda legge respinge qualsiasi pretesa di macchine a moto perpetuo</li>
+<li><strong>Teoria della Probabilità e Statistica</strong></li>
+<li>Le quantità fondamentali della teoria dell&#x27;informazione (entropia, entropia relativa e mutua informazione) sono definite come funzionali delle distribuzioni di probabilità</li>
+<li>A loro volta, caratterizzano il comportamento di lunghe sequenze di variabili casuali e ci permettono di stimare le probabilità di eventi rari (teoria delle grandi deviazioni) e di trovare il miglior esponente di errore nei test di ipotesi</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> La meccanica statistica è la culla dell&#x27;entropia e la seconda legge della termodinamica
+L&#x27;entropia aumenta sempre
+La seconda legge respinge qualsiasi pretesa di macchine a moto perpetuo
+Le quantità fondamentali della teoria dell&#x27;informazione (entropia, entropia relativa e mutua informazione) sono definite come funzionali delle distribuzioni di probabilità.
+A loro volta, caratterizzano il comportamento di lunghe sequenze di variabili casuali e ci permettono di stimare le probabilità di eventi rari (teoria delle grandi deviazioni) e di trovare il miglior esponente di errore nei test di ipotesi</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 6)</summary><img src="assets/slides/slide_006.jpg" alt="Slide 6" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p7">
+          <div class="slide-header">
+            <h2 class="slide-title">Filosofia della Scienza (Rasoio di Occam)</h2>
+            <span class="slide-num">Pag. 7</span>
+          </div>
+          <div class="slide-body"><p><em> Guglielmo di Occam disse </em>&quot;Numquam ponenda est pluralitas sine necessitate&quot;*, ovvero &quot;La spiegazione più semplice è la migliore&quot;</p>
+<ul>
+<li>Solomonoff e Chaitin hanno sostenuto che una procedura di previsione universalmente valida adotta una combinazione pesata di tutti i programmi per i dati e osserva ciò che viene stampato successivamente</li>
+<li>Ad es., questa procedura prima o poi predirà le cifre successive di $\pi$, oppure i lanci di moneta con esito testa avente probabilità $0.7$</li>
+<li>Naturalmente, tale inferenza è altamente impraticabile, perché scartare tutti i programmi per elaboratore che non riescono a generare i dati esistenti richiederebbe un tempo incredibilmente lungo</li>
+<li>Ci vorrebbero cento anni per prevedere cosa accadrà domani</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Note manoscritte in blu/verde sopra le righe di testo:
+- &quot;hanno sostenuto che una procedura di previsione universalmente buona richiede una combinazione ponderata di tutti i programmi per i dati e osserva ciò che viene stampato dopo&quot;
+- &quot;Naturalmente, tale inferenza è altamente impraticabile, perché l&#x27;eliminazione di tutti i programmi per computer che non riescono a generare dati esistenti richiederà un tempo incredibilmente lungo&quot;</div>
+          <div class="fig-wrap"><img src="assets/slides/slide_007.jpg" alt="Slide 7" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p8">
+          <div class="slide-header">
+            <h2 class="slide-title">Economia e Calcolo</h2>
+            <span class="slide-num">Pag. 8</span>
+          </div>
+          <div class="slide-body"><ul>
+<li><strong>Economia (Investimenti)</strong></li>
+<li>L&#x27;investimento ripetuto in un mercato azionario stazionario porta a una crescita esponenziale della ricchezza</li>
+<li>Il tasso di crescita della ricchezza è il duale dell&#x27;Entropy Rate del mercato azionario</li>
+<li>Esistono parallelismi tra la teoria dell&#x27;investimento ottimale nel mercato azionario e la teoria dell&#x27;informazione</li>
+<li><strong>Calcolo vs. Comunicazione</strong></li>
+<li>Man mano che costruiamo calcolatori più grandi a partire da componenti più piccoli, ci scontriamo sia con un limite di calcolo che con un limite di comunicazione</li>
+<li>Il calcolo è limitato dalla comunicazione e la comunicazione è limitata dal calcolo</li>
+<li>Questi elementi diventano strettamente interconnessi, e pertanto tutti gli sviluppi nella teoria della comunicazione per mezzo della teoria dell&#x27;informazione dovrebbero avere un impatto diretto sulla teoria del calcolo</li>
+</ul></div>
+          
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 8)</summary><img src="assets/slides/slide_008.jpg" alt="Slide 8" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p9">
+          <div class="slide-header">
+            <h2 class="slide-title">Argomenti della Teoria dell&#x27;Informazione</h2>
+            <span class="slide-num">Pag. 9</span>
+          </div>
+          <div class="slide-body"><ul>
+<li><strong>In sintesi</strong></li>
+</ul>
+<p><code>`</code></p>
+<p>TEORIA DELL&#x27;INFORMAZIONE</p>
+<p>┌──────────────────────────────────────┬──────────────────────────────────────┐</p>
+<p>│             COMPRESSIONE             │             COMUNICAZIONE            │</p>
+<p>│                                      │                                      │</p>
+<p>│  ┌────────────────────────────────┐  │  ┌────────────────────────────────┐  │</p>
+<p>│  │       LOSSLESS (Senza perdita) │  │  │      RELIABLE (Affidabile)     │  │</p>
+<p>│  │   Compressione file (ZIP),     │  │  │   Channel coding (LDPC), ...   │  │</p>
+<p>│  │   compressione immagini (PNG)..│  │  └────────────────────────────────┘  │</p>
+<p>│  └────────────────────────────────┘  │                                      │</p>
+<p>│                                      │  ┌────────────────────────────────┐  │</p>
+<p>│  ┌────────────────────────────────┐  │  │      WITH LOSS (Con perdita)   │  │</p>
+<p>│  │        LOSSY (Con perdita)     │  │  │   Codifica congiunta sorgente- │  │</p>
+<p>│  │   Compressione immagini (JPEG),│  │  │   canale (video wireless,      │  │</p>
+<p>│  │   compressione video (MPEG)... │  │  │   comunicazione semantica), ...│  │</p>
+<p>│  └────────────────────────────────┘  │  └────────────────────────────────┘  │</p>
+<p>└──────────────────────────────────────┴──────────────────────────────────────┘</p>
+<p><code>`</code></p></div>
+          
+          <div class="fig-wrap"><img src="assets/slides/slide_009.jpg" alt="Slide 9" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p10">
+          <div class="slide-header">
+            <h2 class="slide-title">Crediti Aggiuntivi</h2>
+            <span class="slide-num">Pag. 10</span>
+          </div>
+          <div class="slide-body"><p>Slide, esempi, immagini, libri, articoli, ...</p>
+<ul>
+<li>EE376A/STATS376A Information Theory – T. Weissman (Stanford)</li>
+<li>Shao, Yulin, Qi Cao, and Deniz Gunduz. &quot;A theory of semantic communication.&quot; arXiv preprint arXiv:2212.01485 (2022).</li>
+<li>https://commons.wikimedia.org/wiki/File:Donaupark_Wien_2019-07-12_Irissee_17_Teichralle.jpg</li>
+<li>https://commons.wikimedia.org/wiki/File:Abejaruco_sobre_higuera.jpg</li>
+<li>https://xkcd.com/2582/</li>
+<li>https://dilbert.com/strip/2012-10-19</li>
+<li>https://i2.wp.com/www.esperanzaeducation.ca/wp-content/uploads/mafalda-yo-yo.jpg</li>
+<li>http://ch302.cm.utexas.edu/images302/gas-mixing.pn</li>
+<li>https://commons.wikimedia.org/wiki/File:2015-10-19_Botaurus_stellaris,_Gosforth_Park_2.jpg</li>
+<li>https://commons.wikimedia.org/wiki/File:Alcedo_Atthis_881594.jpg</li>
+<li>https://commons.wikimedia.org/wiki/File:Olivetti_Lettera_22_by_LjL.jpeg</li>
+<li>https://commons.wikimedia.org/wiki/File:Aegithalos_caudatus_side-on.jpg</li>
+<li>https://commons.wikimedia.org/wiki/File:Morse_code_in_British_signal_exchange_Somme_1916_IWM_Q_128.jpg</li>
+<li>https://commons.wikimedia.org/wiki/File:Lettres_en_code_Morse_fr_en.png</li>
+<li>https://commons.wikimedia.org/wiki/File:Eurasian_Wryneck_(Jynx_torquilla)_(32837517738).jpg</li>
+<li>https://commons.wikimedia.org/wiki/File:20_questions_1954.JPG</li>
+<li>https://www1.ucsc.edu/currents/99-00/10-11/huffman.html</li>
+<li>https://commons.wikimedia.org/wiki/File:Bullfinch_side-on.jpg</li>
+<li>https://commons.wikimedia.org/wiki/File:Loriot_d%27Europe_by_Michel_Idre.jpg</li>
+<li>https://commons.wikimedia.org/wiki/File:Sardinian_Warbler.jpg</li>
+</ul></div>
+          
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 10)</summary><img src="assets/slides/slide_010.jpg" alt="Slide 10" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+      <div class="nav-bar"><span></span><a href="index.html">🏠 Indice Generale</a><a href="cap02.html">Capitolo 02 →</a></div>
+    </main>
+  </div>
+  <div class="modal" id="zoomModal" onclick="this.classList.remove('open')"><img id="zoomImg" src="" /></div>
+  <script>function openZoom(src){document.getElementById('zoomImg').src=src;document.getElementById('zoomModal').classList.add('open');}</script>
+</body></html>

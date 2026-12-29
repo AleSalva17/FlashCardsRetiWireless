@@ -1841,6 +1841,11 @@
         <div class="section-header-row" style="margin-bottom: 12px;">
           <h2 class="setup-title" style="margin-bottom: 4px;">🗺️ Mappe Concettuali e Riassunti d'Esame</h2>
           <p class="setup-desc">Consulta i testi di riassunto completi per la ripetizione orale ed esplora le mappe concettuali vettoriali navigabili con zoom.</p>
+          <div id="libroIetBanner" style="display: none; margin-top: 12px;">
+            <a href="libro_iet/index.html" target="_blank" rel="noopener" style="display:inline-flex; align-items:center; gap:8px; padding:10px 16px; border-radius:10px; background:linear-gradient(135deg,#0284c7,#2563eb); color:#fff; font-weight:700; font-size:14px; text-decoration:none; box-shadow:0 4px 14px rgba(37,99,235,0.28);">
+              📖 Apri Libro Slide in Italiano (Sito Desktop Standalone · 487 pagine) ↗
+            </a>
+          </div>
         </div>
 
         <!-- Sub-switcher: Mappe vs Riassunti vs Video Riassuntivi -->
@@ -2154,14 +2159,14 @@
   <script src="exercises_iet.js?v=47"></script>
   <script src="questions_iet.js?v=47"></script>
   <script src="formulas_iet.js?v=47"></script>
-  <script src="summaries_iet.js?v=47"></script>
+  <script src="summaries_iet.js?v=48"></script>
 
   <!-- Carica database Estimation Theory (Parte II - Ruggini) -->
   <script src="topics_et.js?v=47"></script>
   <script src="exercises_et.js?v=47"></script>
   <script src="questions_et.js?v=47"></script>
   <script src="formulas_et.js?v=47"></script>
-  <script src="summaries_et.js?v=47"></script>
+  <script src="summaries_et.js?v=48"></script>
 
   <script>
     // Inizializzazione Telegram WebApp se presente
@@ -4059,6 +4064,10 @@
       const btnVideos = document.getElementById('subTabReviewsVideos');
       if (btnVideos) {
         btnVideos.innerHTML = `🎬 Video Riassuntivi (${videos.length})`;
+      }
+      const libroBanner = document.getElementById('libroIetBanner');
+      if (libroBanner) {
+        libroBanner.style.display = (currentExam === 'iet' || currentExam === 'et') ? 'block' : 'none';
       }
       
       container.innerHTML = '';

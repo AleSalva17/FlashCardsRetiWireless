@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Capitolo 05 — Data Compression: Kraft, McMillan e Codici Ottimi — Libro IET Italiano</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+  <style>
+    :root { --bg:#0f172a; --panel:#1e293b; --card:#162032; --text:#f1f5f9; --muted:#94a3b8; --accent:#38bdf8; --green:#4ade80; --amber:#fbbf24; --border:#334155; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; background:var(--bg); color:var(--text); line-height:1.65; }
+    a { color:var(--accent); text-decoration:none; }
+    a:hover { text-decoration:underline; }
+    .layout { display:flex; min-height:100vh; }
+    .sidebar { width:310px; flex-shrink:0; background:#0b1220; border-right:1px solid var(--border); padding:20px 16px; position:sticky; top:0; height:100vh; overflow-y:auto; }
+    .sidebar h2 { font-size:14px; text-transform:uppercase; letter-spacing:0.6px; color:var(--accent); margin:0 0 12px; }
+    .toc-link { display:block; padding:6px 10px; border-radius:6px; font-size:13px; color:var(--muted); margin-bottom:2px; }
+    .toc-link:hover { background:var(--panel); color:var(--text); text-decoration:none; }
+    .main { flex:1; max-width:1040px; margin:0 auto; padding:28px 32px 64px; }
+    .nav-bar { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:12px 16px; background:var(--panel); border:1px solid var(--border); border-radius:10px; margin-bottom:24px; flex-wrap:wrap; }
+    .slide-card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:22px 24px; margin-bottom:22px; }
+    .slide-header { display:flex; justify-content:space-between; align-items:baseline; gap:12px; border-bottom:1px solid var(--border); padding-bottom:10px; margin-bottom:14px; }
+    .slide-num { font-family:monospace; font-size:12px; font-weight:700; color:var(--accent); background:rgba(56,189,248,0.12); padding:3px 9px; border-radius:999px; }
+    .slide-title { margin:0; font-size:20px; color:#fff; flex:1; }
+    .slide-body ul { padding-left:22px; margin:8px 0; }
+    .slide-body li { margin:5px 0; }
+    .slide-body p { margin:8px 0; }
+    .note-box { margin-top:14px; padding:12px 14px; background:rgba(251,191,36,0.1); border-left:4px solid var(--amber); border-radius:6px; font-size:14px; color:#fde68a; }
+    .fig-wrap { margin-top:16px; text-align:center; }
+    .fig-wrap img { max-width:100%; max-height:460px; border-radius:8px; border:1px solid var(--border); cursor:zoom-in; }
+    details.orig-slide { margin-top:12px; }
+    details.orig-slide summary { cursor:pointer; font-size:13px; color:var(--muted); user-select:none; }
+    details.orig-slide img { max-width:100%; margin-top:10px; border-radius:8px; border:1px solid var(--border); cursor:zoom-in; }
+    .search-box { width:100%; padding:10px 14px; border-radius:8px; border:1px solid var(--border); background:var(--panel); color:var(--text); font-size:15px; margin-bottom:20px; }
+    .cap-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(300px,1fr)); gap:16px; }
+    .cap-card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:16px 18px; display:block; }
+    .cap-card:hover { border-color:var(--accent); text-decoration:none; }
+    .modal { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.88); z-index:999; align-items:center; justify-content:center; padding:20px; }
+    .modal.open { display:flex; }
+    .modal img { max-width:95vw; max-height:92vh; border-radius:8px; }
+    @media (max-width: 900px) { .sidebar { display:none; } .main { padding:16px; } }
+  </style>
+</head>
+<body>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <div style="margin-bottom:14px;"><a href="index.html"><b>📚 Indice del Libro</b></a></div>
+      <h2>Capitolo 05 — Data Compression: Kraft, McMillan e Codici Ottimi</h2>
+      <a class="toc-link" href="#p103"><b>p.103</b> · Teoria dell&#x27;Informazione e della Stima — Lezione 05: Compressione dei dati</a><a class="toc-link" href="#p104"><b>p.104</b> · Compressione dei dati</a><a class="toc-link" href="#p105"><b>p.105</b> · Compressione dei dati</a><a class="toc-link" href="#p106"><b>p.106</b> · Codici sorgente</a><a class="toc-link" href="#p107"><b>p.107</b> · Esempio</a><a class="toc-link" href="#p108"><b>p.108</b> · Esempio</a><a class="toc-link" href="#p109"><b>p.109</b> · Esempio: codice Morse</a><a class="toc-link" href="#p110"><b>p.110</b> · Codici non singolari</a><a class="toc-link" href="#p111"><b>p.111</b> · Estensione di un codice</a><a class="toc-link" href="#p112"><b>p.112</b> · Decodificabilità univoca</a><a class="toc-link" href="#p113"><b>p.113</b> · Codice prefisso</a><a class="toc-link" href="#p114"><b>p.114</b> · Classi di codici: esempio</a><a class="toc-link" href="#p115"><b>p.115</b> · Classi di codici: esempio</a><a class="toc-link" href="#p116"><b>p.116</b> · Kraft Inequality</a><a class="toc-link" href="#p117"><b>p.117</b> · Kraft Inequality (proof)</a><a class="toc-link" href="#p118"><b>p.118</b> · Kraft Inequality (proof cont&#x27;d)</a><a class="toc-link" href="#p119"><b>p.119</b> · Kraft Inequality (proof cont&#x27;d)</a><a class="toc-link" href="#p120"><b>p.120</b> · Extended Kraft Inequality</a><a class="toc-link" href="#p121"><b>p.121</b> · Disuguaglianza di Kraft estesa (continua dimostrazione)</a><a class="toc-link" href="#p122"><b>p.122</b> · Codici ottimali</a><a class="toc-link" href="#p123"><b>p.123</b> · Codici ottimali</a><a class="toc-link" href="#p124"><b>p.124</b> · Codici ottimali</a><a class="toc-link" href="#p125"><b>p.125</b> · Teorema sui codici ottimali</a><a class="toc-link" href="#p126"><b>p.126</b> · Distribuzioni D-adiche</a><a class="toc-link" href="#p127"><b>p.127</b> · Limiti sulla lunghezza del codice</a><a class="toc-link" href="#p128"><b>p.128</b> · Limiti sulla lunghezza del codice</a><a class="toc-link" href="#p129"><b>p.129</b> · Teorema sulla lunghezza dei codici ottimali</a><a class="toc-link" href="#p130"><b>p.130</b> · Abbassare i limiti</a><a class="toc-link" href="#p131"><b>p.131</b> · Abbassare i limiti</a><a class="toc-link" href="#p132"><b>p.132</b> · Abbassare i limiti</a><a class="toc-link" href="#p133"><b>p.133</b> · Teorema sulla lunghezza attesa</a><a class="toc-link" href="#p134"><b>p.134</b> · Codice errato</a><a class="toc-link" href="#p135"><b>p.135</b> · Teorema sul codice errato</a><a class="toc-link" href="#p136"><b>p.136</b> · Disuguaglianza di Kraft e codici decodificabili in modo univoco</a><a class="toc-link" href="#p137"><b>p.137</b> · Teorema di McMillan</a><a class="toc-link" href="#p138"><b>p.138</b> · Teorema di McMillan (continua dimostrazione)</a><a class="toc-link" href="#p139"><b>p.139</b> · Teorema di McMillan (continuazione della dimostrazione)</a><a class="toc-link" href="#p140"><b>p.140</b> · Teorema di McMillan (continuazione della dimostrazione)</a><a class="toc-link" href="#p141"><b>p.141</b> · Corollario</a><a class="toc-link" href="#p142"><b>p.142</b> · Conseguenze del teorema di McMillan</a><a class="toc-link" href="#p143"><b>p.143</b> · Una nota sui canali</a><a class="toc-link" href="#p144"><b>p.144</b> · Canali e capacità</a><a class="toc-link" href="#p145"><b>p.145</b> · Capacity of a discrete channel</a><a class="toc-link" href="#p146"><b>p.146</b> · Example: Binary symmetric channel (BSC)</a><a class="toc-link" href="#p147"><b>p.147</b> · Compression-transmission duality</a>
+    </aside>
+    <main class="main">
+      <div class="nav-bar"><a href="cap04.html">← Capitolo 04</a><a href="index.html">🏠 Indice Generale</a><a href="cap06.html">Capitolo 06 →</a></div>
+      <h1 style="margin:0 0 6px;">Capitolo 05 — Data Compression: Kraft, McMillan e Codici Ottimi</h1>
+      <p style="color:var(--muted); margin:0 0 24px;">Parte I · Prof. Baruffa (lec05) · Pagine 103–147</p>
+      
+        <article class="slide-card" id="p103">
+          <div class="slide-header">
+            <h2 class="slide-title">Teoria dell&#x27;Informazione e della Stima — Lezione 05: Compressione dei dati</h2>
+            <span class="slide-num">Pag. 103</span>
+          </div>
+          <div class="slide-body"><p># Estimation and Information Theory</p>
+<h3>Lezione 05: Compressione dei dati</h3>
+<p>A.A. 2022/23 (TIS2223)</p>
+<p>Giuseppe Baruffa (Mod. IT)</p>
+<p>Laurea Magistrale in Ingegneria Informatica e Robotica</p></div>
+          
+          <div class="fig-wrap"><img src="assets/slides/slide_103.jpg" alt="Slide 103" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p104">
+          <div class="slide-header">
+            <h2 class="slide-title">Compressione dei dati</h2>
+            <span class="slide-num">Pag. 104</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Stabiliremo il limite fondamentale per la compressione delle informazioni, un&#x27;esigenza nelle comunicazioni moderne (possibilmente senza perdita).</li>
+<li>La compressione dei dati può essere ottenuta assegnando brevi descrizioni ai risultati più frequenti della sorgente dei dati, e descrizioni necessariamente più lunghe ai risultati meno frequenti.</li>
+<li>Ad esempio, nel codice Morse, il simbolo più frequente è rappresentato da un singolo punto.</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Annotazioni in cima e sul testo:
+- &quot;Stabiliremo il limite fondamentale per la compressione delle informazioni, un&#x27;esigenza nelle comunicazioni moderne possibilmente senza perdita&quot;
+- &quot;La compressione dei dati può essere ottenuta assegnando brevi descrizioni ai risultati più frequenti della sorgente dei dati, e descrizioni necessariamente più lunghe ai risultati meno frequenti&quot;
+- &quot;nel codice Morse, il simbolo più frequente è rappresentato da un singolo punto&quot;
+- Freccia rossa che punta alla lettera &#x27;E .&#x27; nella tabella del Codice Morse.</div>
+          <div class="fig-wrap"><img src="assets/slides/slide_104.jpg" alt="Slide 104" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p105">
+          <div class="slide-header">
+            <h2 class="slide-title">Compressione dei dati</h2>
+            <span class="slide-num">Pag. 105</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Vogliamo trovare la lunghezza di descrizione media più breve di una variabile aleatoria.</li>
+<li>Definiamo un codice istantaneo e dimostriamo la disuguaglianza di Kraft, che afferma che le lunghezze delle codeword devono assomigliare a una PMF.</li>
+<li>I calcoli elementari mostrano quindi che la lunghezza attesa della descrizione deve essere maggiore o uguale all&#x27;entropia.</li>
+<li>La semplice costruzione di Shannon mostra che la lunghezza attesa della descrizione può raggiungere questo limite asintoticamente.</li>
+<li>L&#x27;entropia si pone come misura naturale della lunghezza della descrizione efficiente.</li>
+<li>Mostreremo che la codifica di Huffman è competitivamente ottimale.</li>
+<li>Pertanto, l&#x27;entropia è il limite di compressione dei dati così come il numero di bit necessari nella generazione di numeri casuali.</li>
+<li>I codici che raggiungono $H$ risultano essere ottimali da molti punti di vista.</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Trascrizione annotazioni in azzurro/manoscritte sopra il testo:
+- &quot;Vogliamo trovare la lunghezza di descrizione media più breve di una var. al.&quot;
+- &quot;Definiamo un codice istantaneo e dimostriamo la disuguaglianza di Kraft che afferma che le lunghezze delle codeword devono assomigliare a una PMF&quot;
+- &quot;I calcoli elementari mostra quindi che la lunghezza attesa della descrizione deve essere maggiore o uguale all&#x27;entropia&quot;
+- &quot;La semplice costruzione di Shannon mostra che la lunghezza attesa della descrizione può raggiungere questo limite asintoticamente&quot;
+- &quot;L&#x27;entropia si pone come misura naturale della lunghezza della descrizione efficiente&quot;
+- &quot;Mostreremo che la codifica di Huffman è competitivamente ottimale&quot;
+- &quot;Pertanto, l&#x27;entropia è il limite di compressione dei dati così come il numero di bit necessari nella generazione di numeri casuali&quot;
+- &quot;I codici che raggiungono H risultano essere ottimali da molti punti di vista&quot;</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 105)</summary><img src="assets/slides/slide_105.jpg" alt="Slide 105" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p106">
+          <div class="slide-header">
+            <h2 class="slide-title">Codici sorgente</h2>
+            <span class="slide-num">Pag. 106</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Un codice sorgente (SC) $C$ per una variabile aleatoria $X$ è una mappa dall&#x27;intervallo (supporto) $\mathcal{X}$ all&#x27;insieme $\mathcal{D}^*$ di stringhe di lunghezza finita (una codeword, CW) di simboli da un alfabeto $D$-ario.</li>
+<li>Sia $C(x)$ la codeword corrispondente a $x$ e sia $l(x)$ la lunghezza di $C(x)$.</li>
+<li>Ad esempio, $C(\text{red})=00, C(\text{blue})=11$ è un SC per $\mathcal{X}=\{\text{red},\text{blue}\}$ con alfabeto $\mathcal{D}=\{0,1\}$.</li>
+<li>La lunghezza attesa $L(C)$ di un SC $C(x)$ per una variabile aleatoria $X$ con PMF $p(x)$ è:</li>
+</ul>
+<p>$$L(C) = \sum_{x \in \mathcal{X}} p(x)l(x)$$</p>
+<ul>
+<li>Senza perdita di generalità, assumiamo l&#x27;alfabeto $D$-ario $D=\{0,1,\dots,D-1\}$.</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Annotazioni sul testo e schema in basso:
+- &quot;Un codice sorgente (SC) C per una var. al. X mappa dall&#x27;intervallo supporto della variabile aleatoria all&#x27;insieme D* di stringhe di lunghezza finita di simboli da un alfabeto D-ario&quot;
+- &quot;Sia C(x) la Codeword corrispondente a x e sia l(x) la lunghezza di C(x)&quot;
+- &quot;tramite mappaggio definisco red e blue&quot;
+- &quot;Ad esempio,&quot;
+- &quot;La lunghezza attesa L(C) di un S.C. C(x) per una var. al. X con PMF p(x) è&quot;
+- &quot;Senza perdita di generalità, assumiamo l&#x27;alfabeto D-ario&quot;
+- Diagramma e valori:
+  $X_1 \to C_1 = C(x_1) \quad P_1 = 0,5$
+  $X_2 \to C_2 = C(x_2) \quad P_2 = 0,3$
+  $X_3 \to \vdots \quad P_3 = 0,1$
+  $X_4 \to C_4 = C(x_4) \quad P_4 = 0,1$
+- &quot;C&#x27;è un mappaggio 1 a 1 non c&#x27;è ambiguità.&quot;</div>
+          <div class="fig-wrap"><img src="assets/slides/slide_106.jpg" alt="Slide 106" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p107">
+          <div class="slide-header">
+            <h2 class="slide-title">Esempio</h2>
+            <span class="slide-num">Pag. 107</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Sia $X$ una variabile aleatoria con la seguente PMF e SC:</li>
+</ul>
+<p>$$\begin{aligned}
+\Pr(X = 1) = \frac{1}{2}, \quad \text{codeword } C(1) = 0 \\
+\Pr(X = 2) = \frac{1}{4}, \quad \text{codeword } C(2) = 10 \\
+\Pr(X = 3) = \frac{1}{8}, \quad \text{codeword } C(3) = 110 \\
+\Pr(X = 4) = \frac{1}{8}, \quad \text{codeword } C(4) = 111.
+\end{aligned}$$</p>
+<ul>
+<li>L&#x27;entropia $H(X)$ di $X$ è $1.75\text{ bit}$, e la lunghezza attesa $L(C)=E\{l(X)\}$ di questo codice è anch&#x27;essa $1.75\text{ bit}$.</li>
+<li>Questo codice ha la stessa lunghezza media dell&#x27;entropia.</li>
+<li>Notiamo che ogni sequenza di bit può essere codificata in modo univoco in una sequenza di simboli di $X$.</li>
+<li>Ad esempio, la stringa di bit <strong>0110111100110</strong> viene decodificata come <strong>134213</strong>.</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Annotazioni manoscritte:
+- &quot;Sia X una var. al. con la seguente dens. di prob. e source code&quot;
+- &quot;L&#x27;entropia H(X) di X è 1,75 bit, e la lunghezza attesa&quot;
+- Calcolo: &quot;$L(C) = 0,5 \cdot 1 + 0,25 \cdot 2 + 0,125 \cdot 3 + 0,125 \cdot 3 = 1,75 \frac{\text{bit}}{\text{simbolo}} = H(X)$&quot;
+- Cerchi su 1, 2, 3, 3 con nota &quot;sono le lunghezze&quot;
+- &quot;Questo codice ha la stessa lunghezza media dell&#x27;entropia&quot;
+- &quot;Notiamo che ogni sequenza di bit può essere codificata in modo univoco in una sequenza di simboli X&quot;
+- &quot;Ad esempio, la stringa di bit viene decodificata come&quot;</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 107)</summary><img src="assets/slides/slide_107.jpg" alt="Slide 107" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p108">
+          <div class="slide-header">
+            <h2 class="slide-title">Esempio</h2>
+            <span class="slide-num">Pag. 108</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Un altro semplice esempio di un SC per una variabile aleatoria:</li>
+</ul>
+<p>$$\begin{aligned}
+\Pr(X = 1) = \frac{1}{3}, \quad \text{codeword } C(1) = 0 \\
+\Pr(X = 2) = \frac{1}{3}, \quad \text{codeword } C(2) = 10 \\
+\Pr(X = 3) = \frac{1}{3}, \quad \text{codeword } C(3) = 11.
+\end{aligned}$$</p>
+<ul>
+<li>Questo codice è univocamente decodificabile.</li>
+<li>Tuttavia, in questo caso l&#x27;entropia è $\log(3) = 1.58\text{ bit}$ e la lunghezza media della codifica è $1.66\text{ bit}$.</li>
+<li>$E\{l(X)\} > H(X)$</li>
+<li>$1.66 > H(X)$</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Annotazioni manoscritte:
+- &quot;Un altro semplice esempio di una SC per una var. al.&quot;
+- &quot;Questo codice è univocamente decodificabile&quot;
+- &quot;Tuttavia, in questo caso l&#x27;entropia è $\log(3) = 1,58 \text{ bit}$ e la lunghezza media della codifica è $1,66 \text{ bit}$&quot;
+- Calcolo: &quot;$L(C) = 0,333 \cdot 1 + 0,333 \cdot 2 + 0,333 \cdot 2$&quot;
+- &quot;$E\{l(X)\} &gt; H(X)$&quot;
+- &quot;$1,66 &gt; H(X)$&quot;</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 108)</summary><img src="assets/slides/slide_108.jpg" alt="Slide 108" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p109">
+          <div class="slide-header">
+            <h2 class="slide-title">Esempio: codice Morse</h2>
+            <span class="slide-num">Pag. 109</span>
+          </div>
+          <div class="slide-body"><p>• <strong>Il codice Morse è un codice ragionevolmente efficiente per l&#x27;alfabeto inglese che utilizza un alfabeto di $D=4$ simboli</strong></p>
+<ul>
+<li>un punto ($ullet$), una linea (—), uno spazio tra lettere ( ), e uno spazio tra parole (  )</li>
+</ul>
+<p>• <strong>Sequenze brevi sono usate per lettere frequenti (ad es., &quot;$ullet$&quot; rappresenta &quot;E&quot;) e sequenze lunghe per lettere poco frequenti (ad es., &quot;Q&quot; è &quot;——$ullet$—&quot;)</strong></p>
+<p>• <strong>Non è la rappresentazione ottimale per l&#x27;alfabeto in 4 simboli</strong></p>
+<ul>
+<li>In fatti, molte possibili parole di codice (CW) non sono utilizzate perché le CW per le lettere non contengono spazi tranne uno spazio di lettera alla fine di ogni CW, e nessun spazio può seguire un altro spazio</li>
+</ul>
+<p>• <strong>È un problema interessante calcolare il numero di sequenze che possono essere costruite sotto questi vincoli</strong></p>
+<ul>
+<li>Il problema è stato risolto da Shannon nel suo articolo del 1948</li>
+<li>Il problema è anche legato alla codifica per la registrazione magnetica, dove lunghe stringhe di $0$ sono proibite</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Traduzione e annotazioni in italiano sui punti della slide:
+- &quot;ragionevolmente efficiente per l&#x27;alfabeto inglese&quot;
+- &quot;che utilizza un alfabeto di&quot;
+- &quot;Sequenze brevi sono usate per lettere frequenti&quot;
+- &quot;e seq. lunghe per lettere poco frequenti&quot;
+- &quot;Non la rappresentazione ottimale per l&#x27;alfabeto in 4 simboli&quot;
+- &quot;È un problema interessante calcolare il numero di sequenze che possono essere costruite sotto questi vincoli&quot;
+- &quot;Il problema è stato risolto da&quot;
+- &quot;Il problema è anche legato alla codifica per la registrazione magnetica, dove sono proibite lunghe stringhe di 0&quot;</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 109)</summary><img src="assets/slides/slide_109.jpg" alt="Slide 109" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p110">
+          <div class="slide-header">
+            <h2 class="slide-title">Codici non singolari</h2>
+            <span class="slide-num">Pag. 110</span>
+          </div>
+          <div class="slide-body"><p>• <strong>Un codice si dice non singolare se ogni elemento dell&#x27;intervallo di $X$ è mappato in una stringa diversa in $\mathcal{D}^*$</strong></p>
+<p>$$x \neq x' \implies C(x) \neq C(x').$$</p>
+<p>• <strong>La non singolarità è sufficiente per una descrizione univoca di un singolo valore di $X$</strong></p>
+<p>• <strong>Ma di solito desideriamo inviare una sequenza di valori di $X$</strong></p>
+<p>• <strong>In questi casi possiamo garantire la decodificabilità aggiungendo un simbolo speciale (una &quot;virgola&quot;) tra due CW qualsiasi</strong></p>
+<p>• <strong>Si tratta di un uso inefficiente del simbolo speciale: meglio sviluppare codici &quot;autopunteggianti&quot; o istantanei</strong></p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Annotazioni in italiano sopra i punti della slide:
+- &quot;Un codice si dice non singolare se ogni elemento dell&#x27;intervallo di X è mappato in una stringa diversa in&quot;
+- &quot;La non singolarità è sufficiente per una descrizione univoca di un singolo valore X&quot;
+- &quot;Ma di solito desideriamo inviare una sequenza di valori di X&quot;
+- &quot;In questi casi possiamo garantire la decodifica aggiungendo un simbolo speciale (una virgola) tra due CW qualsiasi&quot;
+- &quot;Si tratta di un uso inefficiente del simbolo speciale: meglio sviluppare codici &quot;autopunteggianti&quot; o istantanei&quot;</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 110)</summary><img src="assets/slides/slide_110.jpg" alt="Slide 110" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p111">
+          <div class="slide-header">
+            <h2 class="slide-title">Estensione di un codice</h2>
+            <span class="slide-num">Pag. 111</span>
+          </div>
+          <div class="slide-body"><p>• <strong>L&#x27;estensione $C^*$ di un codice $C$ è la mappatura da stringhe di lunghezza finita di $\mathcal{X}$ a stringhe di lunghezza finita di $\mathcal{D}$, definita da</strong></p>
+<p>$$C(x_1 x_2 \cdots x_n) = C(x_1) C(x_2) \cdots C(x_n),$$</p>
+<p>dove $C(x_1)C(x_2)\cdots C(x_n)$ indica la concatenazione delle CW corrispondenti</p>
+<p>• <strong>Ad es., se $C(x_1)=00$ e $C(x_2)=11$, allora $C(x_1 x_2)=0011$</strong></p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Annotazioni sopra il testo che lo traducono in italiano:
+- &quot;L&#x27;estensione C* di un codice C è la mappatura da stringhe di lunghezza finita di X a stringhe di lunghezza finita di D, definita da&quot;
+- &quot;dove ... indica la concatenazione delle CW corrispondenti&quot;
+- &quot;Es. se&quot;</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 111)</summary><img src="assets/slides/slide_111.jpg" alt="Slide 111" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p112">
+          <div class="slide-header">
+            <h2 class="slide-title">Decodificabilità univoca</h2>
+            <span class="slide-num">Pag. 112</span>
+          </div>
+          <div class="slide-body"><p>• <strong>Un codice si dice decodificabile univocamente se la sua estensione è non singolare</strong></p>
+<p>• <strong>In altre parole, qualsiasi stringa codificata in un codice univocamente decodificabile ha una sola possibile stringa sorgente che la produce</strong></p>
+<p>• <strong>Tuttavia, potrebbe essere necessario esaminare l&#x27;intera stringa per determinare anche il primo simbolo nella stringa sorgente corrispondente</strong></p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Annotazioni manuscritte in corsivo:
+- Sulle righe di testo: traduzione fedele dei singoli punti in italiano.
+- In fondo: &quot;Questo non ci assicura che il codice sia decodificato istantaneamente.&quot;</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 112)</summary><img src="assets/slides/slide_112.jpg" alt="Slide 112" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p113">
+          <div class="slide-header">
+            <h2 class="slide-title">Codice prefisso</h2>
+            <span class="slide-num">Pag. 113</span>
+          </div>
+          <div class="slide-body"><p>• <strong>Un codice è detto codice prefisso o codice istantaneo se nessuna CW è prefisso di nessun&#x27;altra CW</strong></p>
+<p>• <strong>Un codice istantaneo può essere decodificato senza riferimento a futuri CW poiché la fine di una CW è immediatamente riconoscibile</strong></p>
+<p>• <strong>Quindi, per un codice istantaneo, il simbolo $x_i$ può essere decodificato non appena arriviamo alla fine della CW corrispondente ad esso</strong></p>
+<ul>
+<li>Non dobbiamo aspettare per vedere le prossime CW</li>
+</ul>
+<p>• <strong>Un codice istantaneo è un codice autopunteggiante</strong></p>
+<ul>
+<li>Possiamo sfogliare la sequenza di simboli del codice e aggiungere le virgole per separare le CW senza guardare i simboli successivi</li>
+</ul>
+<p>• <strong>Ad es., la stringa binaria 01011111010 prodotta dal codice dell&#x27;esempio precedente viene analizzata come 0,10,111,110,10</strong></p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Annotazioni manuscritte sopra le frasi:
+- &quot;Un codice è detto codice prefisso o codice istantaneo se nessuna CW è prefisso di nessun&#x27;altra CW ogni stringa binaria non sarà prefisso di un codice&quot;
+- &quot;Un codice istantaneo può essere decodificato senza riferimento a futuri CW poiché la fine di un CW è immediatamente riconoscibile&quot;
+- &quot;Quindi, per un codice istantaneo, il simbolo x_i può essere decodificato non appena arriviamo alla fine della CW corrispondente ad esso&quot;
+- &quot;Non dobbiamo aspettare per vedere le prossime CW&quot;
+- &quot;Un codice istantaneo è un codice autopunteggiante&quot;
+- &quot;Possiamo sfogliare la sequenza dei simboli del codice e aggiungere le virgole per separare le CW senza guardare i simboli successivi&quot;
+- &quot;prodotta dal codice dell&#x27;esempio precedente viene analizzata come&quot;</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 113)</summary><img src="assets/slides/slide_113.jpg" alt="Slide 113" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p114">
+          <div class="slide-header">
+            <h2 class="slide-title">Classi di codici: esempio</h2>
+            <span class="slide-num">Pag. 114</span>
+          </div>
+          <div class="slide-body"><p>| $X$ | Singolare | Non singolare, ma non decodificabile univocamente | Decodificabile univocamente, ma non istantaneo | Istantaneo |</p>
+<p>|:---:|:---:|:---:|:---:|:---:|</p>
+<p>| 1 | 0 | 0 | 10 | 0 |</p>
+<p>| 2 | 0 | 010 | 00 | 10 |</p>
+<p>| 3 | 0 | 01 | 11 | 110 |</p>
+<p>| 4 | 0 | 10 | 110 | 111 |</p>
+<p>• <strong>Per il codice non singolare, la CW 010 ha tre possibili sequenze sorgente: 2 o 14 o 31</strong></p>
+<ul>
+<li>Non decodificabile in modo univoco</li>
+</ul>
+<p>• <strong>Il codice decodificabile in modo univoco non è privo di prefisso e non è istantaneo</strong></p>
+<p>• <strong>Per vedere che è decodificabile in modo univoco, si parte dall&#x27;inizio</strong></p>
+<p>Diagramma di Venn a destra:</p>
+<ul>
+<li>All codes (Tutti i codici)</li>
+<li>Nonsingular codes (Codici non singolari)</li>
+<li>Uniquely decodable codes (Codici decodificabili univocamente)</li>
+<li>Instantaneous codes (Codici istantanei)</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Annotazioni scritte a mano:
+- Accanto all&#x27;intestazione &#x27;Instantaneous&#x27;: &quot;nessuna è prefisso delle altre&quot;
+- Accanto a sinistra dei punti: &quot;Come possiamo classificare i codici di sorgente -&gt;&quot;
+- Sopra i bullet points: traduzione dei punti in italiano (&quot;Per il codice non singolare, le CW ha tre possibili sequenze sorgente&quot;, &quot;Non decodificabile in modo univoco&quot;, &quot;L&#x27;SC decodificabile in modo univoco non è privo di prefisso e non è istantaneo&quot;, &quot;Per vedere che è codificabile in modo univoco, si parte dall&#x27;inizio&quot;).</div>
+          <div class="fig-wrap"><img src="assets/slides/slide_114.jpg" alt="Slide 114" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p115">
+          <div class="slide-header">
+            <h2 class="slide-title">Classi di codici: esempio</h2>
+            <span class="slide-num">Pag. 115</span>
+          </div>
+          <div class="slide-body"><p>Le tabelle seguenti mostrano diverse classi di codici per un alfabeto di sorgente $X \in \{1, 2, 3, 4\}$:</p>
+<p>| $X$ | Singolare | Nonsingular, But Not Uniquely Decodable | Uniquely Decodable, But Not Instantaneous | Instantaneous |</p>
+<p>| :---: | :---: | :---: | :---: | :---: |</p>
+<p>| 1 | 0 | 0 | 10 | 0 |</p>
+<p>| 2 | 0 | 010 | 00 | 10 |</p>
+<p>| 3 | 0 | 01 | 11 | 110 |</p>
+<p>| 4 | 0 | 10 | 110 | 111 |</p>
+<ul>
+<li>Se i primi due bit sono 00 o 10, decodificali immediatamente</li>
+<li>Se i primi due bit sono 11, dobbiamo esaminare i bit successivi</li>
+<li>Se il bit successivo è un 1, il primo simbolo di sorgente è un 3</li>
+<li>Se il numero di 0 immediatamente successivi al 11 è dispari, la prima CW deve essere 110 e il primo simbolo di sorgente deve essere 4</li>
+<li>Se il numero di 0 è pari, il primo simbolo di sorgente è un 3</li>
+<li>Ripetendo, possiamo vedere che questo codice è univocamente decodificabile</li>
+<li>Il fatto che l&#x27;ultimo codice sia istantaneo è evidente, poiché nessuna codeword è prefisso di qualsiasi altra</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> possiamo decodificarli immediatamente
+dobbiamo guardare i bit successivi
+Se il numero degli 0 immediatamente successivi al 11 è dispari, il primo CW deve essere 110 e il primo simbolo sorgente deve essere 4 ($110010$)
+se il numero degli 0 è pari, il primo simbolo sorgente è un 3 ($110010$)
+Ripetendo, possiamo vedere che questo codice è univocamente decodificabile
+Il fatto che l&#x27;ultimo codice sia istantaneo è evidente, poiché nessuna codeword è prefisso di qualsiasi altra</div>
+          <div class="fig-wrap"><img src="assets/slides/slide_115.jpg" alt="Slide 115" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p116">
+          <div class="slide-header">
+            <h2 class="slide-title">Kraft Inequality</h2>
+            <span class="slide-num">Pag. 116</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Vogliamo costruire codici istantanei di lunghezza attesa minima per descrivere una data sorgente</li>
+<li>Non possiamo assegnare CW brevi a tutti i simboli di sorgente e rimanere comunque senza prefisso</li>
+<li>L&#x27;insieme delle lunghezze di CW possibili per i codici istantanei è limitato</li>
+</ul>
+<ul>
+<li><strong>Teorema (Kraft inequality)</strong>: Per qualsiasi codice istantaneo (codice prefisso) su un alfabeto di dimensione $D$, le lunghezze delle codeword $l_1, l_2, \dots, l_m$ devono soddisfare la disuguaglianza</li>
+</ul>
+<p>$$\sum_i D^{-l_i} \le 1.$$</p>
+<ul>
+<li>Viceversa, dato un insieme di lunghezze di CW che soddisfano questa disuguaglianza, esiste un codice istantaneo con queste lunghezze di parola</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Vogliamo costruire codici istantanei di lunghezza minima attesa per descrivere una data sorgente
+Non possiamo assegnare CW brevi a tutti i simboli della sorgente ed essere ancora senza prefisso
+L&#x27;insieme delle lunghezze delle codeword possibili per i codici istantanei è limitato
+Abbiamo dei vincoli: per qualsiasi codice istantaneo (codice prefisso) su un alfabeto di dimensione $D$, le lunghezze delle codeword devono soddisfare la disuguaglianza $2^{-l_1} + 2^{-l_2} + \dots + 2^{-l_m} \le 1$
+Al contrario, dato un insieme di lunghezze di codeword che soddisfano questa disuguaglianza, esiste un codice istantaneo con queste lunghezze delle parole</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 116)</summary><img src="assets/slides/slide_116.jpg" alt="Slide 116" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p117">
+          <div class="slide-header">
+            <h2 class="slide-title">Kraft Inequality (proof)</h2>
+            <span class="slide-num">Pag. 117</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Dimostrazione: Consideriamo un albero $D$-ario in cui ogni nodo ha $D$ figli</li>
+<li>Siano i rami dell&#x27;albero a rappresentare i simboli della CW</li>
+<li>Ad es., i $D$ rami che partono dal nodo radice rappresentano i $D$ valori possibili del primo simbolo della CW</li>
+<li>Allora ogni CW è una foglia sull&#x27;albero</li>
+<li>Il percorso dalla radice traccia i simboli della CW</li>
+<li>La condizione di prefisso sulle CW implica che nessuna CW è antenata di qualsiasi altra CW sull&#x27;albero</li>
+<li>Di conseguenza, ogni CW elimina i suoi discendenti come possibili CW</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Dim.: Si consideri un albero $D$-ario in cui ogni nodo ha $D$ figli
+Siano i rami dell&#x27;albero a rappresentare i simboli delle codeword
+Es., i $D$ rami derivanti dal nodo radice rappresentano i $D$ possibili valori del primo simbolo della codeword
+Allora ogni codeword è una foglia sull&#x27;albero
+Il percorso dalla radice traccia i simboli delle codeword
+La condizione del prefisso sulle CWs implica che nessuna CW è un antenato di qualsiasi altra CW sull&#x27;albero
+Quindi, ogni CW elimina i suoi discendenti come possibili CWs</div>
+          <div class="fig-wrap"><img src="assets/slides/slide_117.jpg" alt="Slide 117" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p118">
+          <div class="slide-header">
+            <h2 class="slide-title">Kraft Inequality (proof cont&#x27;d)</h2>
+            <span class="slide-num">Pag. 118</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Sia $l_{\max}$ la lunghezza della CW più lunga dell&#x27;insieme di CW</li>
+<li>Consideriamo tutti i nodi dell&#x27;albero al livello $l_{\max}$</li>
+<li>Alcuni sono CW, alcuni sono discendenti di CW e altri non sono né l&#x27;uno né l&#x27;altro</li>
+<li>Una CW al livello $l_i$ ha $D^{l_{\max}-l_i}$ discendenti al livello $l_{\max}$</li>
+<li>Ciascuno di questi insiemi di discendenti deve essere disgiunto</li>
+<li>Inoltre, il numero totale di nodi in questi insiemi deve essere minore o uguale a $D^{l_{\max}}$</li>
+<li>Pertanto, sommando su tutte le codeword, otteniamo</li>
+</ul>
+<p>$$\sum_i D^{l_{\max}-l_i} \le D^{l_{\max}} \quad \text{oppure} \quad \sum_i D^{-l_i} \le 1,$$</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Sia $l_{\max}$ la lunghezza della CW più lunga dell&#x27;insieme delle CW
+Considerando tutti i nodi dell&#x27;albero al livello $l_{\max}$
+Alcune sono CWs, alcune CWs discendenti, e alcune non lo sono
+Una CW al livello $l_i$ ha $D^{l_{\max}-l_i}$ discendenti al livello $l_{\max}$
+Ciascuno di questi insiemi discendenti deve essere disgiunto
+inoltre, il numero totale di nodi in questi insiemi deve essere inferiore o uguale a $D^{l_{\max}}$
+Quindi, sommandò tutte le codewords, abbiamo
+Se $&gt;1$ non è codice a prefisso.</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 118)</summary><img src="assets/slides/slide_118.jpg" alt="Slide 118" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p119">
+          <div class="slide-header">
+            <h2 class="slide-title">Kraft Inequality (proof cont&#x27;d)</h2>
+            <span class="slide-num">Pag. 119</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Viceversa, dato un qualsiasi insieme di lunghezze di CW $l_1, l_2, \dots, l_m$ che soddisfano la Kraft inequality, possiamo sempre costruire un albero</li>
+<li>Etichettiamo il primo nodo (lessicograficamente) di profondità $l_1$ come CW 1 e rimuoviamo i suoi discendenti dall&#x27;albero</li>
+<li>Successivamente, etichettiamo il primo nodo rimanente di profondità $l_2$ come CW 2, e così via</li>
+<li>Procedendo in questo modo, costruiamo un codice prefisso con le lunghezze specificate $l_1, l_2, \dots, l_m$</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Al contrario, dato qualsiasi insieme di lunghezze di CWs $l_1, l_2, \dots, l_m$ che soddisfano la disuguaglianza di Kraft, possiamo sempre costruire un albero
+Etichetta il primo nodo (lessicograficamente) di profondità $l_1$ come CW 1, e rimuovi i suoi discendenti dall&#x27;albero
+Dopo, etichetta il primo nodo rimanente di profondità $l_2$ come CW 2, e così via
+Procedendo in questo modo, costruiamo un codice prefisso con le specificate $l_1, l_2, \dots, l_m$</div>
+          <div class="fig-wrap"><img src="assets/slides/slide_119.jpg" alt="Slide 119" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p120">
+          <div class="slide-header">
+            <h2 class="slide-title">Extended Kraft Inequality</h2>
+            <span class="slide-num">Pag. 120</span>
+          </div>
+          <div class="slide-body"><ul>
+<li><strong>Teorema</strong>: Per qualsiasi insieme numerabile infinito di CW che formano un codice prefisso, le lunghezze delle CW soddisfano la extended Kraft inequality</li>
+</ul>
+<p>$$\sum_{i=1}^{\infty} D^{-l_i} \le 1.$$</p>
+<ul>
+<li>Viceversa, dato un qualsiasi $l_1, l_2, \dots$ che soddisfa la extended Kraft inequality, possiamo costruire un codice prefisso con queste lunghezze di CW</li>
+<li><strong>Dimostrazione</strong>: Sia l&#x27;alfabeto $D$-ario $\{0,1,\dots,D-1\}$. Consideriamo l&#x27;$i$-esima codeword $y_1 y_2 \dots y_{l_i}$. Sia $0.y_1 y_2 \dots y_{l_i}$ il numero reale dato dall&#x27;espansione in base $D$</li>
+</ul>
+<p>$$0.y_1 y_2 \dots y_{l_i} = \sum_{j=1}^{l_i} y_j D^{-j}.$$</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> [39 min.] Per ogni insieme numerabile infinito di codewords che formano un codice prefisso, le lunghezze di CW soddisfano la disug. di Kraft.
+Al contrario, dato qualsiasi $l_1, l_2, \dots$ che soddisfi la disuguaglianza di Kraft estesa, possiamo costruire un codice prefisso con queste lunghezze CW
+Dim. = Sia $\{0,1,\dots,D-1\}$ l&#x27;alfabeto $D$-ario. Si consideri l&#x27;iesima codeword $y_1 y_2 \dots y_{l_i}$. Sia $0.y_1 y_2 \dots y_{l_i}$ il numero reale dato dall&#x27;espansione $D$-aria frazione</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 120)</summary><img src="assets/slides/slide_120.jpg" alt="Slide 120" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p121">
+          <div class="slide-header">
+            <h2 class="slide-title">Disuguaglianza di Kraft estesa (continua dimostrazione)</h2>
+            <span class="slide-num">Pag. 121</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Questa parola di codice (CW) corrisponde all&#x27;intervallo</li>
+</ul>
+<p>$$\left[ 0.y_1 y_2 \cdots y_{l_i}, 0.y_1 y_2 \cdots y_{l_i} + \frac{1}{D^{l_i}} \right)$$</p>
+<p>l&#x27;insieme di tutti i numeri reali la cui espansione $D$-aria inizia con $0.y_1 y_2 \cdots y_{l_i}$.</p>
+<ul>
+<li>Questo è un sottointervallo dell&#x27;intervallo unitario $[0, 1]$. Per la condizione del prefisso, questi intervalli sono disgiunti. Quindi, la somma delle loro lunghezze deve essere minore o uguale a 1. Questo dimostra che</li>
+</ul>
+<p>$$\sum_{i=1}^{\infty} D^{-l_i} \le 1.$$</p>
+<ul>
+<li>Proprio come nel caso finito, possiamo invertire la dimostrazione per costruire il codice per un dato $l_1, l_2, \dots$ che soddisfa la disuguaglianza di Kraft.</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Annotazioni in cima e lungo il testo che traducono fedelmente i concetti in italiano: &quot;Questo CW corrisp. all&#x27; intervallo&quot;, &quot;l&#x27;insieme di tutti i numeri reali con cui inizia l&#x27;espansione D-aria&quot;, &quot;Questo è un sottointervallo dell&#x27; intervallo unitario&quot;, &quot;Per la condizione del prefisso, questi intervalli sono disgiunti. Quindi, la somma delle loro lunghezze deve essere minore o uguale a 1. Questo dimostra&quot;, &quot;Proprio come nel caso finito, possiamo invertire la dimostrazione per costruire il codice per un dato che soddisfi la disuguaglianza di Kraft&quot;. Nota aggiuntiva: &quot;Un&#x27;altra parola di codice sarà un altro intervallo di [0,1]&quot;.</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 121)</summary><img src="assets/slides/slide_121.jpg" alt="Slide 121" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p122">
+          <div class="slide-header">
+            <h2 class="slide-title">Codici ottimali</h2>
+            <span class="slide-num">Pag. 122</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Abbiamo dimostrato che qualsiasi insieme di parole di codice (CW) che soddisfa la condizione del prefisso deve soddisfare la disuguaglianza di Kraft e che la disuguaglianza di Kraft è una condizione sufficiente per l&#x27;esistenza di un insieme di CW con l&#x27;insieme di lunghezze specificato.</li>
+<li>Consideriamo ora il problema di trovare il codice prefisso con la lunghezza attesa minima.</li>
+<li>Ciò equivale a trovare l&#x27;insieme di lunghezze $l_1, l_2, \dots, l_m$ che soddisfa la disuguaglianza di Kraft con lunghezza attesa $L = \sum p_i l_i$ inferiore alla lunghezza attesa di qualsiasi altro codice prefisso.</li>
+<li>Questo è un problema di ottimizzazione standard:</li>
+<li>Minimizzare $L = \sum p_i l_i$</li>
+<li>su tutti gli interi $l_1, l_2, \dots, l_m$ che soddisfano $\sum D^{-l_i} \le 1$.</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Trascrizione delle note a margine e sopra le righe: &quot;Abbiamo dim. che qualsiasi insieme CW che soddisfi la cond. del prefisso deve soddisfare la disuguaglianza di Kraft e che la disuguaglianza di Kraft è una condizione sufficiente per l&#x27;esistenza di un insieme CW con l&#x27;insieme specificato di lunghezze CW&quot;, &quot;Consideriamo il problema di trovare il codice prefisso con la lunghezza minima prevista min_li L(c)&quot;, &quot;Ciò equivale a trovare l&#x27;insieme di lunghezze l_1, l_2, ..., l_m che soddisfi la disuguaglianza di Kraft con lunghezza attesa inferiore alla lunghezza prevista di qualsiasi altro prefisso&quot;, &quot;Questo è un problema di ottimizzazione standard&quot;, &quot;Minimizzare L = sum p_i l_i su tutti gli interi l_1, l_2, ..., l_m che soddisfano sum D^-li &lt;= 1&quot;.
+Box a destra: &quot;t.c. sum_{i=1}^m D^-li &lt;= 1&quot;, &quot;t.c. l_1, ..., l_m in Z^+&quot;.</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 122)</summary><img src="assets/slides/slide_122.jpg" alt="Slide 122" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p123">
+          <div class="slide-header">
+            <h2 class="slide-title">Codici ottimali</h2>
+            <span class="slide-num">Pag. 123</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Un&#x27;analisi semplice suggerisce la forma dei $l_i^*$ minimizzanti.</li>
+<li>Trascurare il vincolo intero su $l_i$ e assumere l&#x27;uguaglianza.</li>
+<li>Scrivere la minimizzazione vincolata usando i moltiplicatori di Lagrange come minimizzazione di</li>
+</ul>
+<p>$$J = \sum p_i l_i + \lambda \left( \sum D^{-l_i} \right).$$</p>
+<ul>
+<li>Differenziando rispetto a $l_i$, otteniamo</li>
+</ul>
+<p>$$\frac{\partial J}{\partial l_i} = p_i - \lambda D^{-l_i} \log_e D.$$</p>
+<ul>
+<li>Ponendo la derivata uguale a 0, otteniamo</li>
+</ul>
+<p>$$D^{-l_i} = \frac{p_i}{\lambda \log_e D}.$$</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Note esplicative:
+- &quot;Una semplice analisi suggerisce la forma della minimizzazione l_i*&quot;
+- &quot;Trascurare il vincolo intero su l_i e assumere l&#x27;uguaglianza&quot;
+- &quot;Scrivere la minimiz. vincolata usando i moltiplicatori di Lagrange come minimizzazione di&quot;
+- Sopra la formula di J: &quot;da minimizz. rispetto a l_i&quot; sotto sum p_i l_i; &quot;molt. Lagrange&quot; sopra lambda; &quot;vincolo&quot; sotto (sum D^-li)
+- &quot;Differenziando rispetto a l_i, otteniamo&quot;
+- A destra della derivata: &quot;(tutti gli altri scompaiono D^-l1 + D^-l2 ...)&quot;
+- &quot;Ponendo la derivata uguale a 0, otteniamo&quot; -&gt; freccia con &quot;lo poniamo = 0&quot;</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 123)</summary><img src="assets/slides/slide_123.jpg" alt="Slide 123" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p124">
+          <div class="slide-header">
+            <h2 class="slide-title">Codici ottimali</h2>
+            <span class="slide-num">Pag. 124</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Sostituendo questo nel vincolo troviamo $\lambda = 1 / \log_e D$, e quindi</li>
+</ul>
+<p>$$p_i = D^{-l_i},$$</p>
+<p>dando le lunghezze ottimali del codice $l_i^* = -\log_D p_i$.</p>
+<ul>
+<li>Questa scelta non intera di lunghezze delle CW produce una lunghezza attesa della CW pari a</li>
+</ul>
+<p>$$L^* = \sum p_i l_i^* = -\sum p_i \log_D p_i = H_D(X).$$</p>
+<ul>
+<li>Poiché $l_i$ deve essere un intero, non saremo in grado di impostare le lunghezze delle CW esattamente in questo modo.</li>
+<li>Invece, dovremmo scegliere lunghezze $l_i$ &quot;vicine&quot; all&#x27;insieme ottimale.</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Trascrizioni ed evidenziazioni:
+- Top: &quot;Sostituendo questo nel vincolo (sum D^-li &lt;= 1) troviamo lambda = 1/log_e D e quindi sostituendo in D^-li = p_i / (lambda log_e D)&quot;
+- &quot;dando le lunghezze ottimali del codice l_i* = -log_D p_i&quot;
+- Evidenziatore giallo sotto L*: &quot;La lunghezza minima se vado a sostituire è l&#x27;entropia (in un&#x27;altra unità di misura)&quot;
+- &quot;Poiché l_i deve essere intero, non potremo impostare le lunghezze CW&quot;
+- &quot;Invece, dovremo scegliere lunghezze l_i &quot;vicine&quot; al set ottimale&quot;
+- Box in basso: &quot;Bisogna trovare un codice rappresentabile in bit.&quot;</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 124)</summary><img src="assets/slides/slide_124.jpg" alt="Slide 124" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p125">
+          <div class="slide-header">
+            <h2 class="slide-title">Teorema sui codici ottimali</h2>
+            <span class="slide-num">Pag. 125</span>
+          </div>
+          <div class="slide-body"><ul>
+<li><strong>Teorema</strong>: La lunghezza attesa $L$ di qualsiasi codice $D$-ario istantaneo per una variabile aleatoria $X$ è maggiore o uguale all&#x27;entropia $H_D(X)$</li>
+</ul>
+<p>$$L \ge H_D(X),$$</p>
+<p>con uguaglianza se e solo se $D^{-l_i} = p_i$.</p>
+<ul>
+<li><strong>Dimostrazione</strong>: differenza tra la lunghezza attesa e l&#x27;entropia</li>
+</ul>
+<p>$$L - H_D(X) = \sum p_i l_i - \sum p_i \log_D \frac{1}{p_i} = -\sum p_i \log_D D^{-l_i} + \sum p_i \log_D p_i$$</p>
+<p>$$= \sum p_i \log_D \frac{p_i}{r_i} - \log_D c = D(\mathbf{p}||\mathbf{r}) + \log_D \frac{1}{c} \ge 0$$</p>
+<p>ponendo $r_i = D^{-l_i}/\sum_j D^{-l_j}$ e $c = \sum D^{-l_i}$, per la non negatività dell&#x27;entropia relativa e per $c \le 1$ (disuguaglianza di Kraft). Quindi, $L \ge H$ con uguaglianza se e solo se $p_i = D^{-l_i}$, cioè se e solo se $-\log_D(p_i)$ è un numero intero per ogni $i$.</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Annotazioni presenti sulla slide:
+- Sotto il titolo del teorema: &quot;La lunghezza attesa L di qualsiasi codice D-ario istantaneo per una var. el. X è maggiore o uguale all&#x27;entropia H_D(X)&quot;
+- &quot;con uguaglianza se e solo se D^-li = p_i&quot;
+- Box in alto a destra: &quot;Le divergenze sono sempre positive per definizione, o nulle.&quot;
+- Sotto Proof: &quot;Dim = la diff. tra lunghezza attesa e entropia&quot;
+- Sotto i passaggi algebrici: &quot;NORMALIZZAZIONE&quot; sotto sum p_i log_D (p_i/r_i), &quot;espressione della divergenza&quot; sotto -log_D c
+- Testo finale: &quot;ponendo r_i = ... e c = ..., per la non negatività dell&#x27;entropia relativa e per la disug. di Kraft. Quindi, L &gt;= H con uguaglianza se e solo se p_i = D^-li, cioè se -log_D(p_i) è un numero intero per ogni i&quot;.</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 125)</summary><img src="assets/slides/slide_125.jpg" alt="Slide 125" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p126">
+          <div class="slide-header">
+            <h2 class="slide-title">Distribuzioni D-adiche</h2>
+            <span class="slide-num">Pag. 126</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Una PMF è detta <strong>$D$-adica</strong> se ciascuna probabilità è $D^{-n}$ per qualche $n$.</li>
+<li>Quindi, abbiamo l&#x27;uguaglianza nel teorema se e solo se la PMF di $X$ è $D$-adica.</li>
+<li>La dimostrazione precedente indica anche una procedura per trovare un codice ottimale $\rightarrow$ Trovare la PMF $D$-adica più vicina (nel senso dell&#x27;entropia relativa) alla PMF di $X$.</li>
+<li>Questa distribuzione fornisce l&#x27;insieme delle lunghezze delle CW.</li>
+<li>Costruire il codice scegliendo il $1^\circ$ nodo disponibile come nella dimostrazione della disuguaglianza di Kraft, per avere un codice ottimale per $X$.</li>
+<li>Tuttavia, questa procedura non è semplice, poiché la ricerca della distribuzione $D$-adica più vicina non è ovvia.</li>
+<li>A breve, descriveremo una buona procedura subottimale (codifica di Shannon–Fano) e una procedura semplice (codifica di Huffman) per trovare il codice ottimale.</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Note manoscritte e schizzo:
+- In alto a destra è presente uno schizzo di un grafico a barre (istogramma/PMF).
+- Testo annotato: &quot;Quando la somma delle barrette è uguale a qualcosa elevato a D^-n si dice D-adica&quot;
+- &quot;abbiamo uguaglianza nel teorema se e solo se la PMF di X è D-adica&quot;
+- &quot;La dimostrazione precedente indica anche una procedura per trovare un codice ottimo -&gt; Trovare il PMF D-adico che è più vicino (in senso di entropia relativa) al PMF di X (che ha divergenza minima)&quot;
+- &quot;Questa distribuzione fornisce l&#x27;insieme delle lunghezze CW&quot;
+- &quot;Costruire il codice scegliendo il 1° nodo disponibile come nella dimostrazione della diseg. di Kraft per avere un codice ottimo per X&quot;
+- &quot;Tuttavia, questa procedura non è semplice, poiché la ricerca per la distrib. D-adica più vicina non è ovvia&quot;
+- &quot;In breve, descriveremo una buona procedura subottima (codifica di Shannon-Fano) e una proced. semplice (Huffman coding) per trovare il codice ottimo&quot;.</div>
+          <div class="fig-wrap"><img src="assets/slides/slide_126.jpg" alt="Slide 126" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p127">
+          <div class="slide-header">
+            <h2 class="slide-title">Limiti sulla lunghezza del codice</h2>
+            <span class="slide-num">Pag. 127</span>
+          </div>
+          <div class="slide-body"><p>• Mostriamo un codice che raggiunge una lunghezza di descrizione attesa $L$ entro 1 bit dal limite inferiore</p>
+<p>$$H(X) \le L < H(X) + 1.$$</p>
+<p>• La minimizzazione vincolata appena fatta ha mostrato che le lunghezze delle parole di codice (CW) ottimali possono essere trovate dalla PMF $D$-adica più vicina alla PMF di $X$ in entropia relativa, cioè trovando la $D$-adica $\mathbf{r}$ ($r_i = D^{-l_i} / \sum_j D^{-l_j}$) minimizzando</p>
+<p>$$L - H_D = D(\mathbf{p}||\mathbf{r}) - \log \left( \sum D^{-l_i} \right) \ge 0.$$</p>
+<p>• La scelta delle lunghezze delle parole $l_i = \log_D (1/p_i)$ restituisce $L = H$.</p>
+<p>• Poiché $\log_D (1/p_i)$ potrebbe non essere intero, lo arrotondiamo con la funzione ceiling</p>
+<p>$$l_i = \left\lceil \log_D \frac{1}{p_i} \right\rceil,$$</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> In alto: &quot;La lunghezza media è &gt;= entropia, ma quanto grande? Abbiamo quindi una constrain&quot;.
+Traduzioni e note a margine:
+- &quot;Mostriamo un codice che raggiunge una lunghezza di descrizione attesa L entro 1 bit dal limite inferiore&quot;
+- &quot;La minimizzazione vincolata appena fatta ha mostrato che le lunghezze CW ottimali possono essere trovate dalla PMF D-adica più vicina alla PMF di X in relativa entropia, trovando la D-adica r(r_i=D^{-l_i}/\sum_j D^{-l_j}) minimizzando&quot;
+- &quot;restituisce L=H&quot;
+- &quot;Poiché potrebbe non essere intero, lo arrotondiamo con la funzione&quot;
+- In basso a sinistra: &quot;Parte intera superiore, il più piccolo numero intero maggiore o uguale a x&quot;.</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 127)</summary><img src="assets/slides/slide_127.jpg" alt="Slide 127" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p128">
+          <div class="slide-header">
+            <h2 class="slide-title">Limiti sulla lunghezza del codice</h2>
+            <span class="slide-num">Pag. 128</span>
+          </div>
+          <div class="slide-body"><p>• Queste lunghezze soddisfano la disuguaglianza di Kraft poiché</p>
+<p>$$\sum D^{-\lceil \log \frac{1}{p_i} \rceil} \le \sum D^{-\log \frac{1}{p_i}} = \sum p_i = 1.$$</p>
+<p>• Questa scelta di lunghezze delle parole di codice soddisfa</p>
+<p>$$\log_D \frac{1}{p_i} \le l_i < \log_D \frac{1}{p_i} + 1.$$</p>
+<p>• Moltiplicando per $p_i$ e sommando su $i$, otteniamo</p>
+<p>$$H_D(X) \le L < H_D(X) + 1.$$</p></div>
+          
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 128)</summary><img src="assets/slides/slide_128.jpg" alt="Slide 128" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p129">
+          <div class="slide-header">
+            <h2 class="slide-title">Teorema sulla lunghezza dei codici ottimali</h2>
+            <span class="slide-num">Pag. 129</span>
+          </div>
+          <div class="slide-body"><p>• <strong>Teorema</strong>: Siano $l_1^*, l_2^*, \dots, l_m^*$ le lunghezze ottimali delle parole di codice (CW) per una PMF di sorgente $p$ e un alfabeto $D$-ario, e sia $L^* = \sum p_i l_i^*$ la lunghezza attesa associata di un codice ottimale. Allora</p>
+<p>$$H_D(X) \le L^* < H_D(X) + 1.$$</p>
+<p>• <strong>Dimostrazione</strong>: Sia $l_i = \left\lceil \log_D (1/p_i) \right\rceil$. Allora $l_i$ soddisfa la disuguaglianza di Kraft e</p>
+<p>$$H_D(X) \le L^* \le L = \sum p_i l_i < H_D(X) + 1.$$</p>
+<p>Ma poiché $L^* < L = \sum p_i l_i$, e poiché $L^* \ge H_D$, ne abbiamo la dimostrazione.</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Note sopra e sopra il testo:
+- &quot;Siamo ... lunghezze ottimali CW per una PMF p sorgente e un alfabeto D-ario e sia ... la lunghezza attesa associata di un codice ottimale. Allora&quot;
+- &quot;Dim = Sia ... Allora l_i soddisfa la dis. di Kraft&quot;
+- Correzione sulla formula centrata: aggiunta di &quot;L* &lt;&quot; sopra il simbolo di disuguaglianza $L^* \le L$.
+- In basso: &quot;Ma poiché ... e ... ne abbiamo la dimostrazione&quot;
+- In basso a sinistra in giallo: &quot;gli &#x27;=&#x27; appaiono solo se abbiamo una distribuzione di probabilità diadica&quot;.</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 129)</summary><img src="assets/slides/slide_129.jpg" alt="Slide 129" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p130">
+          <div class="slide-header">
+            <h2 class="slide-title">Abbassare i limiti</h2>
+            <span class="slide-num">Pag. 130</span>
+          </div>
+          <div class="slide-body"><p>• C&#x27;è un overhead per simbolo che è al massimo 1 bit, poiché $\log (1/p_i)$ non è sempre un intero</p>
+<p>▪ Possiamo ridurlo distribuendolo su molti simboli</p>
+<p>• Consideriamo un sistema nel quale inviamo una sequenza di $n$ simboli da $X$ i.i.d. $\sim p(x)$</p>
+<p>• Consideriamo gli $n$ simboli come un supersimbolo dall&#x27;alfabeto $\mathcal{X}^n$</p>
+<p>• Definire $L_n$ come la lunghezza CW prevista per simbolo di input, ovvero se $l(x_1, x_2, \dots, x_n)$ è la lunghezza della CW binaria associata a $(x_1, x_2, \dots, x_n)$, allora</p>
+<p>$$L_n = \frac{1}{n} \sum p(x_1, x_2, \dots, x_n) l(x_1, x_2, \dots, x_n) = \frac{1}{n} E l(X_1, X_2, \dots, X_n).$$</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Note di traduzione e chiarimento presenti sulla slide:
+- &quot;C&#x27;è un sovraccarico per simbolo che è al massimo 1 bit, poiché non è sempre un intero&quot;
+- &quot;Possiamo ridurlo distribuendolo su molti simboli&quot;
+- &quot;Consideriamo un sistema nel quale inviamo una sequenza di n simboli da X i.i.d. ~ p(x)&quot;
+- &quot;Consideriamo gli n simboli come supersimboli dall&#x27;alfabeto X^n&quot;
+- &quot;Definire L_n come la lunghezza CW prevista per simbolo di input, ovvero se l è la lunghezza della CW binaria associata a&quot;
+- Schema a destra con cerchio $\mathcal{X}^n$: &quot;costruisco il codice su questo nuovo set $x_1, x_2, \dots, x_n \rightarrow C(x_1, x_2, \dots, x_n) \rightarrow l(x_1, x_2, \dots, x_n)$&quot;
+- Sotto l&#x27;equazione a sinistra: &quot;questo mi da una lunghezza in bit di tutti gli n valori&quot;, con l&#x27;indicazione &quot;valore assunto&quot; sopra $x_1$
+- Sotto l&#x27;equazione a destra: &quot;indice che è media statistica su tutti i possibili x&quot;.</div>
+          <div class="fig-wrap"><img src="assets/slides/slide_130.jpg" alt="Slide 130" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p131">
+          <div class="slide-header">
+            <h2 class="slide-title">Abbassare i limiti</h2>
+            <span class="slide-num">Pag. 131</span>
+          </div>
+          <div class="slide-body"><p>• Ora possiamo applicare al codice i limiti derivati sopra</p>
+<p>$$H(X_1, X_2, \dots, X_n) \le E l(X_1, X_2, \dots, X_n) < H(X_1, X_2, \dots, X_n) + 1.$$</p>
+<p>• Poiché $X_1, X_2, \dots, X_n$ sono i.i.d. $\sim p(x)$, $H(X_1, X_2, \dots, X_n) = \sum H(X_i) = n H(X)$</p>
+<p>• Dividendo per $n$, otteniamo</p>
+<p>$$H(X) \le L_n < H(X) + \frac{1}{n}.$$</p>
+<p>• Quindi, usando grandi lunghezze di blocco possiamo ottenere una lunghezza di codice attesa per simbolo arbitrariamente vicina all&#x27;entropia</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Note scritte a mano:
+- In alto: &quot;Posso trovare gli stessi vincoli quindi... Ora possiamo applicare al codice i limiti derivati sopra&quot;
+- Sotto la prima formula: &quot;entropia congiunta di n variabili aleatorie&quot;
+- Note ai punti elenco: &quot;Poiché X_1, X_2, ..., X_n sono i.i.d. ~ p(x)&quot;, &quot;Dividendo per n, otteniamo&quot;
+- In basso: &quot;Quindi, usando grandi lunghezze di blocco possiamo ottenere una lunghezza di codice attesa per simbolo arbitrariamente vicina all&#x27;entropia&quot;.</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 131)</summary><img src="assets/slides/slide_131.jpg" alt="Slide 131" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p132">
+          <div class="slide-header">
+            <h2 class="slide-title">Abbassare i limiti</h2>
+            <span class="slide-num">Pag. 132</span>
+          </div>
+          <div class="slide-body"><p>• Possiamo usare lo stesso argomento per una sequenza di simboli da un processo stocastico che non necessariamente sono i.i.d.</p>
+<p>• In questo caso, abbiamo ancora il limite</p>
+<p>$$H(X_1, X_2, \dots, X_n) \le E l(X_1, X_2, \dots, X_n) < H(X_1, X_2, \dots, X_n) + 1.$$</p>
+<p>• Dividendo di nuovo per $n$ otteniamo</p>
+<p>$$\frac{H(X_1, X_2, \dots, X_n)}{n} \le L_n < \frac{H(X_1, X_2, \dots, X_n)}{n} + \frac{1}{n}.$$</p>
+<p>• Se il processo stocastico è stazionario, allora $H(X_1, X_2, \dots, X_n)/n \to H(\mathcal{X})$, e la lunghezza della descrizione attesa tende all&#x27;Entropy Rate per $n \to \infty$</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Note trascritte:
+- &quot;Possiamo usare lo stesso argomento per una sequenza di simboli da un proc. stoc. che non necessariamente sono i.i.d.&quot;
+- &quot;In questo caso, abbiamo ancora il limite&quot;
+- &quot;Dividendo di nuovo per n otteniamo&quot;
+- &quot;Se il proc. st. è stazionario, allora ... e la lunghezza della descrizione attesa tende al tasso entropico come n -&gt; \infty&quot;.</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 132)</summary><img src="assets/slides/slide_132.jpg" alt="Slide 132" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p133">
+          <div class="slide-header">
+            <h2 class="slide-title">Teorema sulla lunghezza attesa</h2>
+            <span class="slide-num">Pag. 133</span>
+          </div>
+          <div class="slide-body"><ul>
+<li><strong>Teorema</strong>: La lunghezza CW minima attesa per simbolo soddisfa:</li>
+</ul>
+<p>$$\frac{H(X_1, X_2, \dots, X_n)}{n} \le L_n^* < \frac{H(X_1, X_2, \dots, X_n)}{n} + \frac{1}{n}.$$</p>
+<p>Inoltre, se $X_1, X_2, \dots, X_n$ è un processo stocastico stazionario,</p>
+<p>$$L_n^* \to H(\mathcal{X}),$$</p>
+<p>dove $H(\mathcal{X})$ è l&#x27;Entropy Rate del processo stocastico.</p>
+<ul>
+<li><strong>Il teorema fornisce un&#x27;altra giustificazione per la definizione di Entropy Rate:</strong></li>
+<li>il numero di bit atteso per simbolo richiesto per descrivere il processo stocastico.</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> La lunghezza CW minima attesa per simbolo soddisfa; Inoltre, se X_1, X_2, ..., X_n è un proc. stoc. stazionario; dove H(X) è il tasso entropico del processo stocastico; Il teorema fornisce un&#x27;altra giustificazione per la definizione di tasso entropico: il numero di bit atteso per simbolo richiesto per descrivere il PS</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 133)</summary><img src="assets/slides/slide_133.jpg" alt="Slide 133" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p134">
+          <div class="slide-header">
+            <h2 class="slide-title">Codice errato</h2>
+            <span class="slide-num">Pag. 134</span>
+          </div>
+          <div class="slide-body"><ul>
+<li><strong>Cosa accade alla lunghezza della descrizione prevista se il codice è progettato per la PMF sbagliata?</strong></li>
+<li>Ad esempio, la PMF sbagliata può essere la migliore stima che possiamo fare della vera PMF sconosciuta.</li>
+<li><strong>Consideriamo l&#x27;assegnazione del codice di Shannon $l(x) = \log[1/q(x)]$, progettato per la PMF $q(x)$, mentre la vera PMF è $p(x)$</strong></li>
+<li>Pertanto, non raggiungeremo la lunghezza attesa $L \approx H(p) = -\sum p(x) \log p(x)$.</li>
+<li><strong>Mostreremo che l&#x27;aumento della lunghezza della descrizione attesa dovuto alla distribuzione errata è l&#x27;entropia relativa $D(p||q)$</strong></li>
+<li><strong>Quindi, $D(p||q)$ ha un&#x27;interpretazione concreta come l&#x27;aumento della complessità descrittiva dovuto a informazioni errate</strong></li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Cosa accade alla lunghezza della descrizione prevista se il codice è progettato per la PMF sbagliata; Ad esempio, il PMF sbagliato può essere la migliore stima che possiamo fare del vero PMF sconosciuto; Consideriamo l&#x27;assegnazione del codice di Shannon l(x)=log[1/q(x)], progettato per il PMF q(x), mentre il vero PMF è p(x); Pertanto, non raggiungeremo la lunghezza attesa; Mostreremo che l&#x27;aumento della lunghezza della descrizione attesa dovuto alla distrib. errata è l&#x27;entropia relativa; Quindi, D(p||q) ha un&#x27;interpretazione concreta come l&#x27;aumento della complessità descrittiva dovuto a inform. errata; La quantità di bit che stiamo aggiungendo è data dalla divergenza, è quindi l&#x27;aumento dato dalla distribuzione errata</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 134)</summary><img src="assets/slides/slide_134.jpg" alt="Slide 134" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p135">
+          <div class="slide-header">
+            <h2 class="slide-title">Teorema sul codice errato</h2>
+            <span class="slide-num">Pag. 135</span>
+          </div>
+          <div class="slide-body"><ul>
+<li><strong>Teorema</strong>: La lunghezza attesa sotto $p(x)$ dell&#x27;assegnazione del codice $l(x) = \log[1/q(x)]$ soddisfa:</li>
+</ul>
+<p>$$H(p) + D(p||q) \le E_p l(X) < H(p) + D(p||q) + 1.$$</p>
+<ul>
+<li><strong>Dimostrazione</strong>: La lunghezza prevista è:</li>
+</ul>
+<p>$$E l(X) = \sum_x p(x) \left\lceil \log \frac{1}{q(x)} \right\rceil < \sum_x p(x) \left( \log \frac{1}{q(x)} + 1 \right)$$</p>
+<p>$$= \sum_x p(x) \log \frac{p(x)}{q(x)} \frac{1}{p(x)} + 1 = \sum_x p(x) \log \frac{p(x)}{q(x)} + \sum_x p(x) \log \frac{1}{p(x)} + 1$$</p>
+<p>$$= D(p||q) + H(p) + 1.$$</p>
+<ul>
+<li>Il limite inferiore può essere derivato in modo simile.</li>
+<li><strong>Quindi, credere che la PMF sia $q(x)$ quando la vera PMF è $p(x)$ incorre in una penalità di $D(p||q)$ nella lunghezza media della descrizione</strong></li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> 14 MARZO; Si tratta di modificare i bound che avevamo; La lunghezza attesa sotto p(x) dell&#x27;assegnazione del codice l(x)=log[1/q(x)] soddisfa; Dim: la lunghezza prevista è; Il limite inf. può essere derivato in modo simile; Quindi, credere che la PMF sia q(x) quando la vera PMF è p(x) incorre in una penalità di D(p||q) nella lunghezza media della descrizione</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 135)</summary><img src="assets/slides/slide_135.jpg" alt="Slide 135" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p136">
+          <div class="slide-header">
+            <h2 class="slide-title">Disuguaglianza di Kraft e codici decodificabili in modo univoco</h2>
+            <span class="slide-num">Pag. 136</span>
+          </div>
+          <div class="slide-body"><ul>
+<li><strong>Qualsiasi codice istantaneo deve soddisfare la disuguaglianza di Kraft</strong></li>
+<li><strong>La classe dei codici decodificabili in modo univoco è maggiore della classe dei codici istantanei, quindi ci si aspetta di ottenere una lunghezza CW attesa inferiore se $L$ è minimizzato su tutti i codici decodificabili in modo univoco</strong></li>
+<li><strong>Dimostreremo che la classe dei codici unicamente decodificabili non offre nessuna ulteriore possibilità per il set di lunghezze CW rispetto ai codici istantanei</strong></li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Qualsiasi codice istantaneo deve soddisfare la disuguaglianza di Kraft; La classe dei codici decodificabili in modo univoco è maggiore della classe dei codici istantanei, quindi ci si aspetta di ottenere una lunghezza CW attesa inferiore se L è minimizzato su tutti i codici decodificabili in modo univoco; Dimostreremo che la classe dei codici unicamente decodificabili non offre nessuna ulteriore possibilità per il set di lunghezze CW rispetto ai codici istantanei</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 136)</summary><img src="assets/slides/slide_136.jpg" alt="Slide 136" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p137">
+          <div class="slide-header">
+            <h2 class="slide-title">Teorema di McMillan</h2>
+            <span class="slide-num">Pag. 137</span>
+          </div>
+          <div class="slide-body"><ul>
+<li><strong>Teorema</strong>: Le lunghezze CW di qualsiasi codice $D$-ario decodificabile in modo univoco devono soddisfare la disuguaglianza di Kraft:</li>
+</ul>
+<p>$$\sum D^{-l_i} \le 1.$$</p>
+<ul>
+<li>Al contrario, dato un set di lunghezze CW che soddisfano questo, possiamo costruire un codice unicamente decodificabile con queste lunghezze CW.</li>
+<li><strong>Dimostrazione</strong>: Consideriamo $C^k$, la $k$-esima estensione del codice, formata dalla concatenazione di $k$ ripetizioni del dato codice $C$ unicamente decodificabile. Per definizione di codificabilità univoca, la $k$-esima estensione del codice è non singolare.</li>
+<li><strong>Poiché esistono solo $D^n$ diverse stringhe $D$-arie di lunghezza $n$, la decodificabilità univoca implica che il numero di sequenze di codice di lunghezza $n$ nella $k$-esima estensione del codice non deve essere maggiore di $D^n$</strong></li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Le lunghezze CW di qualsiasi codice D-ario decodificabile in modo univoco deve soddisfare la disuguaglianza di Kraft; Si applica a qualsiasi codice univoco.; Al contrario, dato un set di lunghezze CW che soddisfano questo, possiamo costruire un codice unicamente decodificabile con queste lunghezze CW; Dim. = Consideriamo C^k, la K-esima estensione del codice, formata dalla concatenazione di K ripetizioni del dato codice C unicamente decodificabile. Per def. di codificabilità univoca, la K-esima estensione del codice è non singolare.; n elementi; Poiché esistono solo D^n diverse stringhe D-arie di lunghezza n, la decodific. univoca implica che il numero di sequenze di codice di lunghezza n nella K-esima estensione del codice non deve essere maggiore di D^n</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 137)</summary><img src="assets/slides/slide_137.jpg" alt="Slide 137" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p138">
+          <div class="slide-header">
+            <h2 class="slide-title">Teorema di McMillan (continua dimostrazione)</h2>
+            <span class="slide-num">Pag. 138</span>
+          </div>
+          <div class="slide-body"><ul>
+<li><strong>Si indichino le lunghezze CW dei simboli $x \in \mathcal{X}$ con $l(x)$</strong></li>
+<li><strong>Per il codice di estensione, la lunghezza della sequenza di codice è:</strong></li>
+</ul>
+<p>$$l(x_1, x_2, \dots, x_k) = \sum_{i=1}^k l(x_i).$$</p>
+<ul>
+<li><strong>e la disuguaglianza da dimostrare è:</strong></li>
+</ul>
+<p>$$\sum_{x \in \mathcal{X}} D^{-l(x)} \le 1.$$</p>
+<ul>
+<li><strong>Il trucco è considerare la $k$-esima potenza di questa quantità. Così,</strong></li>
+</ul>
+<p>$$\left( \sum_{x \in \mathcal{X}} D^{-l(x)} \right)^k = \sum_{x_1 \in \mathcal{X}} \sum_{x_2 \in \mathcal{X}} \dots \sum_{x_k \in \mathcal{X}} D^{-l(x_1)} D^{-l(x_2)} \dots D^{-l(x_k)}$$</p>
+<p>$$= \sum_{x_1, x_2, \dots, x_k \in \mathcal{X}^k} D^{-l(x_1)} D^{-l(x_2)} \dots D^{-l(x_k)} = \sum_{x^k \in \mathcal{X}^k} D^{-l(x^k)},$$</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Si indichino le lunghezze CW dei simboli x ∈ X con l(x); Per il codice di estensione, la lunghezza della sequenza di codice è; k valori emessi dalla sorgente; e la disuguaglianza da dimostrare è; Il trucco è considerare la K-esima potenza di questa quantità. Così,</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 138)</summary><img src="assets/slides/slide_138.jpg" alt="Slide 138" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p139">
+          <div class="slide-header">
+            <h2 class="slide-title">Teorema di McMillan (continuazione della dimostrazione)</h2>
+            <span class="slide-num">Pag. 139</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Raccogli i termini in base alla lunghezza delle parole per ottenere</li>
+</ul>
+<p>$$\sum_{x^k \in \mathcal{X}^k} D^{-l(x^k)} = \sum_{m=1}^{k l_{\max}} a(m) D^{-m}$$</p>
+<p>dove $l_{\max}$ è la lunghezza massima della parola di codice (CW) e $a(m)$ è il numero di sequenze sorgente $x^k$ mappate in parole di codice di lunghezza $m$</p>
+<ul>
+<li>Ma il codice è decodificabile in modo univoco, quindi c&#x27;è al massimo una sequenza mappata in ciascuna $m$-sequenza di codice e ci sono al massimo $D^m$ $m$-sequenze di codice</li>
+<li>Così, $a(m) \le D^m$, e abbiamo</li>
+</ul>
+<p>$$\left( \sum_{x \in \mathcal{X}} D^{-l(x)} \right)^k = \sum_{m=1}^{k l_{\max}} a(m) D^{-m} \le \sum_{m=1}^{k l_{\max}} D^m D^{-m} = k l_{\max}$$</p>
+<ul>
+<li>Quindi,</li>
+</ul>
+<p>$$\sum_{j} D^{-l_j} \le (k l_{\max})^{1/k}$$</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Raccogli i termini in base alla lunghezza delle parole da ottenere.
+Il codice esteso contiene K parole di codice.
+a(m) parole di lunghezza m, somma di tutte le possibili lunghezze di parole di codice.
+$l_{\max}$: sequenze sorgente mappate in codewords di lunghezza m.
+Ma il codice è decodificabile in modo univoco, quindi c&#x27;è al massimo una mappatura di sequenza in ciascuna m-sequenza di codice e ci sono al massimo $D^m$ m-sequenze di codice.
+Così, $a(m) \le D^m$, e abbiamo.
+Parole di codice di lunghezza m.
+Quindi, Dalla prima all&#x27;ultima parola di codice: $\sum_{j} D^{-l_j} \le (k l_{\max})^{1/k}$.</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 139)</summary><img src="assets/slides/slide_139.jpg" alt="Slide 139" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p140">
+          <div class="slide-header">
+            <h2 class="slide-title">Teorema di McMillan (continuazione della dimostrazione)</h2>
+            <span class="slide-num">Pag. 140</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Poiché questa disuguaglianza è vera per ogni $k$, è vera nel limite per $k \to \infty$</li>
+<li>Poiché $(k l_{\max})^{1/k} \to 1$, dimostriamo la disuguaglianza di Kraft</li>
+</ul>
+<p>$$\sum_{j} D^{-l_j} \le 1$$</p>
+<ul>
+<li>Viceversa, dato qualsiasi insieme di $l_1, l_2, \dots, l_m$ che soddisfa la disuguaglianza di Kraft, possiamo costruire un codice istantaneo</li>
+<li>Poiché ogni codice istantaneo è decodificabile in modo univoco, abbiamo anche costruito un codice decodificabile in modo univoco</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Poiché questa disuguaglianza è vera per ogni k, è vera nel limite per $k \to \infty$.
+Poiché dimostriamo la disuguaglianza di Kraft:
+$$\lim_{k \to \infty} \sum_j D^{-l_j} \le \lim_{k \to \infty} (k l_{\max})^{\frac{1}{k}} = 1$$
+$$\lim_{x \to \infty} (b x^{\frac{1}{x}}) = \lim_{x \to \infty} e^{\ln (b x^{\frac{1}{x}})} = e^{\lim_{x \to \infty} \frac{1}{x} \ln b x} = e^0 = 1$$
+Dato qualsiasi set di $l_1, l_2, \dots, l_m$ che soddisfa la disuguaglianza di Kraft, possiamo costruire un codice istantaneo.
+Poiché ogni codice istantaneo è decodificabile in modo univoco, abbiamo anche costruito un codice decodificabile in modo univoco.</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 140)</summary><img src="assets/slides/slide_140.jpg" alt="Slide 140" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p141">
+          <div class="slide-header">
+            <h2 class="slide-title">Corollario</h2>
+            <span class="slide-num">Pag. 141</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Un codice decodificabile in modo univoco per un alfabeto sorgente infinito $\mathcal{X}$ soddisfa anche la disuguaglianza di Kraft</li>
+<li>Dimostrazione: Il punto in cui la dimostrazione precedente fallisce per un $|\mathcal{X}|$ infinito è che, poiché per un codice infinito $l_{\max}$ è infinito</li>
+<li>Ma c&#x27;è una semplice correzione alla dimostrazione</li>
+<li>Qualsiasi sottoinsieme di un codice decodificabile in modo univoco è anch&#x27;esso decodificabile in modo univoco</li>
+<li>qualsiasi sottoinsieme finito dell&#x27;insieme infinito di CW soddisfa la disuguaglianza di Kraft</li>
+</ul>
+<p>$$\sum_{i=1}^{\infty} D^{-l_i} = \lim_{N \to \infty} \sum_{i=1}^{N} D^{-l_i} \le 1$$</p>
+<ul>
+<li>Date le lunghezze delle CW $l_1, l_2, \dots$ come in Kraft $\to$ costruire un codice istantaneo</li>
+<li>Poiché i codici istantanei sono decodificabili in modo univoco, abbiamo un codice decodificabile in modo univoco con un numero infinito di CW</li>
+<li>il teorema di McMillan vale anche per gli alfabeti infiniti</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Un codice decodificabile in modo univoco per un alfabeto sorgente infinito $\mathcal{X}$ soddisfa anche la disuguaglianza di Kraft.
+Dim. Il punto in cui la dimostrazione precedente fallisce per infinito $|\mathcal{X}|$ è =, poiché per un codice infinito $l_{\max}$ è infinito: $\sum_j D^{-l_j} \le (k l_{\max})^{\frac{1}{k}}$.
+Ma c&#x27;è una semplice correzione alla dimostrazione.
+Qualsiasi sottoinsieme di un codice decodificabile in modo univoco è unicamente decodificabile.
+Qualsiasi sottoinsieme finito dell&#x27;insieme infinito di CW soddisfa la disug. di Kraft.
+$\sum_{i=1}^N D^{-l_i}$: sto prendendo un sottoinsieme del codice.
+Date lunghezze $l_1, l_2, \dots$ come in Kraft $\to$ costruire codice istantaneo.
+Poiché i codici istantanei sono decodificabili in modo univoco, abbiamo un codice decodificabile in modo univoco con un numero infinito di codewords.
+Il teorema di McMillan vale anche per gli alfabeti infiniti.</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 141)</summary><img src="assets/slides/slide_141.jpg" alt="Slide 141" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p142">
+          <div class="slide-header">
+            <h2 class="slide-title">Conseguenze del teorema di McMillan</h2>
+            <span class="slide-num">Pag. 142</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Il teorema implica un risultato piuttosto sorprendente</li>
+<li>La classe dei codici decodificabili in modo univoco non offre ulteriori scelte per l&#x27;insieme delle lunghezze di CW rispetto alla classe dei codici prefisso</li>
+<li>L&#x27;insieme delle lunghezze di CW ottenibili è lo stesso per i codici decodificabili in modo univoco e istantanei</li>
+<li>Quindi, i limiti derivati sulle lunghezze di CW ottimali continuano a valere anche quando espandiamo la classe dei codici consentiti alla classe di tutti i codici decodificabili in modo univoco</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Il teorema implica un risultato piuttosto sorprendente.
+La classe di codici decodificabili in modo univoco non offre ulteriori scelte per il set delle lunghezze di CW rispetto alla classe dei codici prefisso. Rispetto all&#x27;utilizzo di un codice a prefisso non apporta grandi differenze.
+L&#x27;insieme delle lunghezze CW ottenibili è lo stesso per codici decodificabili e istantanei.
+Quindi, i limiti derivati dalle lunghezze CW ottimali continuano a valere anche quando espandiamo la classe dei codici consentiti alla classe di tutti i codici univocamente decodificabili.</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 142)</summary><img src="assets/slides/slide_142.jpg" alt="Slide 142" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p143">
+          <div class="slide-header">
+            <h2 class="slide-title">Una nota sui canali</h2>
+            <span class="slide-num">Pag. 143</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Cosa intendiamo quando diciamo che A comunica con B?</li>
+<li>Gli atti fisici di A hanno indotto uno stato fisico desiderato in B</li>
+<li>Il trasferimento di informazioni è un processo fisico soggetto a rumore ambientale incontrollabile e imperfezioni</li>
+<li>B e A si accordano su quanto inviato $\to$ la comunicazione va a buon fine</li>
+</ul>
+<p><code>`</code></p>
+<p>Message W ---&gt; Encoder ---&gt; X^n ---&gt; Channel ---&gt; Y^n ---&gt; Decoder ---&gt; W_hat (Estimate of Message)</p>
+<p>p(y|x)</p>
+<p><code>`</code></p>
+<ul>
+<li>I simboli sorgente da un alfabeto finito sono mappati in una sequenza di simboli di canale, che produce l&#x27;output</li>
+<li>La sequenza di output è casuale ma ha una distribuzione che dipende dalla sequenza di input</li>
+<li>Dalla sequenza di output, cerchiamo di recuperare il messaggio trasmesso</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Abbiamo sul punto A delle variazioni che portano B su un altro stato fisico.
+Il trasferimento di informazioni è un processo fisico soggetto a rumore ambientale incontrollabile e imperfezioni.
+B e A si accordano su quanto inviato -&gt; la comunicazione va a buon fine.
+Utilizzano un mappaggio.
+I simboli sorgente di un alfabeto finito sono mappati in una sequenza di simboli di canale, che produce l&#x27;output.
+La sequenza di output è randomica ma ha una distribuzione che dipende dalla sequenza di input.
+Dalle seg. di output, cerchiamo di recuperare il messaggio trasmesso.</div>
+          <div class="fig-wrap"><img src="assets/slides/slide_143.jpg" alt="Slide 143" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p144">
+          <div class="slide-header">
+            <h2 class="slide-title">Canali e capacità</h2>
+            <span class="slide-num">Pag. 144</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Ogni possibile sequenza di input induce una distribuzione di probabilità sulle sequenze di output</li>
+<li>Poiché due diverse sequenze di input possono dare origine alla stessa sequenza di output, gli input sono confondibili</li>
+<li>Possiamo scegliere un sottoinsieme non confondibile di sequenze di input in modo che, con alta probabilità, ci sia un solo input altamente probabile che potrebbe aver causato quell&#x27;output</li>
+<li>Possiamo ricostruire l&#x27;input con una probabilità di errore trascurabile</li>
+<li>Mappando la sorgente nelle opportune sequenze di ingresso &quot;ampiamente spaziate&quot; al canale, possiamo trasmettere un messaggio con una probabilità di errore molto bassa e ricostruirlo in uscita</li>
+<li>La velocità massima con cui questo può essere fatto è chiamata la capacità del canale</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Ogni possibile sequenza di input induce una distrib. di prob. nelle seg. di output.
+Annotazione schema in alto: $A \to \text{CODIFIC.} \stackrel{p(x)}{\{\dots\}} \to \text{CANALE } p(y|x) \stackrel{p(y)}{\{\dots\}} \to \text{DECO.} \to B$.
+Poiché due diverse sequenze di input possono dare luogo alla stessa seg. di output, gli input sono confondibili.
+Possiamo scegliere un sottoinsieme non confondibile di sequenze di input in modo che, con alta probabilità, ci sia un solo input altamente probabile che potrebbe aver causato quell&#x27;output.
+Possiamo ricostruire l&#x27;input con una probabilità di errore trascurabile.
+Mappando la sorgente nelle opportune sequenze di ingresso &quot;ampiamente spaziate&quot; al canale, possiamo trasmettere un messaggio con probabilità di errore molto bassa e ricostruirle in uscita.
+La velocità massima con cui questo può essere fatto è chiamata capacità del canale.
+In basso a sinistra/destra: velocità con cui trasmetto con la minima probabilità di errore, vado a minimizzare $\min_{C_{\text{CAN}}} P_e\{\hat{w} \neq w\}$.</div>
+          <div class="fig-wrap"><img src="assets/slides/slide_144.jpg" alt="Slide 144" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p145">
+          <div class="slide-header">
+            <h2 class="slide-title">Capacity of a discrete channel</h2>
+            <span class="slide-num">Pag. 145</span>
+          </div>
+          <div class="slide-body"><ul>
+<li><strong>Discrete channel</strong>: sistema con alfabeti di ingresso e uscita $\mathcal{X}$ e $\mathcal{Y}$ e una matrice di transizione di probabilità $p(y|x)$ con prob. di osservare il simbolo di output $y$ dato che mandiamo il simbolo $x$. Il canale è senza memoria se la PMF dell&#x27;output è condizionatamente indipendente dagli ingressi o dalle uscite del canale precedente.</li>
+<li><strong>The information channel capacity $C$ of a discrete memoryless channel (DMC) is</strong></li>
+</ul>
+<p>$$\mathcal{C} = \max_{p(x)} I(X; Y),$$</p>
+<p>il massimo viene rilevato su tutte le possibili PMF di ingresso $p(x)$.</p>
+<ul>
+<li><strong>The operational channel capacity is the highest rate at which information can be sent with arbitrarily low probability of error</strong></li>
+<li>Shannon $\rightarrow$ information channel c. = operational channel c. Da un punto di vista matematico le due capacità coincidonono.</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> sistema con alfabeti di ingresso e uscita $\mathcal{X}$ e $\mathcal{Y}$ e una matrice di transizione di prob. $p(y|x)$ con prob. di osservare il simbolo di output $y$ dato che mandiamo il simbolo $x$. Il canale è senza memoria se la PMF dell&#x27;output è condizionatamente indipendente dagli ingressi o dalle uscite del canale precedente. La capacità del canale di informazione $C$ di un canale discreto privo di memoria (DMC) è il massimo viene rilevato su tutte le possibili PMF di ingresso $p(x)$. La capacità del canale operativo è la velocità massima alla quale informazioni possono essere inviate con una probabilità di errore arbitrariamente bassa. Da un punto di vista matematico le due capacità coincidono.</div>
+          <div class="fig-wrap"><img src="assets/slides/slide_145.jpg" alt="Slide 145" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p146">
+          <div class="slide-header">
+            <h2 class="slide-title">Example: Binary symmetric channel (BSC)</h2>
+            <span class="slide-num">Pag. 146</span>
+          </div>
+          <div class="slide-body"><ul>
+<li><strong>Canale simmetrico binario (Binary DMC) in cui i simboli di ingresso vengono capovolti con prob. $p$</strong></li>
+<li><strong>Questo è il modello più semplice di un canale con errori</strong></li>
+<li><strong>Quando si verifica un errore, uno $0$ viene ricevuto come $1$ e viceversa</strong></li>
+<li><strong>I bit ricevuti non rivelano dove si sono verificati gli errori</strong></li>
+<li><strong>Tutti i bit ricevuti sono inaffidabili</strong></li>
+</ul>
+<p>$$\begin{aligned}
+I(X; Y) &= H(Y) - H(Y|X) \\
+&= H(Y) - \sum p(x) H(Y|X=x) \\
+&= H(Y) - \sum p(x) H(p) \\
+&= H(Y) - H(p) \\
+&\le 1 - H(p),
+\end{aligned}$$</p>
+<p>$$C = 1 - H(p) \quad \text{bit.}$$</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Discrete Memoryless Channel binario in cui i simboli di input vengono capovolti con prob. $p$. Questo è il modello più semplice di un canale con errori. Quando si verifica un errore, uno $0$ viene ricevuto come $1$, e viceversa. I bit ricevuti non rivelano dove si sono verificati gli errori. Tutti i bit ricevuti sono inaffidabili. $H(Y|X)$ entropia condizionata, incertezza che apporta il canale. Ho $0$ e $1$ che entrano ed escono. informazione mutua = intersezione fra le due entropie</div>
+          <div class="fig-wrap"><img src="assets/slides/slide_146.jpg" alt="Slide 146" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p147">
+          <div class="slide-header">
+            <h2 class="slide-title">Compression-transmission duality</h2>
+            <span class="slide-num">Pag. 147</span>
+          </div>
+          <div class="slide-body"><ul>
+<li><strong>Esiste una dualità tra i problemi di compressione dei dati e trasmissione dei dati</strong></li>
+<li><strong>Durante la compressione dei dati, rimuoviamo tutta la ridondanza nei dati per formare la versione più compressa possibile</strong></li>
+<li><strong>Durante la trasmissione dei dati, aggiungiamo ridondanza in modo controllato per combattere gli errori nel canale</strong></li>
+<li><strong>Si può dimostrare che un sistema di comunicazione generale può essere suddiviso in due parti e che i problemi di compressione dei dati e trasmissione dei dati possono essere considerati separatamente</strong></li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Si riduce ad una dualità tra i problemi di compressione dei dati e trasmissione dei dati. Durante la compressione dei dati, rimuoviamo tutta la ridondanza nei dati per formare la versione più compressa possibile. Durante la trasmissione dei dati, aggiungiamo ridondanza in modo controllato per combattere gli errori nel canale. It can be shown that a general communication system can be broken into two parts and that the problems of data compression and data transmission can be considered separately. Comprimere informazione e proteggere l&#x27;informazione per andare nel canale; possono essere considerati separatamente. La misura di distorsione è $D(x, \hat{x})$ quanto sono diversi.</div>
+          <div class="fig-wrap"><img src="assets/slides/slide_147.jpg" alt="Slide 147" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+      <div class="nav-bar"><a href="cap04.html">← Capitolo 04</a><a href="index.html">🏠 Indice Generale</a><a href="cap06.html">Capitolo 06 →</a></div>
+    </main>
+  </div>
+  <div class="modal" id="zoomModal" onclick="this.classList.remove('open')"><img id="zoomImg" src="" /></div>
+  <script>function openZoom(src){document.getElementById('zoomImg').src=src;document.getElementById('zoomModal').classList.add('open');}</script>
+</body></html>

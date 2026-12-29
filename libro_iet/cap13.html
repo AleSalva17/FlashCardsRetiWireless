@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Capitolo 13 — Formulario TIS ed Esempi Grafici Riassuntivi — Libro IET Italiano</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+  <style>
+    :root { --bg:#0f172a; --panel:#1e293b; --card:#162032; --text:#f1f5f9; --muted:#94a3b8; --accent:#38bdf8; --green:#4ade80; --amber:#fbbf24; --border:#334155; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; background:var(--bg); color:var(--text); line-height:1.65; }
+    a { color:var(--accent); text-decoration:none; }
+    a:hover { text-decoration:underline; }
+    .layout { display:flex; min-height:100vh; }
+    .sidebar { width:310px; flex-shrink:0; background:#0b1220; border-right:1px solid var(--border); padding:20px 16px; position:sticky; top:0; height:100vh; overflow-y:auto; }
+    .sidebar h2 { font-size:14px; text-transform:uppercase; letter-spacing:0.6px; color:var(--accent); margin:0 0 12px; }
+    .toc-link { display:block; padding:6px 10px; border-radius:6px; font-size:13px; color:var(--muted); margin-bottom:2px; }
+    .toc-link:hover { background:var(--panel); color:var(--text); text-decoration:none; }
+    .main { flex:1; max-width:1040px; margin:0 auto; padding:28px 32px 64px; }
+    .nav-bar { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:12px 16px; background:var(--panel); border:1px solid var(--border); border-radius:10px; margin-bottom:24px; flex-wrap:wrap; }
+    .slide-card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:22px 24px; margin-bottom:22px; }
+    .slide-header { display:flex; justify-content:space-between; align-items:baseline; gap:12px; border-bottom:1px solid var(--border); padding-bottom:10px; margin-bottom:14px; }
+    .slide-num { font-family:monospace; font-size:12px; font-weight:700; color:var(--accent); background:rgba(56,189,248,0.12); padding:3px 9px; border-radius:999px; }
+    .slide-title { margin:0; font-size:20px; color:#fff; flex:1; }
+    .slide-body ul { padding-left:22px; margin:8px 0; }
+    .slide-body li { margin:5px 0; }
+    .slide-body p { margin:8px 0; }
+    .note-box { margin-top:14px; padding:12px 14px; background:rgba(251,191,36,0.1); border-left:4px solid var(--amber); border-radius:6px; font-size:14px; color:#fde68a; }
+    .fig-wrap { margin-top:16px; text-align:center; }
+    .fig-wrap img { max-width:100%; max-height:460px; border-radius:8px; border:1px solid var(--border); cursor:zoom-in; }
+    details.orig-slide { margin-top:12px; }
+    details.orig-slide summary { cursor:pointer; font-size:13px; color:var(--muted); user-select:none; }
+    details.orig-slide img { max-width:100%; margin-top:10px; border-radius:8px; border:1px solid var(--border); cursor:zoom-in; }
+    .search-box { width:100%; padding:10px 14px; border-radius:8px; border:1px solid var(--border); background:var(--panel); color:var(--text); font-size:15px; margin-bottom:20px; }
+    .cap-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(300px,1fr)); gap:16px; }
+    .cap-card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:16px 18px; display:block; }
+    .cap-card:hover { border-color:var(--accent); text-decoration:none; }
+    .modal { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.88); z-index:999; align-items:center; justify-content:center; padding:20px; }
+    .modal.open { display:flex; }
+    .modal img { max-width:95vw; max-height:92vh; border-radius:8px; }
+    @media (max-width: 900px) { .sidebar { display:none; } .main { padding:16px; } }
+  </style>
+</head>
+<body>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <div style="margin-bottom:14px;"><a href="index.html"><b>📚 Indice del Libro</b></a></div>
+      <h2>Capitolo 13 — Formulario TIS ed Esempi Grafici Riassuntivi</h2>
+      <a class="toc-link" href="#p466"><b>p.466</b> · Formulario di Teoria dell&#x27;Informazione e Stima - Teoria dell&#x27;Informazione</a><a class="toc-link" href="#p467"><b>p.467</b> · Formulario di Teoria dell&#x27;Informazione e Stima - Convessità, Processi stocastici ed Entropia</a><a class="toc-link" href="#p468"><b>p.468</b> · Formulario di Teoria dell&#x27;Informazione e Stima - Entropia relativa, Informazione mutua, Tasso entropico e AEP</a><a class="toc-link" href="#p469"><b>p.469</b> · Formulario di Teoria dell&#x27;Informazione e Stima - Entropia differenziale</a><a class="toc-link" href="#p470"><b>p.470</b> · Formulario di Teoria dell&#x27;Informazione e Stima - Codifica di Sorgente</a><a class="toc-link" href="#p471"><b>p.471</b> · Formulario di Teoria dell&#x27;Informazione e Stima - Teoria di tasso-distorsione e Codici universali</a><a class="toc-link" href="#p472"><b>p.472</b> · Teoria della Stima</a><a class="toc-link" href="#p473"><b>p.473</b> · Stimatori Bayesiani di Parametro</a><a class="toc-link" href="#p474"><b>p.474</b> · Teoria della Decisione</a><a class="toc-link" href="#p475"><b>p.475</b> · Verifica d&#x27;Ipotesi Binaria e Multipla</a><a class="toc-link" href="#p476"><b>p.476</b> · Esempi Grafici</a><a class="toc-link" href="#p477"><b>p.477</b> · Codifica di Huffman</a><a class="toc-link" href="#p478"><b>p.478</b> · Costruzione di un codice ternario di Huffman</a><a class="toc-link" href="#p479"><b>p.479</b> · Costruzione di codici di Fano e Shannon-Fano-Elias</a><a class="toc-link" href="#p480"><b>p.480</b> · Costruzione di una parola di codice aritmetico</a><a class="toc-link" href="#p481"><b>p.481</b> · Costruzione di una parola di codice LZ77</a><a class="toc-link" href="#p482"><b>p.482</b> · Costruzione di una parola di codice LZ78</a><a class="toc-link" href="#p483"><b>p.483</b> · Costruzione di una parola di codice LZW</a><a class="toc-link" href="#p484"><b>p.484</b> · Teoria della Stima</a><a class="toc-link" href="#p485"><b>p.485</b> · Teoria della Decisione</a><a class="toc-link" href="#p486"><b>p.486</b> · Teoria della Decisione</a><a class="toc-link" href="#p487"><b>p.487</b> · Riferimenti bibliografici</a>
+    </aside>
+    <main class="main">
+      <div class="nav-bar"><a href="cap12.html">← Capitolo 12</a><a href="index.html">🏠 Indice Generale</a><span></span></div>
+      <h1 style="margin:0 0 6px;">Capitolo 13 — Formulario TIS ed Esempi Grafici Riassuntivi</h1>
+      <p style="color:var(--muted); margin:0 0 24px;">Appendice Ufficiale · Pagine 466–487</p>
+      
+        <article class="slide-card" id="p466">
+          <div class="slide-header">
+            <h2 class="slide-title">Formulario di Teoria dell&#x27;Informazione e Stima - Teoria dell&#x27;Informazione</h2>
+            <span class="slide-num">Pag. 466</span>
+          </div>
+          <div class="slide-body"><p>Formulario di Teoria dell&#x27;Informazione e Stima</p>
+<p>G. Baruffa, L. Rugini</p>
+<p>A.A 2022/23</p>
+<p># 1 Teoria dell&#x27;Informazione</p>
+<p>Tabella 1.1: Probabilità e variabili aleatorie discrete</p>
+<p>| | |</p>
+<p>| --- | --- |</p>
+<p>| Variabile aleatoria (VA) | $X, Y, Z$ |</p>
+<p>| Valore della VA | $x, y, z$ |</p>
+<p>| Distribuzione discreta (DD) di $X$ | $p(x) = p_X(x) = \Pr\{X = x\}$, $p(x) \ge 0$, $\sum_x p(x) = 1$ |</p>
+<p>| Supporto della VA | $\mathcal{X} = \{x: p(x) > 0\}$, $\mathcal{Y}, \mathcal{Z}$ |</p>
+<p>| Cardinalità del supporto | $|\mathcal{X}| = \sum_{x \in \mathcal{X}} 1$ |</p>
+<p>| Valore atteso | $\mathbb{E}\{g(X)\} = \sum_x p(x) g(x)$ |</p>
+<p>| VA indip. identicamente distr. (i.i.d.) | $p_{X'}(x) = p_X(x)$, $p_{X,X'}(x, x') = p_X(x) p_{X'}(x')$ |</p>
+<p>| DD congiunta di $X$ e $Y$ | $p(x, y) = \Pr\{X = x \cap Y = y\}$ |</p>
+<p>| DD condizionale di $Y$ dato $X$ | $p(y|x) = \Pr\{Y = y \text{ dato } X = x\} = \frac{p(x,y)}{p(x)}$ |</p>
+<p>| DD uniforme sul supporto | $X \sim \mathcal{U}\{\mathcal{X}\}$, $p(x) = \{\frac{1}{|\mathcal{X}|}\}_{x \in \mathcal{X}}$ |</p>
+<p>| DD di Bernoulli | $X \sim \text{Bern}(p)$, $p(x) = \{p, 1-p\}$, $\mathcal{X} = \{0, 1\}$ |</p>
+<p>| DD binomiale | $Y \sim \text{Binom}(p, N) = \sum_{i=1}^N \text{Bern}(p)$, $p(y) = \binom{N}{y} p^y (1-p)^{N-y}$ |</p>
+<p>| Catena di Markov | $X \to Y \to Z$ se $p(x, y, z) = p(x)p(y|x)p(z|y)$ |</p>
+<p>| Stimatore di VA | $\hat{X} = g(Y)$ se $X \to Y \to \hat{X}$ |</p>
+<p>| Probabilità di errore di stima | $P_e = \Pr\{\hat{X} \neq X\}$ |</p>
+<p>| Sequenza di $n$ VA i.i.d. | $X^n = (X_1, \dots, X_n)$, $x^n = (x_1, \dots, x_n)$, $x^n \in \mathcal{X}^n$ |</p>
+<p>| VA multivariata | $\mathbf{X} = (X_1 \dots X_n)^T$ |</p>
+<p>| Matrice di covarianza | $K = [K_{ij}] = \mathbb{E}\{\mathbf{X}\mathbf{X}^T\}$, $K_{ij} = \mathbb{E}\{X_i X_j\}$ |</p>
+<p>| Uguali al prim&#x27;ordine nell&#x27;esponente | $a_n \doteq b_n$ se $\lim_{n \to \infty} \frac{1}{n} \log \frac{a_n}{b_n} = 0$ |</p>
+<p>| Convergenza in probabilità | $\lim_{n \to \infty} \Pr\{|X_n - X| > \epsilon\} = 0$, $\forall \epsilon > 0$ |</p>
+<p>| DD $D$-adica | $p(x) = D^{-k}$, $\forall x \in \mathcal{X}$, $k \in \mathbb{N}$ |</p>
+<p>Tabella 1.2: VA continue</p>
+<p>| | |</p>
+<p>| --- | --- |</p>
+<p>| Funzione di distr. cumulativa (PDF) | $F(x) = \Pr\{X \le x\}$ |</p>
+<p>| Funzione di densità di prob. (pdf) | $f(x) = F'(x)$, $\int_{-\infty}^{+\infty} f(x) \text{d}x = 1$ |</p>
+<p>| Insieme di supporto di $X$ | $\mathcal{S} = \{x : f(x) > 0\}$ |</p>
+<p>| Pdf uniforme | $f(x) = \begin{cases} \frac{1}{a}, & 0 \le x < a \\ 0, & \text{altrove} \end{cases}$, $X \sim \mathcal{U}(0, a)$ |</p>
+<p>| Pdf normale o gaussiana | $f(x) = \phi(x) = \frac{1}{\sqrt{2\pi\sigma^2}} e^{-\frac{(x-m)^2}{2\sigma^2}}$, $X \sim \mathcal{N}(m, \sigma^2)$ |</p>
+<p>| Pdf Beta | $f(x) = \frac{1}{B(m,n)} x^{m-1} (1-x)^{n-1} \text{d}x$, $X \sim \text{Beta}(m, n)$ |</p>
+<p>| Pdf di Laplace o esponenziale doppia | $f(x) = \frac{1}{2b} e^{-\frac{|x-\mu|}{b}}$, $X \sim \text{Lapl}(\mu, b)$ |</p>
+<p>| Pdf gaussiana multivariata | $f(\mathbf{x}) = \frac{1}{(2\pi)^{\frac{n}{2}} |K|^{\frac{1}{2}}} e^{-\frac{1}{2}(\mathbf{x}-\boldsymbol{\mu})^T K^{-1} (\mathbf{x}-\boldsymbol{\mu})}$, $\mathbf{X} \sim \mathcal{N}_n(\boldsymbol{\mu}, K)$ |</p></div>
+          
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 466)</summary><img src="assets/slides/slide_466.jpg" alt="Slide 466" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p467">
+          <div class="slide-header">
+            <h2 class="slide-title">Formulario di Teoria dell&#x27;Informazione e Stima - Convessità, Processi stocastici ed Entropia</h2>
+            <span class="slide-num">Pag. 467</span>
+          </div>
+          <div class="slide-body"><p>Tabella 1.3: Convessità</p>
+<p>| | |</p>
+<p>| --- | --- |</p>
+<p>| Convessità di una funzione | $f(\lambda x_1 + (1-\lambda)x_2) \le \lambda f(x_1) + (1-\lambda) f(x_2)$, con $0 \le \lambda \le 1$ |</p>
+<p>| Disuguaglianza di Jensen | $\mathbb{E}\{f(X)\} \ge f(\mathbb{E}\{X\})$ se $f$ è convessa |</p>
+<p>| Disuguaglianza log-somma | $\sum_i a_i \log \frac{a_i}{b_i} \ge \left(\sum_i a_i\right) \log \frac{\sum_i a_i}{\sum_i b_i}$ |</p>
+<p>Tabella 1.4: Processi stocastici</p>
+<p>| | |</p>
+<p>| --- | --- |</p>
+<p>| Processo stocastico | $\{X_i\}$ |</p>
+<p>| Processo stazionario | $p(x_1, \dots, x_n) = p(x_{1+l}, \dots, x_{n+l})$, $\forall l \in \mathbb{Z}$ |</p>
+<p>| Processo ergodico | $\mathbb{E}\{g(X)\} = \lim_{n \to \infty} \frac{1}{n} \sum_{i=1}^n g(x_i)$ |</p>
+<p>| Processo Markoviano | $p(x_{n+1}|x_n, \dots, x_1) = p(x_{n+1}|x_n)$, $p(x_1, \dots, x_n) = p(x_1)p(x_2|x_1)\dots p(x_n|x_{n-1})$ |</p>
+<p>| Matrice di transizione di probabilità | $P = [P_{ij}]$, $P_{ij} = \Pr\{X_{n+1} = j | X_n = i\}$ |</p>
+<p>| DD stazionaria degli stati di Markov | $\boldsymbol{\mu} P = \boldsymbol{\mu}$ |</p>
+<p>Tabella 1.5: Entropia</p>
+<p>| | |</p>
+<p>| --- | --- |</p>
+<p>| Logaritmo in varie basi | $\log(\cdot) = \log_2(\cdot)$, $\ln(\cdot) = \log_e(\cdot)$, $\log_a x = \frac{\log_b x}{\log_b a}$ |</p>
+<p>| Entropia di $X$ in bit | $H(X) = H_2(X) = H(p) = - \sum_{x \in \mathcal{X}} p(x) \log p(x) = - \mathbb{E}_p\{\log p(X)\}$ |</p>
+<p>| L&#x27;entropia è non-negativa | $H(X) \ge 0$ |</p>
+<p>| Cambio di base per l&#x27;entropia | $H_b(X) = \log_b a \, H_a(X)$ |</p>
+<p>| Entropia di VA uniforme | $H(X) = \log |\mathcal{X}|$ |</p>
+<p>| Entropia di VA Bernoulli | $H(p) = -p \log p - (1-p) \log(1-p)$ |</p>
+<p>| Entropia congiunta | $H(X, Y) = - \sum_{x \in \mathcal{X}} \sum_{y \in \mathcal{Y}} p(x, y) \log p(x, y) = - \mathbb{E}_p\{\log p(X, Y)\}$ |</p>
+<p>| Entropia condizionata | $H(Y|X) = - \sum_{y \in \mathcal{Y}} p(y|x) \log p(y|x)$ |</p>
+<p>| Il condizionamento riduce l&#x27;entropia | $H(Y|X) \le H(Y)$ |</p>
+<p>| Entropia congiunta di $n$ VA | $H(X^n) \le \sum_{i=1}^n H(X_i)$ |</p>
+<p>| Entropia di VA indipendenti | $H(Y|X) = H(Y)$, $H(X^n) = \sum_{i=1}^n H(X_i)$ |</p>
+<p>| L&#x27;uniforme massimizza l&#x27;entropia | $H(Y) \le \log |\mathcal{X}|$, $\forall Y : |\mathcal{Y}| = |\mathcal{X}|$ |</p>
+<p>| Concavità dell&#x27;entropia | $H(\lambda p_X + (1-\lambda)p_Y) \ge \lambda H(p_X) + (1-\lambda) H(p_Y)$ |</p></div>
+          
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 467)</summary><img src="assets/slides/slide_467.jpg" alt="Slide 467" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p468">
+          <div class="slide-header">
+            <h2 class="slide-title">Formulario di Teoria dell&#x27;Informazione e Stima - Entropia relativa, Informazione mutua, Tasso entropico e AEP</h2>
+            <span class="slide-num">Pag. 468</span>
+          </div>
+          <div class="slide-body"><p>Tabella 1.6: Entropia relativa e informazione mutua</p>
+<p>| | |</p>
+<p>| --- | --- |</p>
+<p>| E. relativa o divergenza tra $p$ e $q$ | $D(p \parallel q) = \sum_{x \in \mathcal{X}} p(x) \log \frac{p(x)}{q(x)} = \mathbb{E}_p\{\log \frac{p(X)}{q(X)}\}$ |</p>
+<p>| Informazione mutua | $I(X; Y) = \sum_{x \in \mathcal{X}} \sum_{y \in \mathcal{Y}} p(x, y) \log \frac{p(x, y)}{p(x)p(y)} = \mathbb{E}_p\{\log \frac{p(X, Y)}{p(X)p(Y)}\} = D(p(x, y) \parallel p(x)p(y))$ |</p>
+<p>| Informazione mutua e entropia | $I(X, Y) = H(Y) - H(Y|X) = H(X) - H(X|Y) = H(X) + H(Y) - H(X, Y)$ |</p>
+<p>| La divergenza è non-negativa | $D(p \parallel q) \ge 0$, $D(p \parallel q) = 0 \leftrightarrow p(x) = q(x) \, \forall x \in \mathcal{X}$ |</p>
+<p>| Divergenza con l&#x27;uniforme | $D(p \parallel u) = \log |\mathcal{U}| - H(p)$ |</p>
+<p>| Informazione mutua non-negativa | $I(X; Y) \ge 0$, $I(X; Y) = 0$ sse $X$ e $Y$ indipendenti |</p>
+<p>| Convessità della divergenza | $D(\lambda p_1 + (1-\lambda)p_2 \parallel \lambda q_1 + (1-\lambda)q_2) \le \lambda D(p_1 \parallel q_1) + (1-\lambda) D(p_2 \parallel q_2)$ |</p>
+<p>| Catena di entropie | $H(X^n) = \sum_{i=1}^n H(X_i | X^{i-1})$ |</p>
+<p>| Catena di informazioni mutue | $I(X^n; Y) = \sum_{i=1}^n I(X_i; Y | X^{i-1})$ |</p>
+<p>| Catena di divergenze | $D(p(x, y) \parallel q(x, y)) = D(p(x) \parallel q(x)) + D(p(y|x) \parallel q(y|x))$ |</p>
+<p>| Disuguaglianza dell&#x27;elaborazione dati | $I(X; Y) \ge I(X; Z)$ se $X \to Y \to Z$ |</p>
+<p>| Statistica sufficiente | $T(X)$ è sufficiente per $\{f_\theta(x)\}$ sse $I(\theta; X) = I(\theta; T(X)) \, \forall \theta(\theta)$ |</p>
+<p>| Disuguaglianza di Fano | $H(P_e) + P_e \log |\mathcal{X}| \ge H(X|\hat{X}) \ge H(X|Y)$ oppure $P_e \ge \frac{H(X|Y)-1}{\log |\mathcal{X}|}$ |</p>
+<p>| Corollario di Fano | $\Pr\{X = X'\} \ge 2^{-H(X)}$ se $X$ e $X'$ sono i.i.d. |</p>
+<p>| Divergenza scende sempre | $D(\mu_n \parallel \mu'_n) \ge D(\mu_{n+1} \parallel \mu'_{n+1})$ |</p>
+<p>| Div. con DD stazionaria scende | $D(\mu_n \parallel \mu) \ge D(\mu_{n+1} \parallel \mu)$ |</p>
+<p>| E. cresce se DD staz. uniforme | $D(\mu_n \parallel \mu) = \log |\mathcal{X}| - H(\mu_n) = \log |\mathcal{X}| - H(X_n)$ |</p>
+<p>| E. cond. cresce per proc. M. staz. | $H(X_{n-1} | X_1) \le H(X_n | X_1)$ |</p>
+<p>| Mescolare aumenta l&#x27;entropia | $H(T(X)) \ge H(X)$, $T(X)$ permutazione su $X$ |</p>
+<p>Tabella 1.7: Tasso entropico</p>
+<p>| | |</p>
+<p>| --- | --- |</p>
+<p>| Tasso entropico di processo (I) | $H(\mathcal{X}) = \lim_{n \to \infty} \frac{1}{n} H(X^n)$ |</p>
+<p>| Tasso entropico di processo (II) | $H'(\mathcal{X}) = \lim_{n \to \infty} \frac{1}{n} H(X_n | X^{n-1})$ |</p>
+<p>| E. di processo stazionario | $H(\mathcal{X}) = H'(\mathcal{X})$ |</p>
+<p>| E. di processo Markoviano stazionario | $H(\mathcal{X}) = \sum_{i,j} \mu_i P_{ij} \log P_{ij}$ |</p>
+<p>| T. e. di funzione di proc. M. staz. | $H(Y_n | Y^{n-1}, X_1) \le H(Y) \le H(Y_n | Y^{n-1})$, dove $Y_i = \phi(X_i)$ |</p>
+<p>| T. e. limite di funz. di proc. M. staz. | $H(\mathcal{Y}) = \lim_{n \to \infty} H(Y_n | Y^{n-1}, X_1) = \lim_{n \to \infty} H(Y_n | Y^{n-1})$ |</p>
+<p>| Modello di Markov nascosto | $p(x^n, y^n) = p(x_1) \prod_{i=1}^{n-1} p(x_{i+1}|x_i) \prod_{i=1}^n p(y_i|x_i)$, $y_i = \phi(x_i)$ stocastica |</p>
+<p>Tabella 1.8: Equipartizione asintotica (AEP)</p>
+<p>| | |</p>
+<p>| --- | --- |</p>
+<p>| Proprietà di equipartizione asintotica | $-\frac{1}{n} \log p(X^n) \to H(X)$ in probabilità se $X^n$ i.i.d. |</p>
+<p>| Insieme tipico | $A_\epsilon^{(n)} = \{x^n : 2^{-n(H(X)+\epsilon)} \le p(x^n) \le 2^{-n(H(X)-\epsilon)}\}$ |</p>
+<p>| Probabilità di una sequenza tipica | $p(x^n) = 2^{-n(H \pm \epsilon)}$, $x^n \in A_\epsilon^{(n)}$ |</p>
+<p>| Probabilità di tutte le s. tipiche | $\Pr\{A_\epsilon^{(n)}\} > 1 - \epsilon$, per $n$ sufficientemente grande |</p>
+<p>| Cardinalità delle s. tipiche | $|A_\epsilon^{(n)}| \le 2^{n(H(X)+\epsilon)}$ |</p>
+<p>| Insieme probabile più piccolo | $B_\delta^{(n)} = \arg\min_{\{x^n\}} \{\sum p(x^n) < 1-\delta\}$, $\delta < \frac{1}{2}$ |</p>
+<p>| Cardinalità dell&#x27;insieme probabile | $|B_\delta^{(n)}| \doteq 2^{nH}$ |</p>
+<p>| Lunghezza di parole di codice | $l(x^n) \in l(\mathcal{X}^n), l(x^n)$ |</p>
+<p>| Lunghezza di sequenze compresse | $\mathbb{E}\{\frac{1}{n} l(X^n)\} = H(X) + \epsilon$, per $n$ sufficientemente grande |</p></div>
+          
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 468)</summary><img src="assets/slides/slide_468.jpg" alt="Slide 468" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p469">
+          <div class="slide-header">
+            <h2 class="slide-title">Formulario di Teoria dell&#x27;Informazione e Stima - Entropia differenziale</h2>
+            <span class="slide-num">Pag. 469</span>
+          </div>
+          <div class="slide-body"><p>Tabella 1.9: Entropia differenziale</p>
+<p>| | |</p>
+<p>| --- | --- |</p>
+<p>| Entropia differenziale di VA continua | $h(X) = h(f) = - \int_{\mathcal{S}} f(x) \log f(x) \text{d}x$ |</p>
+<p>| E. differenziale di VA uniforme | $h(\mathcal{U}(0, a)) = \log a$ |</p>
+<p>| E. differenziale di VA gaussiana | $h(\mathcal{N}(0, \sigma^2)) = \frac{1}{2} \log 2\pi e \sigma^2$ |</p>
+<p>| Alta probabilità della pdf | $f(X^n) \doteq 2^{-nh(X)}$ |</p>
+<p>| Volume dell&#x27;insieme tipico | $\text{Vol}(A_\epsilon^{(n)}) \doteq 2^{nh(X)}$ |</p>
+<p>| Quantizzazione di VA continua | $[X]_\Delta, [x]_\Delta = \Delta \lfloor \frac{x}{\Delta} \rfloor$, $\lim_{\Delta \to 0} (H([X]_\Delta) + \log \Delta) = h(X)$ |</p>
+<p>| E. d. di una VA continua quantizzata | $H([X]_{2^{-n}}) \approx h(X) + n$ |</p>
+<p>| E. diff. di multivariata gaussiana | $h(\mathcal{N}_n(\mu, K)) = \frac{1}{2} \log (2\pi e)^n |K|$ |</p>
+<p>| Divergenza tra pdf continue | $D(f \parallel g) = \int_{\mathcal{S}} f(x) \log \frac{f(x)}{g(x)} \text{d}x \ge 0$ |</p>
+<p>| E. diff. condizionata | $h(X^n) = \sum_{i=1}^n h(X_i | X^{i-1})$ |</p>
+<p>| Il condizionamento riduce l&#x27;e. diff. | $h(X|Y) \le h(X)$ |</p>
+<p>| L&#x27;e. diff. non dipende dalla media | $h(X + c) = h(X)$ |</p>
+<p>| L&#x27;e. diff. cambia con la scala | $h(aX) = h(X) + \log |a|$ |</p>
+<p>| Informazione mutua differenziale | $I(X; Y) = \int_{\mathcal{S}_x} \int_{\mathcal{S}_y} f(x, y) \log \frac{f(x, y)}{f(x)f(y)} \text{d}x \text{d}y \ge 0$ |</p>
+<p>| Inf. mutua di VA quantizzata | $I([X]_\Delta; [Y]_\Delta) \approx I(X; Y)$ |</p>
+<p>| Limite entropia diff. multivariata | $\max_{K} h(\mathbf{X}) = \frac{1}{2} \log (2\pi e)^n |K|$, $\forall f(\mathbf{X})$ |</p>
+<p>| Errore di stima e entropia diff. | $\mathbb{E}\{(X - \hat{X})^2\} \ge \frac{1}{2\pi e} e^{2h(X)}$, $\mathbb{E}\{(X - \hat{X}(Y))^2\} \ge \frac{1}{2\pi e} e^{2h(X|Y)}$ |</p></div>
+          
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 469)</summary><img src="assets/slides/slide_469.jpg" alt="Slide 469" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p470">
+          <div class="slide-header">
+            <h2 class="slide-title">Formulario di Teoria dell&#x27;Informazione e Stima - Codifica di Sorgente</h2>
+            <span class="slide-num">Pag. 470</span>
+          </div>
+          <div class="slide-body"><p># 2 Codifica di Sorgente</p>
+<p>Tabella 2.1: Compressione dati</p>
+<p>| | |</p>
+<p>| --- | --- |</p>
+<p>| Codice di sorgente | $C: \mathcal{X} \to \mathcal{D}^*$, $\mathcal{D}^* = \{(d_1 d_2 \dots)\}$, $d_i \in \{0, 1, \dots, D-1\}$ |</p>
+<p>| Parola di codice e sua lunghezza | $C(x), l(x) = |C(x)|$ |</p>
+<p>| Lunghezza attesa di un c. di sorgente | $L(C) = \sum_{x \in \mathcal{X}} p(x) l(x)$ |</p>
+<p>| Codice non-singolare | se $x \neq x'$ allora $C(x) \neq C(x')$ |</p>
+<p>| Estensione di codice | $C^*: \mathcal{X}^n \to (\mathcal{D}^*)^n$, $C^*(x^n) = C^*(x_1 x_2 \dots x_n) = C(x_1)C(x_2)\dots C(x_n)$ |</p>
+<p>| Codice univocamente decodificabile | se $x^n \neq x^m$ allora $C^*(x^n) \neq C^*(x^m)$, estensione non-singolare |</p>
+<p>| Codice a prefisso o istantaneo | $C(x') \neq C(x) d_1 \dots d_k \, \forall x \neq x'$, $l(x') = l(x) + k$, nessuna parola è prefisso |</p>
+<p>| Disuguaglianza di Kraft | $\sum_{x \in \mathcal{X}} D^{-l(x)} \le 1$ sse il codice è istantaneo |</p>
+<p>| Disuguaglianza di McMillan | $\sum_{x \in \mathcal{X}} D^{-l(x)} \le 1$ sse il codice è univocamente decodificabile |</p>
+<p>| Entropia limite nella compr. dati | $L = L(C) \ge H_D(X)$, $\forall C$ istantaneo |</p>
+<p>| Codice di Shannon | $l(x) = \lceil \log_D \frac{1}{p(x)} \rceil$, $H_D(X) \le L < H_D(X) + 1$ |</p>
+<p>| Codice di Huffman | $L^* = \min_{C: \sum_{x \in \mathcal{X}} D^{-l(x)} \le 1} L(C)$, $H_D(X) \le L^* < H_D(X) + 1$ |</p>
+<p>| Lunghezza attesa sul codice esteso | $L_n = \frac{1}{n} L(C^*) = \mathbb{E}\{l(X^n)\}$, $H(X) \le L_n < H(X) + \frac{1}{n}$ |</p>
+<p>| Lunghezza del codice sbagliato | $H(p) + D(p \parallel q) \le L < H(p) + D(p \parallel q) + 1$, se uso $q(x) \neq p(x)$ e $X \sim p(x)$ |</p>
+<p>| Lunghezza minima per un processo | $\frac{H(X^n)}{n} \le L_n^* < \frac{H(X^n)}{n} + \frac{1}{n}$ |</p>
+<p>| Lunghezza minima proc. staz. | $\lim_{n \to \infty} L_n^* = H(\mathcal{X})$ |</p>
+<p>| Ottimalità competitiva di c. Shann. | $\Pr\{l_{\text{Sh}}(X) \ge l(X) + c\} \le \frac{1}{2^{c-1}}$, $\forall C \neq C_{\text{Sh}}$ |</p>
+<p>| Codice di Shannon-Fano-Elias | $l(x) = \lceil \log_D \frac{1}{p(x)} \rceil + 1$, $H(X) \le L < H(X) + 2$ |</p></div>
+          
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 470)</summary><img src="assets/slides/slide_470.jpg" alt="Slide 470" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p471">
+          <div class="slide-header">
+            <h2 class="slide-title">Formulario di Teoria dell&#x27;Informazione e Stima - Teoria di tasso-distorsione e Codici universali</h2>
+            <span class="slide-num">Pag. 471</span>
+          </div>
+          <div class="slide-body"><p>Tabella 2.2: Teoria di tasso-distorsione</p>
+<p>| | |</p>
+<p>| --- | --- |</p>
+<p>| Funzione o misura di distorsione | $d: \mathcal{X} \times \hat{\mathcal{X}} \to \mathbb{R}^+$ |</p>
+<p>| Misura di distorsione limitata | $\max_{x \in \mathcal{X}, \hat{x} \in \hat{\mathcal{X}}} d(x, \hat{x}) < +\infty$ |</p>
+<p>| Distors. di Hamming (prob. errore) | $d(x, \hat{x}) = \begin{cases} 0, & x = \hat{x} \\ 1, & x \neq \hat{x} \end{cases}$, $\mathbb{E}\{d(X, \hat{X})\} = \Pr\{X \neq \hat{X}\}$ |</p>
+<p>| Dist. errore quadratico (e. q. medio) | $d(x, \hat{x}) = (x - \hat{x})^2$, $\mathbb{E}\{d(X, \hat{X})\} = \mathbb{E}\{(X - \hat{X})^2\}$ |</p>
+<p>| Distorsione tra sequenze | $d(x^n, \hat{x}^n) = \frac{1}{n} \sum_{i=1}^n d(x_i, \hat{x}_i)$ |</p>
+<p>| Funzione di codifica del codice t. d. | codice $(2^{nR}, n)$ con $f_n: \mathcal{X}^n \to \{1, 2, \dots, 2^{nR}\}$ |</p>
+<p>| F. decodifica (riproduzione) c. t. d. | codice $(2^{nR}, n)$ con $g_n: \{1, 2, \dots, 2^{nR}\} \to \hat{\mathcal{X}}^n$ |</p>
+<p>| Distorsione del codice t. d. | $D = \mathbb{E}\{d(X^n, g_n(f_n(X^n)))\} = \sum_{x^n \in \mathcal{X}^n} p(x^n) d(x^n, g_n(f_n(x^n)))$ |</p>
+<p>| Libro del codice di tasso-distorsione | $\{g_n(1), g_n(2), \dots, g_n(2^{nR})\} = \{\hat{X}^n(1), \hat{X}^n(2), \dots, \hat{X}^n(2^{nR})\}$ |</p>
+<p>| Regioni di assegnazione | $\{f_n^{-1}(1), f_n^{-1}(2), \dots, f_n^{-1}(2^{nR})\}$ |</p>
+<p>| Coppia tasso-distors. raggiungibile | $(R, D): \exists (f_n, g_n) \, \lim_{n \to \infty} \mathbb{E}\{d(X^n, g_n(f_n(X^n)))\} \le D$ |</p>
+<p>| Regione di tasso-distorsione | $\text{cl}\{(R, D)\}$, chiusura topologica delle coppie raggiungibili |</p>
+<p>| Funzione di tasso-distorsione | $R(D) = \inf_{(r, d) \in \text{cl}\{(R,D)\}: d = D} r$ |</p>
+<p>| Funzione di distorsione-tasso | $R(D) = \inf_{(r, d) \in \text{cl}\{(R,D)\}: r = R} d$ |</p>
+<p>| Funz. tasso-distorsione informativa | $R^{(I)}(D) = \min_{p(\hat{x}|x) : \mathbb{E}\{d(X, \hat{X})\} \le D} I(X; \hat{X})$, $R(D) = R^{(I)}(D)$ |</p>
+<p>| Teorema principale della teoria t. d. | $\exists \hat{X}^n(X^n): |\hat{X}^n(\cdot)| \le 2^{nR} \text{ e } \lim_{n \to \infty} \mathbb{E}\{d(X^n, \hat{X}^n(X^n))\} = D$ sse $R < R(D)$ |</p>
+<p>| Tasso-distorsione per VA Bernoulli | $R(D) = \begin{cases} H(p) - H(D), & 0 \le D \le \min\{p, 1-p\} \\ 0, & D > \min\{p, 1-p\} \end{cases}$ |</p>
+<p>| Tasso-distorsione per VA gaussiana | $R(D) = \begin{cases} \frac{1}{2} \log \frac{\sigma^2}{D}, & 0 \le D \le \sigma^2 \\ 0, & D > \sigma^2 \end{cases}$ |</p>
+<p>| Punti di riproduzione ottimali | $g_n(i) = \mathbb{E}\{X^n | i\} = \frac{\int_{f_n^{-1}(i)} x^n f(x^n) \text{d}x^n}{\int_{f_n^{-1}(i)} f(x^n) \text{d}x^n}$ |</p>
+<p>| Regioni di assegnazione ottimali | $f_n^{-1}(i) = \{x^n : d(x^n, g_n(i)) < d(x^n, g_n(j)), \forall i \neq j\}$ |</p>
+<p>| Algoritmo di Blahut-Arimoto | 1: $q(\hat{x}|x) = \frac{r(\hat{x})e^{-\lambda d(x, \hat{x})}}{\sum_{x \in \mathcal{X}} r(\hat{x})e^{-\lambda d(x, \hat{x})}}$, 2: $r(\hat{x}) = \sum_{x \in \mathcal{X}} p(x) q(\hat{x}|x)$ |</p>
+<p>Tabella 2.3: Codici universali</p>
+<p>| | |</p>
+<p>| --- | --- |</p>
+<p>| Ridondanza del codice | $R(p_\theta, q) = D(p_\theta \parallel q)$, $p_\theta(x)$ vera, $q(x)$ usata |</p>
+<p>| Min. ridondanza di Gallager-Ryabko | $R^* = \min_{q} \max_{\theta} D(p_\theta \parallel q)$, $q^*(x) = \sum_0 \pi^*(\theta) p_\theta(x)$ |</p>
+<p>| Limiti di Wozencraft-Reiffen | $\sqrt{\frac{n}{8k(n-k)}} \le \binom{n}{k} 2^{-nH\left(\frac{k}{n}\right)} \le \sqrt{\frac{n}{\pi k(n-k)}}$ |</p>
+<p>| Alg. fuori-linea per seq. binaria Bern. | $l(x^n) \le nH\left(\frac{k}{n}\right) + \frac{1}{2} \log n - \frac{1}{2} \log \left(\frac{\pi k}{n(n-k)}\right) + 3$, $k = \sum_{i=1}^n x_i$ |</p>
+<p>| Alg. in-linea per seq. binaria Bern. | $l(x^n) \le nH\left(\frac{k}{n}\right) + \frac{1}{2} \log n - \frac{1}{2} \log \left(\frac{\pi k}{n(n-k)}\right) + 2$ |</p>
+<p>| Stima di Laplace in-linea VA Bern. | $q(x_{i+1} = 1 | x^i) = \frac{k_i+1}{i+2}$, $k_i = \sum_{j=1}^i x_j$, $X \sim \text{Bern}(p)$ |</p>
+<p>| Alg. in-linea per seq. binaria Beta | $l(x^n) \le nH\left(\frac{k}{n}\right) + \frac{1}{2} \log n + \log \frac{\pi}{8}$ |</p>
+<p>| Stima di Laplace in-linea per VA Beta | $q_1(x_{i+1} = 1 | x^i) = \frac{k_i+\frac{1}{2}}{i+1}$, $X \sim \text{Beta}(\frac{1}{2}, \frac{1}{2})$ |</p>
+<p>| Trasformata di VA con distr. cumul. | $F_Y(y) = \Pr\{Y \le y\} \to U = F(Y) \sim \mathcal{U}(0, 1)$ |</p>
+<p>| Trasformata per processo binario | $F(x^n) = \sum_{k=1}^n p(x^{k-10}) x_k$ |</p>
+<p>| Codice aritmetico | $l(x) = \log \frac{1}{p(x^n)} + 2$ (Cover), $l(x) = \lceil \log \frac{1}{p(x^n)} \rceil + 1$ (Sayood) |</p>
+<p>| Tempo di ricorrenza di LZ77 | $\lim_{n \to \infty} \frac{1}{n} \mathbb{E}\{\log R_n(X^n)\} = H(\mathcal{X})$ |</p>
+<p>| Lunghezza della descrizione di LZ78 | $\limsup_{n \to \infty} \frac{1}{n} l(X^n) \le H(\mathcal{X})$ |</p></div>
+          
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 471)</summary><img src="assets/slides/slide_471.jpg" alt="Slide 471" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p472">
+          <div class="slide-header">
+            <h2 class="slide-title">Teoria della Stima</h2>
+            <span class="slide-num">Pag. 472</span>
+          </div>
+          <div class="slide-body"><p>3 Teoria della Stima</p>
+<p>Tabella 3.1: Stimatori di parametro</p>
+<p>| Dati o osservazioni | $\mathbf{x} = [x[0], \dots, x[N - 1]]^T$ |</p>
+<p>| --- | --- |</p>
+<p>| Funzione di verosimiglianza | $f_{\mathbf{x}}(\mathbf{x}; 	heta)$, $	heta$ parametro deterministico |</p>
+<p>| Funzione di log-verosimiglianza | $\ln f_{\mathbf{x}}(\mathbf{x}; 	heta)$ |</p>
+<p>| Stimatore di un parametro scalare | $\hat{	heta} = g(\mathbf{x})$ |</p>
+<p>| Valor medio | $\mu_{\hat{	heta}} = \mathrm{E}_{	heta}\{\hat{	heta}\} = \int_{\mathbf{x}} \hat{	heta} f_{\mathbf{x}}(\hat{	heta}) \, d\hat{	heta}$ |</p>
+<p>| Errore di stima (classico) | $\varepsilon(	heta, \hat{	heta}) = \hat{	heta} - 	heta$ |</p>
+<p>| Polarizzazione | $b(	heta) = \mathrm{E}_{	heta}\{\varepsilon(	heta, \hat{	heta})\} = \mathrm{E}_{	heta}\{\hat{	heta}\} - 	heta$ |</p>
+<p>| Stimatore non polarizzato | $b(	heta) = 0, \quad \mathrm{E}_{	heta}\{\hat{	heta}\} = 	heta$ |</p>
+<p>| Varianza | $\sigma^2_{\hat{	heta}} = \operatorname{Var}\{\hat{	heta}\} = \mathrm{E}_{	heta}\{(\hat{	heta} - \mu_{\hat{	heta}})^2\} = \mathrm{E}_{	heta}\{\hat{	heta}^2\} - \mu^2_{\hat{	heta}}$ |</p>
+<p>| Errore quadratico medio (MSE) | $\operatorname{MSE}\{\hat{	heta}\} = \mathrm{E}\{\varepsilon^2(	heta, \hat{	heta})\} = \operatorname{Var}\{\hat{	heta}\} + b^2(	heta)$ |</p>
+<p>Tabella 3.2: Stimatore non polarizzato a varianza minima (MVU)</p>
+<p>| Condizione di regolarità | $\mathrm{E}_{\mathbf{x}} \left\{ rac{\partial}{\partial 	heta} \ln f_{\mathbf{x}}(\mathbf{x}; 	heta) ight\} = 0 \quad orall 	heta$ |</p>
+<p>| --- | --- |</p>
+<p>| Informazione di Fisher | $I(	heta) = -\mathrm{E}_{\mathbf{x}} \left\{ rac{\partial^2}{\partial 	heta^2} \ln f_{\mathbf{x}}(\mathbf{x}; 	heta) ight\} = \mathrm{E}_{\mathbf{x}} \left\{ \left[ rac{\partial}{\partial 	heta} \ln f_{\mathbf{x}}(\mathbf{x}; 	heta) ight]^2 ight\}$ |</p>
+<p>| Lim. infer. di Cramer e Rao (CRLB) | $\operatorname{Var}\{\hat{	heta}\} \geq rac{1}{I(	heta)}$ |</p>
+<p>| Stimatore MVU efficiente | $\hat{	heta}_{	ext{MVU}} = g(\mathbf{x}) \quad 	ext{se } rac{\partial}{\partial 	heta} \ln f_{\mathbf{x}}(\mathbf{x}; 	heta) = I(	heta) [g(\mathbf{x}) - 	heta]$ |</p>
+<p>| Varianza stimatore MVU efficiente | $\operatorname{Var}\{\hat{	heta}\} = rac{1}{I(	heta)}$ |</p>
+<p>| Matrice d&#x27;informaz. di Fisher (FIM) | $\mathbf{I}(	heta)$, con $[\mathbf{I}(	heta)]_{ij} = -\mathrm{E}_{\mathbf{x}} \left\{ rac{\partial^2}{\partial 	heta_i \partial 	heta_j} \ln f_{\mathbf{x}}(\mathbf{x}; 	heta) ight\}$ |</p>
+<p>| Stimatore vettoriale MVU efficiente | $\hat{	heta}_{	ext{MVU}} = \mathbf{g}(\mathbf{x}) \quad 	ext{se } rac{\partial}{\partial 	heta} \ln f_{\mathbf{x}}(\mathbf{x}; 	heta) = \mathbf{I}(	heta) [\mathbf{g}(\mathbf{x}) - 	heta]$ |</p>
+<p>| Varianza stimatore vettoriale | $\mathbf{C}_{\hat{	heta}\hat{	heta}} = \mathbf{I}^{-1}(	heta)$ |</p>
+<p>Tabella 3.3: Stimatore lineare non polarizzato a varianza minima (BLUE)</p>
+<p>| Modello dati lineare | $\mathbf{x} = \mathbf{	heta}s + \mathbf{w}, \quad \mathbf{w} = [w[0], \dots, w[N-1]]^T 	ext{ rumore}$ |</p>
+<p>| --- | --- |</p>
+<p>| Matrice di covarianza | $\operatorname{Cov}\{\mathbf{x}\} = \mathbf{C}_{\mathbf{xx}} = (\mathbf{x} - \mathrm{E}_{\mathbf{x}}\{\mathbf{x}\})(\mathbf{x} - \mathrm{E}_{\mathbf{x}}\{\mathbf{x}\})^T = \mathbf{C}_{\mathbf{ww}}$ |</p>
+<p>| Stimatore BLUE | $\hat{	heta}_{	ext{BLUE}} = rac{1}{\mathbf{s}^T \mathbf{C}_{\mathbf{xx}}^{-1} \mathbf{s}} \mathbf{s}^T \mathbf{C}_{\mathbf{xx}}^{-1} \mathbf{x}$ |</p>
+<p>| Stimatore BLUE vettoriale | $\hat{	heta}_{	ext{BLUE}} = (\mathbf{H}^T \mathbf{C}_{\mathbf{xx}}^{-1} \mathbf{H})^{-1} \mathbf{H}^T \mathbf{C}_{\mathbf{xx}}^{-1} \mathbf{x}$, con modello $\mathbf{x} = \mathbf{H}oldsymbol{	heta} + \mathbf{w}$ |</p>
+<p>Tabella 3.4: Stimatore a massima verosimiglianza (MLE)</p>
+<p>| Stimatore MLE | $\hat{	heta}_{	ext{MLE}} = \arg \max_{	heta} f_{\mathbf{x}}(\mathbf{x}; 	heta) = \arg \max_{	heta} \ln f_{\mathbf{x}}(\mathbf{x}; 	heta)$ |</p>
+<p>| --- | --- |</p>
+<p>| Stimatore MLE vettoriale | $\hat{oldsymbol{	heta}}_{	ext{MLE}} = \arg \max_{oldsymbol{	heta}} f_{\mathbf{x}}(\mathbf{x}; oldsymbol{	heta}) = \arg \max_{oldsymbol{	heta}} \ln f_{\mathbf{x}}(\mathbf{x}; oldsymbol{	heta})$ |</p>
+<p>| Stim. MLE modello gauss. lineare | $\hat{oldsymbol{	heta}}_{	ext{MLE}} = (\mathbf{H}^T \mathbf{C}_{\mathbf{xx}}^{-1} \mathbf{H})^{-1} \mathbf{H}^T \mathbf{C}_{\mathbf{xx}}^{-1} \mathbf{x}, \quad \mathbf{C}_{\mathbf{xx}} = \mathbf{C}_{\mathbf{ww}}, \quad \mathbf{w} \sim \mathcal{N}(0, \mathbf{C}_{\mathbf{ww}})$ |</p>
+<p>Tabella 3.5: Stimatore ai minimi quadrati (LSE)</p>
+<p>| Modello dati deterministico | $x[n] = s[n, 	heta] + e[n], \, n = 0, \dots, N-1$ |</p>
+<p>| --- | --- |</p>
+<p>| Stimatore LSE | $\hat{	heta}_{	ext{LSE}} = \arg \min_{	heta} \sum_{n=0}^{N-1} e^2[n] = \arg \min_{	heta} \sum_{n=0}^{N-1} (x[n] - s[n, 	heta])^2$ |</p>
+<p>| Stimatore LSE vettoriale lineare | $\hat{oldsymbol{	heta}}_{	ext{LSE}} = (\mathbf{H}^T \mathbf{H})^{-1} \mathbf{H}^T \mathbf{x}$ |</p>
+<p>7</p></div>
+          
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 472)</summary><img src="assets/slides/slide_472.jpg" alt="Slide 472" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p473">
+          <div class="slide-header">
+            <h2 class="slide-title">Stimatori Bayesiani di Parametro</h2>
+            <span class="slide-num">Pag. 473</span>
+          </div>
+          <div class="slide-body"><p>Tabella 3.6: Stimatori bayesiani di parametro</p>
+<p>| Pdf a priori | $f_{	heta}(	heta)$, parametro $	heta$ VA |</p>
+<p>| --- | --- |</p>
+<p>| Pdf a posteriori | $f_{	heta|\mathbf{x}}(	heta|\mathbf{x}) = rac{f_{\mathbf{x}|	heta}(\mathbf{x}|	heta) f_{	heta}(	heta)}{f_{\mathbf{x}}(\mathbf{x})}$ |</p>
+<p>| Pdf congiunta | $f_{\mathbf{x}	heta}(\mathbf{x}, 	heta) = f_{\mathbf{x}|	heta}(\mathbf{x}|	heta) f_{	heta}(	heta)</p>
+<p>eq f_{\mathbf{x}}(\mathbf{x}) f_{	heta}(	heta)$ |</p>
+<p>| MSE bayesiano | $\operatorname{BMSE}\{\hat{	heta}\} = \mathrm{E}_{	heta}\{\operatorname{MSE}\{\hat{	heta}\}\} = \mathrm{E}_{\mathbf{x}	heta}\{(	heta - \hat{	heta})^2\} = \mathrm{E}_{	heta}\{\operatorname{Var}\{\hat{	heta}\}\} + \mathrm{E}_{	heta}\{b^2(	heta)\}$ |</p>
+<p>| Momenti congiunti | $\mathrm{E}\left\{egin{bmatrix} \mathbf{x} \ 	heta \end{bmatrix}ight\} = egin{bmatrix} oldsymbol{\mu}_{\mathbf{x}} \ \mu_{	heta} \end{bmatrix}, \quad \operatorname{Cov}\left\{egin{bmatrix} \mathbf{x} \ 	heta \end{bmatrix}ight\} = egin{bmatrix} \mathbf{C}_{\mathbf{xx}} & \mathbf{c}_{\mathbf{x}	heta} \ \mathbf{c}_{	heta\mathbf{x}} & \sigma^2_{	heta} \end{bmatrix}$ |</p>
+<p>Tabella 3.7: Stimatore a minimo MSE (MMSE) bayesiano</p>
+<p>| Stimatore MMSE | $\hat{	heta}_{	ext{MMSE}} = \arg \min_{	heta} \operatorname{BMSE}\{\hat{	heta}\} = \int_{	heta} 	heta f_{	heta|\mathbf{x}}(	heta|\mathbf{x}) \, d	heta = rac{\int_{	heta} 	heta f_{\mathbf{x}	heta}(\mathbf{x}, 	heta) \, d	heta}{f_{\mathbf{x}}(\mathbf{x})}$ |</p>
+<p>| --- | --- |</p>
+<p>| Stimatore MMSE vettoriale | $\hat{oldsymbol{	heta}}_{	ext{MMSE}} = \arg \min_{oldsymbol{	heta}} \operatorname{BMSE}\{\hat{oldsymbol{	heta}}\} = \int_{oldsymbol{	heta}} oldsymbol{	heta} f_{oldsymbol{	heta}|\mathbf{x}}(oldsymbol{	heta}|\mathbf{x}) \, d	heta = rac{\int_{oldsymbol{	heta}} oldsymbol{	heta} f_{\mathbf{x}oldsymbol{	heta}}(\mathbf{x}, oldsymbol{	heta}) \, d	heta}{f_{\mathbf{x}}(\mathbf{x})}$ |</p>
+<p>Tabella 3.8: Stimatore lineare a minimo MSE (LMMSE) bayesiano</p>
+<p>| Stimatore LMMSE | $\hat{	heta}_{	ext{LMMSE}} = \arg \min_{	heta: \, 	heta = a_N + \mathbf{a}^T \mathbf{x}} \operatorname{BMSE}\{\hat{	heta}\} = \mu_{	heta} + \mathbf{c}_{\mathbf{x}	heta}^T \mathbf{C}_{\mathbf{xx}}^{-1} (\mathbf{x} - oldsymbol{\mu}_{\mathbf{x}})$ |</p>
+<p>| --- | --- |</p>
+<p>| Stimatore LMMSE vettoriale | $\hat{oldsymbol{	heta}}_{	ext{LMMSE}} = oldsymbol{\mu}_{	heta} + \mathbf{C}_{\mathbf{x}oldsymbol{	heta}}^T \mathbf{C}_{\mathbf{xx}}^{-1} (\mathbf{x} - oldsymbol{\mu}_{\mathbf{x}})$ |</p>
+<p>| Stim. LMMSE vett. mod. lineare | $\hat{oldsymbol{	heta}}_{	ext{LMMSE}} = oldsymbol{\mu}_{	heta} + \mathbf{C}_{oldsymbol{	heta}oldsymbol{	heta}} \mathbf{H}^T (\mathbf{H} \mathbf{C}_{oldsymbol{	heta}oldsymbol{	heta}} \mathbf{H}^T + \mathbf{C}_{\mathbf{ww}})^{-1} (\mathbf{x} - \mathbf{H}oldsymbol{\mu}_{	heta})$ |</p>
+<p>8</p></div>
+          
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 473)</summary><img src="assets/slides/slide_473.jpg" alt="Slide 473" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p474">
+          <div class="slide-header">
+            <h2 class="slide-title">Teoria della Decisione</h2>
+            <span class="slide-num">Pag. 474</span>
+          </div>
+          <div class="slide-body"><p>4 Teoria della Decisione</p>
+<p>Tabella 4.1: Test di verifica d&#x27;ipotesi (HT)</p>
+<p>| HT binaria | Ipotesi nulla $H_0$ con $\mathbf{x} \sim f_{\mathbf{x}}(\mathbf{x}; H_0)$, ipotesi alternativa $H_1$ con $\mathbf{x} \sim f_{\mathbf{x}}(\mathbf{x}; H_1)$ |</p>
+<p>| --- | --- |</p>
+<p>| HT multipla (ipotesi $M$-aria) | $H_i$ con $\mathbf{x} \sim f_{\mathbf{x}}(\mathbf{x}; H_i), \, i = 0, \dots, M-1, \, 	ext{con } M > 2$ |</p>
+<p>| HT parametrica | $f_{\mathbf{x}}(\mathbf{x}; H_i) = f_{\mathbf{x}}(\mathbf{x}; 	heta = 	heta_i), \, orall i = 0, \dots, M-1$ |</p>
+<p>| HT non parametrica | $f_{\mathbf{x}}(\mathbf{x}; H_i)$, con $H_i$ non identificata da un parametro |</p>
+<p>| HT semplice | $f_{\mathbf{x}}(\mathbf{x}; H_i)$ note, $orall i = 0, \dots, M-1$ |</p>
+<p>| HT composta | $\exists j : f_{\mathbf{x}}(\mathbf{x}; H_j)$ ignota almeno in parte |</p>
+<p>| HT deterministica | $\operatorname{Pr}\{H_i\}$ ignote o non definite, $orall i = 0, \dots, M-1$ |</p>
+<p>| HT bayesiana | $\operatorname{Pr}\{H_i\}$ definite e note, $orall i = 0, \dots, M-1$ |</p>
+<p>Tabella 4.2: HT binaria (caso deterministico)</p>
+<p>| Funzione di test binaria | $T(\mathbf{x}) : \hat{H} = egin{cases} H_1, & T(\mathbf{x}) > \gamma \ H_0, & T(\mathbf{x}) < \gamma \end{cases}, \, \gamma 	ext{ soglia}$ |</p>
+<p>| --- | --- |</p>
+<p>| Probabilità di falso allarme | $P_{	ext{FA}} = \operatorname{Pr}\{\hat{H}_1; H_0\} = \int_{R_1} f_{\mathbf{x}}(\mathbf{x}; H_0) \, d\mathbf{x}$ |</p>
+<p>| Probabilità di mancata rivelazione | $P_M = \operatorname{Pr}\{\hat{H}_0; H_1\} = \int_{R_0} f_{\mathbf{x}}(\mathbf{x}; H_1) \, d\mathbf{x}$ |</p>
+<p>| Probabilità di corretta rivelazione | $P_D = \operatorname{Pr}\{\hat{H}_1; H_1\} = \int_{R_1} f_{\mathbf{x}}(\mathbf{x}; H_1) \, d\mathbf{x} = 1 - P_M$ |</p>
+<p>| Rapporto di verosimiglianza | $L(\mathbf{x}) = rac{f_{\mathbf{x}}(\mathbf{x}; H_1)}{f_{\mathbf{x}}(\mathbf{x}; H_0)}$ |</p>
+<p>| Test del rapporto di verosim. (LRT) | $L(\mathbf{x}) > \gamma, \quad \gamma \geq 0$ |</p>
+<p>| Criterio di Neyman e Pearson | $\max_{R_1(\gamma): \, P_{	ext{FA}}(\gamma) = \alpha} P_D$ |</p>
+<p>| Detector di Neyman e Pearson | $T(\mathbf{x}) > \gamma, 	ext{ con } T(\mathbf{x}) = L(\mathbf{x}) 	ext{ e } P_{	ext{FA}}(\gamma) = \alpha$ |</p>
+<p>| Caratt. operativa ricevitore (ROC) | $P_D = g(P_{	ext{FA}}), \, g 	ext{ monotona non decrescente}$ |</p>
+<p>| Concavità della ROC dell&#x27;LRT | $g(\lambda p_1 + (1-\lambda)p_2) \geq \lambda g(p_1) + (1-\lambda)g(p_2), \quad \lambda, p_1, p_2 \in [0, 1]$ |</p>
+<p>| Pendenza della ROC dell&#x27;LRT | $rac{\partial P_D}{\partial P_{	ext{FA}}} = \gamma, \quad \gamma 	ext{ soglia dell'LRT}$ |</p>
+<p>9</p></div>
+          
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 474)</summary><img src="assets/slides/slide_474.jpg" alt="Slide 474" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p475">
+          <div class="slide-header">
+            <h2 class="slide-title">Verifica d&#x27;Ipotesi Binaria e Multipla</h2>
+            <span class="slide-num">Pag. 475</span>
+          </div>
+          <div class="slide-body"><p>Tabella 4.3: HT binaria (caso bayesiano)</p>
+<p>| Probabilità di falso allarme | $P_{	ext{FA}} = \operatorname{Pr}\{\hat{H}_1 | H_0\} = \int_{R_1} f_{\mathbf{x}}(\mathbf{x} | H_0) \, d\mathbf{x}$ |</p>
+<p>| --- | --- |</p>
+<p>| Probabilità di mancata rivelazione | $P_M = \operatorname{Pr}\{\hat{H}_0 | H_1\} = \int_{R_0} f_{\mathbf{x}}(\mathbf{x} | H_1) \, d\mathbf{x}$ |</p>
+<p>| Probabilità di corretta rivelazione | $P_D = \operatorname{Pr}\{\hat{H}_1 | H_1\} = \int_{R_1} f_{\mathbf{x}}(\mathbf{x} | H_1) \, d\mathbf{x} = 1 - P_M$ |</p>
+<p>| Probabilità d&#x27;errore | $P_e = P_M \operatorname{Pr}\{H_1\} + P_{	ext{FA}} \operatorname{Pr}\{H_0\}$ |</p>
+<p>| Rapporto di verosimiglianza | $L(\mathbf{x}) = rac{f_{\mathbf{x}}(\mathbf{x} | H_1)}{f_{\mathbf{x}}(\mathbf{x} | H_0)}$ |</p>
+<p>| Criterio di minima prob. d&#x27;errore | $\min_{R_1(\gamma)} P_e$ |</p>
+<p>| Crit. max. prob. a posteriori (MAP) | $\operatorname{Pr}\{H_1 | \mathbf{x}\} > \operatorname{Pr}\{H_0 | \mathbf{x}\}$ |</p>
+<p>| Detector a minima prob. d&#x27;errore (= Detector MAP) | $T(\mathbf{x}) > \gamma, 	ext{ con } T(\mathbf{x}) = L(\mathbf{x}) 	ext{ e } \gamma = rac{\operatorname{Pr}\{H_0\}}{\operatorname{Pr}\{H_1\}}$ |</p>
+<p>| Crit. max. verosimiglianza (ML) | $f_{\mathbf{x}}(\mathbf{x} | H_1) > f_{\mathbf{x}}(\mathbf{x} | H_0)$ |</p>
+<p>| Detector ML | $T(\mathbf{x}) > \gamma, 	ext{ con } T(\mathbf{x}) = L(\mathbf{x}) 	ext{ e } \gamma = 1$ |</p>
+<p>| Costo di decisione | $C_{ij} 	ext{ se si decide } \hat{H} = H_i 	ext{ quando è vera } H = H_j, 	ext{ con } C_{ij} > C_{jj}, orall j$ |</p>
+<p>| Rischio di Bayes | $R = \sum_{i=0}^{1} \sum_{j=0}^{1} C_{ij} \operatorname{Pr}\{\hat{H}_i | H_j\} \operatorname{Pr}\{H_j\}$ |</p>
+<p>| Criterio di minimo rischio di Bayes | $\min_{R_1(\gamma)} R$ |</p>
+<p>| Detector a minimo rischio di Bayes | $T(\mathbf{x}) > \gamma, 	ext{ con } T(\mathbf{x}) = L(\mathbf{x}) 	ext{ e } \gamma = rac{(C_{10} - C_{00})\operatorname{Pr}\{H_0\}}{(C_{01} - C_{11})\operatorname{Pr}\{H_1\}}$ |</p>
+<p>| Probabilità d&#x27;errore e rischio di Bayes | $	ext{Se } C_{00} = C_{11} = 0 	ext{ e } C_{01} = C_{10} = 1, 	ext{ allora } R = P_e$ |</p>
+<p>Tabella 4.4: HT multipla (caso bayesiano)</p>
+<p>| Funzione di test $M$-aria | $T(\mathbf{x}) : \hat{H} = egin{cases} H_{M-1}, & T(\mathbf{x}) > \gamma_{M-2} \ H_{i \in \{1, \dots, M-2\}}, & \gamma_{i-1} < T(\mathbf{x}) < \gamma_i \ H_0, & T(\mathbf{x}) < \gamma_0 \end{cases}$ |</p>
+<p>| --- | --- |</p>
+<p>| Rischio di Bayes | $R = \sum_{i=0}^{M-1} \sum_{j=0}^{M-1} C_{ij} \operatorname{Pr}\{\hat{H}_i | H_j\} \operatorname{Pr}\{H_j\}$ |</p>
+<p>| Probabilità d&#x27;errore | $P_e = \sum_{i=0}^{M-1} \sum_{j</p>
+<p>eq i} \operatorname{Pr}\{\hat{H}_i | H_j\} \operatorname{Pr}\{H_j\}$ |</p>
+<p>| Probabilità d&#x27;errore e rischio di Bayes | $	ext{Se } C_{ii} = 0,</p>
+<p>orall i, 	ext{ e } C_{ij} = C_{ji} = 1,</p>
+<p>orall i</p>
+<p>eq j, 	ext{ allora } R = P_e$ |</p>
+<p>| Criterio MAP | $\operatorname{Pr}\{H_i | \mathbf{x}\} &gt; \operatorname{Pr}\{H_j | \mathbf{x}\},</p>
+<p>orall j</p>
+<p>eq i$ |</p>
+<p>| Detector a minima prob. d&#x27;errore (= Detector MAP) | $\hat{H} = H_i, 	ext{ con } i = \arg \max_j \operatorname{Pr}\{H_j | \mathbf{x}\} = \arg \max_j f_{\mathbf{x}}(\mathbf{x} | H_j) \operatorname{Pr}\{H_j\}$ |</p>
+<p>| Criterio ML | $f_{\mathbf{x}}(\mathbf{x} | H_i) &gt; f_{\mathbf{x}}(\mathbf{x} | H_j),</p>
+<p>orall j</p>
+<p>eq i$ |</p>
+<p>| Detector ML | $\hat{H} = H_i, 	ext{ con } i = \arg \max_j f_{\mathbf{x}}(\mathbf{x} | H_j)$ |</p>
+<p>Tabella 4.5: HT binaria parametrica composta</p>
+<p>| Parametri deterministici | $	heta_0, 	heta_1, 	ext{ di cui almeno uno incognito}$ |</p>
+<p>| --- | --- |</p>
+<p>| Stime MLE dei parametri | $\hat{	heta}_0 = \arg \max_{	heta_0} f_{\mathbf{x}}(\mathbf{x}; 	heta_0, H_0), \quad \hat{	heta}_1 = \arg \max_{	heta_1} f_{\mathbf{x}}(\mathbf{x}; 	heta_1, H_1)$ |</p>
+<p>| LRT generalizzato (GLRT) | $	ext{LG}(\mathbf{x}) = rac{f_{\mathbf{x}}(\mathbf{x}; \hat{	heta}_1, H_1)}{f_{\mathbf{x}}(\mathbf{x}; \hat{	heta}_0, H_0)} > \gamma, 	ext{ con } \hat{	heta}_0, \hat{	heta}_1 	ext{ stime MLE}$ |</p>
+<p>| Parametri aleatori | $	heta_0 \sim f_{	heta_0}(	heta_0; H_0), \quad 	heta_1 \sim f_{	heta_1}(	heta_1; H_1)$ |</p>
+<p>| LRT con approccio bayesiano | $L(\mathbf{x}) = rac{f_{\mathbf{x}}(\mathbf{x}; H_1)}{f_{\mathbf{x}}(\mathbf{x}; H_0)} = rac{\int_{	heta_1} f_{\mathbf{x}|	heta_1}(\mathbf{x}|	heta_1; H_1) f_{	heta_1}(	heta_1; H_1) \, d	heta_1}{\int_{	heta_0} f_{\mathbf{x}|	heta_0}(\mathbf{x}|	heta_0; H_0) f_{	heta_0}(	heta_0; H_0) \, d	heta_0} > \gamma$ |</p>
+<p>10</p></div>
+          
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 475)</summary><img src="assets/slides/slide_475.jpg" alt="Slide 475" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p476">
+          <div class="slide-header">
+            <h2 class="slide-title">Esempi Grafici</h2>
+            <span class="slide-num">Pag. 476</span>
+          </div>
+          <div class="slide-body"><p>5 Esempi grafici</p>
+<p>5.1 Teoria dell&#x27;Informazione</p>
+<p>Figura 5.1: Diagramma di Venn dell&#x27;entropia e dell&#x27;informazione mutua.</p>
+<p>Figura 5.2: Diagramma di Venn dell&#x27;informazione mutua condizionata.</p>
+<p>5.2 Codifica di Sorgente</p>
+<p>Figura 5.3: Diagramma di Voronoi con regioni di assegnazione e punti di riproduzione.</p>
+<p>11</p></div>
+          
+          <div class="fig-wrap"><img src="assets/slides/slide_476.jpg" alt="Slide 476" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p477">
+          <div class="slide-header">
+            <h2 class="slide-title">Codifica di Huffman</h2>
+            <span class="slide-num">Pag. 477</span>
+          </div>
+          <div class="slide-body"><p>Figura 5.4: Costruzione di un codice binario di Huffman.</p>
+<p>12</p></div>
+          
+          <div class="fig-wrap"><img src="assets/slides/slide_477.jpg" alt="Slide 477" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p478">
+          <div class="slide-header">
+            <h2 class="slide-title">Costruzione di un codice ternario di Huffman</h2>
+            <span class="slide-num">Pag. 478</span>
+          </div>
+          <div class="slide-body"><p>Figura 5.5: Costruzione di un codice ternario di Huffman.</p>
+<p>1) AVVIO</p>
+<ul>
+<li>A: $0.10$</li>
+<li>B: $0.25$</li>
+<li>C: $0.10$</li>
+<li>D: $0.20$</li>
+<li>E: $0.25$</li>
+<li>F: $0.10$</li>
+</ul>
+<p>2) ORDINA, METTI I POSTICCI E SCEGLI</p>
+<ul>
+<li>B: $0.25$</li>
+<li>E: $0.25$</li>
+<li>D: $0.20$</li>
+<li>A: $0.10$</li>
+<li>C: $0.10$</li>
+<li>F: $0.10$</li>
+<li>G: $0.00$</li>
+</ul>
+<p>3) FONDI</p>
+<ul>
+<li>B: $0.25$</li>
+<li>E: $0.25$</li>
+<li>D: $0.20$</li>
+<li>A: $0.10$</li>
+<li>C: $0.10$</li>
+<li>F: $0.10$</li>
+<li>G: $0.00$</li>
+</ul>
+<p>4) ORDINA E SCEGLI</p>
+<ul>
+<li>B: $0.25$</li>
+<li>E: $0.25$</li>
+<li>D: $0.20$</li>
+<li>[nodo combinato]: $0.2$</li>
+<li>C: $0.10$</li>
+<li>F: $0.10$</li>
+<li>G: $0.00$</li>
+<li>A: $0.10$</li>
+</ul>
+<p>5) FONDI</p>
+<ul>
+<li>B: $0.25$</li>
+<li>E: $0.25$</li>
+<li>[nodo combinato]: $0.5$</li>
+<li>D: $0.20$</li>
+<li>[nodo combinato]: $0.2$</li>
+<li>C: $0.10$</li>
+<li>F: $0.10$</li>
+<li>G: $0.00$</li>
+<li>A: $0.10$</li>
+</ul>
+<p>6) ORDINA</p>
+<ul>
+<li>[nodo combinato]: $0.5$</li>
+<li>B: $0.25$</li>
+<li>E: $0.25$</li>
+<li>D: $0.20$</li>
+<li>[nodo combinato]: $0.2$</li>
+<li>C: $0.10$</li>
+<li>F: $0.10$</li>
+<li>G: $0.00$</li>
+<li>A: $0.10$</li>
+</ul>
+<p>7) ETICHETTA</p>
+<p>Struttura ad albero con rami etichettati $0, 1, 2$:</p>
+<ul>
+<li>Ramo 0: sottostruttura con nodi D ($C(x) = 00$), C ($010$), F ($011$)</li>
+<li>Ramo 1: B: $1$</li>
+<li>Ramo 2: E: $2$</li>
+</ul></div>
+          
+          <div class="fig-wrap"><img src="assets/slides/slide_478.jpg" alt="Slide 478" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p479">
+          <div class="slide-header">
+            <h2 class="slide-title">Costruzione di codici di Fano e Shannon-Fano-Elias</h2>
+            <span class="slide-num">Pag. 479</span>
+          </div>
+          <div class="slide-body"><p>Figura 5.6: Costruzione di un codice di Fano.</p>
+<p>Tabelle successive che mostrano la suddivisione delle probabilità per la costruzione del codice di Fano.</p>
+<p>Figura 5.7: Costruzione di un codice di Shannon-Fano-Elias.</p>
+<p>Tabella dei valori:</p>
+<p>| $x$ | $p(x)$ | $F(x-1)$ | $F(x) = \sum_{a \le x} p(a)$ | $\bar{F}(x) = \frac{F(x-1)+F(x)}{2}$ | $l(x) = \left\lfloor \log \frac{1}{p(x)} \right\rfloor + 1$ | $C(x)$ |</p>
+<p>|---|---|---|---|---|---|---|</p>
+<p>| 1 | $0.25$ | $0.0$ | $0.25$ | $0.125 = 0.001_2$ | $3$ | $001$ |</p>
+<p>| 2 | $0.25$ | $0.25$ | $0.5$ | $0.375 = 0.011_2$ | $3$ | $011$ |</p>
+<p>| 3 | $0.2$ | $0.5$ | $0.7$ | $0.6 = 0.10011_2$ | $4$ | $1001$ |</p>
+<p>| 4 | $0.15$ | $0.7$ | $0.85$ | $0.775 = 0.1100011_2$ | $4$ | $1100$ |</p>
+<p>| 5 | $0.15$ | $0.85$ | $1.0$ | $0.925 = 0.1110110_2$ | $4$ | $1110$ |</p></div>
+          
+          <div class="fig-wrap"><img src="assets/slides/slide_479.jpg" alt="Slide 479" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p480">
+          <div class="slide-header">
+            <h2 class="slide-title">Costruzione di una parola di codice aritmetico</h2>
+            <span class="slide-num">Pag. 480</span>
+          </div>
+          <div class="slide-body"><p>Figura 5.8: Costruzione di una parola di codice aritmetico.</p>
+<p>$$\mathcal{X} = \{\text{A}, \text{B}, \text{C}\}, \quad p(x) = \{0.4, 0.4, 0.2\}$$</p>
+<p>$$x^4 = \text{BACA}$$</p>
+<p>$$\operatorname{Pr}\{x^4\} = 0.4 \cdot 0.4 \cdot 0.2 \cdot 0.4 = 0.0128$$</p>
+<p>$$l(x^4) = \log \frac{1}{p(x^4)} + 2 = 6.29 \approx 7$$</p>
+<p>Diagramma a intervalli per la codifica aritmetica iterativa.</p>
+<p>Calcoli:</p>
+<p>$$0.5344 \times 2 = 1.0688$$</p>
+<p>$$0.0688 \times 2 = 0.1376$$</p>
+<p>$$0.1376 \times 2 = 0.2752$$</p>
+<p>$$0.2752 \times 2 = 0.5504$$</p>
+<p>$$0.5504 \times 2 = 1.1008$$</p>
+<p>$$0.1008 \times 2 = 0.2016$$</p>
+<p>$$0.2016 \times 2 = 0.4032$$</p>
+<p>$$0.4032 \times 2 = 0.8064$$</p>
+<p>$$0.8064 \times 2 = 1.6128$$</p>
+<p>$$\dots$$</p>
+<p>$$0.5344 = 0.100010001 \dots_2 \longrightarrow C(x^4) = \mathbf{1000100}$$</p></div>
+          
+          <div class="fig-wrap"><img src="assets/slides/slide_480.jpg" alt="Slide 480" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p481">
+          <div class="slide-header">
+            <h2 class="slide-title">Costruzione di una parola di codice LZ77</h2>
+            <span class="slide-num">Pag. 481</span>
+          </div>
+          <div class="slide-body"><p>Figura 5.9: Costruzione di una parola di codice LZ77.</p>
+<p>$$\mathcal{X} = \{\text{A}, \text{B}\}, \quad x^{17} = \text{A,B,B,ABBABB,BA,A,BA,BA,A}$$</p>
+<p>$$C^*(x^{17}) = 00, 01, 01, 110101, 111001, 00, 110001, 101001, 00$$</p>
+<p>$$l(x^{17}) = 34$$</p>
+<p>Tabella di codifica LZ77:</p>
+<p>| Stato memoria | Codice tag | $C(x)$ |</p>
+<p>|---|---|---|</p>
+<p>| $\text{ABBABB}$ | $(0,\text{A})$ | $00$ |</p>
+<p>| $\text{ABBABBA}$ | $(0,\text{B})$ | $01$ |</p>
+<p>| $\text{ABBABBAB}$ | $(1,1,1) \circ (0,\text{B})$ | $100000 \circ 01$ |</p>
+<p>| $\text{ABBABBABB}$ | $(1,3,6)$ | $110101$ |</p>
+<p>| $\text{BABBEAABAB}$ | $(1,4,2)$ | $111001$ |</p>
+<p>| $\text{BBBAABABAA}$ | $(1,1,1) \circ (0,\text{A})$ | $100000 \circ 00$ |</p>
+<p>| $\text{BBAABABAA}$ | $(1,3,2)$ | $110001$ |</p>
+<p>| $\text{AABABAA}$ | $(1,2,2)$ | $101001$ |</p>
+<p>| $\text{BABAA}$ | $(1,1,1) \circ (0,\text{A})$ | $100000 \circ 00$ |</p></div>
+          
+          <div class="fig-wrap"><img src="assets/slides/slide_481.jpg" alt="Slide 481" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p482">
+          <div class="slide-header">
+            <h2 class="slide-title">Costruzione di una parola di codice LZ78</h2>
+            <span class="slide-num">Pag. 482</span>
+          </div>
+          <div class="slide-body"><p>Figura 5.10: Costruzione di una parola di codice LZ78.</p>
+<p>$$\mathcal{X} = \{\text{A}, \text{B}\}, \quad x^{17} = \text{A,B,BA,BB,AB,BBA,ABA,BAA}$$</p>
+<p>$$C^*(x^{17}) = 0, 01, 100, 0011, 1000, 1010, 0110$$</p>
+<p>$$l(x^{17}) = 25$$</p>
+<p>Diagrammi ad albero progressivi che illustrano l&#x27;aggiunta di nodi e la generazione dei codici per LZ78.</p></div>
+          
+          <div class="fig-wrap"><img src="assets/slides/slide_482.jpg" alt="Slide 482" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p483">
+          <div class="slide-header">
+            <h2 class="slide-title">Costruzione di una parola di codice LZW</h2>
+            <span class="slide-num">Pag. 483</span>
+          </div>
+          <div class="slide-body"><p>Figura 5.11: Costruzione di una parola di codice LZW.</p>
+<p>$$\mathcal{X} = \{\text{A}, \text{B}\}, \quad x^{17} = \text{A,B,B,AB,BA,BB,BA,AB,ABA,A}$$</p>
+<p>$$C^*(x^{17}) = 0, 01, 01, 010, 100, 011, 100, 0010, 1001, 0000$$</p>
+<p>$$l(x^{17}) = 29$$</p>
+<p>Tabelle di dizionario indicizzate progressive per la codifica LZW.</p></div>
+          
+          <div class="fig-wrap"><img src="assets/slides/slide_483.jpg" alt="Slide 483" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p484">
+          <div class="slide-header">
+            <h2 class="slide-title">Teoria della Stima</h2>
+            <span class="slide-num">Pag. 484</span>
+          </div>
+          <div class="slide-body"><p>Mercato italiano dell&#x27;energia elettrica, da gennaio 2020 a settembre 2021</p>
+<p>Prezzo (€/MWh)</p>
+<p>$n$ (mese)</p>
+<p>Figura 5.12: Esempio di stima lineare ai minimi quadrati. Fonte dati: GME</p></div>
+          
+          <div class="fig-wrap"><img src="assets/slides/slide_484.jpg" alt="Slide 484" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p485">
+          <div class="slide-header">
+            <h2 class="slide-title">Teoria della Decisione</h2>
+            <span class="slide-num">Pag. 485</span>
+          </div>
+          <div class="slide-body"><p>$x = A + w$</p>
+<p>$H_0 : A = 0$</p>
+<p>$H_1 : A = 1$</p>
+<p>Figura 5.13: Esempio di HT binaria, parametrica, semplice e deterministica.</p>
+<p>$x = A + w$</p>
+<p>$H_0 : A = 0$</p>
+<p>$H_1 : A \neq 0$</p>
+<p>Figura 5.14: Esempio di HT binaria, parametrica, composta e deterministica.</p>
+<p>$x = A + w$</p>
+<p>$H_0 : A = 0, \quad \Pr\{H_0\} = 0.4$</p>
+<p>$H_1 : A = 1, \quad \Pr\{H_1\} = 0.6$</p>
+<p>Figura 5.15: Esempio di detector MAP per HT binaria, parametrica, semplice e bayesiana.</p></div>
+          
+          <div class="fig-wrap"><img src="assets/slides/slide_485.jpg" alt="Slide 485" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p486">
+          <div class="slide-header">
+            <h2 class="slide-title">Teoria della Decisione</h2>
+            <span class="slide-num">Pag. 486</span>
+          </div>
+          <div class="slide-body"><p>$x = A + w$</p>
+<p>$H_0 : A = 0, \quad \Pr\{H_0\} = 0.5$</p>
+<p>$H_1 : A = 1, \quad \Pr\{H_1\} = 0.5$</p>
+<p>Figura 5.16: Esempio di detector ML per HT binaria, parametrica, semplice e bayesiana equiprobabile.</p>
+<p>$x = A + w$</p>
+<p>$H_0 : A = -3, \quad \Pr\{H_0\} = 0.22$</p>
+<p>$H_1 : A = -1, \quad \Pr\{H_1\} = 0.38$</p>
+<p>$H_2 : A = +1, \quad \Pr\{H_2\} = 0.25$</p>
+<p>$H_3 : A = +3, \quad \Pr\{H_3\} = 0.15$</p>
+<p>Figura 5.17: Esempio di detector MAP per HT multipla, parametrica, semplice e bayesiana.</p>
+<p>$x = A + w$</p>
+<p>$H_0 : A = -3, \quad \Pr\{H_0\} = 0.25$</p>
+<p>$H_1 : A = -1, \quad \Pr\{H_1\} = 0.25$</p>
+<p>$H_2 : A = +1, \quad \Pr\{H_2\} = 0.25$</p>
+<p>$H_3 : A = +3, \quad \Pr\{H_3\} = 0.25$</p>
+<p>Figura 5.18: Esempio di detector ML per HT multipla, parametrica, semplice e bayesiana equiprobabile.</p></div>
+          
+          <div class="fig-wrap"><img src="assets/slides/slide_486.jpg" alt="Slide 486" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p487">
+          <div class="slide-header">
+            <h2 class="slide-title">Riferimenti bibliografici</h2>
+            <span class="slide-num">Pag. 487</span>
+          </div>
+          <div class="slide-body"><p>[1] T. M. Cover e J. A. Thomas, <em>Elements of Information Theory</em>, 2a ed., Wiley-Interscience, 2006.</p>
+<p>[2] S. M. Kay, <em>Fundamentals of Statistical Signal Processing, Vol. I: Estimation Theory</em>, Prentice-Hall, 1993.</p>
+<p>[3] S. M. Kay, <em>Fundamentals of Statistical Signal Processing, Vol. II: Detection Theory</em>, Prentice-Hall, 1998.</p>
+<p>[4] L. L. Scharf, <em>Statistical Signal Processing</em>, Addison-Wesley, 1991.</p>
+<p>[5] K. Sayood, <em>Introduction to Data Compression</em>, 3a ed., Morgan-Kauffman, 2006.</p></div>
+          
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 487)</summary><img src="assets/slides/slide_487.jpg" alt="Slide 487" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+      <div class="nav-bar"><a href="cap12.html">← Capitolo 12</a><a href="index.html">🏠 Indice Generale</a><span></span></div>
+    </main>
+  </div>
+  <div class="modal" id="zoomModal" onclick="this.classList.remove('open')"><img id="zoomImg" src="" /></div>
+  <script>function openZoom(src){document.getElementById('zoomImg').src=src;document.getElementById('zoomModal').classList.add('open');}</script>
+</body></html>

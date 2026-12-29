@@ -1,0 +1,1900 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Capitolo 11 — Estimation Theory (Classica e Bayesiana) — Libro IET Italiano</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+  <style>
+    :root { --bg:#0f172a; --panel:#1e293b; --card:#162032; --text:#f1f5f9; --muted:#94a3b8; --accent:#38bdf8; --green:#4ade80; --amber:#fbbf24; --border:#334155; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; background:var(--bg); color:var(--text); line-height:1.65; }
+    a { color:var(--accent); text-decoration:none; }
+    a:hover { text-decoration:underline; }
+    .layout { display:flex; min-height:100vh; }
+    .sidebar { width:310px; flex-shrink:0; background:#0b1220; border-right:1px solid var(--border); padding:20px 16px; position:sticky; top:0; height:100vh; overflow-y:auto; }
+    .sidebar h2 { font-size:14px; text-transform:uppercase; letter-spacing:0.6px; color:var(--accent); margin:0 0 12px; }
+    .toc-link { display:block; padding:6px 10px; border-radius:6px; font-size:13px; color:var(--muted); margin-bottom:2px; }
+    .toc-link:hover { background:var(--panel); color:var(--text); text-decoration:none; }
+    .main { flex:1; max-width:1040px; margin:0 auto; padding:28px 32px 64px; }
+    .nav-bar { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:12px 16px; background:var(--panel); border:1px solid var(--border); border-radius:10px; margin-bottom:24px; flex-wrap:wrap; }
+    .slide-card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:22px 24px; margin-bottom:22px; }
+    .slide-header { display:flex; justify-content:space-between; align-items:baseline; gap:12px; border-bottom:1px solid var(--border); padding-bottom:10px; margin-bottom:14px; }
+    .slide-num { font-family:monospace; font-size:12px; font-weight:700; color:var(--accent); background:rgba(56,189,248,0.12); padding:3px 9px; border-radius:999px; }
+    .slide-title { margin:0; font-size:20px; color:#fff; flex:1; }
+    .slide-body ul { padding-left:22px; margin:8px 0; }
+    .slide-body li { margin:5px 0; }
+    .slide-body p { margin:8px 0; }
+    .note-box { margin-top:14px; padding:12px 14px; background:rgba(251,191,36,0.1); border-left:4px solid var(--amber); border-radius:6px; font-size:14px; color:#fde68a; }
+    .fig-wrap { margin-top:16px; text-align:center; }
+    .fig-wrap img { max-width:100%; max-height:460px; border-radius:8px; border:1px solid var(--border); cursor:zoom-in; }
+    details.orig-slide { margin-top:12px; }
+    details.orig-slide summary { cursor:pointer; font-size:13px; color:var(--muted); user-select:none; }
+    details.orig-slide img { max-width:100%; margin-top:10px; border-radius:8px; border:1px solid var(--border); cursor:zoom-in; }
+    .search-box { width:100%; padding:10px 14px; border-radius:8px; border:1px solid var(--border); background:var(--panel); color:var(--text); font-size:15px; margin-bottom:20px; }
+    .cap-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(300px,1fr)); gap:16px; }
+    .cap-card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:16px 18px; display:block; }
+    .cap-card:hover { border-color:var(--accent); text-decoration:none; }
+    .modal { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.88); z-index:999; align-items:center; justify-content:center; padding:20px; }
+    .modal.open { display:flex; }
+    .modal img { max-width:95vw; max-height:92vh; border-radius:8px; }
+    @media (max-width: 900px) { .sidebar { display:none; } .main { padding:16px; } }
+  </style>
+</head>
+<body>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <div style="margin-bottom:14px;"><a href="index.html"><b>📚 Indice del Libro</b></a></div>
+      <h2>Capitolo 11 — Estimation Theory (Classica e Bayesiana)</h2>
+      <a class="toc-link" href="#p302"><b>p.302</b> · Teoria della Stima</a><a class="toc-link" href="#p303"><b>p.303</b> · Indice</a><a class="toc-link" href="#p304"><b>p.304</b> · Riferimenti bibliografici</a><a class="toc-link" href="#p305"><b>p.305</b> · Motivazione</a><a class="toc-link" href="#p306"><b>p.306</b> · Cos&#x27;è uno stimatore?</a><a class="toc-link" href="#p307"><b>p.307</b> · Classical Estimation</a><a class="toc-link" href="#p308"><b>p.308</b> · Bayesian Estimation</a><a class="toc-link" href="#p309"><b>p.309</b> · PART 1 - Classical Estimation</a><a class="toc-link" href="#p310"><b>p.310</b> · Classical Estimation</a><a class="toc-link" href="#p311"><b>p.311</b> · Estimation Error</a><a class="toc-link" href="#p312"><b>p.312</b> · Bias</a><a class="toc-link" href="#p313"><b>p.313</b> · Example: DC Level</a><a class="toc-link" href="#p314"><b>p.314</b> · Esempio: Livello DC (distorsione)</a><a class="toc-link" href="#p315"><b>p.315</b> · Promemoria</a><a class="toc-link" href="#p316"><b>p.316</b> · Varianza</a><a class="toc-link" href="#p317"><b>p.317</b> · Esempio: Livello DC (varianza)</a><a class="toc-link" href="#p318"><b>p.318</b> · Bias and variance</a><a class="toc-link" href="#p319"><b>p.319</b> · Come trovare un buon stimatore?</a><a class="toc-link" href="#p320"><b>p.320</b> · Dimostrazione di $\text{MSE}\{\hat{\theta}\} = \text{Var}\{\hat{\theta}\} + b^2(\theta)$</a><a class="toc-link" href="#p321"><b>p.321</b> · 1.1 Minimum Variance Unbiased (MVU) Estimation</a><a class="toc-link" href="#p322"><b>p.322</b> · Minimum Variance Unbiased estimation</a><a class="toc-link" href="#p323"><b>p.323</b> · Finding the MVU estimator</a><a class="toc-link" href="#p324"><b>p.324</b> · 1.2 Cramer-Rao Lower Bound (CRLB)</a><a class="toc-link" href="#p325"><b>p.325</b> · Cramer-Rao lower bound (CRLB)</a><a class="toc-link" href="#p326"><b>p.326</b> · Teorema CRLB</a><a class="toc-link" href="#p327"><b>p.327</b> · Teorema CRLB</a><a class="toc-link" href="#p328"><b>p.328</b> · Esempio: CRLB per livello in continua (DC level)</a><a class="toc-link" href="#p329"><b>p.329</b> · Esempio: CRLB per livello in continua (DC level)</a><a class="toc-link" href="#p330"><b>p.330</b> · Esempio: CRLB per livello in continua (DC level)</a><a class="toc-link" href="#p331"><b>p.331</b> · Trasformazione di parametri</a><a class="toc-link" href="#p332"><b>p.332</b> · Trasformazione dei parametri</a><a class="toc-link" href="#p333"><b>p.333</b> · Esempio: guadagno da livello DC</a><a class="toc-link" href="#p334"><b>p.334</b> · Esempio: guadagno da livello DC</a><a class="toc-link" href="#p335"><b>p.335</b> · CRLB theorem - vector case</a><a class="toc-link" href="#p336"><b>p.336</b> · Teorema CRLB - caso vettoriale</a><a class="toc-link" href="#p337"><b>p.337</b> · Example: line fitting</a><a class="toc-link" href="#p338"><b>p.338</b> · Esempio: Line Fitting</a><a class="toc-link" href="#p339"><b>p.339</b> · Esempio: Line Fitting</a><a class="toc-link" href="#p340"><b>p.340</b> · Esempio: Line Fitting</a><a class="toc-link" href="#p341"><b>p.341</b> · 1.3 Best Linear Unbiased Estimator (BLUE)</a><a class="toc-link" href="#p342"><b>p.342</b> · Best Linear Unbiased Estimator</a><a class="toc-link" href="#p343"><b>p.343</b> · BLUE - Unbiased</a><a class="toc-link" href="#p344"><b>p.344</b> · BLUE - Varianza Minima</a><a class="toc-link" href="#p345"><b>p.345</b> · BLUE - Soluzione</a><a class="toc-link" href="#p346"><b>p.346</b> · Esempio: DC con rumore colorato</a><a class="toc-link" href="#p347"><b>p.347</b> · BLUE - Caso Vettoriale</a><a class="toc-link" href="#p348"><b>p.348</b> · BLUE - Caso Vettoriale</a><a class="toc-link" href="#p349"><b>p.349</b> · Proprietà del BLUE</a><a class="toc-link" href="#p350"><b>p.350</b> · Maximum Likelihood Estimator (MLE)</a><a class="toc-link" href="#p351"><b>p.351</b> · Maximum Likelihood Estimator</a><a class="toc-link" href="#p352"><b>p.352</b> · Principio del MLE</a><a class="toc-link" href="#p353"><b>p.353</b> · Calcolo del MLE</a><a class="toc-link" href="#p354"><b>p.354</b> · Esempio: Livello DC pari alla varianza del rumore</a><a class="toc-link" href="#p355"><b>p.355</b> · Esempio: Livello DC pari alla varianza del rumore</a><a class="toc-link" href="#p356"><b>p.356</b> · Proprietà del MLE</a><a class="toc-link" href="#p357"><b>p.357</b> · Trasformazione di parametri</a><a class="toc-link" href="#p358"><b>p.358</b> · MLE - Caso vettoriale</a><a class="toc-link" href="#p359"><b>p.359</b> · Esempio: DC e varianza del rumore</a><a class="toc-link" href="#p360"><b>p.360</b> · Esempio: DC e varianza del rumore</a><a class="toc-link" href="#p361"><b>p.361</b> · MLE - Modello lineare Gaussiano</a><a class="toc-link" href="#p362"><b>p.362</b> · Least Squares Estimator (LSE)</a><a class="toc-link" href="#p363"><b>p.363</b> · Least Squares Estimator</a><a class="toc-link" href="#p364"><b>p.364</b> · Esempio: LSE per livello DC</a><a class="toc-link" href="#p365"><b>p.365</b> · Esempio: LSE lineare</a><a class="toc-link" href="#p366"><b>p.366</b> · Linear LSE - Caso vettoriale</a><a class="toc-link" href="#p367"><b>p.367</b> · Principio di ortogonalità</a><a class="toc-link" href="#p368"><b>p.368</b> · Interpretazione geometrica</a><a class="toc-link" href="#p369"><b>p.369</b> · Adattamento di linee (Line Fitting)</a><a class="toc-link" href="#p370"><b>p.370</b> · PARTE 2</a><a class="toc-link" href="#p371"><b>p.371</b> · Stima Bayesiana</a><a class="toc-link" href="#p372"><b>p.372</b> · Stima Bayesiana</a><a class="toc-link" href="#p373"><b>p.373</b> · MSE Bayesiano</a><a class="toc-link" href="#p374"><b>p.374</b> · Promemoria</a><a class="toc-link" href="#p375"><b>p.375</b> · MSE Bayesiano vs Classico</a><a class="toc-link" href="#p376"><b>p.376</b> · 2.1 Stima MMSE (Minimum Mean Square Error)</a><a class="toc-link" href="#p377"><b>p.377</b> · Minimum Mean Square Error</a><a class="toc-link" href="#p378"><b>p.378</b> · MMSE Estimator</a><a class="toc-link" href="#p379"><b>p.379</b> · MMSE Estimator</a><a class="toc-link" href="#p380"><b>p.380</b> · Promemoria</a><a class="toc-link" href="#p381"><b>p.381</b> · Trovare lo stimatore MMSE</a><a class="toc-link" href="#p382"><b>p.382</b> · Esempio: Livello DC con prior pdf Gaussiana</a><a class="toc-link" href="#p383"><b>p.383</b> · Esempio: Livello DC con prior pdf Gaussiana</a><a class="toc-link" href="#p384"><b>p.384</b> · Esempio: Livello DC con prior pdf Gaussiana</a><a class="toc-link" href="#p385"><b>p.385</b> · Dimostrazione di $\text{BMSE}\{\hat{\theta}_{\text{MMSE}}\} = \int \sigma_{\theta|x}^2 f_x(x)dx$</a><a class="toc-link" href="#p386"><b>p.386</b> · MMSE estimator – vector case</a><a class="toc-link" href="#p387"><b>p.387</b> · Linear Gaussian model</a><a class="toc-link" href="#p388"><b>p.388</b> · Linear Gaussian model</a><a class="toc-link" href="#p389"><b>p.389</b> · Is the MMSE estimator biased?</a><a class="toc-link" href="#p390"><b>p.390</b> · Linear MMSE (LMMSE) Estimation</a><a class="toc-link" href="#p391"><b>p.391</b> · Linear MMSE estimator</a><a class="toc-link" href="#p392"><b>p.392</b> · LMMSE estimator</a><a class="toc-link" href="#p393"><b>p.393</b> · LMMSE estimator</a><a class="toc-link" href="#p394"><b>p.394</b> · LMMSE estimator</a><a class="toc-link" href="#p395"><b>p.395</b> · LMMSE estimator</a><a class="toc-link" href="#p396"><b>p.396</b> · Example: DC level with uniform prior pdf</a><a class="toc-link" href="#p397"><b>p.397</b> · Example: DC level with uniform prior pdf</a><a class="toc-link" href="#p398"><b>p.398</b> · Esempio: Livello DC con PDF a priori uniforme</a><a class="toc-link" href="#p399"><b>p.399</b> · Esempio: Livello DC con PDF a priori uniforme</a><a class="toc-link" href="#p400"><b>p.400</b> · Esempio: Livello DC con PDF a priori uniforme</a><a class="toc-link" href="#p401"><b>p.401</b> · Stimatore LMMSE - caso vettoriale</a><a class="toc-link" href="#p402"><b>p.402</b> · Modello lineare</a><a class="toc-link" href="#p403"><b>p.403</b> · Modello lineare</a><a class="toc-link" href="#p404"><b>p.404</b> · Sommario Finale</a><a class="toc-link" href="#p405"><b>p.405</b> · Riepilogo degli stimatori</a>
+    </aside>
+    <main class="main">
+      <div class="nav-bar"><a href="cap10.html">← Capitolo 10</a><a href="index.html">🏠 Indice Generale</a><a href="cap12.html">Capitolo 12 →</a></div>
+      <h1 style="margin:0 0 6px;">Capitolo 11 — Estimation Theory (Classica e Bayesiana)</h1>
+      <p style="color:var(--muted); margin:0 0 24px;">Parte II · Prof. Ruggini (lec11) · Pagine 302–405</p>
+      
+        <article class="slide-card" id="p302">
+          <div class="slide-header">
+            <h2 class="slide-title">Teoria della Stima</h2>
+            <span class="slide-num">Pag. 302</span>
+          </div>
+          <div class="slide-body"><p>Ingegneria Informatica e Robotica</p>
+<p>Estimation and Information Theory</p>
+<p># ESTIMATION THEORY</p>
+<p>Luca Rugini</p>
+<p>A.A. 2022/23</p></div>
+          
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 302)</summary><img src="assets/slides/slide_302.jpg" alt="Slide 302" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p303">
+          <div class="slide-header">
+            <h2 class="slide-title">Indice</h2>
+            <span class="slide-num">Pag. 303</span>
+          </div>
+          <div class="slide-body"><p># Content</p>
+<p>1. Classical Estimation</p>
+<ul>
+<li>1.1 Minimum Variance Unbiased (MVU) Estimation</li>
+<li>1.2 Cramer-Rao Lower Bound (CRLB)</li>
+<li>1.3 Best Linear Unbiased Estimator (BLUE)</li>
+<li>1.4 Maximum Likelihood Estimator (MLE)</li>
+<li>1.5 Least Squares Estimator (LSE)</li>
+</ul>
+<p>2. Bayesian Estimation</p>
+<ul>
+<li>2.1 Minimum Mean Square Error (MMSE) Estimation</li>
+<li>2.2 Linear MMSE (LMMSE) Estimation</li>
+</ul></div>
+          
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 303)</summary><img src="assets/slides/slide_303.jpg" alt="Slide 303" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p304">
+          <div class="slide-header">
+            <h2 class="slide-title">Riferimenti bibliografici</h2>
+            <span class="slide-num">Pag. 304</span>
+          </div>
+          <div class="slide-body"><p># References</p>
+<ul>
+<li>Textbook</li>
+</ul>
+<p>S. Kay, Fundamentals of Statistical Signal Processing Vol. I: Estimation Theory, Prentice Hall, 1993</p>
+<ul>
+<li>These slides</li>
+</ul>
+<p>Disponibili nel repository di Unistudium</p>
+<ul>
+<li>Further details</li>
+</ul>
+<p>Estimation Theory, slide di A. Karimi (EPFL)</p>
+<p>https://www.epfl.ch/labs/la/wp-content/uploads/2018/08/EstimationTheory.pdf</p></div>
+          
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 304)</summary><img src="assets/slides/slide_304.jpg" alt="Slide 304" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p305">
+          <div class="slide-header">
+            <h2 class="slide-title">Motivazione</h2>
+            <span class="slide-num">Pag. 305</span>
+          </div>
+          <div class="slide-body"><p># Motivation</p>
+<ul>
+<li>Dato un insieme di dati (osservazioni) che dipendono da un parametro sconosciuto, uno stimatore tenta di estrarre informazioni ignote da dati rumorosi, utilizzando tecniche di elaborazione del segnale</li>
+</ul>
+<ul>
+<li>Le applicazioni sono molteplici; tra queste troviamo</li>
+<li>Radar</li>
+<li>Sonar</li>
+<li>Voce (es. brano reso digitale)</li>
+<li>Elaborazione delle immagini</li>
+<li>Biomedicina</li>
+<li>Comunicazioni</li>
+<li>Controllo</li>
+<li>Sismologia</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Dati reali, già noti e in numero finito $x[n] \to \underline{x} \quad n=0,\dots,N-1$
+dim. dati\Dato un insieme di dati (osservazioni) che dipendono da un parametro sconosciuto, uno stimatore tenta di estrarre un&#x27;informazione sconosciuta da dati rumorosi, utilizzando tecniche di elaborazione del segnale
+Le applicazioni sono molte; alcune di loro sono
+Nella stima si ha un $\theta$ variabile, casistica discreta.
+Detection, si applicano i concetti della teoria della stima.</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 305)</summary><img src="assets/slides/slide_305.jpg" alt="Slide 305" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p306">
+          <div class="slide-header">
+            <h2 class="slide-title">Cos&#x27;è uno stimatore?</h2>
+            <span class="slide-num">Pag. 306</span>
+          </div>
+          <div class="slide-body"><p># What is an estimator?</p>
+<ul>
+<li>Dato un insieme di dati $\{x[0], x[1], \dots, x[N-1]\}$ che dipendono da un parametro sconosciuto $\theta$, uno stimatore è una funzione $g$ dei dati che produce una stima del parametro ignoto:</li>
+</ul>
+<p>$$\hat{\theta} = g(x[0], \dots, x[N-1])$$</p>
+<ul>
+<li>Il parametro sconosciuto $\theta$ è uno scalare (o un vettore)</li>
+</ul>
+<ul>
+<li>Esistono due approcci per la stima:</li>
+</ul>
+<p>stima classica e stima Bayesiana</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Dato un insieme di dati
+che dipendono da un parametro incognito $\theta$, uno stimatore è una funzione $g$ dei dati che produce una stima del parametro sconosciuto
+bisogna capire qual è il $g$ migliore.
+Il parametro sconosciuto $\theta$ è scalare (o vettore)
+Esistono due approcci per la stima:
+la stima classica e la stima Bayesiana</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 306)</summary><img src="assets/slides/slide_306.jpg" alt="Slide 306" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p307">
+          <div class="slide-header">
+            <h2 class="slide-title">Classical Estimation</h2>
+            <span class="slide-num">Pag. 307</span>
+          </div>
+          <div class="slide-body"><p># Stima classica</p>
+<ul>
+<li>Si assume che il vero parametro sconosciuto $\theta$ sia fisso e deterministico</li>
+</ul>
+<ul>
+<li>I dati $\{x[0], x[1], \dots, x[N-1]\}$ sono modellati come casuali, con pdf $f_x(x[0], \dots, x[N-1]; \theta)$ che dipende dal vero parametro sconosciuto $\theta$</li>
+</ul>
+<ul>
+<li>Il parametro stimato è una variabile aleatoria:</li>
+</ul>
+<p>$$\hat{\theta} = g(x[0], \dots, x[N-1])$$</p>
+<ul>
+<li>Le prestazioni dello stimatore vengono valutate statisticamente (usando la pdf/bias/varianza di $\hat{\theta}$)</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Si presume che il vero parametro sconosciuto $\theta$ sia fisso e deterministico
+I dati sono modellati come casuali, con pdf $f_x(x[0], \dots, x[N-1]; \theta)$ che dipende dal vero parametro sconosciuto $\theta$ deterministico
+Il parametro stimato è una variabile aleatoria
+La performance dello stimatore viene valutata statisticamente (usando la pdf/bias/varianza di $\hat{\theta}$)</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 307)</summary><img src="assets/slides/slide_307.jpg" alt="Slide 307" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p308">
+          <div class="slide-header">
+            <h2 class="slide-title">Bayesian Estimation</h2>
+            <span class="slide-num">Pag. 308</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Si assume che il vero parametro sconosciuto $\theta$ sia una variabile aleatoria con statistiche note (come una pdf nota) che possono essere sfruttate per la stima</li>
+<li>La pdf congiunta dei dati e del parametro sconosciuto è</li>
+</ul>
+<p>$$f_{x\theta}(x[0], \dots, x[N-1], \theta) = f_{x|\theta}(x[0], \dots, x[N-1]|\theta) f_\theta(\theta)$$</p>
+<p>dove $f_\theta(\theta)$ è la nostra conoscenza a priori riguardo al parametro sconosciuto $\theta$</p>
+<ul>
+<li>Anche in questo caso il parametro stimato $\hat{\theta}$ è casuale e le prestazioni dello stimatore sono date dalla pdf (o varianza) di $\hat{\theta}$</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Si presume che il vero parametro sconosciuto $\theta$ sia una variabile aleatoria con statistiche note (come pdf nota) che può essere sfruttata per la stima. La pdf congiunta di dati e parametro sconosciuto è... dove $f_\theta(\theta)$ è la nostra conoscenza a priori del parametro sconosciuto $\theta$. Anche in questo caso il parametro stimato $\hat{\theta}$ è casuale e la performance dello stimatore è data dalla pdf (o varianza) di $\hat{\theta}$.</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 308)</summary><img src="assets/slides/slide_308.jpg" alt="Slide 308" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p309">
+          <div class="slide-header">
+            <h2 class="slide-title">PART 1 - Classical Estimation</h2>
+            <span class="slide-num">Pag. 309</span>
+          </div>
+          <div class="slide-body"><p>PART 1</p>
+<p>Classical Estimation</p></div>
+          
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 309)</summary><img src="assets/slides/slide_309.jpg" alt="Slide 309" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p310">
+          <div class="slide-header">
+            <h2 class="slide-title">Classical Estimation</h2>
+            <span class="slide-num">Pag. 310</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Minimum Variance Unbiased (MVU) Estimation</li>
+<li>Cramer-Rao Lower Bound (CRLB)</li>
+<li>Best Linear Unbiased Estimator (BLUE)</li>
+<li>Maximum Likelihood Estimator (MLE)</li>
+<li>Least Squares Estimator (LSE)</li>
+</ul></div>
+          
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 310)</summary><img src="assets/slides/slide_310.jpg" alt="Slide 310" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p311">
+          <div class="slide-header">
+            <h2 class="slide-title">Estimation Error</h2>
+            <span class="slide-num">Pag. 311</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>L&#x27;errore di stima è la differenza tra il parametro stimato e il parametro vero</li>
+<li>L&#x27;errore di stima è definito come</li>
+</ul>
+<p>$$\varepsilon(\theta, \hat{\theta}) = \hat{\theta} - \theta$$</p>
+<ul>
+<li>Dipende dal parametro vero sconosciuto $\theta$</li>
+<li>È una variabile aleatoria, poiché dipende da $\hat{\theta}$</li>
+<li>Obiettivo: rendere $\varepsilon(\theta, \hat{\theta})$ il più piccolo possibile</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> L&#x27;errore di stima è la differenza tra il parametro stimato e il parametro vero. L&#x27;errore di stima è definito come... Dipende dal parametro vero sconosciuto $\theta$. È una variabile casuale, perché dipende da $\hat{\theta}$. Scopo = rendere $\varepsilon(\theta, \hat{\theta})$ il più piccolo.</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 311)</summary><img src="assets/slides/slide_311.jpg" alt="Slide 311" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p312">
+          <div class="slide-header">
+            <h2 class="slide-title">Bias</h2>
+            <span class="slide-num">Pag. 312</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Il bias è il valore medio dell&#x27;errore di stima</li>
+<li>Il bias è definito come</li>
+</ul>
+<p>$$b(\theta) = E_{\hat{\theta}}\{\varepsilon(\theta, \hat{\theta})\} = E_{\hat{\theta}}\{\hat{\theta}\} - \theta$$</p>
+<ul>
+<li>Uno stimatore è non distorto (unbiased) quando il suo bias è zero</li>
+</ul>
+<p>$$b(\theta) = 0 \iff E_{\hat{\theta}}\{\hat{\theta}\} = \theta$$</p>
+<ul>
+<li>Spesso si richiede che lo stimatore sia non distorto (unbiased): in questo caso il parametro stimato è, in media, uguale al parametro vero</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Il bias è il valore medio dell&#x27;errore di stima. Il bias è definito come... $= E_{\hat{\theta}}\{\hat{\theta} - \theta\} = E_{\hat{\theta}}\{\hat{\theta}\} - \theta$ (è un integrale non è aleatorio quindi dipende da $\theta$ stesso). Un stimatore è unbiased quando il suo bias è zero. non polarizzato quando $E_{\hat{\theta}}\{\hat{\theta}\} - \theta = 0 \implies \mu_{\hat{\theta}} = E_{\hat{\theta}}\{\hat{\theta}\} = \theta$ (in media vogliamo ottenere il valore vero). Spesso, si richiede che lo stimatore sia unbiased = in questo caso il parametro stimato è, in media, uguale al parametro vero.</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 312)</summary><img src="assets/slides/slide_312.jpg" alt="Slide 312" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p313">
+          <div class="slide-header">
+            <h2 class="slide-title">Example: DC Level</h2>
+            <span class="slide-num">Pag. 313</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Il modello dei dati è $x[n] = \theta + w[n], \quad n=0, \dots, N-1$,</li>
+</ul>
+<p>dove $w[n]$ è un rumore AWGN (additive white Gaussian noise) a media nulla e non correlato</p>
+<ul>
+<li>Possibili stimatori sono: il singolo campione $\hat{\theta}^{(1)} = x[0]$,</li>
+</ul>
+<p>la media campionaria $\hat{\theta}^{(2)} = \frac{1}{N} \sum_{n=0}^{N-1} x[n]$</p>
+<ul>
+<li>Qual è il migliore? Dobbiamo confrontare le prestazioni dei due stimatori $\rightarrow$ confronto in termini di pdf/media/varianza</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Il modello dei dati è component continua, rumore con valor medio nullo. $w[n]$ è un rumore gaussiano bianco additivo con media nulla, non correlato. Possibili stimatori sono = singolo campione... media campionaria... Dobbiamo confrontare le prestazioni dei due stimatori $\rightarrow$ confronto in termini di pdf/media/varianza.</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 313)</summary><img src="assets/slides/slide_313.jpg" alt="Slide 313" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p314">
+          <div class="slide-header">
+            <h2 class="slide-title">Esempio: Livello DC (distorsione)</h2>
+            <span class="slide-num">Pag. 314</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>$x[n] = \theta + w[n], \quad n = 0, \dots, N-1, \quad w[n]$ AWGN</li>
+<li>Si considerino $\hat{\theta}^{(1)} = x[0]$ e $\hat{\theta}^{(2)} = \frac{1}{N} \sum_{n=0}^{N-1} x[n]$</li>
+</ul>
+<p>$$b_1(\theta) = E\{x[0]\} - \theta = (\theta + E\{w[0]\}) - \theta = \theta - \theta = 0$$</p>
+<p>$$\begin{aligned}
+b_2(\theta) &= E\left\{ \frac{1}{N} \sum_{n=0}^{N-1} x[n] \right\} - \theta = \frac{1}{N} \sum_{n=0}^{N-1} E\{x[n]\} - \theta = \\
+&= \frac{1}{N} \sum_{n=0}^{N-1} (\theta + E\{w[n]\}) - \theta = \frac{1}{N} N\theta - \theta = \theta - \theta = 0
+\end{aligned}$$</p>
+<ul>
+<li>Entrambi gli stimatori sono non distorti (unbiased)</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Consideriamo ... e ...; Entrambi gli stimatori sono</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 314)</summary><img src="assets/slides/slide_314.jpg" alt="Slide 314" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p315">
+          <div class="slide-header">
+            <h2 class="slide-title">Promemoria</h2>
+            <span class="slide-num">Pag. 315</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Definizione di valor medio:</li>
+</ul>
+<p>$$E_{\hat{\theta}}\{\hat{\theta}\} = \int \hat{\theta} f_{\hat{\theta}}(\hat{\theta}) d\hat{\theta}$$</p>
+<ul>
+<li>Definizione di varianza:</li>
+</ul>
+<p>$$\operatorname{Var}\{\hat{\theta}\} = \int \left(\hat{\theta} - E_{\hat{\theta}}\{\hat{\theta}\}\right)^2 f_{\hat{\theta}}(\hat{\theta}) d\hat{\theta} = \int \hat{\theta}^2 f_{\hat{\theta}}(\hat{\theta}) d\hat{\theta} - \left(E_{\hat{\theta}}\{\hat{\theta}\}\right)^2$$</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Definizione di valor medio; Definizione di varianza $\sigma_{\hat{\theta}}^2 = E\{(\hat{\theta} - \mu_{\hat{\theta}})^2\} = E\{\hat{\theta}^2\} - \mu_{\hat{\theta}}^2$</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 315)</summary><img src="assets/slides/slide_315.jpg" alt="Slide 315" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p316">
+          <div class="slide-header">
+            <h2 class="slide-title">Varianza</h2>
+            <span class="slide-num">Pag. 316</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>La <strong>varianża</strong> di uno stimatore ci dice quanto il parametro stimato è vicino al suo valore medio</li>
+<li>Spesso, si richiede che lo stimatore abbia varianza bassa: in questo caso il parametro stimato è, in media, vicino al valore medio stimato</li>
+<li>Quando lo stimatore è non distorto (unbiased), una varianza bassa implica che il parametro stimato è vicino al parametro vero</li>
+<li>Quando lo stimatore è distorto (biased), una varianza bassa implica oppure sovrastima o sottostima</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> La varianza di uno stimatore ci dice quanto il valore stimato è vicino al suo valor medio; Spesso, si richiede che lo stimatore abbia varianza bassa = in questo caso il parametro stimato è in media vicino al valore medio stimato; Quando lo stimatore è unbiased, una varianza bassa implica che il parametro stimato è vicino al parametro vero; Quando lo stimatore è distor[t]o, una varianza bassa implica una sovrastima o una sottostima</div>
+          <div class="fig-wrap"><img src="assets/slides/slide_316.jpg" alt="Slide 316" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p317">
+          <div class="slide-header">
+            <h2 class="slide-title">Esempio: Livello DC (varianza)</h2>
+            <span class="slide-num">Pag. 317</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>$x[n] = \theta + w[n], \quad n = 0, \dots, N-1, \quad w[n]$ AWGN</li>
+<li>Si considerino $\hat{\theta}^{(1)} = x[0]$ e $\hat{\theta}^{(2)} = \frac{1}{N} \sum_{n=0}^{N-1} x[n]$</li>
+</ul>
+<p>$$\operatorname{Var}\{\hat{\theta}^{(1)}\} = \operatorname{Var}\{x[0]\} = \operatorname{Var}\{w[0]\} = \sigma_w^2$$</p>
+<p>$$\begin{aligned}
+\operatorname{Var}\{\hat{\theta}^{(2)}\} &= \operatorname{Var}\left\{ \frac{1}{N} \sum_{n=0}^{N-1} x[n] \right\} = \frac{1}{N^2} \operatorname{Var}\left\{ \sum_{n=0}^{N-1} x[n] \right\} = \\
+&= \frac{1}{N^2} \sum_{n=0}^{N-1} \operatorname{Var}\{x[n]\} = \frac{1}{N^2} N \sigma_w^2 = \frac{\sigma_w^2}{N}
+\end{aligned}$$</p>
+<ul>
+<li>La media campionaria è migliore (la varianza è $N$ volte inferiore)</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Consideriamo; in senso statistico, è più vicino al valore atteso (grafico più stretto); La media campionaria è migliore (la varianza è $N$ volte inferiore)</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 317)</summary><img src="assets/slides/slide_317.jpg" alt="Slide 317" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p318">
+          <div class="slide-header">
+            <h2 class="slide-title">Bias and variance</h2>
+            <span class="slide-num">Pag. 318</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>basso bias e bassa varianza</li>
+<li>alto bias e bassa varianza</li>
+<li>basso bias e alta varianza</li>
+<li>alto bias e alta varianza</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> prendere interno al centro; essere più precisi</div>
+          <div class="fig-wrap"><img src="assets/slides/slide_318.jpg" alt="Slide 318" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p319">
+          <div class="slide-header">
+            <h2 class="slide-title">Come trovare un buon stimatore?</h2>
+            <span class="slide-num">Pag. 319</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Per trovare un buon stimatore $\rightarrow$ esistono molti criteri $\rightarrow$ vorremmo sia un basso bias che una bassa varianza $\rightarrow$ potremmo minimizzare l&#x27;errore quadratico medio (MSE)</li>
+<li>L&#x27;MSE è la potenza dell&#x27;errore di stima:</li>
+</ul>
+<p>$$\begin{aligned}
+\operatorname{MSE}\{\hat{\theta}\} &= E_{\hat{\theta}}\{\varepsilon^2(\theta, \hat{\theta})\} = \\
+&= \int (\hat{\theta} - \theta)^2 f_{\hat{\theta}}(\hat{\theta}) d\hat{\theta} = \\
+&= \operatorname{Var}\{\hat{\theta}\} + b^2(\theta)
+\end{aligned}$$</p>
+<ul>
+<li>Un MSE basso implica sia un basso bias che una bassa varianza</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Per trovare un buon stimatore $\rightarrow$ esistono molti criteri $\rightarrow$ vorremmo sia basso bias che bassa varianza $\rightarrow$ potremmo minimizzare l&#x27;errore quadratico medio (MSE); L&#x27;MSE è la potenza dell&#x27;errore di stima; Per fare una stima per min. l&#x27;MSE devo sapere $\theta$. Quindi si cerca di fare uno stimatore che minimizzi la varianza, con bias nullo.; Un MSE basso implica sia bias basso che varianza bassa</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 319)</summary><img src="assets/slides/slide_319.jpg" alt="Slide 319" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p320">
+          <div class="slide-header">
+            <h2 class="slide-title">Dimostrazione di $\text{MSE}\{\hat{\theta}\} = \text{Var}\{\hat{\theta}\} + b^2(\theta)$</h2>
+            <span class="slide-num">Pag. 320</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Sian $\mu_{\hat{\theta}} = E_{\hat{\theta}}\{\hat{\theta}\}$, allora abbiamo</li>
+</ul>
+<p>$$\begin{aligned}
+\text{MSE}\{\hat{\theta}\} &= E_{\hat{\theta}}\{(\hat{\theta} - \theta)^2\} = \\
+&= E_{\hat{\theta}}\{(\hat{\theta} - \mu_{\hat{\theta}} + \mu_{\hat{\theta}} - \theta)^2\} = \\
+&= E_{\hat{\theta}}\{(\hat{\theta} - \mu_{\hat{\theta}})^2 + 2(\hat{\theta} - \mu_{\hat{\theta}})(\mu_{\hat{\theta}} - \theta) + (\mu_{\hat{\theta}} - \theta)^2\} = \\
+&= E_{\hat{\theta}}\{(\hat{\theta} - \mu_{\hat{\theta}})^2\} + E_{\hat{\theta}}\{2(\hat{\theta} - \mu_{\hat{\theta}})(\mu_{\hat{\theta}} - \theta)\} + E_{\hat{\theta}}\{(\mu_{\hat{\theta}} - \theta)^2\} = \\
+&= \text{Var}\{\hat{\theta}\} + 2E_{\hat{\theta}}\{\hat{\theta} - \mu_{\hat{\theta}}\}(\mu_{\hat{\theta}} - \theta) + (\mu_{\hat{\theta}} - \theta)^2 = \\
+&= \text{Var}\{\hat{\theta}\} + 2(E_{\hat{\theta}}\{\hat{\theta}\} - \mu_{\hat{\theta}})b(\theta) + b^2(\theta) = \\
+&= \text{Var}\{\hat{\theta}\} + 2 \cdot 0 \cdot b(\theta) + b^2(\theta) = \\
+&= \text{Var}\{\hat{\theta}\} + b^2(\theta)
+\end{aligned}$$</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Sia $\mu_{\hat{\theta}} = E_{\hat{\theta}}\{\hat{\theta}\}$, allora abbiamo</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 320)</summary><img src="assets/slides/slide_320.jpg" alt="Slide 320" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p321">
+          <div class="slide-header">
+            <h2 class="slide-title">1.1 Minimum Variance Unbiased (MVU) Estimation</h2>
+            <span class="slide-num">Pag. 321</span>
+          </div>
+          <div class="slide-body"><p>1.1</p>
+<p>Minimum Variance Unbiased (MVU) Estimation</p></div>
+          
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 321)</summary><img src="assets/slides/slide_321.jpg" alt="Slide 321" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p322">
+          <div class="slide-header">
+            <h2 class="slide-title">Minimum Variance Unbiased estimation</h2>
+            <span class="slide-num">Pag. 322</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Per ridurre sia il bias che la varianza $\rightarrow$ possiamo cercare di minimizzare l&#x27;MSE</li>
+</ul>
+<p>$$\text{MSE}\{\hat{\theta}\} = \text{Var}\{\hat{\theta}\} + b^2(\theta)$$</p>
+<ul>
+<li>In molti casi, il bias $b(\theta)$ dipende dal parametro sconosciuto $\theta$ $\rightarrow$ nella stima classica, la minimizzazione dell&#x27;MSE è spesso impossibile perché richiede il parametro sconosciuto $\theta$</li>
+<li>Soluzione: forzare il bias a zero $\rightarrow$ minimizzare la varianza $\rightarrow$ stima <strong>minimum variance unbiased</strong> (MVU)</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Per ridurre sia il bias che la varianza $\rightarrow$ possiamo cercare di minimizzare l&#x27;MSE
+In molti casi, il bias $b(\theta)$ dipende dal parametro incognito $\theta$ $\rightarrow$ nella stima classica, la minimizzazione dell&#x27;MSE è spesso impossibile perché richiede il parametro incognito $\theta$
+Soluzione = forzare la polarizzazione a zero $\rightarrow$ minimizzare la varianza $\rightarrow$ stima unbiased della varianza minima</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 322)</summary><img src="assets/slides/slide_322.jpg" alt="Slide 322" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p323">
+          <div class="slide-header">
+            <h2 class="slide-title">Finding the MVU estimator</h2>
+            <span class="slide-num">Pag. 323</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Trovare lo stimatore MVU (stimatore unbiased con varianza minima) non è facile $\rightarrow$ lo stimatore MVU potrebbe non esistere $\rightarrow$ e quando l&#x27;MVU esiste, non esiste una strategia generale per trovarlo</li>
+</ul>
+<ul>
+<li>Per trovare uno stimatore MVU $\rightarrow$ due strategie sono:</li>
+</ul>
+<p>1. Trovare il Cramer-Rao Lower Bound (CRLB) e controllare se qualche stimatore soddisfa il limite</p>
+<p>2. Restringere la ricerca all&#x27;interno del sottoinsieme di stimatori lineari $\rightarrow$ <strong>Best Linear Unbiased Estimator</strong> (<strong>BLUE</strong>)</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Trovare lo stimatore MVU (stimatore unbiased con varianza minima)
+non è facile $\rightarrow$ lo stimatore MVU potrebbe non esistere $\rightarrow$ e quando l&#x27;MVU esiste, non esiste una strategia generale per trovarlo
+Per trovare uno stimatore MVU $\rightarrow$ due strategie sono:
+Trovare il Cramer-Rao Lower Bound (CRLB) e controllare se qualche stimatore soddisfa il limite
+Restringere la ricerca all&#x27;interno del sottoinsieme di stimatori lineari $\rightarrow$ Best Linear Unbiased Estimator (BLUE)</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 323)</summary><img src="assets/slides/slide_323.jpg" alt="Slide 323" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p324">
+          <div class="slide-header">
+            <h2 class="slide-title">1.2 Cramer-Rao Lower Bound (CRLB)</h2>
+            <span class="slide-num">Pag. 324</span>
+          </div>
+          <div class="slide-body"><p>1.2</p>
+<p>Cramer-Rao Lower Bound (CRLB)</p></div>
+          
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 324)</summary><img src="assets/slides/slide_324.jpg" alt="Slide 324" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p325">
+          <div class="slide-header">
+            <h2 class="slide-title">Cramer-Rao lower bound (CRLB)</h2>
+            <span class="slide-num">Pag. 325</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Il CRLB è un limite inferiore della varianza di qualsiasi stimatore unbiased $\rightarrow$ vincolo sulle prestazioni</li>
+</ul>
+<p><em>(Inserire qui i grafici (a) e (b) relativi a $\text{var}(\hat{\theta})$ in funzione di $\theta$, con curve per $\hat{\theta}_1$ (e CRLB), $\hat{\theta}_2$, $\hat{\theta}_3$)</em></p>
+<ul>
+<li>In alcuni casi, è possibile trovare uno stimatore che soddisfa il CRLB $\rightarrow$ in questi casi, lo stimatore è anche lo stimatore MVU $\rightarrow$ uno stimatore unbiased che raggiunge il CRLB è detto <strong>efficiente</strong></li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Il CRLB è un limite inferiore della varianza di qualsiasi stimatore unbiased $\rightarrow$ vincolato alla performance
+In alcuni casi, è possibile trovare uno stimatore che soddisfi il CRLB $\rightarrow$ in questi casi, lo stimatore è anche lo stimatore MVU $\rightarrow$ uno stimatore unbiased che raggiunge il CRLB è detto efficiente</div>
+          <div class="fig-wrap"><img src="assets/slides/slide_325.jpg" alt="Slide 325" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p326">
+          <div class="slide-header">
+            <h2 class="slide-title">Teorema CRLB</h2>
+            <span class="slide-num">Pag. 326</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Se la pdf $f_x(x; \theta) = f_x(x[0], \dots, x[N-1]; \theta)$ soddisfa la condizione di regolarità</li>
+</ul>
+<p>$$E_x \left\{ \frac{\partial \ln f_x(x; \theta)}{\partial \theta} \right\} = 0, \quad \forall \theta$$</p>
+<p>allora la varianza di qualsiasi stimatore unbiased è limitata da</p>
+<p>$$\text{Var}\{\hat{\theta}\} \ge \frac{1}{I(\theta)}$$</p>
+<p>dove $I(\theta)$ è l&#x27;informazione di Fisher, data da</p>
+<p>$$I(\theta) = -E_x \left\{ \frac{\partial^2 \ln f_x(x; \theta)}{\partial \theta^2} \right\} = E_x \left\{ \left( \frac{\partial \ln f_x(x; \theta)}{\partial \theta} \right)^2 \right\}$$</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Se la pdf soddisfa la condizione di regolarità: quindi, la varianza di qualsiasi stimatore unbiased è delimitata da: dove è l&#x27;informazione di Fisher, data da</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 326)</summary><img src="assets/slides/slide_326.jpg" alt="Slide 326" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p327">
+          <div class="slide-header">
+            <h2 class="slide-title">Teorema CRLB</h2>
+            <span class="slide-num">Pag. 327</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Uno stimatore unbiased che raggiunge il CRLB può essere ottenuto se e solo se</li>
+</ul>
+<p>$$\frac{\partial \ln f_x(x; \theta)}{\partial \theta} = I(\theta)[g(x) - \theta]$$</p>
+<p>Quando questo è possibile, lo stimatore $\hat{\theta}_{\text{MVU}} = g(x)$ è lo stimatore MVU e la sua varianza è</p>
+<p>$$\text{Var}\{\hat{\theta}_{\text{MVU}}\} = \frac{1}{I(\theta)}$$</p>
+<ul>
+<li>Il teorema CRLB fornisce una procedura per trovare lo stimatore MVU</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Uno stimatore unbiased che raggiunge il CRLB può essere ottenuto se e solo se: Quando questo è possibile, lo stimatore è lo stimatore MVU, e la sua varianza è: Il teorema CRLB fornisce una procedura per trovare lo stimatore MVU</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 327)</summary><img src="assets/slides/slide_327.jpg" alt="Slide 327" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p328">
+          <div class="slide-header">
+            <h2 class="slide-title">Esempio: CRLB per livello in continua (DC level)</h2>
+            <span class="slide-num">Pag. 328</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>$x[n] = \theta + w[n], \quad n = 0, \dots, N-1, \quad w[n] \text{ AWGN}$</li>
+<li>$1^{\circ}\text{ passo}$: pdf dei dati</li>
+</ul>
+<p>$$f_x(x; \theta) = f_x(x[0], \dots, x[N-1]; \theta) = \prod_{n=0}^{N-1} f_x(x[n]; \theta) = \frac{1}{(2\pi\sigma_w^2)^{N/2}} \exp \left[ -\frac{1}{2\sigma_w^2} \sum_{n=0}^{N-1} (x[n] - \theta)^2 \right]$$</p>
+<ul>
+<li>$2^{\circ}\text{ passo}$: logaritmo della pdf</li>
+</ul>
+<p>$$\ln f_x(x; \theta) = -\frac{N}{2} \ln(2\pi\sigma_w^2) - \frac{1}{2\sigma_w^2} \sum_{n=0}^{N-1} (x[n] - \theta)^2$$</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> da stimare; rumore additivo gaussiano bianco; pdf dei dati; logaritmo della pdf</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 328)</summary><img src="assets/slides/slide_328.jpg" alt="Slide 328" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p329">
+          <div class="slide-header">
+            <h2 class="slide-title">Esempio: CRLB per livello in continua (DC level)</h2>
+            <span class="slide-num">Pag. 329</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>$3^{\circ}\text{ passo}$: derivata rispetto a $\theta$</li>
+</ul>
+<p>$$\frac{\partial \ln f_x(x; \theta)}{\partial \theta} = \frac{1}{\sigma_w^2} \sum_{n=0}^{N-1} (x[n] - \theta) = \frac{1}{\sigma_w^2} \left( \sum_{n=0}^{N-1} x[n] - N\theta \right)$$</p>
+<ul>
+<li>$4^{\circ}\text{ passo}$: verifica della condizione di regolarità</li>
+</ul>
+<p>$$E_x \left\{ \frac{\partial \ln f_x(x; \theta)}{\partial \theta} \right\} = \frac{1}{\sigma_w^2} \sum_{n=0}^{N-1} (E_x\{x[n]\} - \theta) = \frac{1}{\sigma_w^2} \sum_{n=0}^{N-1} (\theta - \theta) = 0$$</p>
+<ul>
+<li>$5^{\circ}\text{ passo}$: derivata seconda</li>
+</ul>
+<p>$$\frac{\partial^2 \ln f_x(x; \theta)}{\partial \theta^2} = -\frac{N}{\sigma_w^2}$$</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> derivate rispetto a \(\theta\); verificare la condizione di regolarità; derivata seconda</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 329)</summary><img src="assets/slides/slide_329.jpg" alt="Slide 329" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p330">
+          <div class="slide-header">
+            <h2 class="slide-title">Esempio: CRLB per livello in continua (DC level)</h2>
+            <span class="slide-num">Pag. 330</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>$6^{\circ}\text{ passo}$: informazione di Fisher</li>
+</ul>
+<p>$$I(\theta) = -E_x \left\{ \frac{\partial^2 \ln f_x(x; \theta)}{\partial \theta^2} \right\} = \frac{N}{\sigma_w^2}$$</p>
+<ul>
+<li>$7^{\circ}\text{ passo}$: trovare $g(x)$, usando il risultato del $3^{\circ}$ passo</li>
+</ul>
+<p>$$\frac{\partial \ln f_x(x; \theta)}{\partial \theta} = \frac{1}{\sigma_w^2} \left[ \sum_{n=0}^{N-1} x[n] - N\theta \right] = \frac{N}{\sigma_w^2} \left[ \overbrace{\frac{1}{N} \sum_{n=0}^{N-1} x[n]}^{g(x)} - \theta \right]$$</p>
+<ul>
+<li>Pertanto <strong>lo stimatore MVU è la media campionaria</strong></li>
+</ul>
+<p>$$\hat{\theta}_{\text{MVU}} = g(x) = \frac{1}{N} \sum_{n=0}^{N-1} x[n] \quad \quad \text{Var}\{\hat{\theta}_{\text{MVU}}\} = \frac{1}{I(\theta)} = \frac{\sigma_w^2}{N}$</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> informazione di Fisher; trova \(g(x)\) usando il risultato del \(3^o\) passo; \(g(x)\); Quindi: lo stimatore MVU è la media campionaria</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 330)</summary><img src="assets/slides/slide_330.jpg" alt="Slide 330" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p331">
+          <div class="slide-header">
+            <h2 class="slide-title">Trasformazione di parametri</h2>
+            <span class="slide-num">Pag. 331</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Se conosciamo il CRLB per la stima di $\theta \to$ possiamo ottenere il CRLB per $\alpha = h(\theta)$ come</li>
+</ul>
+<p>$$\text{Var}\{\hat{\alpha}\} \ge \frac{\left(\frac{\partial h}{\partial \theta}\right)^2}{I(\theta)}$$</p>
+<ul>
+<li>Se $\hat{\theta} = g(x)$ è uno stimatore efficiente di $\theta$, lo stimatore $\hat{\alpha} = h(\hat{\theta}) = h(g(x))$ non è necessariamente efficiente (potrebbe essere distorto) $\to$ tuttavia di solito è asintoticamente efficiente (quando $N \to \infty$, lo stimatore diventa unbiased ed efficiente)</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Se conosciamo il CRLB per la stima di \(\theta \to\) possiamo ottenere il CRLB per \(\alpha = h(\theta)\) come: \*\(\hat{\alpha} = h(\hat{\theta})\); quando \(\hat{\alpha} = (\hat{\theta}_{MVU})^2\), calcolando \(E\{\hat{\alpha}\} = E\{(\hat{\theta}_{MVU})^2\} = \frac{\sigma_w^2}{N}\); \(E\{\hat{\theta}_{MVU}\}^2 + \text{Var}\{\hat{\theta}_{MVU}^2\} = \alpha + \frac{\sigma_w^2}{N}\); esempio più avanti: Se \(\hat{\theta} = g(x)\) è uno stimatore efficiente di \(\theta\), lo stimatore \(\hat{\alpha} = h(\hat{\theta}) = h(g(x))\) non è necessariamente efficiente (potrebbe essere bias), tuttavia di solito è asintoticamente efficiente (quando \(N \to \infty\), lo stimatore diventa unbiased ed efficiente); Quando si hanno trasf. non lineari come \(\alpha = \theta^2\) si sceglie uno stimatore \(*\), lo stimatore si chiama asintoticamente non polarizzato, se \(N \to \infty\) la polariz. \(\to 0\), diventa quindi non polariz.</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 331)</summary><img src="assets/slides/slide_331.jpg" alt="Slide 331" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p332">
+          <div class="slide-header">
+            <h2 class="slide-title">Trasformazione dei parametri</h2>
+            <span class="slide-num">Pag. 332</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Se conosciamo il CRLB per la stima di $\theta \rightarrow$ possiamo ottenere il CRLB per $\alpha = k\theta + c$ come</li>
+</ul>
+<p>$$\operatorname{Var}\{\hat{\alpha}\} \geq \frac{k^2}{I(\theta)}$$</p>
+<ul>
+<li>Se $\hat{\theta} = g(x)$ è uno stimatore efficiente di $\theta$, anche lo stimatore $\hat{\alpha} = k\theta + c = kg(x) + c$ è efficiente $\rightarrow$ l&#x27;efficienza è preservata da trasformazioni affini o lineari del parametro</li>
+<li>Le trasformazioni non lineari non preservano l&#x27;efficienza, preservano solo l&#x27;efficienza asintotica ($N \to \infty$)</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Se conosciamo il CRLB per la stima di $\theta \rightarrow$ possiamo ottenere il CRLB per $\alpha = k\theta + c$ come; se $\hat{\theta} = g(x)$ è uno stimatore efficiente di $\theta$, anche lo stimatore $\hat{\alpha} = k\theta + c = kg(x) + c$ è efficiente $\rightarrow$ l&#x27;efficienza è preservata da trasformazioni affini o lineari del parametro; Le trasformazioni non lineari non preservano l&#x27;efficienza, preservano solo l&#x27;efficienza asintotica ($N \to \infty$).</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 332)</summary><img src="assets/slides/slide_332.jpg" alt="Slide 332" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p333">
+          <div class="slide-header">
+            <h2 class="slide-title">Esempio: guadagno da livello DC</h2>
+            <span class="slide-num">Pag. 333</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>$x[n] = \theta + w[n], \quad n = 0, \dots, N-1, \quad w[n]$ AWGN</li>
+<li>Per stimare il guadagno $\alpha = \theta^2$ un possibile stimatore:</li>
+</ul>
+<p>$$\hat{\alpha} = (\hat{\theta})^2 = \left( \frac{1}{N} \sum_{n=0}^{N-1} x[n] \right)^2$$</p>
+<ul>
+<li>Bias $b(\alpha) = \frac{\sigma_w^2}{N} \rightarrow$ il bias si annulla per $N$ grandi $\rightarrow$ lo stimatore è asintoticamente unbiased</li>
+<li>$\alpha = h(\theta) = \theta^2 \rightarrow$ il CRLB di $\alpha$ è ottenuto dal CRLB di $\theta$</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Per stimare il guadagno $\alpha = \theta^2$ un possibile stimatore; si annulla per $N$ grande $\rightarrow$ lo stimatore è asintoticamente unbiased; CRLB di $\alpha$ è ottenuto dal CRLB di $\theta$.</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 333)</summary><img src="assets/slides/slide_333.jpg" alt="Slide 333" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p334">
+          <div class="slide-header">
+            <h2 class="slide-title">Esempio: guadagno da livello DC</h2>
+            <span class="slide-num">Pag. 334</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>$\frac{\partial h}{\partial \theta} = 2\theta$ e $I(\theta) = \frac{N}{\sigma_w^2}$ danno il CRLB</li>
+</ul>
+<p>$$\operatorname{Var}\{\hat{\alpha}\} \geq \frac{(2\theta)^2}{I(\theta)} = \frac{4\alpha\sigma_w^2}{N}$$</p>
+<ul>
+<li>La varianza dello stimatore è in realtà</li>
+</ul>
+<p>$$\operatorname{Var}\{\hat{\alpha}\} = \frac{4\alpha\sigma_w^2}{N} + \frac{2\sigma_w^4}{N^2}$$</p>
+<ul>
+<li>per $N$ grande, il secondo termine va a zero più velocemente rispetto al primo termine $\rightarrow$ la varianza tende al CRLB $\rightarrow$ lo stimatore è asintoticamente efficiente</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> e; danno CRLB; La varianza dello stimatore è in realtà; per $N$ grande, il secondo termine va a zero più velocemente rispetto al primo termine $\rightarrow$ la varianza tende al CRLB; lo stimatore è asintoticamente efficiente.</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 334)</summary><img src="assets/slides/slide_334.jpg" alt="Slide 334" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p335">
+          <div class="slide-header">
+            <h2 class="slide-title">CRLB theorem - vector case</h2>
+            <span class="slide-num">Pag. 335</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Se la pdf If the pdf $f_x(x; \boldsymbol{\theta}) = f_x(x[0], \dots, x[N-1]; \theta_1, \dots, \theta_p)$ soddihsa le condizioni di regolarità satisfies the regularity conditions</li>
+</ul>
+<p>$$E_x \left\{ \frac{\partial \ln f_x(x; \boldsymbol{\theta})}{\partial \theta_i} \right\} = 0, \quad \forall \theta_i$$</p>
+<ul>
+<li>la matrice di covarianza di qualsiasi stimatore unbiased $\hat{\boldsymbol{\theta}}$ soddisfa la disuguaglianza semidefinita positiva then the covariance matrix $\mathbf{C}_{\hat{\theta}\hat{\theta}}$ of any unbiased estimator $\hat{\boldsymbol{\theta}}$ satisfies the positive semidefinite inequality</li>
+</ul>
+<p>$$\mathbf{C}_{\hat{\theta}\hat{\theta}} - \mathbf{I}^{-1}(\boldsymbol{\theta}) \ge 0$$</p>
+<ul>
+<li>dove $\mathbf{I}(\boldsymbol{\theta})$ è la matrice informativa di Fisher (FIM), data da where $\mathbf{I}(\boldsymbol{\theta})$ is the Fisher information matrix (FIM), given by</li>
+</ul>
+<p>$$[\mathbf{I}(\boldsymbol{\theta})]_{i,j} = -E_x \left\{ \frac{\partial^2 \ln f_x(x; \boldsymbol{\theta})}{\partial \theta_i \partial \theta_j} \right\}$$</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Di questo può chiedere l&#x27;enunciato ma non l&#x27;esempio; Se la pdf; soddisfa le condizioni di regolarità; contiene le varianze sulle diag. e le covarianze fra le diverse; la matrice di covarianza; di qualsiasi stimatore unbiased; gli elementi sulla diag. devono essere positivi o al massimo nulli; $\hat{\boldsymbol{\theta}}$ soddisfa la disuguaglianza semidefinita positiva; quando prendo la matrice e ci moltiplico un vettore $v$ p-dimensionale $\mathbf{v}^T(\text{matrice } p \times p)\mathbf{v} \ge 0$; dove; è la matrice informativa di Fisher; data da.</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 335)</summary><img src="assets/slides/slide_335.jpg" alt="Slide 335" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p336">
+          <div class="slide-header">
+            <h2 class="slide-title">Teorema CRLB - caso vettoriale</h2>
+            <span class="slide-num">Pag. 336</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Uno stimatore unbiased che raggiunge il CRLB può essere ottenuto se e solo se</li>
+</ul>
+<p>$$\frac{\partial \ln f_x(x; \boldsymbol{\theta})}{\partial \boldsymbol{\theta}} = \mathbf{I}(\boldsymbol{\theta})[\mathbf{g}(x) - \boldsymbol{\theta}]$$</p>
+<ul>
+<li>Quando questo è possibile, lo stimatore $\hat{\boldsymbol{\theta}} = \mathbf{g}(x)$ è lo stimatore MVU e la sua covarianza è</li>
+</ul>
+<p>$$\mathbf{C}_{\hat{\theta}\hat{\theta}} = \mathbf{I}^{-1}(\boldsymbol{\theta})$$</p>
+<ul>
+<li>In questo caso, la varianza dell&#x27;i-esimo parametro stimato è</li>
+</ul>
+<p>$$\operatorname{Var}\{\hat{\theta}_i\} = [\mathbf{I}^{-1}(\boldsymbol{\theta})]_{i,i}$</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Uno stimatore unbiased che raggiunge il CRLB può essere ottenuto; se e solo se; matrice $p \times p$; dove $\mathbf{g}(x)$ contiene $g_1(x), g_2(x)$ fino a $g_p(x)$; Quando questo è possibile, lo stimatore $\hat{\boldsymbol{\theta}} = \mathbf{g}(x)$ è; lo stimatore MVU e la sua covarianza è; In questo caso, la varianza dell&#x27;i-esimo parametro stimato è.</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 336)</summary><img src="assets/slides/slide_336.jpg" alt="Slide 336" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p337">
+          <div class="slide-header">
+            <h2 class="slide-title">Example: line fitting</h2>
+            <span class="slide-num">Pag. 337</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Predicted price</li>
+<li>Actual price</li>
+<li>Grafico con asse y &quot;Price&quot; e asse x &quot;Time&quot; che mostra punti di prezzo effettivo (&quot;Actual price&quot;) e una linea retta di prezzo predetto (&quot;Predicted price&quot;).</li>
+</ul></div>
+          
+          <div class="fig-wrap"><img src="assets/slides/slide_337.jpg" alt="Slide 337" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p338">
+          <div class="slide-header">
+            <h2 class="slide-title">Esempio: Line Fitting</h2>
+            <span class="slide-num">Pag. 338</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>$x[n] = \theta_1 + \theta_2 n + w[n], \quad n = 0, \dots, N-1$</li>
+</ul>
+<p>$w[n]$ AWGN (Additive White Gaussian Noise)</p>
+<ul>
+<li>$\boldsymbol{\theta} = [\theta_1, \theta_2]^T$, la pdf dei dati e il suo logaritmo sono</li>
+</ul>
+<p>$$f_x(x; \boldsymbol{\theta}) = \frac{1}{(2 \pi \sigma_w^2)^{N/2}} \exp \left[ - \frac{1}{2 \sigma_w^2} \sum_{n=0}^{N-1} (x[n] - \theta_1 - \theta_2 n)^2 \right]$$</p>
+<p>$$\ln f_x(x; \boldsymbol{\theta}) = -\frac{N}{2} \ln(2 \pi \sigma_w^2) - \frac{1}{2 \sigma_w^2} \sum_{n=0}^{N-1} (x[n] - \theta_1 - \theta_2 n)^2$$</p>
+<ul>
+<li>Il FIM è ottenuto da</li>
+</ul>
+<p>$$[\mathbf{I}(\boldsymbol{\theta})]_{i,j} = -E_x \left\{ \frac{\partial^2 \ln f_x(x; \boldsymbol{\theta})}{\partial \theta_i \partial \theta_j} \right\} \qquad \mathbf{I}(\boldsymbol{\theta}) = \frac{1}{\sigma_w^2} \begin{bmatrix} N & \sum_{n=0}^{N-1} n \\ \sum_{n=0}^{N-1} n & \sum_{n=0}^{N-1} n^2 \end{bmatrix}$$</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Non lo chiede</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 338)</summary><img src="assets/slides/slide_338.jpg" alt="Slide 338" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p339">
+          <div class="slide-header">
+            <h2 class="slide-title">Esempio: Line Fitting</h2>
+            <span class="slide-num">Pag. 339</span>
+          </div>
+          <div class="slide-body"><p>$$\mathbf{I}(\boldsymbol{\theta}) = \frac{1}{\sigma_w^2} \begin{bmatrix} N & \sum_{n=0}^{N-1} n \\ \sum_{n=0}^{N-1} n & \sum_{n=0}^{N-1} n^2 \end{bmatrix} = \frac{1}{\sigma_w^2} \begin{bmatrix} N & \frac{N(N-1)}{2} \\ \frac{N(N-1)}{2} & \frac{N(N-1)(2N-1)}{6} \end{bmatrix}$$</p>
+<ul>
+<li>La FIM inversa è $\mathbf{I}^{-1}(\boldsymbol{\theta}) = \sigma_w^2 \begin{bmatrix} \frac{2(2N-1)}{N(N+1)} & -\frac{6}{N(N+1)} \\ -\frac{6}{N(N+1)} & \frac{12}{N(N^2-1)} \end{bmatrix}$</li>
+<li>Pertanto $\text{Var}\{\hat{\theta}_1\} \geq \frac{2(2N-1)\sigma_w^2}{N(N+1)}, \quad \text{Var}\{\hat{\theta}_2\} \geq \frac{12\sigma_w^2}{N(N^2-1)}$</li>
+<li>$\rightarrow$ per $N$ grandi $\rightarrow \theta_2$ è più facile da stimare rispetto a $\theta_1$</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> FIM inverso è
+Quindi
+$\rightarrow$ per N grandi $\rightarrow$ $\theta_2$ è più facile da stimare di $\theta_1$</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 339)</summary><img src="assets/slides/slide_339.jpg" alt="Slide 339" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p340">
+          <div class="slide-header">
+            <h2 class="slide-title">Esempio: Line Fitting</h2>
+            <span class="slide-num">Pag. 340</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Abbiamo $\frac{\partial \ln f_x(x; \boldsymbol{\theta})}{\partial \boldsymbol{\theta}} = \begin{bmatrix} \frac{1}{\sigma_w^2} \sum_{n=0}^{N-1} (x[n] - \theta_1 - \theta_2 n) \\ \frac{1}{\sigma_w^2} \sum_{n=0}^{N-1} (x[n] - \theta_1 - \theta_2 n)n \end{bmatrix}$</li>
+<li>Abbiamo anche $\frac{\partial \ln f_x(x; \boldsymbol{\theta})}{\partial \boldsymbol{\theta}} = \mathbf{I}(\boldsymbol{\theta})[g(x) - \boldsymbol{\theta}]$, dove</li>
+</ul>
+<p>$$g(x) = \begin{bmatrix} \hat{\theta}_1 \\ \hat{\theta}_2 \end{bmatrix} = \begin{bmatrix} \frac{2(2N-1)}{N(N+1)} \sum_{n=0}^{N-1} x[n] - \frac{6}{N(N+1)} \sum_{n=0}^{N-1} nx[n] \\ -\frac{6}{N(N+1)} \sum_{n=0}^{N-1} x[n] + \frac{12}{N(N^2-1)} \sum_{n=0}^{N-1} nx[n] \end{bmatrix}$$</p>
+<ul>
+<li>Il CRLB vale con uguaglianza $\rightarrow$ entrambi gli stimatori sono MVU (si può dimostrare che le condizioni di regolarità sono soddisfatte, quindi sono unbiased)</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Abbiamo
+Abbiamo anche
+Il CRLB vale con uguaglianza $\rightarrow$ entrambi gli stimatori sono MVU (si può dimostrare che le condizioni di regolarità sono soddisfatte, quindi sono unbiased)</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 340)</summary><img src="assets/slides/slide_340.jpg" alt="Slide 340" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p341">
+          <div class="slide-header">
+            <h2 class="slide-title">1.3 Best Linear Unbiased Estimator (BLUE)</h2>
+            <span class="slide-num">Pag. 341</span>
+          </div>
+          <div class="slide-body"><p>$$1.3$$</p>
+<p># Best Linear Unbiased Estimator</p>
+<p>#(BLUE)</p></div>
+          
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 341)</summary><img src="assets/slides/slide_341.jpg" alt="Slide 341" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p342">
+          <div class="slide-header">
+            <h2 class="slide-title">Best Linear Unbiased Estimator</h2>
+            <span class="slide-num">Pag. 342</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>In alcuni casi, lo stimatore MVU non esiste o può essere difficile da trovare $\rightarrow$ in altri casi, la pdf dei dati potrebbe essere sconosciuta $\rightarrow$ possiamo ristringere lo stimatore in modo che sia lineare nei dati</li>
+<li>Con il vincolo lineare, possiamo cercare lo stimatore unbiased con varianza minima $\rightarrow$ best linear unbiased estimator (BLUE)</li>
+<li>Il BLUE richiede solo la media e la covarianza dei dati $\rightarrow$ l&#x27;intera pdf dei dati potrebbe essere sconosciuta</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> In alcuni casi, lo stimatore MVU non esiste o può essere difficile da trovare $\rightarrow$ in altri casi, la pdf dei dati potrebbe essere sconosciuta $\rightarrow$ possiamo ristringere lo stimatore in modo che sia lineare nei dati
+Con il vincolo lineare, possiamo cercare lo stimatore unbiased con varianza minima $\rightarrow$ miglior stimatore lineare unbiased (BLUE)
+Il BLUE richiede solo la media e la covarianza dei dati $\rightarrow$ l&#x27;intera pdf dei dati potrebbe essere sconosciuta</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 342)</summary><img src="assets/slides/slide_342.jpg" alt="Slide 342" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p343">
+          <div class="slide-header">
+            <h2 class="slide-title">BLUE - Unbiased</h2>
+            <span class="slide-num">Pag. 343</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>$\hat{\theta} = \sum_{n=0}^{N-1} a_n x[n] = \mathbf{a}^T \mathbf{x}, \quad \mathbf{x} = [x[0], x[1], \dots, x[N-1]]^T$ dati</li>
+</ul>
+<p>$$\mathbf{a} = [a_0, a_1, \dots, a_{N-1}]^T$ parametri
+- Unbiased: $E_{\theta}\{\hat{\theta}\} = \theta \iff E_x\{\mathbf{a}^T \mathbf{x}\} = \mathbf{a}^T E_x\{\mathbf{x}\} = \theta$
+- Questo è possibile solo quando $\mathbf{x} = \theta \mathbf{s} + \mathbf{w} \rightarrow$ il modello dati deve essere lineare rispetto a $\theta$:
+  $$\mathbf{a}^T E_w\{\theta \mathbf{s} + \mathbf{w}\} = \theta \iff \mathbf{a}^T \mathbf{s} \theta = \theta \iff \mathbf{a}^T \mathbf{s} = 1$$</p>
+<ul>
+<li>$\mathbf{a}^T \mathbf{s} = 1$ è un vincolo sul vettore di progetto $\mathbf{a}$</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> parametri
+Questo è possibile solo quando $\mathbf{x} = \theta \mathbf{s} + \mathbf{w} \rightarrow$ il modello dati deve essere lineare rispetto a $\theta$
+è un vincolo sul design vector $\mathbf{a}$</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 343)</summary><img src="assets/slides/slide_343.jpg" alt="Slide 343" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p344">
+          <div class="slide-header">
+            <h2 class="slide-title">BLUE - Varianza Minima</h2>
+            <span class="slide-num">Pag. 344</span>
+          </div>
+          <div class="slide-body"><p>$$\hat{\theta} = \sum_{n=0}^{N-1} a_n x[n] = \mathbf{a}^T \mathbf{x}, \quad \mathbf{x} = \theta \mathbf{s} + \mathbf{w}, \quad \mathbf{C}_{xx} = \mathbf{C}_{ww}$$</p>
+<p>$$\text{Var}\{\hat{\theta}\} = E_{\hat{\theta}}\{(\hat{\theta} - E_{\hat{\theta}}\{\hat{\theta}\})^2\} = E_x\{[\mathbf{a}^T(\mathbf{x} - E_x\{\mathbf{x}\})]^2\} = E_x\{\mathbf{a}^T(\mathbf{x} - E_x\{\mathbf{x}\})(\mathbf{x} - E_x\{\mathbf{x}\})^T \mathbf{a}\} = \mathbf{a}^T \mathbf{C}_{xx} \mathbf{a}$$</p>
+<p>$$\text{BLUE} \rightarrow \text{minimizzare } \mathbf{a}^T \mathbf{C}_{xx} \mathbf{a} \quad \text{soggetto a } \mathbf{a}^T \mathbf{s} = 1$$</p>
+<p>$$\text{Metodo di Lagrange:} \quad J(\lambda) = \mathbf{a}^T \mathbf{C}_{xx} \mathbf{a} + \lambda(\mathbf{a}^T \mathbf{s} - 1)$$</p>
+<p>$$\text{Soluzione:} \quad \frac{\partial J(\lambda)}{\partial \mathbf{a}} = \mathbf{0} \iff 2\mathbf{C}_{xx}\mathbf{a} + \lambda \mathbf{s} = \mathbf{0} \iff \mathbf{a} = -\frac{\lambda}{2}\mathbf{C}_{xx}^{-1}\mathbf{s}$$</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Sopra Var{...}: μ_hat. Sopra minimization: minimizza. Sopra subject to: soggetto a. Sopra lambda: molt. di Lagrange. Sopra a^T s - 1: vincolo. Sopra J(λ): sono N derivate parziali; e si devono annullare tutte. Sopra Soluzione: Soluzione</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 344)</summary><img src="assets/slides/slide_344.jpg" alt="Slide 344" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p345">
+          <div class="slide-header">
+            <h2 class="slide-title">BLUE - Soluzione</h2>
+            <span class="slide-num">Pag. 345</span>
+          </div>
+          <div class="slide-body"><p>$$\text{Moltiplicatore di Lagrange ottenuto dal vincolo}$$</p>
+<p>$$\mathbf{a}^T \mathbf{s} = 1 \iff -\frac{\lambda}{2}\mathbf{s}^T \mathbf{C}_{xx}^{-1} \mathbf{s} = 1 \iff \lambda = -\frac{2}{\mathbf{s}^T \mathbf{C}_{xx}^{-1} \mathbf{s}}$$</p>
+<p>$$\text{Inserendo il moltiplicatore nella soluzione} \rightarrow$$</p>
+<p>$$\mathbf{a} = \frac{1}{\mathbf{s}^T \mathbf{C}_{xx}^{-1} \mathbf{s}} \mathbf{C}_{xx}^{-1} \mathbf{s}$$</p>
+<p>$$\text{Quindi il BLUE e la sua varianza sono}$$</p>
+<p>$$\hat{\theta}_{\text{BLUE}} = \mathbf{a}^T \mathbf{x} = \frac{\mathbf{s}^T \mathbf{C}_{xx}^{-1} \mathbf{x}}{\mathbf{s}^T \mathbf{C}_{xx}^{-1} \mathbf{s}}, \quad \text{Var}\{\hat{\theta}_{\text{BLUE}}\} = \mathbf{a}^T \mathbf{C}_{xx} \mathbf{a} = \frac{1}{\mathbf{s}^T \mathbf{C}_{xx}^{-1} \mathbf{s}}$$</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Sopra la prima riga: Moltiplicatore di Lagrange ottenuto dal vincolo. Sopra &#x27;By inserting...&#x27;: Inserendo il moltiplicatore nella soluzione. Sopra &#x27;Hence the...&#x27;: Quindi il BLUE e la sua varianza sono</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 345)</summary><img src="assets/slides/slide_345.jpg" alt="Slide 345" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p346">
+          <div class="slide-header">
+            <h2 class="slide-title">Esempio: DC con rumore colorato</h2>
+            <span class="slide-num">Pag. 346</span>
+          </div>
+          <div class="slide-body"><p>$$x[n] = \theta + w[n], \ n=0,...,N-1, \ \{w[n]\} \text{ indipendente con varianza } \sigma_w^2[n] \text{ che cambia con } n$$</p>
+<p>$$\mathbf{s} = [1,...,1]^T = \mathbf{1}_N \rightarrow \text{il vincolo è } \mathbf{a}^T \mathbf{s} = 1 \iff \mathbf{a}^T \mathbf{1}_N = 1 \iff \sum_{n=0}^{N-1} a_n = 1$$</p>
+<p>$$\text{Covarianza dei dati:} \quad \mathbf{C}_{xx} = \mathbf{C}_{ww} = \begin{bmatrix} \sigma_w^2[0] & & 0 \\ & \ddots & \\ 0 & & \sigma_w^2[N-1] \end{bmatrix}$$</p>
+<p>$$\text{Quindi il BLUE è dato da } \hat{\theta}_{\text{BLUE}} = \frac{\mathbf{1}_N^T \mathbf{C}_{xx}^{-1} \mathbf{x}}{\mathbf{1}_N^T \mathbf{C}_{xx}^{-1} \mathbf{1}_N} = \frac{\sum_{n=0}^{N-1} \frac{x[n]}{\sigma_w^2[n]}}{\sum_{n=0}^{N-1} \frac{1}{\sigma_w^2[n]}}$$</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Sopra independent: indipendente. Sopra variance: con varianza. Sopra that changes with n: che cambia con n. Sopra constraint is: il vincolo è. Sopra Data covariance: Covarianza dei dati. Sopra Hence the BLUE is given by: Quindi il BLUE è dato da</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 346)</summary><img src="assets/slides/slide_346.jpg" alt="Slide 346" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p347">
+          <div class="slide-header">
+            <h2 class="slide-title">BLUE - Caso Vettoriale</h2>
+            <span class="slide-num">Pag. 347</span>
+          </div>
+          <div class="slide-body"><p>$$\hat{\theta}_i = \sum_{n=0}^{N-1} a_{i,n} x[n], \quad \mathbf{x} = [x[0], x[1], ..., x[N-1]]^T \text{ dati}$$</p>
+<p>$$\hat{\theta} = [\hat{\theta}_0, \hat{\theta}_1, ..., \hat{\theta}_{P-1}]^T \text{ stimatori}$$</p>
+<p>$$\hat{\theta} = \mathbf{A}\mathbf{x}, \quad \mathbf{A} = \begin{bmatrix} a_{0,0} & \dots & a_{0,N-1} \\ \vdots & \ddots & \vdots \\ a_{P-1,0} & \dots & a_{P-1,N-1} \end{bmatrix} \text{ parametri}$$</p>
+<p>$$\text{Unbiased quando } E_{\hat{\theta}}\{\boldsymbol{\theta}\} = \mathbf{0} \iff \mathbf{A} E_x\{\mathbf{x}\} = \mathbf{0}$$</p>
+<p>$$\text{Questo è possibile solo quando } \mathbf{x} = \mathbf{H}\boldsymbol{\theta} + \mathbf{w} \rightarrow \text{il modello dei dati deve essere lineare} \rightarrow \text{il vincolo è}$$</p>
+<p>$$\mathbf{A} E_w\{\mathbf{H}\boldsymbol{\theta} + \mathbf{w}\} = \mathbf{0} \iff \mathbf{A}\mathbf{H}\boldsymbol{\theta} = \mathbf{0} \iff \mathbf{A}\mathbf{H} = \mathbf{I}_P$$</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Sopra Unbiased: Unbiased. Sopra when: quando. Sopra This is possible only when: Questo è possibile solo quando. Sopra model must be linear: de: dati deve essere lineare. Sopra the constraint is: il vincolo è. Sotto AH: PxN NXP</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 347)</summary><img src="assets/slides/slide_347.jpg" alt="Slide 347" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p348">
+          <div class="slide-header">
+            <h2 class="slide-title">BLUE - Caso Vettoriale</h2>
+            <span class="slide-num">Pag. 348</span>
+          </div>
+          <div class="slide-body"><p>$$\hat{\theta} = \mathbf{A}\mathbf{x}, \quad \mathbf{x} = \mathbf{H}\boldsymbol{\theta} + \mathbf{w}, \quad \mathbf{C}_{xx} = \mathbf{C}_{ww}$$</p>
+<p>$$\mathbf{C}_{\hat{\theta}\hat{\theta}} = \text{Cov}\{\hat{\theta}\} = \mathbf{A} \mathbf{C}_{xx} \mathbf{A}^T$$</p>
+<p>$$\text{BLUE} \rightarrow \text{minimizzare } \mathbf{A} \mathbf{C}_{xx} \mathbf{A}^T \text{ soggetta al vincolo } \mathbf{A}\mathbf{H} = \mathbf{I}_P$$</p>
+<p>$$\text{La soluzione è } \mathbf{A} = (\mathbf{H}^T \mathbf{C}_{xx}^{-1} \mathbf{H})^{-1} \mathbf{H}^T \mathbf{C}_{xx}^{-1}$$</p>
+<p>$$\text{Il BLUE è } \hat{\theta} = \mathbf{A}\mathbf{x} = (\mathbf{H}^T \mathbf{C}_{xx}^{-1} \mathbf{H})^{-1} \mathbf{H}^T \mathbf{C}_{xx}^{-1} \mathbf{x}$$</p>
+<p>$$\text{La covarianza è } \mathbf{C}_{\hat{\theta}\hat{\theta}} = (\mathbf{H}^T \mathbf{C}_{xx}^{-1} \mathbf{H})^{-1}$$</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Sopra minimize: minimizzare. Sopra subject to: soggetta al vincolo. Sopra The solution is: La soluzione è. Sopra The BLUE is: Il BLUE è. Sopra The covariance is: La covarianza è</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 348)</summary><img src="assets/slides/slide_348.jpg" alt="Slide 348" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p349">
+          <div class="slide-header">
+            <h2 class="slide-title">Proprietà del BLUE</h2>
+            <span class="slide-num">Pag. 349</span>
+          </div>
+          <div class="slide-body"><p>$$\text{Il BLUE è il miglior stimatore (nel senso di MVU)}$$</p>
+<p>$$\text{all'interno della classe degli stimatori lineari}$$</p>
+<p>$$\text{Quando il rumore è Gaussiano, il BLUE coincide}$$</p>
+<p>$$\text{con lo stimatore MVU generale} \rightarrow \text{il CRLB è}$$</p>
+<p>$$\text{soddisfatto perché il FIM è } \mathbf{I}(\boldsymbol{\theta}) = \mathbf{H}^T \mathbf{C}_{xx}^{-1} \mathbf{H} = \mathbf{C}_{\hat{\theta}\hat{\theta}}^{-1}$$</p>
+<p>$$\text{Quando il rumore è bianco } \mathbf{C}_{ww} = \sigma_w^2 \mathbf{I}_N \rightarrow \text{il BLUE}$$</p>
+<p>$$\text{diventa } \hat{\theta} = (\mathbf{H}^T \mathbf{H})^{-1} \mathbf{H}^T \mathbf{x} \rightarrow \text{questo coincide con}$$</p>
+<p>$$\text{la soluzione least squares, che non utilizza alcuna}$$</p>
+<p>$$\text{ipotesi probabilistica} \rightarrow \text{in questo caso, la}$$</p>
+<p>$$\text{covarianza dello stimatore è } \mathbf{C}_{\hat{\theta}\hat{\theta}} = \sigma_w^2 (\mathbf{H}^T \mathbf{H})^{-1}$$</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Sopra &#x27;The BLUE is...&#x27;: Il BLUE è il miglior stimatore. Sopra &#x27;(in the MVU sense)&#x27;: (nel senso di MVU). Sopra &#x27;within the class...&#x27;: all&#x27;interno della classe degli stimatori lineari. Sopra &#x27;When the noise...&#x27;: Quando il rumore è Gaussiano, il BLUE coincide. Sopra &#x27;with the general...&#x27;: con lo stimatore MVU generale. Sopra &#x27;-&gt; the CRLB is&#x27;: -&gt; il CRLB è. Sopra &#x27;satisfied because...&#x27;: soddisfatto perché. Sopra &#x27;the FIM is&#x27;: il FIM è. Sopra I(θ): Matrice di informazione di Fisher. Sopra &#x27;When the noise is white&#x27;: Quando il rumore è bianco. Sopra &#x27;-&gt; the BLUE&#x27;: -&gt; il BLUE. Sopra &#x27;becomes&#x27;: diventa. Sopra &#x27;-&gt; this coincides with&#x27;: -&gt; questo coincide. Sopra &#x27;the least squares solution&#x27;: con la soluzione least squares. Sopra &#x27;which does not use&#x27;: che non utilizza alcuna. Sopra &#x27;any probabilistic assumption&#x27;: ipotesi probabilistica. Sopra &#x27;-&gt; in this case, the&#x27;: -&gt; in questo caso, la. Sopra &#x27;covariance of the estimator is&#x27;: covarianza dello stimatore è</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 349)</summary><img src="assets/slides/slide_349.jpg" alt="Slide 349" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p350">
+          <div class="slide-header">
+            <h2 class="slide-title">Maximum Likelihood Estimator (MLE)</h2>
+            <span class="slide-num">Pag. 350</span>
+          </div>
+          <div class="slide-body"><p>$$1.4$$</p>
+<p># Maximum Likelihood Estimator</p>
+<h3>(MLE)</h3></div>
+          
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 350)</summary><img src="assets/slides/slide_350.jpg" alt="Slide 350" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p351">
+          <div class="slide-header">
+            <h2 class="slide-title">Maximum Likelihood Estimator</h2>
+            <span class="slide-num">Pag. 351</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Lo stimatore MVU potrebbe non esistere o potrebbe essere difficile da trovare, mentre il BLUE è limitato ai modelli lineari $\rightarrow$ provare con il Maximum Likelihood Estimator (MLE)</li>
+<li>Quando la pdf dei dati è nota, <strong>il MLE può sempre essere trovato</strong></li>
+<li><strong>Il MLE è ottimale per campioni di grandi dimensioni $\rightarrow$ se esiste uno stimatore efficiente, il MLE lo produrrà</strong></li>
+<li>Trovare il MLE può essere computazionalmente complesso e potrebbe richiedere metodi numerici</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Lo stimatore MVU potrebbe non esistere o potrebbe essere difficile da trovare, mentre BLUE è limitato ai modelli lineari prova
+Quando la pdf dei dati è nota, il MLE può sempre essere trovato
+quando N tende a crescere.
+MLE è ottimale per i dati di grandi dimensioni $\rightarrow$ se uno stimatore efficiente esiste, il MLE lo produrrà
+Quando N è basso possiamo ottenere una stima sbagliata.
+Trovare l&#x27;MLE può essere complesso dal punto di vista computazionale e può richiedere metodi numerici</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 351)</summary><img src="assets/slides/slide_351.jpg" alt="Slide 351" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p352">
+          <div class="slide-header">
+            <h2 class="slide-title">Principio del MLE</h2>
+            <span class="slide-num">Pag. 352</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>$\text{MLE} \rightarrow$ scegliere $\hat{\theta}$ che massimizza la probabilità dei dati osservati $x$</li>
+<li>Il MLE massimizza la funzione di verosimiglianza $\rightarrow$ la funzione di verosimiglianza è $f_{\underline{x}}(\underline{x}; \theta)$, la pdf dei dati considerata come funzione di $\theta \rightarrow$</li>
+</ul>
+<p>$$\hat{\theta}_{\text{MLE}} = \arg\max_{\theta} f_{\underline{x}}(\underline{x}; \theta) = \arg\max_{\theta} \ln f_{\underline{x}}(\underline{x}; \theta)$$</p>
+<p>[Figura: Grafico della funzione di densità $f_x(x;\theta)$ con evidenziato il picco in $\hat{\theta}_{\text{MLE}}$ e un generico $\theta_1$]</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> scegliere $\hat{\theta}$ che massimizza la probabilità dei dati osservati $x$
+è lecito sostituire i valori trovati
+il MLE massimizza la funzione di verosimiglianza (likelihood) $\rightarrow$
+la likelihood, la pdf dei dati considerata in funzione di $\underline{x}$
+$$\hat{\theta}_{\text{MLE}} = \arg\max_{\theta \text{ fatta al variare di } \theta} f_{\underline{x}}(\underline{x}; \theta) \text{ massimizza la funzione di verosimiglianza (in funzione di } \theta)$$
+Su grandi moli di dati il valore medio è anche quello più probabile.</div>
+          <div class="fig-wrap"><img src="assets/slides/slide_352.jpg" alt="Slide 352" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p353">
+          <div class="slide-header">
+            <h2 class="slide-title">Calcolo del MLE</h2>
+            <span class="slide-num">Pag. 353</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>$1^{\circ}$ passaggio: trovare la funzione di verosimiglianza $f_{\underline{x}}(\underline{x}; \theta)$</li>
+<li>$2^{\circ}$ passaggio: calcolare la funzione log-likelihood (LLF) $\ln f_{\underline{x}}(\underline{x}; \theta)$</li>
+<li>$3^{\circ}$ passaggio: calcolare la derivata della LLF rispetto a $\theta$ e porla uguale a zero</li>
+</ul>
+<p>$$\frac{\partial}{\partial \theta} \ln f_{\underline{x}}(\underline{x}; \theta) = 0$$</p>
+<ul>
+<li>$4^{\circ}$ passaggio: risolvere l&#x27;equazione precedente rispetto a $\theta$, usando un metodo analitico o numerico</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> trova la funzione likelihood
+calcolo della funzione log-likelihood
+calcolare la derivata della log-likelihood
+passo decisivo rispetto a $\theta$ e porla a zero
+se ottengo tre valori di $\theta$ calcolo la funzione per i tre valori e li confronto.
+risolvere per $\theta$ l&#x27;equazione di sopra, usando un metodo analitico/numerico</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 353)</summary><img src="assets/slides/slide_353.jpg" alt="Slide 353" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p354">
+          <div class="slide-header">
+            <h2 class="slide-title">Esempio: Livello DC pari alla varianza del rumore</h2>
+            <span class="slide-num">Pag. 354</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>$x[n] = \theta + w[n]$, $n = 0, \dots, N-1$, $\sigma_w^2 = \theta$ con $\theta > 0$</li>
+<li>Funzione di verosimiglianza, LLF e derivata:</li>
+</ul>
+<p>$$f_{\underline{x}}(\underline{x}; \theta) = \frac{1}{(2\pi\theta)^{N/2}} \exp\left[ -\frac{1}{2\theta} \sum_{n=0}^{N-1} (x[n] - \theta)^2 \right]$$</p>
+<p>$$\ln f_{\underline{x}}(\underline{x}; \theta) = -\frac{N}{2}\ln(2\pi\theta) - \frac{1}{2\theta} \sum_{n=0}^{N-1} (x[n] - \theta)^2$$</p>
+<p>$$\frac{\partial}{\partial \theta} \ln f_{\underline{x}}(\underline{x}; \theta) = -\frac{N}{2} \frac{2\pi}{2\pi\theta} - \frac{1}{4\theta^2} \left[ -2\theta \cdot 2\sum_{n=0}^{N-1} (x[n] - \theta) - 2\sum_{n=0}^{N-1} (x[n] - \theta)^2 \right] =$$</p>
+<p>$$= \frac{1}{2\theta^2} \left[ -N\theta^2 - N\theta + \sum_{n=0}^{N-1} x^2[n] \right]$$</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> positivo
+che vogliamo stimare
+indipendenti fra di loro
+$$f_{\underline{x}}(\underline{x}; \theta) = \prod_{n=0}^{N-1} f_x(x[n], \theta) = \prod_{n=0}^{N-1} \frac{1}{\sqrt{2\pi\theta}} e^{-\frac{(x[n]-\theta)^2}{2\theta}} = \prod_{n=0}^{N-1} \frac{1}{(2\pi\theta)^{\frac{1}{2}}} e^{-\frac{(x[n]-\theta)^2}{2\theta}}$$
+messo in evidenza e semplificato con il 4</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 354)</summary><img src="assets/slides/slide_354.jpg" alt="Slide 354" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p355">
+          <div class="slide-header">
+            <h2 class="slide-title">Esempio: Livello DC pari alla varianza del rumore</h2>
+            <span class="slide-num">Pag. 355</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>$\frac{\partial}{\partial \theta} \ln f_{\underline{x}}(\underline{x}; \theta) = 0 \quad \rightarrow \quad -N\theta^2 - N\theta + \sum_{n=0}^{N-1} x^2[n] = 0$</li>
+</ul>
+<p>$$\theta^2 + \theta - \frac{1}{N} \sum_{n=0}^{N-1} x^2[n] = 0$$</p>
+<ul>
+<li>Solution:</li>
+</ul>
+<p>$$\hat{\theta}_{\text{MLE}} = -\frac{1}{2} + \sqrt{\frac{1}{4} + \frac{1}{N} \sum_{n=0}^{N-1} x^2[n]}$$</p>
+<ul>
+<li>Positive, asymptotically unbiased, asymptotically efficient $\rightarrow$ CRLB is</li>
+</ul>
+<p>$$\text{Var}\{\hat{\theta}\} \ge \frac{2\theta^2}{(2\theta+1)N}$$</p>
+<p>$$\text{Var}\{\hat{\theta}\} = \frac{\sigma_w^2}{N} = \frac{2\theta^2}{2\theta N}$</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Quando N tende ad essere molto grande, la varianza della stima si avvicina sempre di più al limite inferiore di Cramer-Rao
+se $\theta$ fosse piccolo c&#x27;è differenza, altrimenti si avvicina.</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 355)</summary><img src="assets/slides/slide_355.jpg" alt="Slide 355" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p356">
+          <div class="slide-header">
+            <h2 class="slide-title">Proprietà del MLE</h2>
+            <span class="slide-num">Pag. 356</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Il MLE è asintoticamente non polarizzato</li>
+<li>L&#x27;MLE è asintoticamente non polarizzato ed è asintoticamente efficiente. È utile per $N$ molto grandi.</li>
+<li>Il MLE raggiunge asintoticamente il CRLB $\rightarrow$ il MLE è asintoticamente efficiente $\rightarrow$ se esiste lo stimatore MVU, la procedura MLE è un modo per trovare lo stimatore MVU (per record di dati di grandi dimensioni)</li>
+<li>La pdf del MLE è asintoticamente Gaussiana $\rightarrow$ di conseguenza, per $N$ grandi, $f_{\hat{\theta}}(\hat{\theta}_{\text{MLE}})$ tende a una variabile aleatoria Gaussiana con media $\theta$ e varianza $I^{-1}(\theta)$</li>
+</ul>
+<p>$$\mathcal{N}\left(\theta, \frac{1}{I(\theta)}\right)$$</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Se esiste uno stimatore efficiente, MLE è sufficiente per trovare la soluzione.
+MLE è asintoticamente unbiased.
+L&#x27;MLE raggiunge asintoticamente il CRLB $\rightarrow$ l&#x27;MLE è asintoticamente efficiente, se lo stimatore MVU esiste, la procedura MLE è un modo per trovare lo stimatore MVU (per record di dati di grandi dimensioni).
+$\hat{\theta}_{\text{MLE}} \sim \mathcal{N}\left(\theta, \frac{1}{I(\theta)}\right)$
+La pdf del MLE è asintoticamente Gaussiana.
+quindi per $N$ grande tende a una variabile aleatoria Gaussiana con media $\theta$ e varianza $I^{-1}(\theta)$.</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 356)</summary><img src="assets/slides/slide_356.jpg" alt="Slide 356" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p357">
+          <div class="slide-header">
+            <h2 class="slide-title">Trasformazione di parametri</h2>
+            <span class="slide-num">Pag. 357</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Proprietà di invarianza: se conosciamo il MLE di $\theta$ $\rightarrow$ possiamo ottenere il MLE per $\alpha = h(\theta)$ come</li>
+</ul>
+<p>$$\hat{\alpha}_{\text{MLE}} = h(\hat{\theta}_{\text{MLE}})$$</p>
+<ul>
+<li>Questa proprietà è utile perché il calcolo del MLE di $\theta$ è solitamente più semplice rispetto al calcolo diretto del MLE di $\alpha$ basato sulla pdf dei dati in funzione di $\alpha$</li>
+<li>L&#x27;efficienza asintotica viene preservata</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Lo stimatore MLE non varia effettuando una trasformazione non lineare.
+Proprietà di invarianza = se conosciamo l&#x27;MLE di $\theta$ possiamo ottenere l&#x27;MLE per $\alpha = h(\theta)$ come
+Questa proprietà è utile perché il calcolo del MLE di $\theta$ è solitamente più semplice del calcolo diretto del MLE di $\alpha$ basato sui dati pdf in funzione di $\alpha$.
+L&#x27;efficienza asintotica è preservata.
+Le trasf. lineari mantengono l&#x27;efficienza degli stimatori, mentre le non lineari mantengono l&#x27;efficienza asintotica. Abbiamo così che le trasf. non lin. mantengono la prop. di massima invarianza.</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 357)</summary><img src="assets/slides/slide_357.jpg" alt="Slide 357" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p358">
+          <div class="slide-header">
+            <h2 class="slide-title">MLE - Caso vettoriale</h2>
+            <span class="slide-num">Pag. 358</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Il MLE per un vettore di parametri $\boldsymbol{\theta} = [\theta_1, \dots, \theta_p]^T$ $\rightarrow$ è il vettore $\hat{\boldsymbol{\theta}}$ che massimizza la pdf $f_x(x; \boldsymbol{\theta})$ dei dati osservati $x$</li>
+<li>Questo vettore può essere trovato risolvendo</li>
+</ul>
+<p>$$\frac{\partial}{\partial \boldsymbol{\theta}} \ln f_x(x; \boldsymbol{\theta}) = 0$$</p>
+<ul>
+<li>Se esistono più soluzioni, il MLE è la soluzione che massimizza la funzione di verosimiglianza $f_x(x; \boldsymbol{\theta})$</li>
+<li>Proprietà del MLE $\rightarrow$ ancora valide anche nel caso vettoriale</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> MLE per un vettore di parametri $\boldsymbol{\theta} = [\theta_1, \dots, \theta_p]^T$ $\rightarrow$ è il vettore $\hat{\boldsymbol{\theta}}$ che massimizza la pdf $f_x(x; \boldsymbol{\theta})$ dei dati osservati $x$.
+Questo vettore può essere trovato risolvendo.
+Se esistono più soluzioni, la MLE è la soluzione che massimizza la funzione likelihood.
+stimatore asintoticamente non polarizzato, asintoticamente efficiente, stima asintoticamente Gaussiana.
+Proprietà MLE $\rightarrow$ ancora valide anche nel caso vettoriale.</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 358)</summary><img src="assets/slides/slide_358.jpg" alt="Slide 358" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p359">
+          <div class="slide-header">
+            <h2 class="slide-title">Esempio: DC e varianza del rumore</h2>
+            <span class="slide-num">Pag. 359</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>$x[n] = \theta_1 + w[n], \quad n=0,\dots,N-1, \quad \sigma_w^2 = \theta_2 \text{ con } \theta_2 > 0$</li>
+<li>Likelihood function, LLF, e derivata:</li>
+</ul>
+<p>$$f_x(x; \boldsymbol{\theta}) = \frac{1}{(2\pi\theta_2)^{N/2}} \exp\left[ -\frac{1}{2\theta_2} \sum_{n=0}^{N-1} (x[n]-\theta_1)^2 \right]$$</p>
+<p>$$\ln f_x(x; \boldsymbol{\theta}) = -\frac{N}{2} \ln(2\pi\theta_2) - \frac{1}{2\theta_2} \sum_{n=0}^{N-1} (x[n]-\theta_1)^2$$</p>
+<p>$$\frac{\partial}{\partial \theta_1} \ln f_x(x; \boldsymbol{\theta}) = \frac{1}{\theta_2} \sum_{n=0}^{N-1} (x[n]-\theta_1)$$</p>
+<p>$$\frac{\partial}{\partial \theta_2} \ln f_x(x; \boldsymbol{\theta}) = -\frac{N}{2\theta_2} - \frac{1}{4\theta_2^2} \left[ -2 \sum_{n=0}^{N-1} (x[n]-\theta_1)^2 \right]$$</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> $\theta_1 \neq \theta_2$
+Funzione likelihood, LLF, e derivata.
+mantenendo $\theta_2$ costante.
+ipotizzando $\theta_1$ costante.</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 359)</summary><img src="assets/slides/slide_359.jpg" alt="Slide 359" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p360">
+          <div class="slide-header">
+            <h2 class="slide-title">Esempio: DC e varianza del rumore</h2>
+            <span class="slide-num">Pag. 360</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>$\frac{\partial}{\partial \theta_1} \ln f_x(x; \boldsymbol{\theta}) = 0 \quad \rightarrow \quad \hat{\theta}_1 = \frac{1}{N} \sum_{n=0}^{N-1} x[n]$</li>
+<li>$\frac{\partial}{\partial \theta_2} \ln f_x(x; \boldsymbol{\theta}) = 0 \quad \rightarrow \quad \hat{\theta}_2 = \frac{1}{N} \sum_{n=0}^{N-1} (x[n]-\hat{\theta}_1)^2$</li>
+<li>Note that $E\{\hat{\boldsymbol{\theta}}\} = \begin{bmatrix} \theta_1 \\ \frac{N-1}{N}\theta_2 \end{bmatrix} \xrightarrow{N \to \infty} \begin{bmatrix} \theta_1 \\ \theta_2 \end{bmatrix} = \boldsymbol{\theta}$</li>
+<li>$\mathbf{C}_{\hat{\boldsymbol{\theta}}\hat{\boldsymbol{\theta}}} = \begin{bmatrix} \frac{\theta_2}{N} & 0 \\ 0 & \frac{2(N-1)\theta_2^2}{N^2} \end{bmatrix} \xrightarrow{N \to \infty} \begin{bmatrix} \frac{\theta_2}{N} & 0 \\ 0 & \frac{2\theta_2^2}{N} \end{bmatrix} = \mathbf{I}^{-1}(\boldsymbol{\theta})$</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> media delle $x$
+$\hat{\theta}_2$ in funzione di $\hat{\theta}_1$
+Nota che</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 360)</summary><img src="assets/slides/slide_360.jpg" alt="Slide 360" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p361">
+          <div class="slide-header">
+            <h2 class="slide-title">MLE - Modello lineare Gaussiano</h2>
+            <span class="slide-num">Pag. 361</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>$\mathbf{x} = \mathbf{H}\boldsymbol{\theta} + \mathbf{w}, \quad \mathbf{C}_{\mathbf{xx}} = \mathbf{C}_{\mathbf{ww}}, \quad \mathbf{w} \text{ rumore Gaussiano}$</li>
+<li>MLE $\rightarrow$ massimizzazione di</li>
+</ul>
+<p>$$f_x(x; \boldsymbol{\theta}) = \frac{1}{(2\pi)^{N/2} \sqrt{\det(\mathbf{C}_{\mathbf{xx}})}} \exp\left[ -\frac{1}{2} (\mathbf{x} - \mathbf{H}\boldsymbol{\theta})^T \mathbf{C}_{\mathbf{xx}}^{-1} (\mathbf{x} - \mathbf{H}\boldsymbol{\theta}) \right]$$</p>
+<p>$$\ln f_x(x; \boldsymbol{\theta}) = -\frac{1}{2} \ln \left[(2\pi)^N \det(\mathbf{C}_{\mathbf{xx}})\right] - \frac{1}{2} (\mathbf{x} - \mathbf{H}\boldsymbol{\theta})^T \mathbf{C}_{\mathbf{xx}}^{-1} (\mathbf{x} - \mathbf{H}\boldsymbol{\theta})$$</p>
+<ul>
+<li>La soluzione MLE è $\hat{\boldsymbol{\theta}} = (\mathbf{H}^T \mathbf{C}_{\mathbf{xx}}^{-1} \mathbf{H})^{-1} \mathbf{H}^T \mathbf{C}_{\mathbf{xx}}^{-1} \mathbf{x}$</li>
+</ul>
+<p>$$\mathbf{C}_{\hat{\boldsymbol{\theta}}\hat{\boldsymbol{\theta}}} = (\mathbf{H}^T \mathbf{C}_{\mathbf{xx}}^{-1} \mathbf{H})^{-1}$$</p>
+<ul>
+<li>Questo coincide con lo stimatore MVU e BLUE</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> $\frac{\partial}{\partial \boldsymbol{\theta}} \ln f_x(x; \boldsymbol{\theta}) = \mathbf{H}^T \mathbf{C}_{\mathbf{xx}}^{-1} (\mathbf{x} - \mathbf{H}\boldsymbol{\theta}) = 0$
+Questo coincide con lo stimatore MVU e BLUE.</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 361)</summary><img src="assets/slides/slide_361.jpg" alt="Slide 361" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p362">
+          <div class="slide-header">
+            <h2 class="slide-title">Least Squares Estimator (LSE)</h2>
+            <span class="slide-num">Pag. 362</span>
+          </div>
+          <div class="slide-body"><p>1.5</p>
+<p># Least Squares Estimator</p>
+<p># (LSE)</p></div>
+          
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 362)</summary><img src="assets/slides/slide_362.jpg" alt="Slide 362" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p363">
+          <div class="slide-header">
+            <h2 class="slide-title">Least Squares Estimator</h2>
+            <span class="slide-num">Pag. 363</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Se il segnale target è noto, ma non esiste un modello probabilistico per l&#x27;errore di misura $\rightarrow$ un approccio ai minimi quadrati potrebbe essere opportuno</li>
+<li>Il modello dei dati è puramente deterministico:</li>
+</ul>
+<p>$$x[n] = s[n, \theta] + e[n], \quad n = 0, \dots, N-1$$</p>
+<ul>
+<li>Il Least Squares Estimator (LSE) mira a minimizzare la funzione di costo</li>
+</ul>
+<p>$$J(\theta) = \sum_{n=0}^{N-1} e^2[n] = \sum_{n=0}^{N-1} (x[n] - s[n, \theta])^2$$</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> MINIMI QUADRATI
+Se il segnale target è noto, ma non esiste un modello probabilistico per l&#x27;errore di misura $\rightarrow$ può essere opportuno un approccio least square
+Il modello dati è puramente deterministico
+prima indicato con $w$
+funzione di costo
+Il Least Squares Estimator mira a minimizzare la funzione di costo
+$e^2[n]$</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 363)</summary><img src="assets/slides/slide_363.jpg" alt="Slide 363" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p364">
+          <div class="slide-header">
+            <h2 class="slide-title">Esempio: LSE per livello DC</h2>
+            <span class="slide-num">Pag. 364</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Target is constant: $s[n, \theta] = \theta$</li>
+<li>Data model: $x[n] = \theta + e[n], \quad n = 0, \dots, N-1$</li>
+<li>Cost function: $J(\theta) = \sum_{n=0}^{N-1} (x[n] - \theta)^2$</li>
+<li>Minimization: $\frac{\partial}{\partial \theta} J(\theta) = 0 \Rightarrow -2 \sum_{n=0}^{N-1} (x[n] - \theta) = 0 \Rightarrow \sum_{n=0}^{N-1} x[n] = N\theta$</li>
+<li>Solution: $\hat{\theta}_{\text{LSE}} = \frac{1}{N} \sum_{n=0}^{N-1} x[n]$</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> L&#x27;obiettivo è costante
+Modello dati
+Funzione di costo
+coefficienti noti
+Minimizzazione
+trovare il vertice della parabola, con concavità posta verso l&#x27;alto perché il $\theta$ è positivo (c&#x27;è il meno ma con il quadrato)
+il $-2$ va via perché moltiplichiamo per $\frac{1}{2}$ e togliamo il meno in quanto la soluzione è la stessa
+Soluzione</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 364)</summary><img src="assets/slides/slide_364.jpg" alt="Slide 364" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p365">
+          <div class="slide-header">
+            <h2 class="slide-title">Esempio: LSE lineare</h2>
+            <span class="slide-num">Pag. 365</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Target is linear: $s[n, \theta] = \theta h[n]$</li>
+<li>Data model: $x[n] = \theta h[n] + e[n], \quad n = 0, \dots, N-1$</li>
+<li>Cost function: $J(\theta) = \sum_{n=0}^{N-1} (x[n] - \theta h[n])^2$</li>
+<li>Minimization: $\frac{\partial}{\partial \theta} J(\theta) = 0 \Rightarrow -2 \sum_{n=0}^{N-1} (x[n] - \theta h[n])h[n] = 0$</li>
+</ul>
+<p>$$\Rightarrow \sum_{n=0}^{N-1} x[n]h[n] = \theta \sum_{n=0}^{N-1} h^2[n]$$</p>
+<ul>
+<li>Solution: $\hat{\theta}_{\text{LSE}} = \frac{\sum_{n=0}^{N-1} x[n]h[n]}{\sum_{n=0}^{N-1} h^2[n]}$</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> L&#x27;obiettivo è lineare
+Modello dati
+Funzione di costo
+Minimizzazione
+Soluzione
+caso particolare $h[n]=1$
+avremo la somm. di $x[n]$ diviso $N$</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 365)</summary><img src="assets/slides/slide_365.jpg" alt="Slide 365" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p366">
+          <div class="slide-header">
+            <h2 class="slide-title">Linear LSE - Caso vettoriale</h2>
+            <span class="slide-num">Pag. 366</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Vettore dei parametri: $\boldsymbol{\theta} = [\theta_1, \dots, \theta_p]^T$</li>
+<li>Il vettore target è lineare: $\mathbf{s} = \mathbf{H}\boldsymbol{\theta}$</li>
+<li>Modello dei dati: $\mathbf{x} = \mathbf{s} + \mathbf{e} = \mathbf{H}\boldsymbol{\theta} + \mathbf{e}$</li>
+<li>Funzione di costo: $J(\boldsymbol{\theta}) = \mathbf{e}^T \mathbf{e} = (\mathbf{x} - \mathbf{H}\boldsymbol{\theta})^T(\mathbf{x} - \mathbf{H}\boldsymbol{\theta}) = \mathbf{x}^T\mathbf{x} - \mathbf{x}^T\mathbf{H}\boldsymbol{\theta} - \boldsymbol{\theta}^T\mathbf{H}^T\mathbf{x} + \boldsymbol{\theta}^T\mathbf{H}^T\mathbf{H}\boldsymbol{\theta}$</li>
+<li>$\frac{\partial}{\partial \boldsymbol{\theta}} J(\boldsymbol{\theta}) = 0 \Rightarrow -2\mathbf{H}^T\mathbf{x} + 2\mathbf{H}^T\mathbf{H}\boldsymbol{\theta} = 0 \Rightarrow \hat{\boldsymbol{\theta}}_{\text{LSE}} = (\mathbf{H}^T\mathbf{H})^{-1}\mathbf{H}^T\mathbf{x}$</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Vettore di parametri
+Il vettore target è lineare
+$x[n] = s[n, \theta_1, \theta_2, \dots, \theta_p] + e[n] = h_1[n]\theta_1 + h_2[n]\theta_2 + \dots + e[n]$
+$x[n] = [h_1[n], \dots, h_p[n]] \begin{bmatrix} \theta_1 \\ \vdots \\ \theta_p \end{bmatrix} + e[n]$
+Funzione di costo
+$\mathbf{H}^T\mathbf{x} = \mathbf{H}^T\mathbf{H}\boldsymbol{\theta}$ risolvibile quando $p \le N$
+se $N=P$ e $\mathbf{H}$ è quadrata ed esiste l&#x27;inversa $(\mathbf{H}^T\mathbf{H})^{-1} = \mathbf{H}^{-1}(\mathbf{H}^T)^{-1}$ allora $\mathbf{H}^{-1}(\mathbf{H}^T)^{-1}\mathbf{H}^T\mathbf{x}$</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 366)</summary><img src="assets/slides/slide_366.jpg" alt="Slide 366" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p367">
+          <div class="slide-header">
+            <h2 class="slide-title">Principio di ortogonalità</h2>
+            <span class="slide-num">Pag. 367</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Soluzione del LSE lineare da $-2\mathbf{H}^T\mathbf{x} + 2\mathbf{H}^T\mathbf{H}\hat{\boldsymbol{\theta}} = 0$</li>
+<li>Vettore di errore: $\hat{\mathbf{e}} = \mathbf{x} - \hat{\mathbf{s}} = \mathbf{x} - \mathbf{H}\hat{\boldsymbol{\theta}}_{\text{LSE}}$</li>
+<li>Pertanto: $\mathbf{H}^T\mathbf{x} - \mathbf{H}^T\mathbf{H}\hat{\boldsymbol{\theta}}_{\text{LSE}} = \mathbf{H}^T(\mathbf{x} - \mathbf{H}\hat{\boldsymbol{\theta}}_{\text{LSE}}) = \mathbf{H}^T\hat{\mathbf{e}} = 0$</li>
+<li>il vettore di errore è ortogonale alle colonne di $\mathbf{H}$</li>
+<li>Vettore target: $\hat{\mathbf{s}} = \mathbf{H}\hat{\boldsymbol{\theta}}_{\text{LSE}}$</li>
+<li>vettore target nel sottospazio delle colonne di $\mathbf{H}$</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> (Least square estimator)
+Soluzione LSE lineare da
+Vettore di errore
+Quindi
+$= 0$ (ORTOGONALE)
+il vettore di errore è ortogonale alle colonne di $\mathbf{H}$
+Vettore target
+vettore target nel sottospazio delle colonne di $\mathbf{H}$</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 367)</summary><img src="assets/slides/slide_367.jpg" alt="Slide 367" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p368">
+          <div class="slide-header">
+            <h2 class="slide-title">Interpretazione geometrica</h2>
+            <span class="slide-num">Pag. 368</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>LSE lineare per $P = 2 \rightarrow \mathbf{H} = [\mathbf{h}_1 \; \mathbf{h}_2]$ quando $N = 3$</li>
+</ul>
+<p>$$\mathbf{e} = \mathbf{x} - \mathbf{\hat{s}} = \mathbf{x} - \mathbf{H}\mathbf{\hat{\theta}}_{\text{LSE}}$$</p>
+<p>$$\mathbf{\hat{s}} = \mathbf{H}\mathbf{\hat{\theta}}_{\text{LSE}} = \hat{\theta}_1 \mathbf{h}_1 + \hat{\theta}_2 \mathbf{h}_2$$</p>
+<ul>
+<li>Vettore target $\mathbf{\hat{s}} \rightarrow$ è la proiezione di $\mathbf{x}$ su $\mathbf{H}$</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Scegliamo il $\mathbf{\theta}$ in maniera tale da avere $\mathbf{\hat{s}} + \mathbf{\hat{e}} = \mathbf{x}$ e che l&#x27;errore sia minimo. Tutte le possibili stime individuano un punto del piano.
+Il vettore target $\mathbf{\hat{s}} \rightarrow$ è la proiezione di $\mathbf{x}$ su $\mathbf{H}$</div>
+          <div class="fig-wrap"><img src="assets/slides/slide_368.jpg" alt="Slide 368" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p369">
+          <div class="slide-header">
+            <h2 class="slide-title">Adattamento di linee (Line Fitting)</h2>
+            <span class="slide-num">Pag. 369</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>$x[n] = \theta_1 + \theta_2 n + e[n], \quad n = 0, \dots, N-1$</li>
+<li>$\mathbf{\theta} = [\theta_1, \theta_2]^T, \quad \mathbf{H} = \begin{bmatrix} 1 & 0 \\ 1 & 1 \\ \vdots & \vdots \\ 1 & N-1 \end{bmatrix}$</li>
+<li>$\mathbf{x} = \mathbf{H}\mathbf{\theta} + \mathbf{e} \rightarrow$ errore senza modello $\rightarrow$ adattamento della linea (line fitting) utilizzando un approccio LSE lineare $\rightarrow \mathbf{\hat{\theta}}_{\text{LSE}} = (\mathbf{H}^T \mathbf{H})^{-1} \mathbf{H}^T \mathbf{x}$</li>
+<li>$\mathbf{x} = \mathbf{H}\mathbf{\theta} + \mathbf{w} \rightarrow$ rumore con modello statistico $\rightarrow$ adattamento della linea (line fitting) utilizzando un approccio CRLB (o BLUE)</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> LEZ. 12 MAGGIO 1.50
+errore senza modello
+adattamento della linea utilizzando un approccio LSE lineare
+rumore con modello statistico
+line fitting utilizzando un approccio CRLB (o BLUE)</div>
+          <div class="fig-wrap"><img src="assets/slides/slide_369.jpg" alt="Slide 369" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p370">
+          <div class="slide-header">
+            <h2 class="slide-title">PARTE 2</h2>
+            <span class="slide-num">Pag. 370</span>
+          </div>
+          <div class="slide-body"><p># PART 2</p>
+<h3>Bayesian Estimation</h3></div>
+          
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 370)</summary><img src="assets/slides/slide_370.jpg" alt="Slide 370" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p371">
+          <div class="slide-header">
+            <h2 class="slide-title">Stima Bayesiana</h2>
+            <span class="slide-num">Pag. 371</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Minimum Mean Square Error (MMSE) Estimation</li>
+<li>Linear MMSE Estimation</li>
+</ul></div>
+          
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 371)</summary><img src="assets/slides/slide_371.jpg" alt="Slide 371" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p372">
+          <div class="slide-header">
+            <h2 class="slide-title">Stima Bayesiana</h2>
+            <span class="slide-num">Pag. 372</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Il vero parametro sconosciuto $\theta$ è assunto variabile aleatoria la cui pdf può essere sfruttata per migliorare le prestazioni di stima.</li>
+<li>La pdf congiunta di dati e parametro sconosciuto è</li>
+</ul>
+<p>$$f_{x\theta}(x[0], \dots, x[N-1], \theta) = f_{x|\theta}(x[0], \dots, x[N-1]|\theta) f_\theta(\theta)$$</p>
+<p>dove $f_\theta(\theta)$ è la nostra conoscenza a priori dell&#x27;incognito $\theta$ da stimare.</p>
+<ul>
+<li>Il parametro stimato $\mathbf{\hat{\theta}}$ è aleatorio e la performance dello stimatore è data dalle statistiche (pdf, media, varianza, MSE) di $\mathbf{\hat{\theta}}$.</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Il vero parametro sconosciuto $\theta$ è assunto variabile aleatoria la cui pdf può essere sfruttata per migliorare le prestazioni di stima
+La pdf congiunta di dati e parametro sconosciuto è
+dove $f_\theta(\theta)$ è la nostra conoscenza a priori dell&#x27;incognito $\theta$ da stimare
+Il parametro stimato $\mathbf{\hat{\theta}}$ è aleatorio e la performance dello stimatore è data dalle statistiche (pdf, media, varianza, MSE) di $\mathbf{\hat{\theta}}$</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 372)</summary><img src="assets/slides/slide_372.jpg" alt="Slide 372" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p373">
+          <div class="slide-header">
+            <h2 class="slide-title">MSE Bayesiano</h2>
+            <span class="slide-num">Pag. 373</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Vogliamo minimizzare il BMSE, che è il valore atteso dell&#x27;MSE classico:</li>
+</ul>
+<p>$$\text{BMSE}\{\mathbf{\hat{\theta}}\} = \mathbb{E}_\theta \{\text{MSE}\{\mathbf{\hat{\theta}}\}\}$$</p>
+<ul>
+<li>Il BMSE può essere interpretato come la media statistica del MSE classico, dove la media è fatta sulla conoscenza precedente sul parametro incognito $\theta$.</li>
+<li>Mentre il classico MSE di solito dipende da $\theta$, il BMSE non dipende da $\theta$.</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Vogliamo minimizzare il MSE Bayesiano
+che è il valore atteso dell&#x27;MSE classico
+Il BMSE può essere interpretato come la media statistica del MSE classico, dove la media è fatta sulla conoscenza precedente sul parametro incognito $\theta$
+Mentre il classico MSE di solito dipende da $\theta$, il BMSE non dipende da $\theta$</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 373)</summary><img src="assets/slides/slide_373.jpg" alt="Slide 373" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p374">
+          <div class="slide-header">
+            <h2 class="slide-title">Promemoria</h2>
+            <span class="slide-num">Pag. 374</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Definizione di pdf condizionata:</li>
+</ul>
+<p>$$f_{\theta|x}(\theta|x) = \frac{f_{x\theta}(x, \theta)}{f_x(x)} \qquad f_{x|\theta}(x|\theta) = \frac{f_{x\theta}(x, \theta)}{f_\theta(\theta)}$$</p>
+<ul>
+<li>Teorema di Bayes:</li>
+</ul>
+<p>$$f_{\theta|x}(\theta|x) = \frac{f_{x|\theta}(x|\theta)f_\theta(\theta)}{f_x(x)}$$</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Definizione di pdf condizionata =
+Teorema di Bayes</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 374)</summary><img src="assets/slides/slide_374.jpg" alt="Slide 374" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p375">
+          <div class="slide-header">
+            <h2 class="slide-title">MSE Bayesiano vs Classico</h2>
+            <span class="slide-num">Pag. 375</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Classico: $\text{MSE}\{\hat{\theta}\} = E_x\{(\hat{\theta} - \theta)^2\} = \int_x (\hat{\theta} - \theta)^2 f_x(x;\theta)dx = \text{Var}\{\hat{\theta}\} + b^2(\theta)$</li>
+</ul>
+<ul>
+<li>Bayesiano: $\text{BMSE}\{\hat{\theta}\} = E_{x\theta}\{(\theta - \hat{\theta})^2\} = \iint_{\theta x} (\theta - \hat{\theta})^2 f_{x\theta}(x, \theta)dxd\theta = \iint_{\theta x} (\theta - \hat{\theta})^2 f_{x|\theta}(x|\theta)dx f_\theta(\theta)d\theta = E_\theta\{\text{Var}\{\hat{\theta}\}\} + E_\theta\{b^2(\theta)\}$</li>
+</ul></div>
+          
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 375)</summary><img src="assets/slides/slide_375.jpg" alt="Slide 375" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p376">
+          <div class="slide-header">
+            <h2 class="slide-title">2.1 Stima MMSE (Minimum Mean Square Error)</h2>
+            <span class="slide-num">Pag. 376</span>
+          </div>
+          <div class="slide-body"><p>2.1</p>
+<p>Minimum Mean Square Error (MMSE) Estimation</p></div>
+          
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 376)</summary><img src="assets/slides/slide_376.jpg" alt="Slide 376" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p377">
+          <div class="slide-header">
+            <h2 class="slide-title">Minimum Mean Square Error</h2>
+            <span class="slide-num">Pag. 377</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Stimatore Minimum Mean Square Error (MMSE) $\rightarrow$ ottenuto minimizzando il BMSE</li>
+</ul>
+<p>$$\text{BMSE}\{\hat{\theta}\} = E_{x\theta}\{(\theta - \hat{\theta})^2\} = \iint_{\theta x} (\theta - \hat{\theta})^2 f_{x\theta}(x, \theta)dxd\theta = \iint_{\theta x} (\theta - \hat{\theta})^2 f_{x|\theta}(x|\theta)dx f_\theta(\theta)d\theta = \int_x \left[ \int_\theta (\theta - \hat{\theta})^2 f_{\theta|x}(\theta|x)d\theta \right] f_x(x)dx$$</p>
+<ul>
+<li>$f_x(x) \ge 0 \rightarrow$ il BMSE è minimizzato quando l&#x27;integrale interno in rosso è minimizzato</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Stimatore dell&#x27;errore quadratico medio minimo
+ottenuto minimizzando il BMSE
+Per ogni $x$ ho una funzione diversa lì dentro. Il modo migliore è quello di minimizzare tutte le funzioni, così anche la media sarà minima.
+Minimizziamo in rosso rispetto a $\hat{\theta}$ scelto.
+il BMSE è minimizzato quando l&#x27;integrale interno in rosso è minimizzato</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 377)</summary><img src="assets/slides/slide_377.jpg" alt="Slide 377" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p378">
+          <div class="slide-header">
+            <h2 class="slide-title">MMSE Estimator</h2>
+            <span class="slide-num">Pag. 378</span>
+          </div>
+          <div class="slide-body"><p>$$\frac{\partial}{\partial \hat{\theta}} \int_\theta (\theta - \hat{\theta})^2 f_{\theta|x}(\theta|x)d\theta = 0$$</p>
+<p>$$\int_\theta \frac{\partial}{\partial \hat{\theta}} (\theta - \hat{\theta})^2 f_{\theta|x}(\theta|x)d\theta = 0$$</p>
+<p>$$-2 \int_\theta (\theta - \hat{\theta}) f_{\theta|x}(\theta|x)d\theta = 0$$</p>
+<p>$$\int_\theta \hat{\theta} f_{\theta|x}(\theta|x)d\theta = \int_\theta \theta f_{\theta|x}(\theta|x)d\theta$$</p>
+<p>$$\hat{\theta} \int_\theta f_{\theta|x}(\theta|x)d\theta = \int_\theta \theta f_{\theta|x}(\theta|x)d\theta$$</p>
+<p>$$\hat{\theta}_{\text{MMSE}} = \int_\theta \theta f_{\theta|x}(\theta|x)d\theta$$</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> scambiamo integr. e deriv.
+il 2 possiamo semplificarlo perché deve essere uguale a zero
+il meno si elimina con il meno messo in evidenza
+faccio il prodotto per $f_{\theta|x}(\theta|x)$ e passo a destra dell&#x27;uguale
+portato fuori perché l&#x27;integrale è su $\theta$ e quindi $\hat{\theta}$ è una costante
+l&#x27;integrale di una densità di probabilità ha sempre 1
+$\rightarrow$ questo per definizione è il valore atteso di $\theta|x$</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 378)</summary><img src="assets/slides/slide_378.jpg" alt="Slide 378" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p379">
+          <div class="slide-header">
+            <h2 class="slide-title">MMSE Estimator</h2>
+            <span class="slide-num">Pag. 379</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Pertanto lo stimatore MMSE è uno stimatore a media condizionata:</li>
+</ul>
+<p>$$\hat{\theta}_{\text{MMSE}} = E_{\theta|x}\{\theta|x\} = \mu_{\theta|x} = \int_\theta \theta f_{\theta|x}(\theta|x)d\theta = \int_\theta \theta \frac{f_{x\theta}(x, \theta)}{f_x(x)}d\theta = \frac{\int_\theta \theta f_{x\theta}(x, \theta)d\theta}{f_x(x)}$$</p>
+<ul>
+<li>Lo stimatore MMSE esiste sempre</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Quindi lo stimatore MMSE è uno stimatore medio condizionato
+Lo stimatore MMSE esiste sempre</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 379)</summary><img src="assets/slides/slide_379.jpg" alt="Slide 379" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p380">
+          <div class="slide-header">
+            <h2 class="slide-title">Promemoria</h2>
+            <span class="slide-num">Pag. 380</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Prior pdf (prima dell&#x27;osservazione dei dati): $f_{\theta}(\theta)$</li>
+<li>Posterior pdf (dopo l&#x27;osservazione dei dati):</li>
+</ul>
+<p>$$f_{\theta|x}(\theta|x) = \frac{f_{x\theta}(x, \theta)}{f_x(x)} = \frac{f_{x|\theta}(x|\theta)f_{\theta}(\theta)}{f_x(x)} = \frac{f_{x|\theta}(x|\theta)f_{\theta}(\theta)}{\int f_{x|\theta}(x|\theta)f_{\theta}(\theta)d\theta}$$</p>
+<ul>
+<li>Joint pdf: $f_{x\theta}(x, \theta) \neq f_x(x)f_{\theta}(\theta)$</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> (prima dell&#x27;osservazione dei dati) (dopo l&#x27;osservazione dei dati) Pdf congiunta (Attenzione! Se uguale qualcosa è sbagliato. Stiamo cercando di stimare considerando la dipendenza quindi deve valere)</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 380)</summary><img src="assets/slides/slide_380.jpg" alt="Slide 380" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p381">
+          <div class="slide-header">
+            <h2 class="slide-title">Trovare lo stimatore MMSE</h2>
+            <span class="slide-num">Pag. 381</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>1st step: trovare la joint pdf $f_{x\theta}(x, \theta)$</li>
+<li>2nd step: saturare per trovare la $f_x(x) = \int_{\theta} f_{x\theta}(x, \theta)d\theta$</li>
+<li>3rd step: calcolare la posterior pdf $f_{\theta|x}(\theta|x) = \frac{f_{x\theta}(x, \theta)}{f_x(x)}$</li>
+<li>4th step: calcolare la media condizionata (valore atteso) $\hat{\theta}_{\text{MMSE}} = \int_{\theta} \theta f_{\theta|x}(\theta|x)d\theta$</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> trovare la densità di prob. congiunta saturare per trovare la calcolare la posterior come dire che i dati ci danno conoscenza ulteriore rispetto a \theta calcolare la media condizionata (valore atteso)</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 381)</summary><img src="assets/slides/slide_381.jpg" alt="Slide 381" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p382">
+          <div class="slide-header">
+            <h2 class="slide-title">Esempio: Livello DC con prior pdf Gaussiana</h2>
+            <span class="slide-num">Pag. 382</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>$x[n] = \theta + w[n], \quad n=0, \dots, N-1, \quad w[n]$ AWGN</li>
+<li>$\theta$ Gaussiana con media $\mu_{\theta}$ e varianza $\sigma_{\theta}^2$</li>
+<li>La posterior pdf è Gaussiana:</li>
+</ul>
+<p>$$f_x(\theta|x) = \frac{1}{(2\pi\sigma_{\theta|x}^2)^{1/2}} \exp\left[ -\frac{(\theta - \mu_{\theta|x})^2}{2\sigma_{\theta|x}^2} \right]$$</p>
+<p>con</p>
+<p>$$\mu_{\theta|x} = \frac{\frac{\sigma_w^2}{N}\mu_{\theta} + \sigma_{\theta}^2 \frac{1}{N}\sum_{n=0}^{N-1}x[n]}{\sigma_{\theta}^2 + \frac{\sigma_w^2}{N}}, \quad \sigma_{\theta|x}^2 = \frac{\sigma_{\theta}^2 \frac{\sigma_w^2}{N}}{\sigma_{\theta}^2 + \frac{\sigma_w^2}{N}}$$</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> A White Gaussian Noise anche x è Gaussiana perché somma di var. al. Gauss. \theta Gaussiana con media \mu_\theta e varianza \sigma_\theta^2 La posterior è Gaussiana vettore R_{x\theta}(\hat{x}, \theta) (è n+1 dimensionale)</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 382)</summary><img src="assets/slides/slide_382.jpg" alt="Slide 382" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p383">
+          <div class="slide-header">
+            <h2 class="slide-title">Esempio: Livello DC con prior pdf Gaussiana</h2>
+            <span class="slide-num">Pag. 383</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Lo stimatore MMSE può essere espresso come:</li>
+</ul>
+<p>$$\hat{\theta}_{\text{MMSE}} = \mu_{\theta|x} = \frac{\sigma_{\theta}^2}{\sigma_{\theta}^2 + \frac{\sigma_w^2}{N}} \left[ \frac{1}{N} \sum_{n=0}^{N-1} x[n] \right] + \frac{\frac{\sigma_w^2}{N}}{\sigma_{\theta}^2 + \frac{\sigma_w^2}{N}} \mu_{\theta}$$</p>
+<ul>
+<li>Lo stimatore MMSE è una media ponderata della media campionaria e della media della prior $\mu_{\theta}$</li>
+<li>Quando il numero di campioni aumenta, lo stimatore MMSE tende alla media campionaria</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Lo stimatore MMSE è una media ponderata della media campionaria e della media della prior Quando il numero di campioni aumenta, lo stimatore MMSE tende alla media campionaria Lo stimatore classico di quando N è piccolo, con N grande (\to \infty) tende a coincidere con quello Bayesiano quando N è grande</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 383)</summary><img src="assets/slides/slide_383.jpg" alt="Slide 383" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p384">
+          <div class="slide-header">
+            <h2 class="slide-title">Esempio: Livello DC con prior pdf Gaussiana</h2>
+            <span class="slide-num">Pag. 384</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Il BMSE dello stimatore MMSE è</li>
+</ul>
+<p>$$\text{BMSE}\{\hat{\theta}_{\text{MMSE}}\} = \int_x \text{Var}\{\hat{\theta}_{\text{MMSE}}\} f_x(x)dx = \int_x \sigma_{\theta|x}^2 f_x(x)dx = \sigma_{\theta|x}^2$$</p>
+<ul>
+<li>BMSE: inferiore al MSE dello stimatore della media campionaria</li>
+</ul>
+<p>$$\sigma_{\theta|x}^2 = \frac{\sigma_{\theta}^2}{\sigma_{\theta}^2 + \frac{\sigma_w^2}{N}} \cdot \frac{\sigma_w^2}{N} \leq \frac{\sigma_w^2}{N} = \text{MSE}\{\hat{\theta}_{\text{MVU}}\}$$</p>
+<ul>
+<li>e inferiore alla varianza della prior $\sigma_{\theta|x}^2 = \frac{\frac{\sigma_w^2}{N}}{\sigma_{\theta}^2 + \frac{\sigma_w^2}{N}} \cdot \sigma_{\theta}^2 \leq \sigma_{\theta}^2$</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Il BMSE dello stimatore MMSE è BMSE = inferiore a MSE dello stimatore della media campionaria e inferiore alla varianza della prior BMSE_{MMSE} \leq MSE_{MVU}</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 384)</summary><img src="assets/slides/slide_384.jpg" alt="Slide 384" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p385">
+          <div class="slide-header">
+            <h2 class="slide-title">Dimostrazione di $\text{BMSE}\{\hat{\theta}_{\text{MMSE}}\} = \int \sigma_{\theta|x}^2 f_x(x)dx$</h2>
+            <span class="slide-num">Pag. 385</span>
+          </div>
+          <div class="slide-body"><p>$$\text{BMSE}\{\hat{\theta}_{\text{MMSE}}\} = E_{x\theta}\{(\theta - \hat{\theta}_{\text{MMSE}})^2\} =$$</p>
+<p>$$= \iint_{x \theta} (\theta - \hat{\theta}_{\text{MMSE}})^2 f_{x\theta}(x, \theta) d\theta dx =$$</p>
+<p>$$= \iint_{x \theta} (\theta - \hat{\theta}_{\text{MMSE}})^2 f_{\theta|x}(\theta|x) d\theta f_x(x) dx =$$</p>
+<p>$$= \int_x \text{Var}\{\hat{\theta}_{\text{MMSE}}\} f_x(x) dx =$$</p>
+<p>$$= \int_x \sigma_{\theta|x}^2 f_x(x) dx$$</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Si può dimostrare che per lo stimatore MMSE, il valore di Mean Square Error Bayesiano coincide con la media fatta su x della varianza condizionata.</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 385)</summary><img src="assets/slides/slide_385.jpg" alt="Slide 385" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p386">
+          <div class="slide-header">
+            <h2 class="slide-title">MMSE estimator – vector case</h2>
+            <span class="slide-num">Pag. 386</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Vector of parameters: $\boldsymbol{\theta} = [\theta_1, \dots, \theta_p]^T$</li>
+<li>MMSE estimators (scalar): $\hat{\theta}_{i,\text{MMSE}} = \int_{\theta_i} \theta_i f_{\theta_i|x}(\theta_i|x)d\theta_i$</li>
+</ul>
+<p>where $f_{\theta_i|x}(\theta_i|x) = \int \dots \int f_{\theta|x}(\boldsymbol{\theta}|x)d\theta_1 \dots d\theta_{i-1} d\theta_{i+1} \dots d\theta_p$</p>
+<ul>
+<li>By substitution: $\hat{\theta}_{i,\text{MMSE}} = \int_{\boldsymbol{\theta}} \theta_i f_{\theta|x}(\boldsymbol{\theta}|x)d\boldsymbol{\theta}$</li>
+<li>Therefore: $\hat{\boldsymbol{\theta}}_{\text{MMSE}} = \int_{\boldsymbol{\theta}} \boldsymbol{\theta} f_{\boldsymbol{\theta}|x}(\boldsymbol{\theta}|x)d\boldsymbol{\theta} = E\{\boldsymbol{\theta} \mid x\}$</li>
+<li>$\text{BMSE}\{\hat{\theta}_{i,\text{MMSE}}\} = \int_{\mathbf{x}} [\mathbf{C}_{\boldsymbol{\theta}|\mathbf{x}}]_{i,i} f_{\mathbf{x}}(\mathbf{x})d\mathbf{x} \qquad \mathbf{C}_{\boldsymbol{\theta}|\mathbf{x}} = \text{Cov}\{\boldsymbol{\theta} \mid \mathbf{x}\}$</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Vettore di parametri; val. el.; stimatori MMSE (scalari); la media va fatta sulla v.a. \theta_i; dove; f_{\theta_i|x}(\theta_i|x) = \frac{f_{\theta|x}(x,\theta)}{f_x(x)}; Pertanto; \hat{\boldsymbol{\theta}} = \begin{pmatrix} \hat{\theta}_1 \\ \vdots \\ \hat{\theta}_p \end{pmatrix} = \iint_{\boldsymbol{\theta}} \boldsymbol{\theta} f_{\theta|x}(\theta|x)d\theta = E\{\boldsymbol{\theta} \mid x\}; La matrice di covarianza contiene tutte le covarianze di tutte le possibili combinazioni prese nel loro ordine; \mathbf{C}_{\boldsymbol{\theta}|\mathbf{x}} = \text{Cov}\{\boldsymbol{\theta} \mid \mathbf{x}\} = E_{\boldsymbol{\theta}|\mathbf{x}} \{ (\boldsymbol{\theta} - \boldsymbol{\mu}_{\boldsymbol{\theta}|\mathbf{x}})(\boldsymbol{\theta} - \boldsymbol{\mu}_{\boldsymbol{\theta}|\mathbf{x}})^T \mid \mathbf{x}\} = E_{\boldsymbol{\theta}|\mathbf{x}} \{\boldsymbol{\theta}\boldsymbol{\theta}^T \mid \mathbf{x}\} - \boldsymbol{\mu}_{\boldsymbol{\theta}|\mathbf{x}} \boldsymbol{\mu}_{\boldsymbol{\theta}|\mathbf{x}}^T</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 386)</summary><img src="assets/slides/slide_386.jpg" alt="Slide 386" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p387">
+          <div class="slide-header">
+            <h2 class="slide-title">Linear Gaussian model</h2>
+            <span class="slide-num">Pag. 387</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Questo è il caso vettoriale del precedente esempio:</li>
+</ul>
+<p>$$\underset{N\times 1}{\mathbf{x}} = \underset{N\times P}{\mathbf{H}} \underset{P\times 1}{\boldsymbol{\theta}} + \underset{N\times 1}{\mathbf{w}}$$</p>
+<ul>
+<li>I vettori $\boldsymbol{\theta}$ e $\mathbf{w}$ sono congiuntamente Gaussiani, sono indipendenti e hanno rispettivamente media e covarianza date da $(\boldsymbol{\mu}_{\boldsymbol{\theta}}, \mathbf{C}_{\boldsymbol{\theta}\boldsymbol{\theta}})$ e $(\mathbf{0}, \mathbf{C}_{\mathbf{ww}})$</li>
+<li>La pdf a posteriori è anch&#x27;essa Gaussiana, con media e covarianza date da</li>
+</ul>
+<p>$$\boldsymbol{\mu}_{\boldsymbol{\theta}|\mathbf{x}} = E\{\boldsymbol{\theta} \mid \mathbf{x}\} = \boldsymbol{\mu}_{\boldsymbol{\theta}} + \mathbf{C}_{\boldsymbol{\theta}\boldsymbol{\theta}} \mathbf{H}^T (\mathbf{H} \mathbf{C}_{\boldsymbol{\theta}\boldsymbol{\theta}} \mathbf{H}^T + \mathbf{C}_{\mathbf{ww}})^{-1} (\mathbf{x} - \mathbf{H} \boldsymbol{\mu}_{\boldsymbol{\theta}})$$</p>
+<p>$$\mathbf{C}_{\boldsymbol{\theta}|\mathbf{x}} = \text{Cov}\{\boldsymbol{\theta} \mid \mathbf{x}\} = \mathbf{C}_{\boldsymbol{\theta}\boldsymbol{\theta}} - \mathbf{C}_{\boldsymbol{\theta}\boldsymbol{\theta}} \mathbf{H}^T (\mathbf{H} \mathbf{C}_{\boldsymbol{\theta}\boldsymbol{\theta}} \mathbf{H}^T + \mathbf{C}_{\mathbf{ww}})^{-1} \mathbf{H} \mathbf{C}_{\boldsymbol{\theta}\boldsymbol{\theta}}$$</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> I dati x dipendono linearmente da \theta; Questo è il caso vettoriale dell&#x27;esempio precedente; I vettori \theta e w sono congiuntamente Gaussiane, sono indipendenti, e hanno media e covarianza data da ... rispettivamente; Poiché \theta ha un valor medio \mu_\theta possiamo sostituirlo; \hat{\theta}_{\text{MMSE}} = \mu_\theta + \mathbf{C}_{\theta\theta} \mathbf{H}^T (\mathbf{H} \mathbf{C}_{\theta\theta} \mathbf{H}^T + \mathbf{C}_{ww})^{-1} (x - \mathbf{H}\mu_\theta); La posterior è anche Gaussiane, con media e covarianza data da; matrice di covarianza di \theta\theta</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 387)</summary><img src="assets/slides/slide_387.jpg" alt="Slide 387" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p388">
+          <div class="slide-header">
+            <h2 class="slide-title">Linear Gaussian model</h2>
+            <span class="slide-num">Pag. 388</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>MMSE estimator $\to$ è esattamente la media della pdf a posteriori</li>
+</ul>
+<p>$$\hat{\boldsymbol{\theta}}_{\text{MMSE}} = E\{\boldsymbol{\theta} \mid \mathbf{x}\} = \boldsymbol{\mu}_{\boldsymbol{\theta}|\mathbf{x}} = \boldsymbol{\mu}_{\boldsymbol{\theta}} + \mathbf{C}_{\boldsymbol{\theta}\boldsymbol{\theta}} \mathbf{H}^T (\mathbf{H} \mathbf{C}_{\boldsymbol{\theta}\boldsymbol{\theta}} \mathbf{H}^T + \mathbf{C}_{\mathbf{ww}})^{-1} (\mathbf{x} - \mathbf{H} \boldsymbol{\mu}_{\boldsymbol{\theta}})$$</p>
+<ul>
+<li>$\text{BMSE}$ $\to$ si ottiene mediando la varianza della pdf a posteriori sulla pdf dei dati $\to$ il BMSE per l&#x27;iesimo MMSE estimator è dato dall&#x27;elemento $(i, i)$ della covarianza della pdf a posteriori</li>
+</ul>
+<p>$$\text{BMSE}\{\hat{\theta}_{i,\text{MMSE}}\} = \int_{\mathbf{x}} [\mathbf{C}_{\boldsymbol{\theta}|\mathbf{x}}]_{i,i} f_{\mathbf{x}}(\mathbf{x})d\mathbf{x} = [\mathbf{C}_{\boldsymbol{\theta}|\mathbf{x}}]_{i,i}$$,</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Lo stimatore MMSE \to è esattamente la media delle posterior; è ottenuto mediando la varianza della posterior sulle pdf dei dati; il BMSE per l&#x27;iesimo stimatore è dato dall&#x27;elemento (i, i) della covarianza della posterior</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 388)</summary><img src="assets/slides/slide_388.jpg" alt="Slide 388" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p389">
+          <div class="slide-header">
+            <h2 class="slide-title">Is the MMSE estimator biased?</h2>
+            <span class="slide-num">Pag. 389</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Se definiamo il bias in senso Bayesiano $\to$ l&#x27;MMSE estimator è unbiased:</li>
+</ul>
+<p>$$E_{x\theta}\{\boldsymbol{\theta} - \hat{\boldsymbol{\theta}}_{\text{MMSE}}\} = E_{x\theta}\{\boldsymbol{\theta}\} - E_{x\theta}\left\{ \int_{\boldsymbol{\theta}} \boldsymbol{\theta} f_{\boldsymbol{\theta}|x}(\boldsymbol{\theta}|x)d\boldsymbol{\theta} \right\} =$$</p>
+<p>$$= E_x\{E_{\theta|x}\{\boldsymbol{\theta}\}\} - E_x\left\{ E_{\theta|x}\left\{ \int_{\boldsymbol{\theta}} \boldsymbol{\theta} f_{\boldsymbol{\theta}|x}(\boldsymbol{\theta}|x)d\boldsymbol{\theta} \right\} \right\} =$$</p>
+<p>$$= E_x\left\{ \int_{\boldsymbol{\theta}} \boldsymbol{\theta} f_{\boldsymbol{\theta}|x}(\boldsymbol{\theta}|x)d\boldsymbol{\theta} \right\} - E_x\left\{ \int_{\boldsymbol{\theta}} \boldsymbol{\theta} f_{\boldsymbol{\theta}|x}(\boldsymbol{\theta}|x)d\boldsymbol{\theta} \right\} = 0$$</p>
+<ul>
+<li>Se definiamo il bias in senso classico $\to$ l&#x27;MMSE estimator è (condizionatamente) biased:</li>
+</ul>
+<p>$$E_{x|\theta}\{\hat{\boldsymbol{\theta}}_{\text{MMSE}} - \boldsymbol{\theta}\} = E_{x|\theta}\{\hat{\boldsymbol{\theta}}_{\text{MMSE}}\} - E_{x|\theta}\{\boldsymbol{\theta}\} = K - \boldsymbol{\theta} \neq 0$$</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> la polarizzazione (valore atteso dell&#x27;errore di stima); Se definiamo il bias in senso Bayesiano \to lo stimatore MMSE è unbiased; In media lo stimatore Bayesiano MMSE è sempre non polarizzato; Se definiamo il bias in senso classico \to lo stimatore MMSE è (condizionatamente) biased</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 389)</summary><img src="assets/slides/slide_389.jpg" alt="Slide 389" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p390">
+          <div class="slide-header">
+            <h2 class="slide-title">Linear MMSE (LMMSE) Estimation</h2>
+            <span class="slide-num">Pag. 390</span>
+          </div>
+          <div class="slide-body"><p>2.2</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Se non è nota f_{x,\theta}(x,\theta) ma i momenti di ordine 2 allora l&#x27;approccio migliore è LMMSE. In alcuni casi lo stimatore LMMSE coincide con lo stimatore MMSE globale.</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 390)</summary><img src="assets/slides/slide_390.jpg" alt="Slide 390" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p391">
+          <div class="slide-header">
+            <h2 class="slide-title">Linear MMSE estimator</h2>
+            <span class="slide-num">Pag. 391</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Linear MMSE (LMMSE) estimator $\to$ minimizza il BMSE soggetto al vincolo lineare (affine)</li>
+</ul>
+<p>$$\hat{\theta} = a_N + \sum_{n=0}^{N-1} a_n x[n] = a_N + \mathbf{a}^T \mathbf{x}$$</p>
+<p>ove $\mathbf{x} = [x[0], x[1], \dots, x[N-1]]^T$, $\mathbf{a} = [a_0, a_1, \dots, a_{N-1}]^T$</p>
+<ul>
+<li>Minimizzazione di $\text{BMSE}\{\hat{\theta}\} = E_{x\theta}\{(\theta - \hat{\theta})^2\}$</li>
+</ul>
+<p>$$= E_{x\theta}\left\{ \left(\theta - a_N - \sum_{n=0}^{N-1} a_n x[n]\right)^2 \right\}$$</p>
+<p>$$= E_{x\theta}\{(\theta - a_N - \mathbf{a}^T \mathbf{x})^2\}$</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Stimatore Lineare MMSE \to minimizza il BMSE soggetto al vincolo; Vogliamo stimare \theta agendo linearmente sui dati; coeff. da stimare; n coefficienti; Minimizzazione di; scriviamo il valore del BMSE e minimizziamo rispetto a questi coefficienti; così siamo sicuri di trovare quelli che minimizzano il MSE solo all&#x27;interno di tutte le possibili soluzioni che possono essere espresse in questo modo</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 391)</summary><img src="assets/slides/slide_391.jpg" alt="Slide 391" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p392">
+          <div class="slide-header">
+            <h2 class="slide-title">LMMSE estimator</h2>
+            <span class="slide-num">Pag. 392</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Last parameter $\rightarrow \frac{\partial}{\partial a_N} \text{BMSE}\{\hat{\theta}\} = 0$</li>
+</ul>
+<p>$$\frac{\partial}{\partial a_N} E_{x\theta}\{(\theta - a_N - \mathbf{a}^T \mathbf{x})^2\} = 0$$</p>
+<p>$$E_{x\theta}\left\{\frac{\partial}{\partial a_N}(\theta - a_N - \mathbf{a}^T \mathbf{x})^2\right\} = 0$$</p>
+<p>$$E_{x\theta}\{-2(\theta - a_N - \mathbf{a}^T \mathbf{x})\} = 0$$</p>
+<p>$$E_{\theta}\{\theta\} - a_N - \mathbf{a}^T E_x\{\mathbf{x}\} = 0$$</p>
+<ul>
+<li>Therefore $a_N = E_{\theta}\{\theta\} - \mathbf{a}^T E_x\{\mathbf{x}\} \rightarrow a_N = \mu_{\theta} - \mathbf{a}^T \mu_{\mathbf{x}}$</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Deriviamo rispetto ai coefficienti e imponiamo la derivata uguale a zero. Ultimo parametro. Quindi.</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 392)</summary><img src="assets/slides/slide_392.jpg" alt="Slide 392" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p393">
+          <div class="slide-header">
+            <h2 class="slide-title">LMMSE estimator</h2>
+            <span class="slide-num">Pag. 393</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>To find the other parameters $\rightarrow$ substitution $\rightarrow$</li>
+</ul>
+<p>$$\text{BMSE}\{\hat{\theta}\} = E_{x\theta}\{[\theta - \mu_{\theta} - \mathbf{a}^T(\mathbf{x} - \mu_{\mathbf{x}})]^2\} =$$</p>
+<p>$$= E_{x\theta}\{(\theta - \mu_{\theta})^2\} - 2\mathbf{a}^T E_{x\theta}\{(\mathbf{x} - \mu_{\mathbf{x}})(\theta - \mu_{\theta})\} +$$</p>
+<p>$$+ \mathbf{a}^T E_{xx}\{(\mathbf{x} - \mu_{\mathbf{x}})(\mathbf{x} - \mu_{\mathbf{x}})^T\}\mathbf{a} =$$</p>
+<p>$$= \sigma_{\theta}^2 - 2\mathbf{a}^T \mathbf{c}_{x\theta} + \mathbf{a}^T \mathbf{C}_{xx} \mathbf{a}$$</p>
+<ul>
+<li>Optimal $\mathbf{a} \rightarrow \frac{\partial}{\partial \mathbf{a}} \text{BMSE}\{\hat{\theta}\} = \frac{\partial}{\partial \mathbf{a}}[\sigma_{\theta}^2 - 2\mathbf{a}^T \mathbf{c}_{x\theta} + \mathbf{a}^T \mathbf{C}_{xx} \mathbf{a}] = 0$</li>
+</ul>
+<ul>
+<li>Hence $\rightarrow -2\mathbf{c}_{x\theta} + 2\mathbf{C}_{xx}\mathbf{a} = 0 \rightarrow \mathbf{a} = \mathbf{C}_{xx}^{-1}\mathbf{c}_{x\theta}$</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Per trovare gli altri parametri -&gt; sostituzione. Derivata fa 0. Ottimo. Quindi.</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 393)</summary><img src="assets/slides/slide_393.jpg" alt="Slide 393" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p394">
+          <div class="slide-header">
+            <h2 class="slide-title">LMMSE estimator</h2>
+            <span class="slide-num">Pag. 394</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Soluzione finale per l&#x27;LMMSE estimator $\rightarrow$</li>
+</ul>
+<p>$$\hat{\theta}_{\text{LMMSE}} = a_N + \mathbf{a}^T \mathbf{x} =$$</p>
+<p>$$= \mu_{\theta} - \mathbf{a}^T \mu_{\mathbf{x}} + \mathbf{a}^T \mathbf{x} =$$</p>
+<p>$$= \mu_{\theta} + \mathbf{a}^T (\mathbf{x} - \mu_{\mathbf{x}}) =$$</p>
+<p>$$= \mu_{\theta} + \mathbf{c}_{x\theta}^T \mathbf{C}_{xx}^{-1} (\mathbf{x} - \mu_{\mathbf{x}} decorar)$$</p>
+<ul>
+<li>L&#x27;LMMSE estimator dipende solo dai primi due momenti della joint pdf:</li>
+</ul>
+<p>$$E\left\{\begin{bmatrix} \mathbf{x} \\ \theta \end{bmatrix}\right\} = \begin{bmatrix} \mu_{\mathbf{x}} \\ \mu_{\theta} \end{bmatrix} \quad \text{Cov}\left\{\begin{bmatrix} \mathbf{x} \\ \theta \end{bmatrix}\right\} = \begin{bmatrix} \mathbf{C}_{xx} & \mathbf{c}_{x\theta} \\ \mathbf{c}_{x\theta}^T & \sigma_{\theta}^2 \end{bmatrix}$$</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> La soluzione finale per il LMMSE. Lo stimatore LMMSE dipende solo dai primi due momenti della pdf condizionata. Si può dim. che lo stimatore LMMSE, caso lin. Gaussiano è proprio lo stim. MMSE.</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 394)</summary><img src="assets/slides/slide_394.jpg" alt="Slide 394" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p395">
+          <div class="slide-header">
+            <h2 class="slide-title">LMMSE estimator</h2>
+            <span class="slide-num">Pag. 395</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Il BMSE dell&#x27;LMMSE estimator è</li>
+</ul>
+<p>$$\text{BMSE}\{\hat{\theta}_{\text{LMMSE}}\} = \sigma_{\theta}^2 - 2\mathbf{a}^T \mathbf{c}_{x\theta} + \mathbf{a}^T \mathbf{C}_{xx} \mathbf{a} =$$</p>
+<p>$$= \sigma_{\theta}^2 - 2(\mathbf{c}_{x\theta}^T \mathbf{C}_{xx}^{-1})\mathbf{c}_{x\theta} + (\mathbf{c}_{x\theta}^T \mathbf{C}_{xx}^{-1})\mathbf{C}_{xx}(\mathbf{C}_{xx}^{-1}\mathbf{c}_{x\theta}) =$$</p>
+<p>$$= \sigma_{\theta}^2 - \mathbf{c}_{x\theta}^T \mathbf{C}_{xx}^{-1} \mathbf{c}_{x\theta}$$</p>
+<ul>
+<li>Si noti che $\text{BMSE}\{\hat{\theta}_{\text{LMMSE}}\} \leq \sigma_{\theta}^2$</li>
+</ul>
+<ul>
+<li>Joint pdf gaussiana $\rightarrow$ LMMSE estimator e MMSE estimator coincidono $\rightarrow$ stesso BMSE</li>
+</ul>
+<ul>
+<li>Joint pdf non gaussiana $\rightarrow$ LMMSE estimator subottimale (BMSE maggiore), ma più facile da calcolare</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Indipendentemente dai valori delle densità di prob. e dalla forma, lo stimatore è fatto in questo modo: si prende il vettore, si toglie il valor medio, lo si decorrela (applichiamo l&#x27;inversa della matrice di covarianza) si effettua la correlazione incrociata tra x e $\theta$ che ci permette di estrarre $\theta$ a partire da x e si risomma il valor medio a priori. Basta sostituire ad a il valore che abbiamo ottenuto. Si noti che. La pdf congiunta è Gaussiana -&gt; lo stimatore LMMSE e lo stimatore MMSE coincidono -&gt; lo stesso con BMSE. La pdf congiunta non è Gaussiana -&gt; lo stimatore LMMSE è subottimale (BMSE più grande) ma più facile da calcolare.</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 395)</summary><img src="assets/slides/slide_395.jpg" alt="Slide 395" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p396">
+          <div class="slide-header">
+            <h2 class="slide-title">Example: DC level with uniform prior pdf</h2>
+            <span class="slide-num">Pag. 396</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>$x[n] = \theta + w[n], \quad n = 0, \dots, N-1, \quad w[n] \text{ AWGN},$</li>
+</ul>
+<ul>
+<li>$\theta$ uniforme tra $-A_0$ e $A_0$</li>
+</ul>
+<ul>
+<li>Valor medio $\mu_{\theta} = 0$, varianza $\sigma_{\theta}^2 = E\{\theta^2\} = \frac{A_0^2}{3}$</li>
+</ul>
+<ul>
+<li>Modello vettoriale: $\mathbf{x} = \theta \mathbf{1}_N + \mathbf{w}$</li>
+</ul>
+<ul>
+<li>LMMSE estimator: $\hat{\theta}_{\text{LMMSE}} = \mu_{\theta} + \mathbf{c}_{x\theta}^T \mathbf{C}_{xx}^{-1} (\mathbf{x} - \mu_{\mathbf{x}})$</li>
+</ul>
+<ul>
+<li>Dobbiamo valutare $\mu_{\mathbf{x}}, \mathbf{c}_{x\theta}, \mathbf{C}_{xx}^{-1}$</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> uniforme tra -A0 e A0. Valor medio. Varianza. Modello vettoriale. Dobbiamo calcolare. (Calcoli integrali a margine: $\sigma_{\theta}^2 = \int_{-A_0}^{A_0} \theta^2 f_{\theta}(\theta) d\theta = 2 \int_{0}^{A_0} \theta^2 f_{\theta}(\theta) d\theta = 2 \int_{0}^{A_0} \theta^2 \frac{1}{2A_0} d\theta = \frac{1}{A_0} [\frac{\theta^3}{3}]_0^{A_0} = \frac{1}{A_0} \frac{A_0^3}{3} = \frac{A_0^2}{3}$)</div>
+          <div class="fig-wrap"><img src="assets/slides/slide_396.jpg" alt="Slide 396" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p397">
+          <div class="slide-header">
+            <h2 class="slide-title">Example: DC level with uniform prior pdf</h2>
+            <span class="slide-num">Pag. 397</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>$\mathbf{x} = \theta \mathbf{1}_N + \mathbf{w}, \quad \hat{\theta}_{\text{LMMSE}} = \mathbf{c}_{x\theta}^T \mathbf{C}_{xx}^{-1} (\mathbf{x} - \mu_{\mathbf{x}})$</li>
+</ul>
+<ul>
+<li>$\mu_{\mathbf{x}} = E\{\mathbf{x}\} = E\{\theta\}\mathbf{1}_N + E\{\mathbf{w}\} = \mathbf{0}_N$</li>
+</ul>
+<ul>
+<li>$\mathbf{c}_{x\theta} = E\{\mathbf{x}\theta\} = E\{(\theta \mathbf{1}_N + \mathbf{w})\theta\} = E\{\theta^2\}\mathbf{1}_N + E\{\mathbf{w}\}E\{\theta\} = \sigma_{\theta}^2 \mathbf{1}_N$</li>
+</ul>
+<ul>
+<li>$\mathbf{C}_{xx} = E\{\mathbf{x}\mathbf{x}^T\} = E\{(\theta \mathbf{1}_N + \mathbf{w})(\theta \mathbf{1}_N + \mathbf{w})^T\} = E\{\theta^2\}\mathbf{1}_N \mathbf{1}_N^T + E\{\mathbf{w}\mathbf{w}^T\} = \sigma_{\theta}^2 \mathbf{1}_N \mathbf{1}_N^T + \sigma_w^2 \mathbf{I}_N$</li>
+</ul>
+<ul>
+<li>To find $\mathbf{C}_{xx}^{-1}$, let us write $\mathbf{C}_{xx} = \sigma_w^2 \left( \mathbf{I}_N + \frac{\sigma_{\theta}^2}{\sigma_w^2} \mathbf{1}_N \mathbf{1}_N^T \right)$</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> = 0 1N + 0. matrice identica (1 0...0 / 0 1...0 / 0 0...1). Per trovare scriviamo.</div>
+          <div class="fig-wrap"><img src="assets/slides/slide_397.jpg" alt="Slide 397" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p398">
+          <div class="slide-header">
+            <h2 class="slide-title">Esempio: Livello DC con PDF a priori uniforme</h2>
+            <span class="slide-num">Pag. 398</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>$\mathbf{x} = \theta \mathbf{1}_N + \mathbf{w}$, $\quad \hat{\theta}_{\text{LMMSE}} = \mathbf{c}_{x\theta}^T \mathbf{C}_{xx}^{-1} \mathbf{x} = \sigma_\theta^2 \mathbf{1}_N^T \mathbf{C}_{xx}^{-1} \mathbf{x}$</li>
+<li>Utilizzando $(\mathbf{I}_N + \mathbf{u} \mathbf{v}^T)^{-1} = \mathbf{I}_N - \frac{1}{1 + \mathbf{v}^T \mathbf{u}} \mathbf{u} \mathbf{v}^T$, otteniamo</li>
+</ul>
+<p>$$\mathbf{C}_{xx}^{-1} = \sigma_w^{-2} \left( \mathbf{I}_N + \frac{\sigma_\theta^2}{\sigma_w^2} \mathbf{1}_N \mathbf{1}_N^T \right)^{-1} = \sigma_w^{-2} \left[ \mathbf{I}_N - \frac{1}{1 + \mathbf{1}_N^T \left( \frac{\sigma_\theta^2}{\sigma_w^2} \mathbf{1}_N \right)} \left( \frac{\sigma_\theta^2}{\sigma_w^2} \mathbf{1}_N \right) \mathbf{1}_N^T \right] =$$</p>
+<p>$$= \sigma_w^{-2} \left( \mathbf{I}_N - \frac{\sigma_\theta^2}{\sigma_w^2 + \sigma_\theta^2 \mathbf{1}_N^T \mathbf{1}_N} \mathbf{1}_N \mathbf{1}_N^T \right) = \sigma_w^{-2} \mathbf{I}_N - \frac{\sigma_w^{-2} \sigma_\theta^2}{\sigma_w^2 + \sigma_\theta^2 N} \mathbf{1}_N \mathbf{1}_N^T$$</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> matrice rango N
+matrice rango 1 -&gt; rank 1 update</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 398)</summary><img src="assets/slides/slide_398.jpg" alt="Slide 398" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p399">
+          <div class="slide-header">
+            <h2 class="slide-title">Esempio: Livello DC con PDF a priori uniforme</h2>
+            <span class="slide-num">Pag. 399</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>$\mathbf{x} = \theta \mathbf{1}_N + \mathbf{w}$, $\quad \hat{\theta}_{\text{LMMSE}} = \mathbf{c}_{x\theta}^T \mathbf{C}_{xx}^{-1} \mathbf{x} = \sigma_\theta^2 \mathbf{1}_N^T \mathbf{C}_{xx}^{-1} \mathbf{x}$</li>
+<li>Poiché $\mathbf{C}_{xx}^{-1} = \sigma_w^{-2} \mathbf{I}_N - \frac{\sigma_w^{-2} \sigma_\theta^2}{\sigma_w^2 + \sigma_\theta^2 N} \mathbf{1}_N \mathbf{1}_N^T$, otteniamo</li>
+</ul>
+<p>$$\hat{\theta}_{\text{LMMSE}} = \sigma_\theta^2 \mathbf{1}_N^T \mathbf{C}_{xx}^{-1} \mathbf{x} = \sigma_\theta^2 \mathbf{1}_N^T \left( \sigma_w^{-2} \mathbf{I}_N - \frac{\sigma_w^{-2} \sigma_\theta^2}{\sigma_w^2 + \sigma_\theta^2 N} \mathbf{1}_N \mathbf{1}_N^T \right) \mathbf{x} =$$</p>
+<p>$$= \left( \frac{\sigma_\theta^2}{\sigma_w^2} \mathbf{1}_N^T \mathbf{I}_N - \frac{\sigma_w^{-2} \sigma_\theta^4}{\sigma_w^2 + \sigma_\theta^2 N} \mathbf{1}_N^T \mathbf{1}_N \mathbf{1}_N^T \right) \mathbf{x} = \left( \frac{\sigma_\theta^2}{\sigma_w^2} \mathbf{1}_N^T - \frac{\sigma_w^{-2} \sigma_\theta^4 N}{\sigma_w^2 + \sigma_\theta^2 N} \mathbf{1}_N^T \right) \mathbf{x} =$$</p>
+<p>$$= \left( \frac{\sigma_\theta^2}{\sigma_w^2} - \frac{\sigma_w^{-2} \sigma_\theta^4 N}{\sigma_w^2 + \sigma_\theta^2 N} \right) \mathbf{1}_N^T \mathbf{x} = \frac{\sigma_\theta^2}{\frac{\sigma_w^2}{N} + \sigma_\theta^2} \left( \frac{\mathbf{1}_N^T \mathbf{x}}{N} \right)$$</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> fa scalare N
+somma di tutti gli elementi di x
+Risultato ottenuto da stima classica</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 399)</summary><img src="assets/slides/slide_399.jpg" alt="Slide 399" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p400">
+          <div class="slide-header">
+            <h2 class="slide-title">Esempio: Livello DC con PDF a priori uniforme</h2>
+            <span class="slide-num">Pag. 400</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>$\mathbf{x} = \theta \mathbf{1}_N + \mathbf{w}$</li>
+<li>In questo caso, lo stimatore MMSE è non lineare</li>
+</ul>
+<p>$$\hat{\theta}_{\text{MMSE}} = E_{\theta|x} \{ \theta | \mathbf{x} \} = \int_\theta \theta f_{\theta|x}(\theta | \mathbf{x}) d\theta =$$</p>
+<p>$$= \frac{\int_{-A_0}^{A_0} \theta \exp \left[ -\frac{1}{2\sigma_w^2} \sum_{n=0}^{N-1} (x[n] - \theta)^2 \right] d\theta}{\int_{-A_0}^{A_0} \exp \left[ -\frac{1}{2\sigma_w^2} \sum_{n=0}^{N-1} (x[n] - \theta)^2 \right] d\theta} = \frac{\int_{-A_0}^{A_0} \theta \exp \left[ -\frac{N}{2\sigma_w^2} \left( \theta - \frac{\mathbf{1}_N^T \mathbf{x}}{N} \right)^2 \right] d\theta}{\int_{-A_0}^{A_0} \exp \left[ -\frac{N}{2\sigma_w^2} \left( \theta - \frac{\mathbf{1}_N^T \mathbf{x}}{N} \right)^2 \right] d\theta}$$</p>
+<ul>
+<li>Nessuna forma chiusa $\rightarrow$ LMMSE è più semplice da calcolare</li>
+</ul></div>
+          
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 400)</summary><img src="assets/slides/slide_400.jpg" alt="Slide 400" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p401">
+          <div class="slide-header">
+            <h2 class="slide-title">Stimatore LMMSE - caso vettoriale</h2>
+            <span class="slide-num">Pag. 401</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Vettore dei parametri: $\boldsymbol{\theta} = [\theta_1, \dots, \theta_P]^T$</li>
+<li>Stimatori LMMSE scalari: $\hat{\theta}_{i,\text{LMMSE}} = \mu_{\theta_i} + \mathbf{c}_{x\theta_i}^T \mathbf{C}_{xx}^{-1} (\mathbf{x} - \boldsymbol{\mu}_x)$</li>
+<li>Abbiamo: $\mathbf{C}_{x\boldsymbol{\theta}} = \text{Cov}\{\mathbf{x}, \boldsymbol{\theta}\} = [\mathbf{c}_{x\theta_1}, \dots, \mathbf{c}_{x\theta_P}]$</li>
+<li>Pertanto: $\hat{\boldsymbol{\theta}}_{\text{LMMSE}} = \boldsymbol{\mu}_{\boldsymbol{\theta}} + \mathbf{C}_{x\boldsymbol{\theta}}^T \mathbf{C}_{xx}^{-1} (\mathbf{x} - \boldsymbol{\mu}_x)$</li>
+<li>$\text{BMSE}\{\hat{\theta}_{i,\text{LMMSE}}\} = \sigma_{\theta_i}^2 - \mathbf{c}_{x\theta_i}^T \mathbf{C}_{xx}^{-1} \mathbf{c}_{x\theta_i} = [\mathbf{C}_{\boldsymbol{\theta}\boldsymbol{\theta}} - \mathbf{C}_{x\boldsymbol{\theta}}^T \mathbf{C}_{xx}^{-1} \mathbf{C}_{x\boldsymbol{\theta}}]_{i,i}$</li>
+<li>dove $\mathbf{C}_{\boldsymbol{\theta}\boldsymbol{\theta}} = \text{Cov}\{\boldsymbol{\theta}\}$</li>
+</ul></div>
+          
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 401)</summary><img src="assets/slides/slide_401.jpg" alt="Slide 401" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p402">
+          <div class="slide-header">
+            <h2 class="slide-title">Modello lineare</h2>
+            <span class="slide-num">Pag. 402</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Il modello vettoriale è lineare: $\mathbf{x} = \mathbf{H}\boldsymbol{\theta} + \mathbf{w}$</li>
+<li>I vettori $\boldsymbol{\theta}$ e $\mathbf{w}$ sono incorrelati, con media e covarianza $(\boldsymbol{\mu}_{\boldsymbol{\theta}}, \mathbf{C}_{\boldsymbol{\theta}\boldsymbol{\theta}})$ e $(\mathbf{0}, \mathbf{C}_{ww})$</li>
+<li>L&#x27;LMMSE è ottenuto come $\hat{\boldsymbol{\theta}}_{\text{LMMSE}} = \boldsymbol{\mu}_{\boldsymbol{\theta}} + \mathbf{C}_{x\boldsymbol{\theta}}^T \mathbf{C}_{xx}^{-1} (\mathbf{x} - \boldsymbol{\mu}_x)$</li>
+<li>Usare $\boldsymbol{\mu}_x = \mathbf{H}\boldsymbol{\mu}_{\boldsymbol{\theta}}$, $\quad \mathbf{C}_{x\boldsymbol{\theta}} = \mathbf{H}\mathbf{C}_{\boldsymbol{\theta}\boldsymbol{\theta}}$, $\quad \mathbf{C}_{xx} = \mathbf{H}\mathbf{C}_{\boldsymbol{\theta}\boldsymbol{\theta}}\mathbf{H}^T + \mathbf{C}_{ww}$</li>
+<li>$\hat{\boldsymbol{\theta}}_{\text{LMMSE}} = \boldsymbol{\mu}_{\boldsymbol{\theta}} + \mathbf{C}_{\boldsymbol{\theta}\boldsymbol{\theta}}\mathbf{H}^T (\mathbf{H}\mathbf{C}_{\boldsymbol{\theta}\boldsymbol{\theta}}\mathbf{H}^T + \mathbf{C}_{ww})^{-1} (\mathbf{x} - \mathbf{H}\boldsymbol{\mu}_{\boldsymbol{\theta}}) =$</li>
+</ul>
+<p>$$\quad\quad\quad = \boldsymbol{\mu}_{\boldsymbol{\theta}} + (\mathbf{C}_{\boldsymbol{\theta}\boldsymbol{\theta}}^{-1} + \mathbf{H}^T \mathbf{C}_{ww}^{-1} \mathbf{H})^{-1} \mathbf{H}^T \mathbf{C}_{ww}^{-1} (\mathbf{x} - \mathbf{H}\boldsymbol{\mu}_{\boldsymbol{\theta}})$$</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Il modello vettoriale è lineare
+I vettori θ e w sono incorrelati, con media e covarianza
+LMMSE è ottenuto come è noto
+E{x} = E{Hθ} = HE{θ}, E{ww^T} = E{w}E{w^T}
+E{xθ^T} = E{(Hθ+w)θ^T} =</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 402)</summary><img src="assets/slides/slide_402.jpg" alt="Slide 402" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p403">
+          <div class="slide-header">
+            <h2 class="slide-title">Modello lineare</h2>
+            <span class="slide-num">Pag. 403</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Due forme dello stimatore LMMSE $\hat{\boldsymbol{\theta}}_{\text{LMMSE}} \rightarrow$ le matrici inverse possono avere dimensioni diverse</li>
+<li>$\text{BMSE}\{\hat{\theta}_{i,\text{LMMSE}}\} = [\mathbf{C}_{\boldsymbol{\theta}\boldsymbol{\theta}} - \mathbf{C}_{\boldsymbol{\theta}\boldsymbol{\theta}}\mathbf{H}^T (\mathbf{H}\mathbf{C}_{\boldsymbol{\theta}\boldsymbol{\theta}}\mathbf{H}^T + \mathbf{C}_{ww})^{-1} \mathbf{H} \mathbf{C}_{\boldsymbol{\theta}\boldsymbol{\theta}}]_{i,i} = [(\mathbf{C}_{\boldsymbol{\theta}\boldsymbol{\theta}}^{-1} + \mathbf{H}^T \mathbf{C}_{ww}^{-1} \mathbf{H})^{-1}]_{i,i}$</li>
+<li>Vettori congiuntamente Gaussiani $\boldsymbol{\theta}$ e $\mathbf{w} \rightarrow$ gli stimatori LMMSE e MMSE sono identici</li>
+<li>Vettori non Gaussiani $\rightarrow$ LMMSE ha BMSE più grande, ma è più facile da calcolare (nessun integrale, dipende solo dai primi due momenti)</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Due forme dello stimatore LMMSE -&gt; le
+matrici inverse possono avere dimensioni diverse
+Vettori congiuntamente Gaussiani θ e w -&gt; gli stimatori
+LMMSE e MMSE sono identici
+Vettori non Gaussiani -&gt; LMMSE ha BMSE più grande,
+ma è più facile da calcolare (nessun integrale, dipende solo
+dai primi due momenti)</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 403)</summary><img src="assets/slides/slide_403.jpg" alt="Slide 403" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p404">
+          <div class="slide-header">
+            <h2 class="slide-title">Sommario Finale</h2>
+            <span class="slide-num">Pag. 404</span>
+          </div>
+          <div class="slide-body"><p># Sommario Finale</p></div>
+          
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 404)</summary><img src="assets/slides/slide_404.jpg" alt="Slide 404" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p405">
+          <div class="slide-header">
+            <h2 class="slide-title">Riepilogo degli stimatori</h2>
+            <span class="slide-num">Pag. 405</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Se la pdf a priori del parametro ignoto <strong>non è disponibile</strong> $\rightarrow$ scegliere un approccio classico:</li>
+<li>Per prima cosa, verificare se il CRLB può condurre all&#x27;MVU estimator</li>
+<li>In alternativa, utilizzare uno stimatore lineare $\rightarrow$ BLUE</li>
+<li>Per record di dati ampi $\rightarrow$ l&#x27;MLE è asintoticamente ottimo</li>
+<li>Se il modello statistico dell&#x27;errore è assente $\rightarrow$ LSE</li>
+</ul>
+<ul>
+<li>Quando la <strong>pdf a priori</strong> del parametro ignoto <strong>è disponibile</strong> $\rightarrow$ è preferibile un approccio Bayesiano:</li>
+<li>Massima accuratezza $\rightarrow$ MMSE estimator</li>
+<li>Bassa complessità $\rightarrow$ LMMSE estimator</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> In primo luogo, verificare se CRLB può portare allo stimatore MVU
+In alternativa, utilizzare uno stimatore lineare $\rightarrow$ BLUE
+Per record di dati di grandi dimensioni $\rightarrow$ MLE è asintoticamente ottimo
+Se il modello statistico dell&#x27;errore è assente $\rightarrow$ LSE
+Miglior stimatore $\rightarrow$
+Bassa complessità $\rightarrow$</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 405)</summary><img src="assets/slides/slide_405.jpg" alt="Slide 405" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+      <div class="nav-bar"><a href="cap10.html">← Capitolo 10</a><a href="index.html">🏠 Indice Generale</a><a href="cap12.html">Capitolo 12 →</a></div>
+    </main>
+  </div>
+  <div class="modal" id="zoomModal" onclick="this.classList.remove('open')"><img id="zoomImg" src="" /></div>
+  <script>function openZoom(src){document.getElementById('zoomImg').src=src;document.getElementById('zoomModal').classList.add('open');}</script>
+</body></html>

@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Capitolo 04 — Entropy Rates di Processi Stocastici Discreti — Libro IET Italiano</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+  <style>
+    :root { --bg:#0f172a; --panel:#1e293b; --card:#162032; --text:#f1f5f9; --muted:#94a3b8; --accent:#38bdf8; --green:#4ade80; --amber:#fbbf24; --border:#334155; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; background:var(--bg); color:var(--text); line-height:1.65; }
+    a { color:var(--accent); text-decoration:none; }
+    a:hover { text-decoration:underline; }
+    .layout { display:flex; min-height:100vh; }
+    .sidebar { width:310px; flex-shrink:0; background:#0b1220; border-right:1px solid var(--border); padding:20px 16px; position:sticky; top:0; height:100vh; overflow-y:auto; }
+    .sidebar h2 { font-size:14px; text-transform:uppercase; letter-spacing:0.6px; color:var(--accent); margin:0 0 12px; }
+    .toc-link { display:block; padding:6px 10px; border-radius:6px; font-size:13px; color:var(--muted); margin-bottom:2px; }
+    .toc-link:hover { background:var(--panel); color:var(--text); text-decoration:none; }
+    .main { flex:1; max-width:1040px; margin:0 auto; padding:28px 32px 64px; }
+    .nav-bar { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:12px 16px; background:var(--panel); border:1px solid var(--border); border-radius:10px; margin-bottom:24px; flex-wrap:wrap; }
+    .slide-card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:22px 24px; margin-bottom:22px; }
+    .slide-header { display:flex; justify-content:space-between; align-items:baseline; gap:12px; border-bottom:1px solid var(--border); padding-bottom:10px; margin-bottom:14px; }
+    .slide-num { font-family:monospace; font-size:12px; font-weight:700; color:var(--accent); background:rgba(56,189,248,0.12); padding:3px 9px; border-radius:999px; }
+    .slide-title { margin:0; font-size:20px; color:#fff; flex:1; }
+    .slide-body ul { padding-left:22px; margin:8px 0; }
+    .slide-body li { margin:5px 0; }
+    .slide-body p { margin:8px 0; }
+    .note-box { margin-top:14px; padding:12px 14px; background:rgba(251,191,36,0.1); border-left:4px solid var(--amber); border-radius:6px; font-size:14px; color:#fde68a; }
+    .fig-wrap { margin-top:16px; text-align:center; }
+    .fig-wrap img { max-width:100%; max-height:460px; border-radius:8px; border:1px solid var(--border); cursor:zoom-in; }
+    details.orig-slide { margin-top:12px; }
+    details.orig-slide summary { cursor:pointer; font-size:13px; color:var(--muted); user-select:none; }
+    details.orig-slide img { max-width:100%; margin-top:10px; border-radius:8px; border:1px solid var(--border); cursor:zoom-in; }
+    .search-box { width:100%; padding:10px 14px; border-radius:8px; border:1px solid var(--border); background:var(--panel); color:var(--text); font-size:15px; margin-bottom:20px; }
+    .cap-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(300px,1fr)); gap:16px; }
+    .cap-card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:16px 18px; display:block; }
+    .cap-card:hover { border-color:var(--accent); text-decoration:none; }
+    .modal { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.88); z-index:999; align-items:center; justify-content:center; padding:20px; }
+    .modal.open { display:flex; }
+    .modal img { max-width:95vw; max-height:92vh; border-radius:8px; }
+    @media (max-width: 900px) { .sidebar { display:none; } .main { padding:16px; } }
+  </style>
+</head>
+<body>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <div style="margin-bottom:14px;"><a href="index.html"><b>📚 Indice del Libro</b></a></div>
+      <h2>Capitolo 04 — Entropy Rates di Processi Stocastici Discreti</h2>
+      <a class="toc-link" href="#p82"><b>p.82</b> · Stima e Teoria dell&#x27;Informazione - Lezione 04: Entropy Rate di processi stocastici discreti</a><a class="toc-link" href="#p83"><b>p.83</b> · Processi stocastici</a><a class="toc-link" href="#p84"><b>p.84</b> · Processo di Markov</a><a class="toc-link" href="#p85"><b>p.85</b> · Processo di Markov</a><a class="toc-link" href="#p86"><b>p.86</b> · Processo di Markov</a><a class="toc-link" href="#p87"><b>p.87</b> · Esempio</a><a class="toc-link" href="#p88"><b>p.88</b> · Esempio</a><a class="toc-link" href="#p89"><b>p.89</b> · Entropy Rate</a><a class="toc-link" href="#p90"><b>p.90</b> · Esempio: Macchina da Scrivere</a><a class="toc-link" href="#p91"><b>p.91</b> · Esempio: Variabili Aleatorie i.i.d.</a><a class="toc-link" href="#p92"><b>p.92</b> · Esempio: Variabili Aleatorie Indipendenti ma non Identicamente Distribuite</a><a class="toc-link" href="#p93"><b>p.93</b> · Teoremi per l&#x27;Entropy Rate</a><a class="toc-link" href="#p94"><b>p.94</b> · Teoremi per l&#x27;Entropy Rate</a><a class="toc-link" href="#p95"><b>p.95</b> · Entropy Rate delle catene di Markov</a><a class="toc-link" href="#p96"><b>p.96</b> · Entropia condizionata</a><a class="toc-link" href="#p97"><b>p.97</b> · Esempio: Catena di Markov a 2 stati</a><a class="toc-link" href="#p98"><b>p.98</b> · Seconda legge della termodinamica</a><a class="toc-link" href="#p99"><b>p.99</b> · Funzioni di catene di Markov</a><a class="toc-link" href="#p100"><b>p.100</b> · Funzioni di catene di Markov</a><a class="toc-link" href="#p101"><b>p.101</b> · Funzioni di catene di Markov</a><a class="toc-link" href="#p102"><b>p.102</b> · Hidden Markov models</a>
+    </aside>
+    <main class="main">
+      <div class="nav-bar"><a href="cap03.html">← Capitolo 03</a><a href="index.html">🏠 Indice Generale</a><a href="cap05.html">Capitolo 05 →</a></div>
+      <h1 style="margin:0 0 6px;">Capitolo 04 — Entropy Rates di Processi Stocastici Discreti</h1>
+      <p style="color:var(--muted); margin:0 0 24px;">Parte I · Prof. Baruffa (lec04) · Pagine 82–102</p>
+      
+        <article class="slide-card" id="p82">
+          <div class="slide-header">
+            <h2 class="slide-title">Stima e Teoria dell&#x27;Informazione - Lezione 04: Entropy Rate di processi stocastici discreti</h2>
+            <span class="slide-num">Pag. 82</span>
+          </div>
+          <div class="slide-body"><p># Teoria della Stima e dell&#x27;Informazione</p>
+<h3>Lezione 04: Entropy Rate di processi stocastici discreti</h3>
+<p><strong>A.A. 2022/23 (TIS2223)</strong></p>
+<p>Giuseppe Baruffa (Mod. IT)</p>
+<p>Laurea Magistrale in Ingegneria Informatica e Robotica</p>
+<p><em>Università degli Studi di Perugia — Dipartimento di Ingegneria</em></p>
+<p><em>DSP Laboratory</em></p></div>
+          
+          <div class="fig-wrap"><img src="assets/slides/slide_082.jpg" alt="Slide 82" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p83">
+          <div class="slide-header">
+            <h2 class="slide-title">Processi stocastici</h2>
+            <span class="slide-num">Pag. 83</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>L&#x27;AEP afferma che $n H(X)$ bit sono sufficienti in media per descrivere $n$ variabili aleatorie i.i.d.</li>
+<li>Ma cosa succede se le variabili aleatorie sono dipendenti o formano un processo stazionario?</li>
+<li>Mostreremo che $H(X_1, X_2, \dots, X_n)$ cresce (asintoticamente) linearmente con $n$ a un tasso $H(\mathcal{X})$ chiamato <strong>Entropy Rate</strong> (tasso di entropia) del processo</li>
+<li>Un <strong>processo stocastico o aleatorio</strong> $\{X_i\}$ (SP) è una sequenza indicizzata di variabili aleatorie</li>
+<li>In generale, può esserci una dipendenza arbitraria tra le variabili aleatorie</li>
+<li>Il processo è caratterizzato dalle PMF congiunte:</li>
+</ul>
+<p>$$\Pr\{(X_1, X_2, \dots, X_n) = (x_1, x_2, \dots, x_n)\} = p(x_1, x_2, \dots, x_n), \quad (x_1, x_2, \dots, x_n) \in \mathcal{X}^n$$</p>
+<p>per $n = 1, 2, \dots$</p>
+<ul>
+<li>Un processo stocastico è <strong>stazionario</strong> se la PMF congiunta di qualsiasi sottoinsieme della sequenza di variabili aleatorie è invariante rispetto a spostamenti nell&#x27;indice temporale:</li>
+</ul>
+<p>$$\Pr\{X_1 = x_1, X_2 = x_2, \dots, X_n = x_n\} = \Pr\{X_{1+l} = x_1, X_{2+l} = x_2, \dots, X_{n+l} = x_n\}$$</p>
+<p>per ogni $n$, per ogni spostamento $l$ e per ogni $x_1, x_2, \dots, x_n \in \mathcal{X}$</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> AEP dice che n H(X) bit sono sufficienti sulla media per descrivere n i.i.d. var. al.
+Ma cosa succede se le var. al. sono dipendenti o formano un processo stazionario?
+Mostreremo che H(X1, X2, ..., Xn) cresce (asintoticamente) linearmente con n ad un tasso H(X) chiamato tasso di entropia del processo
+Tasso di crescita di entropia
+Un processo stocastico o aleatorio è una seq. indicizzata di var. al. (collezione indicizzata delle variabile aleatoria)
+ci può essere
+Il processo è caratterizzato dalle prob. di massa congiunte
+supporto n-dimensionale
+Probabilità congiunta =&gt; p(x1, x2, ..., xn) la confronto con la prob. congiunta calcolata in un&#x27;altra zona di qualsiasi sottoinsieme della sequenza di var. al. è invariante rispetto a spostamenti nell&#x27;indice del tempo
+per ogni n e ogni spostamento l e per ogni</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 83)</summary><img src="assets/slides/slide_083.jpg" alt="Slide 83" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p84">
+          <div class="slide-header">
+            <h2 class="slide-title">Processo di Markov</h2>
+            <span class="slide-num">Pag. 84</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Un processo stocastico discreto $X_1, X_2, \dots$ si dice <strong>catena di Markov</strong> o <strong>processo markoviano</strong> se per $n = 1, 2, \dots$, per ogni $x_1, x_2, \dots, x_n, x_{n+1} \in \mathcal{X}$, vale:</li>
+</ul>
+<p>$$\Pr(X_{n+1} = x_{n+1} \mid X_n = x_n, X_{n-1} = x_{n-1}, \dots, X_1 = x_1) = \Pr(X_{n+1} = x_{n+1} \mid X_n = x_n)$$</p>
+<ul>
+<li>La PMF congiunta delle variabili aleatorie può essere scritta come:</li>
+</ul>
+<p>$$p(x_1, x_2, \dots, x_n) = p(x_1) p(x_2 \mid x_1) p(x_3 \mid x_2) \dots p(x_n \mid x_{n-1})$$</p>
+<ul>
+<li>La catena di Markov si dice <strong>tempo-invariante (TI)</strong> se la PMF condizionata $p(x_{n+1} \mid x_n)$ non dipende da $n$; ossia per $n = 1, 2, \dots$:</li>
+</ul>
+<p>$$\Pr\{X_{n+1} = b \mid X_n = a\} = \Pr\{X_2 = b \mid X_1 = a\} \quad \text{per ogni } a, b \in \mathcal{X}$$</p>
+<ul>
+<li>La catena di Markov si intende TI se non diversamente specificato</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Un proc. stocas. discreto X1, X2, ... si dice catena di Markov o processo Markoviano se per per ogni var. al. se
+La variabile x_{n+1} è interdipendente alla precedente x_n.
+La PMF congiunta delle RV può essere scritta come
+La catena di Markov si dice tempo invariante (TI) se la densità di prob. condizionata non dipende da n;
+la catena di Markov è T.I. se non diversamente specificato</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 84)</summary><img src="assets/slides/slide_084.jpg" alt="Slide 84" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p85">
+          <div class="slide-header">
+            <h2 class="slide-title">Processo di Markov</h2>
+            <span class="slide-num">Pag. 85</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Se $\{X_i\}$ è una catena di Markov, $X_n$ è chiamato lo <strong>stato al tempo $n$</strong></li>
+<li>Una catena di Markov TI ha uno stato iniziale e una <strong>matrice di probabilità di transizione</strong> $P = [P_{ij}]$, $i, j \in \{1, 2, \dots, m\}$, dove:</li>
+</ul>
+<p>$$P_{ij} = \Pr\{X_{n+1} = j \mid X_n = i\}$$</p>
+<ul>
+<li>Se si può andare con probabilità maggiore di zero da qualsiasi stato della catena di Markov a qualsiasi altro stato in un numero finito di passi, essa è <strong>irriducibile</strong></li>
+<li>Se il massimo comun divisore delle lunghezze dei diversi cammini da uno stato a se stesso è 1, essa è <strong>aperiodica</strong></li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Se {Xi} è una catena di Markov, Xn è chiamato stato al tempo n
+START -&gt; Pij -&gt; Pij -&gt; Pik -&gt; Pii (diagramma di stati in alto a destra)
+Per definire una catena di Markov parto da uno stato iniziale
+Una catena di Markov T.I. ha uno stato iniziale e una matrice di transizione di probabilità
+dove
+La densità di prob. al tempo n incide sulla prob. successiva
+Se puoi andare con probabilità maggiore di zero da qualsiasi stato della catena di Markov a qualsiasi altro stato in un numero finito di passaggi, è irriducibile
+Se il massimo comun divisore delle lunghezze dei diversi cammini da uno stato a se stesso è 1, è aperiodica</div>
+          <div class="fig-wrap"><img src="assets/slides/slide_085.jpg" alt="Slide 85" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p86">
+          <div class="slide-header">
+            <h2 class="slide-title">Processo di Markov</h2>
+            <span class="slide-num">Pag. 86</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Se la PMF della variabile aleatoria all&#x27;istante $n$ è $p(x_n)$, la PMF all&#x27;istante $n+1$ è:</li>
+</ul>
+<p>$$p(x_{n+1}) = \sum_{x_n} p(x_n) P_{x_n x_{n+1}}$$</p>
+<ul>
+<li>Una distribuzione sugli stati tale per cui all&#x27;istante $n+1$ è identica all&#x27;istante $n$ è chiamata <strong>distribuzione stazionaria</strong></li>
+<li>È chiamata così perché se lo stato iniziale è scelto secondo una distribuzione stazionaria, la catena di Markov forma un processo stocastico stazionario</li>
+<li>Se la catena è irriducibile e aperiodica, la <strong>distribuzione stazionaria è unica</strong> e, a partire da qualsiasi distribuzione iniziale, la distribuzione di $X_n$ tende alla distribuzione stazionaria per $n \to \infty$</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Se la dens. prob. della var. al. all&#x27;istante n è p(x_n), la dens. di prob. al tempo n+1 è
+Una distribuzione sugli stati tali che all&#x27;istante n+1 sia uguale all&#x27;istante n si chiama distribuzione stazionaria
+Così chiamata perché se lo stato iniziale è disegnato secondo una distribuzione stazionaria, la catena di Markov forma un SP stazionario
+Se la catena è irriducibile e aperiodica, la distribuzione stazionaria è unica, e da qualsiasi distribuzione iniziale, la distribuzione di Xn tende alla distribuzione stazionaria come n -&gt; inf</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 86)</summary><img src="assets/slides/slide_086.jpg" alt="Slide 86" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p87">
+          <div class="slide-header">
+            <h2 class="slide-title">Esempio</h2>
+            <span class="slide-num">Pag. 87</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Si consideri una catena di Markov a due stati con matrice di probabilità di transizione:</li>
+</ul>
+<p>$$P = \begin{bmatrix} 1 - \alpha & \alpha \\ \beta & 1 - \beta \end{bmatrix}$$</p>
+<ul>
+<li>La distribuzione stazionaria $\boldsymbol{\mu} = [\mu_1, \mu_2]$ esprime la probabilità degli stati 1 e 2</li>
+<li>La probabilità stazionaria può quindi essere trovata risolvendo l&#x27;equazione $\boldsymbol{\mu} P = \boldsymbol{\mu}$ o, più semplicemente, bilanciando le probabilità</li>
+</ul>
+<p><em> Per la distribuzione stazionaria, il flusso netto di probabilità attraverso qualsiasi insieme di taglio (</em>cut set*) nel grafo delle transizioni di stato è zero</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Si consideri una catena di Markov a due stati con matrice di transizione di probabilità
+Derivazione a mano:
+$\mu P = \mu$
+$[\mu_1, \mu_2] \cdot \begin{bmatrix} 1-\alpha &amp; \alpha \\ \beta &amp; 1-\beta \end{bmatrix} = [\mu_1, \mu_2]$
+$\mu_1 + \mu_2 = 1$
+$\mu_1 \alpha = \mu_2 \beta \to (1-\mu_2)\alpha = \mu_2 \beta \to \mu_2 = \frac{\alpha}{\alpha+\beta}$, $\mu_1 = \frac{\beta}{\alpha+\beta}$
+
+Per la distrib. staz. vale la prob. degli stati 1 e 2
+Allora la prob. staz. può essere trovata risolvendo l&#x27;equazione $\mu P = \mu$ o, più semplicemente, bilanciando le probabilità
+Per la distrib. stazionaria, il flusso di probabilità netto attraverso qualsiasi set tagliato nel grafico di transizione di stato è zero</div>
+          <div class="fig-wrap"><img src="assets/slides/slide_087.jpg" alt="Slide 87" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p88">
+          <div class="slide-header">
+            <h2 class="slide-title">Esempio</h2>
+            <span class="slide-num">Pag. 88</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Si ottiene $\mu_1 \alpha = \mu_2 \beta$ e, poiché $\mu_1 + \mu_2 = 1$, la distribuzione stazionaria è:</li>
+</ul>
+<p>$$\mu_1 = \frac{\beta}{\alpha + \beta}, \quad \mu_2 = \frac{\alpha}{\alpha + \beta}$$</p>
+<ul>
+<li>Se la catena di Markov ha uno stato iniziale estratto secondo la distribuzione stazionaria, il processo stocastico risultante sarà stazionario.</li>
+</ul>
+<ul>
+<li>L&#x27;entropia dello stato $X_n$ al tempo $n$ è:</li>
+</ul>
+<p>$$H(X_n) = H\left(\frac{\beta}{\alpha + \beta}, \frac{\alpha}{\alpha + \beta}\right)$$</p>
+<ul>
+<li>Ma questo non è il tasso a cui cresce l&#x27;entropia per $H(X_1, X_2, \dots, X_n)$:</li>
+<li>La dipendenza tra le variabili $X_i$ ha un forte impatto.</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Otteniamo e poiché la distrib. stazionaria è. Se la catena di Markov ha uno stato iniziale disegnato secondo la distrib. stazionaria, il processo stocastico risultante sarà stazionario. L&#x27;entropia dello stato Xn al tempo n è. Ma questo non è il tasso a cui l&#x27;entropia cresce per H(X1, X2, ..., Xn). La dipendenza tra le Xi ha un forte impatto.</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 88)</summary><img src="assets/slides/slide_088.jpg" alt="Slide 88" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p89">
+          <div class="slide-header">
+            <h2 class="slide-title">Entropy Rate</h2>
+            <span class="slide-num">Pag. 89</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Si definisce l&#x27;<strong>entropy rate</strong> come il tasso con cui l&#x27;entropia della sequenza cresce al crescere di $n$.</li>
+</ul>
+<ul>
+<li>L&#x27;entropia (rate) di un processo stocastico $\{X_i\}$ è definita da (quando il limite esiste):</li>
+</ul>
+<p>$$H(\mathcal{X}) = \lim_{n \to \infty} \frac{1}{n} H(X_1, X_2, \dots, X_n)$$</p>
+<ul>
+<li>È possibile definire anche una quantità correlata per l&#x27;entropy rate (se esiste):</li>
+</ul>
+<p>$$H'(\mathcal{X}) = \lim_{n \to \infty} H(X_n \mid X_{n-1}, X_{n-2}, \dots, X_1)$$</p>
+<ul>
+<li>$H(\mathcal{X})$ e $H'(\mathcal{X})$ rappresentano due diverse nozioni di entropy rate:</li>
+<li>La prima è l&#x27;entropia per simbolo delle $n$ variabili aleatorie.</li>
+<li>La seconda è l&#x27;entropia condizionata dell&#x27;ultima variabile aleatoria dato il passato.</li>
+</ul>
+<ul>
+<li>Per processi stocastici stazionari entrambi i limiti esistono e sono uguali.</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Definiamo tasso entropico come il tasso al quale l&#x27;entropia della sequenza cresce con n. è definito da (quando ∃ il limite). Tasso entropico (indicando H(X)). Possiamo anche definire una quantità correlata per il tasso entropico (se esiste). H(X) e H&#x27;(X) sono due diverse nozioni di tasso entropico. La prima è l&#x27;entropia per il simbolo delle n var. al. La seconda è l&#x27;entropia condizionata dell&#x27;ultima var. al. date le precedenti. Per Proc. Stoc. stazionari entrambi i limiti esistono e sono uguali.</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 89)</summary><img src="assets/slides/slide_089.jpg" alt="Slide 89" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p90">
+          <div class="slide-header">
+            <h2 class="slide-title">Esempio: Macchina da Scrivere</h2>
+            <span class="slide-num">Pag. 90</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Si consideri una macchina da scrivere che ha $m$ lettere di output equiprobabili.</li>
+<li>Essa produce $m^n$ sequenze di lunghezza $n$, tutte equiprobabili.</li>
+<li>Quindi $H(X_1, X_2, \dots, X_n) = \log(m^n)$ e l&#x27;entropy rate è:</li>
+</ul>
+<p>$$H(\mathcal{X}) = \log m \text{ bit per simbolo}$$</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Si consideri una macchina da scrivere che ha m lettere di output ugualmente probabili. Produce m^n sequenze di lunghezza n, tutte ugualmente probabili. Quindi e il tasso di entropia è. ENTROPY RATE macchina da scrivere.</div>
+          <div class="fig-wrap"><img src="assets/slides/slide_090.jpg" alt="Slide 90" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p91">
+          <div class="slide-header">
+            <h2 class="slide-title">Esempio: Variabili Aleatorie i.i.d.</h2>
+            <span class="slide-num">Pag. 91</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Siano $X_1, X_2, \dots$ variabili aleatorie i.i.d. Allora:</li>
+</ul>
+<p>$$H(\mathcal{X}) = \lim_{n \to \infty} \frac{H(X_1, X_2, \dots, X_n)}{n} = \lim_{n \to \infty} \frac{n H(X_1)}{n} = H(X_1)$$</p>
+<p>che è ciò che ci si aspetterebbe per l&#x27;entropy rate per simbolo.</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> X1, X2 sono var. al. i.i.d. Allora l&#x27;entropia congiunta di H(X1, X2, ..., Xn) = H(X1) H(X2) ... H(Xn) dove H(X1) = H(X2) = ... quindi n H(X1). che è quello che ci si aspetterebbe per il tasso di entropia per il simbolo.</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 91)</summary><img src="assets/slides/slide_091.jpg" alt="Slide 91" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p92">
+          <div class="slide-header">
+            <h2 class="slide-title">Esempio: Variabili Aleatorie Indipendenti ma non Identicamente Distribuite</h2>
+            <span class="slide-num">Pag. 92</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>In questo caso $H(X_1, X_2, \dots, X_n) = \sum_{i=1}^n H(X_i)$, e le $H(X_i)$ non sono tutte uguali.</li>
+</ul>
+<ul>
+<li>È possibile scegliere una sequenza di distribuzioni su $X_1, X_2, \dots$ tale che il limite di $(1/n)\sum H(X_i)$ non esista.</li>
+</ul>
+<ul>
+<li>Ad esempio, una sequenza binaria casuale in cui $p_i = \Pr(X_i = 1)$ è funzione di $i$, scelta in modo che il limite non esista: per $k = 0, 1, 2, \dots$</li>
+</ul>
+<p>$$p_i = \begin{cases} 0.5 & \text{se } 2k < \log \log i \le 2k + 1, \\ 0 & \text{se } 2k + 1 < \log \log i \le 2k + 2 \end{cases}$$</p>
+<ul>
+<li>Ci sono tratti arbitrariamente lunghi con $H(X_i) = 1$, seguiti da segmenti esponenzialmente più lunghi in cui $H(X_i) = 0$.</li>
+</ul>
+<ul>
+<li>Quindi, la media progressiva delle $H(X_i)$ oscillerà tra $0$ e $1$ senza convergere a un limite.</li>
+<li>Pertanto, $H(\mathcal{X})$ non è definito per questo processo.</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> In questo caso gli H(Xi) non sono tutti uguali. Possiamo scegliere una successione di distribuzioni su X1, X2, ... tale che il limite di (1/n)ΣH(Xi) non esiste. Ad esempio, una sequenza binaria casuale dove pi=Pr(Xi=1) è funzione di i, scelto in modo che il limite non esista: per k=0,1,2,... Se la parte intera di log log i è pari allora la prob. di 1 è del 50%. Se la parte intera di log log i è dispari allora la prob. di 1 è 0. Poi ci sono tratti arbitrariamente lunghi con H(Xi)=1, seguiti da segmenti esponenzialmente più lunghi dove H(Xi)=0. Quindi, la media corrente di H(Xi) oscillerà tra 0 e 1 senza limiti. Pertanto, H(X) non è definito per questo processo.</div>
+          <div class="fig-wrap"><img src="assets/slides/slide_092.jpg" alt="Slide 92" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p93">
+          <div class="slide-header">
+            <h2 class="slide-title">Teoremi per l&#x27;Entropy Rate</h2>
+            <span class="slide-num">Pag. 93</span>
+          </div>
+          <div class="slide-body"><ul>
+<li><strong>Teorema</strong>: Per un processo stocastico stazionario, $H(X_n \mid X_{n-1}, \dots, X_1)$ è non crescente rispetto a $n$ e ammette un limite $H'(\mathcal{X})$.</li>
+</ul>
+<ul>
+<li><strong>Dimostrazione</strong>:</li>
+</ul>
+<p>$$H(X_{n+1} \mid X_1, X_2, \dots, X_n) \le H(X_{n+1} \mid X_n, \dots, X_2) = H(X_n \mid X_{n-1}, \dots, X_1)$$</p>
+<p>dove la disuguaglianza è dovuta al fatto che &quot;il condizionamento riduce l&#x27;entropia&quot; e l&#x27;uguaglianza segue dalla stazionarietà.</p>
+<ul>
+<li>Poiché $H(X_n \mid X_{n-1}, \dots, X_1)$ è una successione non crescente di numeri non negativi, essa ammette un limite, $H'(\mathcal{X})$.</li>
+</ul>
+<ul>
+<li><strong>Teorema della media di Cesàro</strong>: Se $a_n \to a$ e $b_n = \frac{1}{n} \sum_{i=1}^n a_i$, allora $b_n \to a$.</li>
+</ul>
+<ul>
+<li><strong>Dimostrazione informale</strong>: Poiché la maggior parte dei termini nella sequenza $\{a_k\}$ diventa definitivamente vicina ad $a$, allora anche $b_n$, che è la media dei primi $n$ termini, diventa definitivamente vicina ad $a$.</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Per un SP stazionario non è crescente in n e ha un limite H&#x27;(X). Il condizionamento riduce l&#x27;entropia. entropia minore rispetto a destra (sotto H(X_{n+1}|X_1,...,X_n)). Essendo stazionario l&#x27;entropia non varia con n. dove la diseguaglianza è dovuta a &quot;condizionamento riduce l&#x27;entropia&quot; e l&#x27;uguaglianza segue dalla stazionarietà. Poiché H(Xn|X_{n-1},...,X_1) è una sequenza decrescente di numeri non negativi, ha un limite, H&#x27;(X). Teor. della media di Cesàro: Se an -&gt; a e bn = 1/n Σ_{i=1}^n ai, allora bn -&gt; a. Dim. informale: poiché la maggior parte dei termini nella sequenza {ak} sono vicini ad a, allora anche bn, che è la media dei primi n termini, è vicino ad a.</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 93)</summary><img src="assets/slides/slide_093.jpg" alt="Slide 93" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p94">
+          <div class="slide-header">
+            <h2 class="slide-title">Teoremi per l&#x27;Entropy Rate</h2>
+            <span class="slide-num">Pag. 94</span>
+          </div>
+          <div class="slide-body"><p>• <strong>Teorema</strong>: Per un processo stocastico stazionario, i limiti del tasso di entropia esistono e sono uguali</p>
+<p>$$H(\mathcal{X}) = H'(\mathcal{X})$$</p>
+<p>• <strong>Dimostrazione</strong>: Per la regola della catena (chain rule)</p>
+<p>$$\frac{H(X_1, X_2, \dots, X_n)}{n} = \frac{1}{n} \sum_{i=1}^{n} H(X_i | X_{i-1}, \dots, X_1)$$</p>
+<p>l&#x27;Entropy Rate è la media temporale delle entropie condizionate</p>
+<p>• Ma le entropie condizionate tendono ad un limite $H'$</p>
+<p>• Quindi, per Cesàro, la loro media mobile ha un limite, che è uguale al limite $H$ dei termini</p>
+<p>$$H(\mathcal{X}) = \lim \frac{H(X_1, X_2, \dots, X_n)}{n} = \lim H(X_n | X_{n-1}, \dots, X_1) = H'(\mathcal{X})$$</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Possiamo dimostrare per un processo stocastico stazionario, che i limiti del tasso di entropia esistono e sono uguali. Dim: per la chain rule. H(X_1, X_2, ..., X_n)/n -&gt; Entropia congiunta. 1/n sum -&gt; media mobile. Se converge, converge anche la media mobile. Il tasso di entropia è la media temporale delle entropie condizionate. Ma le entropie condizionate tendono ad un limite H&#x27;. Quindi, per Cesàro, la loro media corrente ha un limite, che è uguale al limite di H dei termini.</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 94)</summary><img src="assets/slides/slide_094.jpg" alt="Slide 94" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p95">
+          <div class="slide-header">
+            <h2 class="slide-title">Entropy Rate delle catene di Markov</h2>
+            <span class="slide-num">Pag. 95</span>
+          </div>
+          <div class="slide-body"><p>• Per una catena di Markov stazionaria, l&#x27;Entropy Rate è dato da</p>
+<p>$$H(\mathcal{X}) = H'(\mathcal{X}) = \lim H(X_n | X_{n-1}, \dots, X_1) = \lim H(X_n | X_{n-1}) = H(X_2 | X_1) \quad (4.25)$$</p>
+<p>dove l&#x27;entropia condizionata è calcolata utilizzando la distribuzione stazionaria data</p>
+<p>• La distribuzione stazionaria $\mu$ è la soluzione delle equazioni</p>
+<p>$$\mu_j = \sum_{i} \mu_i P_{ij} \quad \text{per ogni } j$$</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Per una catena di Markov stazionaria, il tasso di entropia è dato da... essendo sia stazionario che catena di Markov... essendo stazionario possiamo ridurre ad un qualsiasi indice... dove l&#x27;entropia condizionata è calcolata utilizzando la distribuzione stazionaria data. Voglio vedere la probabilità condizionata dato uno stato e lo stato passato. La distribuzione stazionaria μ è la soluzione delle equazioni... Disegno a destra: grafo a tre stati (i, j, k) con transizione P_ij.</div>
+          <div class="fig-wrap"><img src="assets/slides/slide_095.jpg" alt="Slide 95" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p96">
+          <div class="slide-header">
+            <h2 class="slide-title">Entropia condizionata</h2>
+            <span class="slide-num">Pag. 96</span>
+          </div>
+          <div class="slide-body"><p>• <strong>Teorema</strong>: Sia $\{X_i\}$ una catena di Markov stazionaria con distribuzione stazionaria $\mu$ e matrice di transizione $P$. Sia $X_1 \sim \mu$. L&#x27;Entropy Rate è</p>
+<p>$$H(\mathcal{X}) = -\sum_{ij} \mu_i P_{ij} \log P_{ij}$$</p>
+<p>• <strong>Dimostrazione</strong>:</p>
+<p>$$H(\mathcal{X}) = H(X_2 | X_1) = \sum_{i} \mu_i \left( \sum_{j} -P_{ij} \log P_{ij} \right)$$</p>
+<p>• Se la catena di Markov è irriducibile e aperiodica, ha un&#x27;unica distribuzione stazionaria sugli stati, e qualsiasi distribuzione iniziale tende alla distribuzione stazionaria per $n \to \infty$</p>
+<p>• In questo caso, anche se la distribuzione iniziale non è la distribuzione stazionaria, l&#x27;Entropy Rate, che è definito in termini di comportamento a lungo termine, è $H(\mathcal{X})$</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Sia {X_i} una catena Markoviana stazionaria con distrib. stazionaria μ e matrice di transizione P. Il tasso di entropia è... Fatto per μ_1 lo faccio anche per μ_2 e li sommo. Entropia sulla riga della matrice (incertezza che misuro quando sono nello stato 1 e misuro lo stato X2). Se la catena di Markov è irriducibile e aperiodica, ha un&#x27;unica distribuzione stazionaria sugli stati, e ogni distribuzione iniziale tende alla distribuzione stazionaria come n -&gt; inf. In questo caso, anche se la distribuzione iniziale non è la distribuzione stazionaria, il tasso di entropia, definito in termini di comportamento a lungo termine, è H(X).</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 96)</summary><img src="assets/slides/slide_096.jpg" alt="Slide 96" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p97">
+          <div class="slide-header">
+            <h2 class="slide-title">Esempio: Catena di Markov a 2 stati</h2>
+            <span class="slide-num">Pag. 97</span>
+          </div>
+          <div class="slide-body"><p>• L&#x27;Entropy Rate della catena di Markov a due stati è</p>
+<p>$$H(\mathcal{X}) = H(X_2 | X_1) = \frac{\beta}{\alpha + \beta} H(\alpha) + \frac{\alpha}{\alpha + \beta} H(\beta)$$</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Il tasso di entropia della catena di Markov a due stati è... sopra H(α): prob. var. binaria in cui uno dei due elementi è α. sotto H(α): entropia condizionata quando sono nello stato 1: H(α) = -(α log α + (1-α) log(1-α)). Diagramma a stati in basso: Stato 1 e Stato 2 con transizioni 1-α, α, β, 1-β.</div>
+          <div class="fig-wrap"><img src="assets/slides/slide_097.jpg" alt="Slide 97" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p98">
+          <div class="slide-header">
+            <h2 class="slide-title">Seconda legge della termodinamica</h2>
+            <span class="slide-num">Pag. 98</span>
+          </div>
+          <div class="slide-body"><p>• In termodinamica statistica, l&#x27;entropia è spesso definita come il logaritmo del numero di microstati nel sistema</p>
+<p>▪ Corrisponde alla nostra nozione di entropia se tutti gli stati sono ugualmente probabili</p>
+<p>• Ci possono essere 5 diverse interpretazioni della seconda legge</p>
+<p>▪ Siano $\mu_n$ e $\mu'_n$ due PMF sullo spazio degli stati di una catena di Markov all&#x27;istante $n$, e $\mu$ la PMF della distribuzione stazionaria</p>
+<p>1. L&#x27;entropia relativa $D(\mu_n || \mu'_n)$ diminuisce con il tempo $n$</p>
+<p>2. L&#x27;entropia relativa $D(\mu_n || \mu)$ tra una distribuzione e la distribuzione stazionaria diminuisce con il tempo $n$</p>
+<p>3. L&#x27;entropia $H(X_n)$ aumenta se la distribuzione stazionaria è uniforme</p>
+<p>4. L&#x27;entropia condizionata $H(X_n | X_1)$ aumenta nel tempo per una catena di Markov stazionaria</p>
+<p>5. L&#x27;entropia condizionata $H(X_0 | X_n)$ della condizione iniziale $X_0$ aumenta per qualsiasi catena di Markov</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> l&#x27;entropia è spesso definita come il logaritmo del numero di microstati nel sistema. Corrisponde alla nostra nozione di entropia se tutti gli stati sono ugualmente probabili. Ci possono essere 5 diverse interpretazioni della seconda legge. Siano μ_n e μ&#x27;_n due PMF nello spazio degli stati di una catena di Markov all&#x27;istante n, e μ la PMF di distribuzione stazionaria. 1. L&#x27;entropia relativa diminuisce con il tempo n (Country A e B wealth distributions μ with some taxation system tend to become similar). 2. L&#x27;entropia relativa tra una distribuzione e la distribuzione stazionaria diminuisce con il tempo n (D(μ_n || μ) = log|X| - H(μ_n) = log|X| - H(X_n), wealth distribution to a stationary limit μ). 3. L&#x27;entropia aumenta se la distribuzione stazionaria è uniforme (Uniform starting PMF &amp; non-uniform stationary PMF -&gt; H decreases). 4. L&#x27;entropia condizionata aumenta nel tempo per una catena di Markov stazionaria (conditional uncertainty on the future increases with time). 5. L&#x27;entropia condizionata della condizione iniziale X_0 aumenta per qualsiasi catena di Markov (il passato diventa incerto dopo un po&#x27;).</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 98)</summary><img src="assets/slides/slide_098.jpg" alt="Slide 98" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p99">
+          <div class="slide-header">
+            <h2 class="slide-title">Funzioni di catene di Markov</h2>
+            <span class="slide-num">Pag. 99</span>
+          </div>
+          <div class="slide-body"><p>• Sia $X_1, X_2, \dots, X_n, \dots$ una catena di Markov stazionaria, e sia $Y_i = \phi(X_i)$ un processo stocastico come funzione dello stato corrispondente nella catena di Markov</p>
+<p>• Questo accade in pratica, ma qual è l&#x27;Entropy Rate $H(\mathcal{Y})$?</p>
+<p>• Spesso, si hanno solo informazioni parziali sullo stato del sistema</p>
+<p>• Semplificherebbe enormemente le cose se anche $Y_1, Y_2, \dots, Y_n$ formassero una catena di Markov, ma in molti casi questo non è vero</p>
+<p>• Poiché la catena di Markov è stazionaria, lo sono anche $Y_1, Y_2, \dots, Y_n$, e l&#x27;Entropy Rate è ben definito</p>
+<p>• Tuttavia, se vogliamo calcolare $H(\mathcal{Y})$, potremmo calcolare $H(Y_n | Y_{n-1}, \dots, Y_1)$ per ogni $n$ e trovare il limite</p>
+<p>• Poiché la convergenza può essere arbitrariamente lenta, non sapremo mai quanto siamo vicini al limite</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Sia X_1, X_2, ..., X_n, ... una catena di Markov stazionaria, e sia Y_i = φ(X_i) una Trasformazione della var aleatoria come funzione dello stato corrispondente nella catena di Markov. Questo accade in pratica, ma qual è il tasso di entropia H(Y)? Spesso, si hanno solo informazioni parziali sullo stato del sistema. Semplificherebbe enormemente le cose se anche formassero una catena di Markov, ma in molti casi questo non è vero. Poiché la catena di Markov è stazionaria, lo sono anche Y_1, Y_2, ..., Y_n e il tasso di entropia è ben definito. Tuttavia, se vogliamo calcolare H(Y), potremmo calcolare H(Y_n | Y_{n-1}, ..., Y_1) per ogni n e trovare il limite. Poiché la convergenza può essere arbitrariamente lenta, non sapremo mai quanto siamo vicini al limite.</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 99)</summary><img src="assets/slides/slide_099.jpg" alt="Slide 99" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p100">
+          <div class="slide-header">
+            <h2 class="slide-title">Funzioni di catene di Markov</h2>
+            <span class="slide-num">Pag. 100</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Sarebbe utile dal punto di vista computazionale avere limiti superiore e inferiore convergenti al limite dall&#x27;alto e dal basso.</li>
+<li>Possiamo fermare il calcolo quando la differenza tra i limiti superiore e inferiore è piccola, e avremo quindi una buona stima del limite.</li>
+<li>Sappiamo già che $H(Y_n | Y_{n-1}, \dots, Y_1)$ converge monotonicamente a $H(\mathcal{Y})$ da sopra.</li>
+<li>Per un limite inferiore, useremo $H(Y_n | Y_{n-1}, \dots, Y_1, X_1)$.</li>
+<li>Questo è un bel trucco basato sull&#x27;idea che $X_1$ contiene tante informazioni su $Y_n$ quante $Y_1, Y_0, Y_{-1}, \dots$.</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Note in azzurro/blu che traducono e spiegano il testo:
+- &quot;Sarebbe utile dal punto di vista computazionale avere i limiti superiore e inferiore convergenti al limite dall&#x27;alto e del basso&quot;
+- &quot;Possiamo fermare il calcolo quando la differenza tra i limiti superiore e inferiore e&#x27; piccola, e avremo quindi una buona stima del limite&quot;
+- &quot;Sappiamo gia&#x27; che converge monotonicamente a $H(\mathcal{Y})$ da sopra&quot;
+- &quot;Per un limite inferiore, useremo&quot;
+- Indicazioni sulla formula $H(Y_n | Y_{n-1}, \dots, Y_1, X_1)$:
+  - $Y_n$: &quot;osservazione n-esima&quot;
+  - $Y_{n-1},\dots,Y_1$: &quot;osservazioni precedenti&quot;
+  - $X_1$: &quot;primo stato&quot;
+- &quot;Questo e&#x27; un bel trucco basato sull&#x27;idea che $X_1$ contiene tante informazioni su $Y_n$ quante $Y_1, Y_0, Y_{-1}, \dots$&quot;</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 100)</summary><img src="assets/slides/slide_100.jpg" alt="Slide 100" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p101">
+          <div class="slide-header">
+            <h2 class="slide-title">Funzioni di catene di Markov</h2>
+            <span class="slide-num">Pag. 101</span>
+          </div>
+          <div class="slide-body"><ul>
+<li><strong>Teorema</strong>: Se $X_1, X_2, \dots, X_n$ formano una catena di Markov stazionaria, e $Y_i = \phi(X_i)$, allora</li>
+</ul>
+<p>$$H(Y_n | Y_{n-1}, \dots, Y_1, X_1) \le H(\mathcal{Y}) \le H(Y_n | Y_{n-1}, \dots, Y_1)$$</p>
+<p>e</p>
+<p>$$\lim_{n \to \infty} H(Y_n | Y_{n-1}, \dots, Y_1, X_1) = H(\mathcal{Y}) = \lim_{n \to \infty} H(Y_n | Y_{n-1}, \dots, Y_1).$$</p>
+<ul>
+<li><strong>Dimostrazione</strong>: si basa sui lemmi</li>
+</ul>
+<p>$$H(Y_n | Y_{n-1}, \dots, Y_2, X_1) \le H(\mathcal{Y}).$$</p>
+<p>e</p>
+<p>$$H(Y_n | Y_{n-1}, \dots, Y_1) - H(Y_n | Y_{n-1}, \dots, Y_1, X_1) \to 0.$$</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Note in azzurro/blu:
+- &quot;Se formano una catena di Markov stazionaria, e&quot;
+- &quot;allora&quot;
+- &quot;catena di Markov&quot;
+- &quot;L&#x27;entropia di Y posso calcolarla come tutti i val. precedenti piu&#x27; lo stato $X_1$&quot;
+- &quot;si basa sui lemmi&quot;</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 101)</summary><img src="assets/slides/slide_101.jpg" alt="Slide 101" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p102">
+          <div class="slide-header">
+            <h2 class="slide-title">Hidden Markov models</h2>
+            <span class="slide-num">Pag. 102</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>In generale, potremmo anche considerare il caso in cui $Y_i$ è una funzione stocastica (funzione non deterministica) di $X_i$.</li>
+<li>Si consideri un processo di Markov $X_1, X_2, \dots, X_n$, e si definisca un nuovo processo $Y_1, Y_2, \dots, Y_n$, dove ogni $Y_i$ è estratto secondo $p(y_i|x_i)$, condizionalmente indipendente da tutti gli altri $X_j, j \neq i$:</li>
+</ul>
+<p>$$p(x^n, y^n) = p(x_1) \prod_{i=1}^{n-1} p(x_{i+1}|x_i) \prod_{i=1}^n p(y_i|x_i).$$</p>
+<ul>
+<li>Tale processo, chiamato <strong>Hidden Markov Model (HMM)</strong>, è ampiamente utilizzato nel riconoscimento vocale, nel riconoscimento della grafia, ecc.</li>
+<li>Lo stesso argomento usato sopra per le funzioni di una catena di Markov si estende agli HMM, e possiamo limitare inferiormente l&#x27;Entropy Rate di un HMM condizionandolo sullo stato di Markov sottostante.</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Annotazioni in azzurro/blu e nero:
+- Traduzioni dei punti elenco in italiano.
+- Accanto al diagramma di stati $r$ ed $s$: &quot;HMM non vedo gli stati ma una funzione $y(r), y(s)$&quot;.</div>
+          <div class="fig-wrap"><img src="assets/slides/slide_102.jpg" alt="Slide 102" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+      <div class="nav-bar"><a href="cap03.html">← Capitolo 03</a><a href="index.html">🏠 Indice Generale</a><a href="cap05.html">Capitolo 05 →</a></div>
+    </main>
+  </div>
+  <div class="modal" id="zoomModal" onclick="this.classList.remove('open')"><img id="zoomImg" src="" /></div>
+  <script>function openZoom(src){document.getElementById('zoomImg').src=src;document.getElementById('zoomModal').classList.add('open');}</script>
+</body></html>

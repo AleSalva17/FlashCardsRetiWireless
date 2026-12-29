@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Capitolo 08 — Rate-Distortion Theory — Libro IET Italiano</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+  <style>
+    :root { --bg:#0f172a; --panel:#1e293b; --card:#162032; --text:#f1f5f9; --muted:#94a3b8; --accent:#38bdf8; --green:#4ade80; --amber:#fbbf24; --border:#334155; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; background:var(--bg); color:var(--text); line-height:1.65; }
+    a { color:var(--accent); text-decoration:none; }
+    a:hover { text-decoration:underline; }
+    .layout { display:flex; min-height:100vh; }
+    .sidebar { width:310px; flex-shrink:0; background:#0b1220; border-right:1px solid var(--border); padding:20px 16px; position:sticky; top:0; height:100vh; overflow-y:auto; }
+    .sidebar h2 { font-size:14px; text-transform:uppercase; letter-spacing:0.6px; color:var(--accent); margin:0 0 12px; }
+    .toc-link { display:block; padding:6px 10px; border-radius:6px; font-size:13px; color:var(--muted); margin-bottom:2px; }
+    .toc-link:hover { background:var(--panel); color:var(--text); text-decoration:none; }
+    .main { flex:1; max-width:1040px; margin:0 auto; padding:28px 32px 64px; }
+    .nav-bar { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:12px 16px; background:var(--panel); border:1px solid var(--border); border-radius:10px; margin-bottom:24px; flex-wrap:wrap; }
+    .slide-card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:22px 24px; margin-bottom:22px; }
+    .slide-header { display:flex; justify-content:space-between; align-items:baseline; gap:12px; border-bottom:1px solid var(--border); padding-bottom:10px; margin-bottom:14px; }
+    .slide-num { font-family:monospace; font-size:12px; font-weight:700; color:var(--accent); background:rgba(56,189,248,0.12); padding:3px 9px; border-radius:999px; }
+    .slide-title { margin:0; font-size:20px; color:#fff; flex:1; }
+    .slide-body ul { padding-left:22px; margin:8px 0; }
+    .slide-body li { margin:5px 0; }
+    .slide-body p { margin:8px 0; }
+    .note-box { margin-top:14px; padding:12px 14px; background:rgba(251,191,36,0.1); border-left:4px solid var(--amber); border-radius:6px; font-size:14px; color:#fde68a; }
+    .fig-wrap { margin-top:16px; text-align:center; }
+    .fig-wrap img { max-width:100%; max-height:460px; border-radius:8px; border:1px solid var(--border); cursor:zoom-in; }
+    details.orig-slide { margin-top:12px; }
+    details.orig-slide summary { cursor:pointer; font-size:13px; color:var(--muted); user-select:none; }
+    details.orig-slide img { max-width:100%; margin-top:10px; border-radius:8px; border:1px solid var(--border); cursor:zoom-in; }
+    .search-box { width:100%; padding:10px 14px; border-radius:8px; border:1px solid var(--border); background:var(--panel); color:var(--text); font-size:15px; margin-bottom:20px; }
+    .cap-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(300px,1fr)); gap:16px; }
+    .cap-card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:16px 18px; display:block; }
+    .cap-card:hover { border-color:var(--accent); text-decoration:none; }
+    .modal { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.88); z-index:999; align-items:center; justify-content:center; padding:20px; }
+    .modal.open { display:flex; }
+    .modal img { max-width:95vw; max-height:92vh; border-radius:8px; }
+    @media (max-width: 900px) { .sidebar { display:none; } .main { padding:16px; } }
+  </style>
+</head>
+<body>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <div style="margin-bottom:14px;"><a href="index.html"><b>📚 Indice del Libro</b></a></div>
+      <h2>Capitolo 08 — Rate-Distortion Theory</h2>
+      <a class="toc-link" href="#p199"><b>p.199</b> · Teoria dell&#x27;Informazione e della Stima - Lezione 08: Rate-Distortion Theory</a><a class="toc-link" href="#p200"><b>p.200</b> · Rate e Distorsione</a><a class="toc-link" href="#p201"><b>p.201</b> · Rate e Distorsione</a><a class="toc-link" href="#p202"><b>p.202</b> · Quantizzazione</a><a class="toc-link" href="#p203"><b>p.203</b> · Gaussiana con 1 bit</a><a class="toc-link" href="#p204"><b>p.204</b> · Gaussiana con 2 bit</a><a class="toc-link" href="#p205"><b>p.205</b> · Algoritmo di Lloyd</a><a class="toc-link" href="#p206"><b>p.206</b> · Migliorare l&#x27;idea</a><a class="toc-link" href="#p207"><b>p.207</b> · Definizioni</a><a class="toc-link" href="#p208"><b>p.208</b> · Distorsione</a><a class="toc-link" href="#p209"><b>p.209</b> · Distorsione di Hamming (probabilità di errore)</a><a class="toc-link" href="#p210"><b>p.210</b> · Distorsione per errore quadratico (Squared-error distortion)</a><a class="toc-link" href="#p211"><b>p.211</b> · Distorsione di sequenze</a><a class="toc-link" href="#p212"><b>p.212</b> · Codice Rate-Distortion</a><a class="toc-link" href="#p213"><b>p.213</b> · Codice Rate-Distortion</a><a class="toc-link" href="#p214"><b>p.214</b> · Regioni e funzioni Rate-Distortion</a><a class="toc-link" href="#p215"><b>p.215</b> · Funzione Information Rate-Distortion</a><a class="toc-link" href="#p216"><b>p.216</b> · Teorema Rate-Distortion</a><a class="toc-link" href="#p217"><b>p.217</b> · Rate-Distortion of binary source</a><a class="toc-link" href="#p218"><b>p.218</b> · Rate-Distortion of binary source (proof cont&#x27;d)</a><a class="toc-link" href="#p219"><b>p.219</b> · Rate-Distortion of binary source (proof cont&#x27;d)</a><a class="toc-link" href="#p220"><b>p.220</b> · Rate-Distortion of Gaussian source</a><a class="toc-link" href="#p221"><b>p.221</b> · Rate-Distortion of Gaussian source (proof cont&#x27;d)</a><a class="toc-link" href="#p222"><b>p.222</b> · Rate-Distortion di una sorgente gaussiana (continuazione dimostrazione)</a><a class="toc-link" href="#p223"><b>p.223</b> · Rate-Distortion di una sorgente gaussiana (continuazione dimostrazione)</a><a class="toc-link" href="#p224"><b>p.224</b> · Distortion-Rate di una sorgente gaussiana</a><a class="toc-link" href="#p225"><b>p.225</b> · Rate-Distortion di sorgenti gaussiane parallele</a><a class="toc-link" href="#p226"><b>p.226</b> · Separazione sorgente-canale con distorsione</a><a class="toc-link" href="#p227"><b>p.227</b> · Quantizzazione vettoriale vs. quantizzazione scalare</a><a class="toc-link" href="#p228"><b>p.228</b> · Quantizzazione vettoriale per sorgenti correlate</a><a class="toc-link" href="#p229"><b>p.229</b> · Quantizzazione vettoriale per sorgenti correlate</a><a class="toc-link" href="#p230"><b>p.230</b> · Quantizzazione vettoriale per sorgenti correlate</a><a class="toc-link" href="#p231"><b>p.231</b> · Quantizzazione vettoriale per sorgenti non correlate</a><a class="toc-link" href="#p232"><b>p.232</b> · Quantizzazione vettoriale per sorgenti non correlate</a><a class="toc-link" href="#p233"><b>p.233</b> · Quantizzazione vettoriale per sorgenti non correlate</a>
+    </aside>
+    <main class="main">
+      <div class="nav-bar"><a href="cap07.html">← Capitolo 07</a><a href="index.html">🏠 Indice Generale</a><a href="cap09.html">Capitolo 09 →</a></div>
+      <h1 style="margin:0 0 6px;">Capitolo 08 — Rate-Distortion Theory</h1>
+      <p style="color:var(--muted); margin:0 0 24px;">Parte I · Prof. Baruffa (lec08) · Pagine 199–233</p>
+      
+        <article class="slide-card" id="p199">
+          <div class="slide-header">
+            <h2 class="slide-title">Teoria dell&#x27;Informazione e della Stima - Lezione 08: Rate-Distortion Theory</h2>
+            <span class="slide-num">Pag. 199</span>
+          </div>
+          <div class="slide-body"><p><strong>Information and Estimation Theory</strong></p>
+<p><strong>Lecture 08: Rate-distortion theory</strong></p>
+<p>A.Y. 2022/23 (TIS2223)</p>
+<p>Giuseppe Baruffa (Mod. IT)</p>
+<p>Computer Engineering and Robotics MD</p></div>
+          
+          <div class="fig-wrap"><img src="assets/slides/slide_199.jpg" alt="Slide 199" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p200">
+          <div class="slide-header">
+            <h2 class="slide-title">Rate e Distorsione</h2>
+            <span class="slide-num">Pag. 200</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Un numero reale richiede un numero infinito di bit, quindi una rappresentazione finita di una var. al. continua non può mai essere perfetta</li>
+<li>Quanto bene possiamo fare?</li>
+<li>Per rispondere adeguatamente alla domanda, è necessario definire la &quot;bontà&quot; di una rappresentazione di una sorgente</li>
+<li>Definiamo una misura di distorsione, che è una misura della distanza tra la var. al. e la sua rappresentazione</li>
+<li>Il problema di base nella teoria del Rate-Distortion può quindi essere enunciato come segue</li>
+<li>Data una distribuzione della sorgente e una misura di distorsione, qual è la distorsione attesa minima ottenibile a un determinato rate?</li>
+<li>(Equivalentemente) Qual è la descrizione al rate minimo richiesta per ottenere una particolare distorsione?</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Un numero reale richiede un numero infinito di bit, quindi una rappresentazione limitata di una var. al. continua non può mai essere perfetta.
+Quanto bene possiamo fare?
+Per rispondere in modo appropriato alla domanda è necessario definire la &quot;bontà&quot; di una rappresentazione di una sorgente.
+Si definisce una misura di distorsione, che è una misura della distanza tra la var. al. e la sua rappresentazione (valore rappresentativo).
+Il problema di base nella teoria della RD può essere dichiarato come segue (ci sono due modi):
+Data una distrib. della fonte e una misura della distorsione, qual è la distorsione minima attesa ottenibile a un determinato tasso?
+Qual è la descrizione del tasso minimo richiesta per ottenere una particolare distorsione?</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 200)</summary><img src="assets/slides/slide_200.jpg" alt="Slide 200" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p201">
+          <div class="slide-header">
+            <h2 class="slide-title">Rate e Distorsione</h2>
+            <span class="slide-num">Pag. 201</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Uno degli aspetti più affascinanti di questa teoria è che le descrizioni congiunte sono più efficienti delle descrizioni individuali</li>
+<li>È più semplice descrivere un elefante ($	ext{🐘}$) e un pollo ($	ext{🐔}$) con un&#x27;unica descrizione piuttosto che descriverli ciascuno da solo</li>
+<li>È più semplice descrivere 2 var. al. indipendenti $X_1$ e $X_2$ insieme (a una data distorsione) piuttosto che descrivere ciascuna per conto proprio</li>
+<li>Perché i problemi indipendenti non hanno soluzioni indipendenti?</li>
+<li>La risposta è la Geometria: i punti di un grigliato rettangolare (derivanti da descrizioni indipendenti) non riempiono lo spazio in modo efficiente</li>
+<li>La teoria del Rate-Distortion può essere applicata sia a var. al. discrete che continue</li>
+<li>Iniziamo considerando il problema semplice di rappresentare una singola var. al. continua mediante un numero finito di bit</li>
+</ul></div>
+          
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 201)</summary><img src="assets/slides/slide_201.jpg" alt="Slide 201" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p202">
+          <div class="slide-header">
+            <h2 class="slide-title">Quantizzazione</h2>
+            <span class="slide-num">Pag. 202</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Una sorgente aleatoria continua richiede una precisione $\infty$ per essere rappresentata esattamente, non possiamo riprodurla esattamente utilizzando un codice a rate finito</li>
+<li>Trovare la migliore rappresentazione possibile per un qualsiasi dato rate</li>
+<li>Consideriamo la rappresentazione di un singolo campione proveniente dalla sorgente, $X$, una var. al., con la sua rappresentazione $\hat{X}(X)$</li>
+<li>Con $R$ bit per rappresentare $X$, la funzione $\hat{X}$ può assumere $2^R$ valori</li>
+<li>Trovare l&#x27;insieme ottimo di valori per $\hat{X}$ (chiamati punti di riproduzione o punti di codice) e le regioni associate a ciascun valore $\hat{X}$</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Una sorgente aleatoria continua richiede una precisione $\infty$ per essere rappresentata esattamente, non possiamo riprodurla esattamente utilizzando un codice finite-rate.
+Trovare la migliore rappresentazione possibile per ogni dato rate.
+Campione della sorgente $X$, una var. al., con la sua rappresentazione $\hat{X}(X)$.
+Con $R$ bit per rappresentare $X$, la funzione $\hat{X}$ può assumere $2^R$ valori.
+Trova l&#x27;insieme ottimale di valori per $\hat{X}$ (chiamati punti di riproduzione o punti di codice) e le regioni associate a ciascun valore $\hat{X}$.</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 202)</summary><img src="assets/slides/slide_202.jpg" alt="Slide 202" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p203">
+          <div class="slide-header">
+            <h2 class="slide-title">Gaussiana con 1 bit</h2>
+            <span class="slide-num">Pag. 203</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Ad es., sia $X \sim \mathcal{N}(0, \sigma^2)$, e una misura di distorsione a errore quadratico</li>
+<li>Vogliamo trovare la funzione $\hat{X}(X)$ tale che $\hat{X}$ assuma al più $2^R$ valori e minimizzi l&#x27;errore quadratico $E\{(X - \hat{X}(X))^2\}$</li>
+<li>Con $1$ bit per rappresentare $X$, il bit dovrebbe distinguere se $X > 0$</li>
+<li>Per minimizzare l&#x27;errore quadratico, ogni simbolo riprodotto dovrebbe essere la media condizionata della sua regione di rappresentazione</li>
+</ul>
+<p>$$\hat{X}(x) = \begin{cases} \sqrt{\frac{2}{\pi}}\sigma & \text{se } x \ge 0, \\[6pt] -\sqrt{\frac{2}{\pi}}\sigma & \text{se } x < 0. \end{cases}$$</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Ad esempio sia $X \sim \mathcal{N}(0, \sigma^2)$ e una misura di distorsione con errore-quadro.
+Vogliamo trovare la funzione $\hat{X}(X)$ tale che $\hat{X}$ assuma al massimo $2^R$ valori e minimizzi l&#x27;errore quadro $E\{(X - \hat{X}(X))^2\}$.
+Con $1$ bit per rappresentare $X$, il bit dovrebbe distinguere se $X &gt; 0$.
+Per minimizzare l&#x27;errore quadro, ogni simbolo riprodotto dovrebbe essere la media condizionata della sua regione di rappresentazione.</div>
+          <div class="fig-wrap"><img src="assets/slides/slide_203.jpg" alt="Slide 203" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p204">
+          <div class="slide-header">
+            <h2 class="slide-title">Gaussiana con 2 bit</h2>
+            <span class="slide-num">Pag. 204</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Con 2 bit per un campione, la situazione non è così semplice</li>
+<li>Chiaramente, vogliamo dividere la retta reale in quattro regioni e utilizzare un punto all&#x27;interno di ciascuna regione per rappresentare il campione</li>
+<li>Ma quali regioni di rappresentazione e punti di ricostruzione?</li>
+<li>Due semplici proprietà delle regioni ottime e dei punti di ricostruzione per la quantizzazione di una singola var. al.</li>
+<li>Dato un insieme di punti di ricostruzione $\{\hat{X}(w)\},$ la distorsione è minimizzata mappando una var. al. sorgente $X$ alla sua rappresentazione più vicina $\hat{X}(w)$</li>
+<li>L&#x27;insieme delle regioni di $X$ è chiamato <strong>partizione di Voronoi o di Dirichlet</strong></li>
+<li>Date le regioni di rappresentazione, i punti di ricostruzione $\{\hat{X}(w)\}$ dovrebbero minimizzare la distorsione attesa condizionata sulle rispettive regioni di assegnazione</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Con 2 bit per campione, la situazione non è così semplice.
+Chiaramente, vogliamo dividere la linea reale in quattro regioni e utilizzare un punto all&#x27;interno di ciascuna regione per rappresentare il campione.
+Ma quali regioni di rappresentazione e punti di ricostruzione?
+Due semplici proprietà di regioni ottimali e punti di ricostruzione per la quantizzazione di una singola var. al.
+Dato un insieme di punti di ricostruzione $\{\hat{X}(w)\}$, la distorsione è minimizzata mappando una var. al. $X$ sorgente nella sua rappresentazione più vicina $\hat{X}(w)$.
+L&#x27;insieme delle regioni di $X$ è chiamato Voronoi o Dirichlet partition.
+Date le regioni di rappresentazione, i punti di ricostruzione $\{\hat{X}(w)\}$ dovrebbero minimizzare la distorsione condizionata prevista sulle rispettive regioni di assegnazione.</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 204)</summary><img src="assets/slides/slide_204.jpg" alt="Slide 204" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p205">
+          <div class="slide-header">
+            <h2 class="slide-title">Algoritmo di Lloyd</h2>
+            <span class="slide-num">Pag. 205</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Le due proprietà ci permettono di costruire un semplice algoritmo per trovare un &quot;buon&quot; quantizzatore:</li>
+<li>Iniziamo con un insieme di punti di ricostruzione $\{\hat{X}(w)\}$</li>
+<li>Troviamo l&#x27;insieme ottimale di regioni di ricostruzione (che sono le regioni più vicine rispetto alla misura della distorsione)</li>
+<li>Troviamo i punti di ricostruzione ottimali per queste regioni (i centroidi di queste regioni se la distorsione è errore al quadrato)</li>
+<li>Ripeti l&#x27;iterazione per questo nuovo set di punti di ricostruzione</li>
+<li>La distorsione prevista viene ridotta in ogni fase dell&#x27;algoritmo, quindi convergerà a un minimo locale della distorsione</li>
+<li>Questo algoritmo è chiamato algoritmo Lloyd (var. al. reale) o algoritmo Lloyd generalizzato (var. al. vettoriale) ed è spesso utilizzato per progettare sistemi quantizzati</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Le due proprietà ci permettono di costruire un semplice algoritmo per trovare un &quot;buon&quot; quantizzatore. Iniziamo con un insieme di punti di ricostruzione. Troviamo l&#x27;insieme ottimale di regioni di ricostruzione (che sono le regioni più vicine rispetto alla misura della distorsione). Troviamo i punti di ricostruzione ottimali per queste regioni (i centroidi di queste regioni se la distorsione è errore al quadrato). La media condizionata è anche definibile come centroide. Ripeti l&#x27;iterazione per questo nuovo set di punti di ricostruzione. La distorsione prevista viene ridotta in ogni fase dell&#x27;algoritmo, quindi convergerà a un minimo locale della distorsione. Questo algoritmo è chiamato algoritmo Lloyd (var. al. reale) o algoritmo Lloyd generalizzato (var. al. vettoriale) ed è spesso utilizzato per progettare sistemi quantizzati.</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 205)</summary><img src="assets/slides/slide_205.jpg" alt="Slide 205" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p206">
+          <div class="slide-header">
+            <h2 class="slide-title">Migliorare l&#x27;idea</h2>
+            <span class="slide-num">Pag. 206</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Invece di quantizzare una singola var. al., si utilizza un insieme di $n$ var. al., ad es. ciascuna var. al. i.i.d. $\mathcal{N}(0, \sigma^2)$</li>
+<li>Queste var. al. sono rappresentate da $nR$ bit</li>
+<li>Poiché la sorgente è i.i.d., i simboli sono indipendenti, e potrebbe sembrare che la rappresentazione di ciascun elemento sia un problema indipendente da trattare separatamente</li>
+<li>Questo non è vero, come mostreranno i risultati della teoria del Rate-Distortion</li>
+<li>Rappresentiamo la sequenza mediante un unico indice che assume $2^{nR}$ valori</li>
+<li>Questo trattamento di intere sequenze in blocco consente di ottenere una distorsione inferiore a parità di rate rispetto alla quantizzazione indipendente dei singoli campioni</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Invece di quantizzare una singola var. al., utilizzare un insieme di $n$ var. al., ad esempio ogni var. al. i.i.d. $\mathcal{N}(0,\sigma^2)$. Queste var. al. sono rappresentate da $n \cdot R$ bit. Poiché la sorgente è i.i.d. i simboli sono indipendenti, e può sembrare che la rappresentazione di ciascun elemento sia un problema indipendente da trattare separatamente. Questo non è vero, come dimostreranno i risultati della teoria RD. Rappresentiamo la sequenza con un singolo indice che assume $2^{nR}$ valori. Questo trattamento di intere sequenze contemporaneamente raggiunge una distorsione inferiore a parità di velocità rispetto alla quantizzazione indipendente dei singoli campioni.</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 206)</summary><img src="assets/slides/slide_206.jpg" alt="Slide 206" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p207">
+          <div class="slide-header">
+            <h2 class="slide-title">Definizioni</h2>
+            <span class="slide-num">Pag. 207</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Supponiamo di avere una sorgente che produce una sequenza $X_1, X_2, \dots, X_n$ i.i.d. $\sim p(x)$, $x \in \mathcal{X}$</li>
+<li>Utilizziamo un alfabeto finito, ma il concetto può essere esteso a var. al. continue</li>
+<li>Il codificatore descrive la sequenza sorgente $X^n$ tramite un indice $f_n(X^n) \in \{1, 2, \dots, 2^{nR}\}$</li>
+<li>Il decodificatore rappresenta $X^n$ con una stima $\hat{X}^n \in \mathcal{X}^n$</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Supponiamo di avere una sorgente che produce una sequenza $X_1, X_2, \dots, X_n$ i.i.d. $\sim p(x), x \in \mathcal{X}$. Usiamo un alfabeto finito ma può essere esteso a var. al. continue. Il codificatore descrive la sequenza sorgente $X^n$ con un indice. Il decodificatore rappresenta $X^n$ con una stima $\hat{X}^n \in \mathcal{X}^n$. Vettore di $n$ elementi. Effettuiamo una quantizzazione quindi non ritroviamo i valori originali (abbiamo quindi $\hat{x}^n$).</div>
+          <div class="fig-wrap"><img src="assets/slides/slide_207.jpg" alt="Slide 207" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p208">
+          <div class="slide-header">
+            <h2 class="slide-title">Distorsione</h2>
+            <span class="slide-num">Pag. 208</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Una funzione di distorsione o misura di distorsione è una mappatura</li>
+</ul>
+<p>$$d: \mathcal{X} \times \hat{\mathcal{X}} \to \mathbb{R}^+
+  $$</p>
+<p>dall&#x27;insieme delle coppie costituite dall&#x27;alfabeto di sorgente e dall&#x27;alfabeto di riproduzione nell&#x27;insieme dei numeri reali non negativi</p>
+<ul>
+<li>La distorsione $d(x, \hat{x})$ è una misura del costo di rappresentare il simbolo $x$ mediante il simbolo $\hat{x}$</li>
+<li>Una misura di distorsione si dice limitata se il valore massimo della distorsione è finito</li>
+</ul>
+<p>$$d_{\max} \stackrel{\text{def}}{=} \max_{x \in \mathcal{X}, \hat{x} \in \hat{\mathcal{X}}} d(x, \hat{x}) < \infty$$</p>
+<ul>
+<li>nella maggior parte dei casi, l&#x27;alfabeto di riproduzione $\hat{\mathcal{X}}$ coincide con l&#x27;alfabeto di sorgente $\mathcal{X}$</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> A distortion function or distortion measure is a mapping... è una mappatura. Takes as inputs the original and the decoded sequences and produces a real nonnegative number. Dall&#x27;insieme delle coppie alfabetiche di riproduzione dell&#x27;alfabeto di origine nell&#x27;insieme dei numeri reali non negativi. La distorsione $d(x, \hat{x})$ è una misura del costo di rappresentare il simbolo $x$ mediante il simbolo $\hat{x}$. Una misura di distorsione si dice limitata se il valore massimo della distorsione è finito. Nella maggior parte dei casi, l&#x27;alfabeto di riproduzione $\hat{\mathcal{X}}$ è uguale all&#x27;alfabeto di origine $\mathcal{X}$.</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 208)</summary><img src="assets/slides/slide_208.jpg" alt="Slide 208" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p209">
+          <div class="slide-header">
+            <h2 class="slide-title">Distorsione di Hamming (probabilità di errore)</h2>
+            <span class="slide-num">Pag. 209</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>La distorsione di Hamming è definita da</li>
+</ul>
+<p>$$d(x, \hat{x}) = \begin{cases} 0 & \text{se } x = \hat{x} \\ 1 & \text{se } x \neq \hat{x} \end{cases}$$</p>
+<ul>
+<li>Ciò si traduce in una distorsione pari alla probabilità di errore</li>
+<li>Poiché $E\{d(X, \hat{X})\} = \text{Pr}(X \neq \hat{X})$</li>
+<li>$E\{d(X, \hat{X})\} = \sum p(x) d(x, \hat{x}) = \sum_{x=\hat{x}} p(x) \cdot 0 + \sum_{x \neq \hat{x}} p(x) \cdot 1 = \sum_{x \neq \hat{x}} p(x)$</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Utile per dare vero o falso. Che si traduce in una probabilità di distorsione dell&#x27;errore. Poiché $E\{d(X, \hat{X})\} = \text{Pr}(X \neq \hat{X})$.</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 209)</summary><img src="assets/slides/slide_209.jpg" alt="Slide 209" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p210">
+          <div class="slide-header">
+            <h2 class="slide-title">Distorsione per errore quadratico (Squared-error distortion)</h2>
+            <span class="slide-num">Pag. 210</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Errore quadratico medio (MSE) per alfabeti continui</li>
+</ul>
+<p>$$d(x, \hat{x}) = (x - \hat{x})^2$$</p>
+<ul>
+<li>Popolare, semplice e correlato alla previsione dei minimi quadrati</li>
+<li>Tuttavia, nell&#x27;elaborazione di immagini e parlato, l&#x27;MSE non è una misura appropriata di distorsione per gli osservatori umani</li>
+<li>Ad es., un MSE elevato tra un segnale vocale e la sua copia leggermente traslata nel tempo, nonostante suonino uguali per un ascoltatore umano</li>
+<li>Ad es., Wang &amp; Bovik hanno ideato l&#x27;indice di somiglianza strutturale per le immagini (sotto, tutte hanno un MSE=210 ma MSSIM crescente da sinistra a destra)</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Errore quadratico medio. $E\{d(x, \hat{x})\} = E\{(x - \hat{x})^2\}$. $E\{x^2\}$ SNR, $E\{(x - \hat{x})^2\}$ PSNR, $\max x^2 / E\{(x - \hat{x})^2\}$ va bene per l&#x27;audio, ma non per le immagini. Meglio per le immagini. Popolare, semplice, e correlato alla previsione dei minimi quadrati. Tuttavia, nell&#x27;elaborazione delle immagini e del parlato, MSE non è una misura appropriata della distorsione per gli osservatori umani. MSE di grandi dimensioni tra un discorso e la sua copia leggermente spostata nel tempo, ma suonano allo stesso modo per un ascoltatore umano. Ha concepito l&#x27;indice di somiglianza strutturale per le immagini. JPEG, Blurring, Salt&amp;pepper (rumore di tipo impulsivo), Original.</div>
+          <div class="fig-wrap"><img src="assets/slides/slide_210.jpg" alt="Slide 210" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p211">
+          <div class="slide-header">
+            <h2 class="slide-title">Distorsione di sequenze</h2>
+            <span class="slide-num">Pag. 211</span>
+          </div>
+          <div class="slide-body"><p>La distorsione tra le sequenze $x^n$ e $\hat{x}^n$ è definita da:</p>
+<p>$$d(x^n, \hat{x}^n) = \frac{1}{n} \sum_{i=1}^{n} d(x_i, \hat{x}_i).$$</p>
+<ul>
+<li>Quindi, la distorsione per una sequenza è la media della distorsione per simbolo dei suoi elementi.</li>
+<li>Questa non è l&#x27;unica definizione ragionevole.</li>
+<li>Ad esempio, misurare la distorsione tra due sequenze in base al massimo (MAD) o alla somma (SAD) delle distorsioni assolute per simbolo.</li>
+<li>La teoria che ricaveremo non si applica direttamente a queste misure più generali di distorsione.</li>
+</ul>
+<p>$$SAD = \sum_i |d(x_i, \hat{x}_i)|$$</p>
+<p>$$MAD = \max_i |d(x_i, \hat{x}_i)|$$</p>
+<p>$$D(X,Y) = \left( \sum_{i=1}^n |x_i - y_i|^p \right)^{\frac{1}{p}} \text{ (NORME DI MINKOWSKI)}$$</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Le distorsione tra le sequenze x^n e x^n è definita da. Quindi, la distorsione per una sequenza è la media della distorsione per simbolo dei suoi elementi. Questa non è l&#x27;unica definizione ragionevole. Ad esempio, misurare la distorsione tra due sequenze in base al massimo o alla somma delle distorsioni assolute per simbolo. La teoria che ricaveremo non si applica direttamente a queste misure più generali di distorsione. SUM... somme distribuzione. MAX ABSOLUTE DISTORTION.</div>
+          <div class="fig-wrap"><img src="assets/slides/slide_211.jpg" alt="Slide 211" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p212">
+          <div class="slide-header">
+            <h2 class="slide-title">Codice Rate-Distortion</h2>
+            <span class="slide-num">Pag. 212</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Un $(2^{nR}, n)$-rate distortion code consiste in una funzione di codifica $f_n : \mathcal{X}^n \to \{1, 2, \dots, 2^{nR}\}$, e una funzione di decodifica (di riproduzione) $g_n : \{1, 2, \dots, 2^{nR}\} \to \hat{\mathcal{X}}^n$.</li>
+<li>La distorsione associata al codice RD è definita come:</li>
+</ul>
+<p>$$D = E[d(X^n, g_n(f_n(X^n)))] = \sum_{x^n} p(x^n)d(x^n, g_n(f_n(x^n)))$$</p>
+<p>dove il valore atteso è preso rispetto alla distribuzione di probabilità su $X$.</p>
+<p>Schema a blocchi: $X^n \to \text{COD} \xrightarrow{f_n(x^n)=i} \text{DEC} \to g_n(f_n(x^n))=\hat{x}^n$, con $g_n(i)=\hat{x}^n \in \hat{\mathcal{X}}^n$. Faccio la distorsione considerando le var. al. $D = E_x \{d(x^n, \hat{x}^n)\}$.</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Un consiste in una funzione di codifica. Cardinalità del codice. numero di elementi che andiamo a codificare in un codice. num. varia che stiamo codificando insieme. e una funzione di decodifica (di riproduzione). Le distorsione associate al codice RD è definita come. dove il valore atteso è preso rispetto alla distribuzione di probabilità su X. faccio la distorsione considerando le var. al. D = E_x {d(x^n, x^n)}.</div>
+          <div class="fig-wrap"><img src="assets/slides/slide_212.jpg" alt="Slide 212" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p213">
+          <div class="slide-header">
+            <h2 class="slide-title">Codice Rate-Distortion</h2>
+            <span class="slide-num">Pag. 213</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>L&#x27;insieme delle $n$-tuple $g_n(1), g_n(2), \dots, g_n(2^{nR})$ denotate da $\hat{X}_n(1), \dots, \hat{X}_n(2^{nR})$ costituisce il codebook.</li>
+<li>$f_n^{-1}(1), \dots, f_n^{-1}(2^{nR})$ sono le regioni di assegnamento (partizione) associate.</li>
+<li>Molti termini sono usati per descrivere la sostituzione di $X^n$ con la sua versione quantizzata $\hat{X}^n(w)$.</li>
+<li>È comune riferirsi a $\hat{X}^n$ come la quantizzazione vettoriale, riproduzione, ricostruzione, rappresentazione, codice sorgente o stima di $X^n$.</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> L&#x27;insieme delle n-tuple denotate da. costituiscono il codebook. sono le regioni di assegnamento associate. partizione. Molti termini sono usati per descrivere la sostituzione di X^n con la sua versione quantizzata. E&#x27; comune riferirsi a X^n come quantizzazione vettoriale, riproduzione, ricostruzione, rappresentazione, codice sorgente o stima di X^n.</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 213)</summary><img src="assets/slides/slide_213.jpg" alt="Slide 213" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p214">
+          <div class="slide-header">
+            <h2 class="slide-title">Regioni e funzioni Rate-Distortion</h2>
+            <span class="slide-num">Pag. 214</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Una coppia RD $(R,D)$ si dice realizzabile se esiste una sequenza di $(2^{nR}, n)$ codici RD $(f_n, g_n)$ con $\lim_{n\to\infty} E[d(X^n, g_n(f_n(X^n)))] \leq D$.</li>
+<li>La RD region per una sorgente è la chiusura topologica dell&#x27;insieme delle coppie RD realizzabili $(R,D)$.</li>
+<li>La funzione $R(D)$ è l&#x27;infimum dei rate $R$ tali che $(R,D)$ è nella RD region della sorgente per un dato $D$.</li>
+<li>La funzione $D(R)$ del tasso di distorsione è il minimo di tutte le distorsioni $D$ tali che $(R,D)$ sia nella RD region per un dato $R$.</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Una coppia RD si dice realizzabile se esiste una sequenza di codici RD con. Utilizzando un codice diverso potrei trovare un&#x27;altra coppia (R,D) achievable. La RD region per una sorgente è la chiusura topologica dell&#x27;insieme delle coppie RD realizzabili (R,D). La funzione R(D) è l&#x27;infimum dei rate R tale che (R,D) sia nella RD region della sorgente per un dato D. significa che non può appartenere al set; il minimo appartiene comunque al set. La funzione D(R) del tasso di distorsione è il minimo di tutte le distorsioni D tali che (R,D) sia nella RD region per un dato R. valore di distorsione. valore di rate.</div>
+          <div class="fig-wrap"><img src="assets/slides/slide_214.jpg" alt="Slide 214" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p215">
+          <div class="slide-header">
+            <h2 class="slide-title">Funzione Information Rate-Distortion</h2>
+            <span class="slide-num">Pag. 215</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>La funzione di rate distortion definisce un altro modo di guardare il confine della RD region.</li>
+<li>In generale useremo la funzione $R(D)$ piuttosto che la funzione $D(R)$ per questa frontiera: i due approcci sono equivalenti.</li>
+<li>La funzione di information rate distortion $R^{(I)}(D)$ per una sorgente $X$ con misura di distorsione $d(x,\hat{x})$ è definita come:</li>
+</ul>
+<p>$$R^{(I)}(D) = \min_{p(\hat{x}|x): \sum_{(x,\hat{x})} p(x)p(\hat{x}|x)d(x,\hat{x}) \leq D} I(X; \hat{X}),$$</p>
+<p>dove la minimizzazione è su tutte le pdf condizionate per le quali la pdf congiunta $p(x,\hat{x})=p(x)p(\hat{x}|x)$ soddisfa il vincolo di distorsione atteso.</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> La funzione di rate distortion definisce un altro modo di guardare il confine della RD region. In generale useremo la funzione R(D) piuttosto che la funzione D(R) per questa frontiera: i due approcci sono equivalenti. La funzione di information rate distortion R^(I)(D) per una sorgente X con misura di distorsione d(x,x) è definita come. dove la minimizzazione è su tutte le pdf condizionate per le quali la pdf congiunta p(x,x)=p(x)p(x|x) soddisfa il vincolo di distorsione atteso.</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 215)</summary><img src="assets/slides/slide_215.jpg" alt="Slide 215" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p216">
+          <div class="slide-header">
+            <h2 class="slide-title">Teorema Rate-Distortion</h2>
+            <span class="slide-num">Pag. 216</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Teorema: La funzione RD per una sorgente $X$ i.i.d. con pdf $p(x)$ e funzione di distorsione limitata $d(x,\hat{x})$ è uguale alla funzione di information RD associata. Il tasso minimo ottenibile alla distorsione $D$ è:</li>
+</ul>
+<p>$$R(D) = R^{(I)}(D) = \min_{p(\hat{x}|x): \sum_{(x,\hat{x})} p(x)p(\hat{x}|x)d(x,\hat{x}) \leq D} I(X; \hat{X})$$</p>
+<ul>
+<li>Questo teorema garantisce che la definizione operativa della funzione RD sia uguale alla definizione informativa.</li>
+<li>Useremo $R(D)$ per denotare entrambe le definizioni della funzione RD.</li>
+<li>Non possiamo ottenere una distorsione inferiore a $D$ se descriviamo $X$ con un rate inferiore a $R(D)$.</li>
+<li>La funzione RD $R(D)$ è una funzione convessa non crescente di $D$.</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> La funzione RD per una sorgente X i.i.d. con pdf p(x) e funzione di distorsione limitata d(x,x) è uguale alla funzione di information RD associata. Il tasso minimo ottenibile alla distorsione D è. Questo teorema garantisce che la definizione operativa della funzione RD sia uguale alla definizione informativa. Useremo R(D) per denotare entrambe le definizioni della funzione RD. Non possiamo ottenere una distorsione inferiore a D se descriviamo X con un rate inferiore a R(D). La funzione RD R(D) è una funzione convessa non crescente di D.</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 216)</summary><img src="assets/slides/slide_216.jpg" alt="Slide 216" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p217">
+          <div class="slide-header">
+            <h2 class="slide-title">Rate-Distortion of binary source</h2>
+            <span class="slide-num">Pag. 217</span>
+          </div>
+          <div class="slide-body"><ul>
+<li><strong>Teorema</strong>: La funzione Rate-Distortion per una sorgente $\text{Bernoulli}(p)$ con distorsione di Hamming è data da</li>
+</ul>
+<p>$$R(D) = \begin{cases} H(p) - H(D), & 0 \le D \le \min\{p, 1-p\}, \\ 0, & D > \min\{p, 1-p\}. \end{cases}$$</p>
+<ul>
+<li><strong>Dimostrazione</strong>: Si consideri una sorgente binaria $X \sim \text{Bernoulli}(p)$ con una misura di distorsione di Hamming. Senza perdita di generalità, possiamo assumere che $p < 1/2$. Vogliamo calcolare la funzione rate-distortion,</li>
+</ul>
+<p>$$R(D) = \min_{p(\hat{x}|x): \sum_{(x,\hat{x})} p(x)p(\hat{x}|x)d(x,\hat{x}) \le D} I(X;\hat{x}).$$</p>
+<ul>
+<li><strong>Non minimizziamo</strong> $I(X;\hat{x})$ <strong>direttamente; troviamo invece un limite inferiore e dimostriamo poi che tale limite è raggiungibile</strong>.</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> La funzione RD per una sorgente di Bernoulli($p$) con distorsione di Hamming è data da
+$H(p)$&#x27;s below are the entropy of a binary RV
+Hamming: $d(x,\hat{x}) = \begin{cases} 0 \text{ se } x=\hat{x} \\ 1 \text{ se } x \neq \hat{x} \end{cases}$
+Dim. = Si consideri una sorgente binaria con una misura di distorsione di Hamming. Senza perdita di generalità, possiamo assumere che $p&lt;1/2$. Vogliamo calcolare la funzione di rate-distortion
+Non minimizziamo direttamente; invece, troviamo un limite inferiore e quindi mostriamo che questo limite inferiore è realizzabile</div>
+          <div class="fig-wrap"><img src="assets/slides/slide_217.jpg" alt="Slide 217" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p218">
+          <div class="slide-header">
+            <h2 class="slide-title">Rate-Distortion of binary source (proof cont&#x27;d)</h2>
+            <span class="slide-num">Pag. 218</span>
+          </div>
+          <div class="slide-body"><ul>
+<li><strong>Per qualsiasi pdf congiunta che soddisfa il vincolo di distorsione, abbiamo</strong></li>
+</ul>
+<p>$$I(X;\hat{x}) = H(X) - H(X|\hat{x}) = H(p) - H(X|\hat{x}) \ge H(p) - H(X \oplus \hat{x})$$</p>
+<p>$$\ge H(p) - H(D), \quad \implies R(D) \ge H(p) - H(D).$$</p>
+<p><strong>poiché $\text{Pr}(X \neq \hat{x}) \le D$ e $H(D)$ cresce con $D$ per $D \le 1/2$</strong></p>
+<ul>
+<li><strong>Mostriamo che il limite inferiore è la funzione Rate-Distortion trovando una pdf congiunta che soddisfi il vincolo di distorsione e tale che $I(X;\hat{x})=R(D)$</strong></li>
+</ul>
+<ul>
+<li><strong>Per $0 \le D \le p$, possiamo raggiungere il valore della funzione rate-distortion scegliendo $(0,\hat{x})$ in modo che abbia la pdf congiunta del canale binario simmetrico</strong></li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Per ogni pdf congiunta che soddisfa il vincolo di distorsione, abbiamo
+$H(X)$ of binary
+conditioning reduces entropy
+Modulo-2 $x = x \oplus \hat{x} \oplus \hat{x}$
+$H(X \oplus \hat{x}) = H(\text{Pr}(X \oplus \hat{x}=1)) = H(\text{Pr}(X \neq \hat{x}))$
+per $D &lt; 1/2$, $H$ increases
+$R(D) &gt;$ than its min e crescono con $D$ per $D \le 1/2$
+Dimostriamo che il limite inferiore è la funzione RD trovando una pdf congiunta che soddisfi il vincolo di distorsione e abbia...
+CANALE, permette di trasferire dell&#x27;informazione
+CANALE: ha due ingressi BINARIO
+$1-r = \frac{1-p-D}{1-2D}$
+$p = r(1-D) + (1-r) \cdot D$
+$0 \le r = \frac{p-D}{1-2D} \le 1$</div>
+          <div class="fig-wrap"><img src="assets/slides/slide_218.jpg" alt="Slide 218" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p219">
+          <div class="slide-header">
+            <h2 class="slide-title">Rate-Distortion of binary source (proof cont&#x27;d)</h2>
+            <span class="slide-num">Pag. 219</span>
+          </div>
+          <div class="slide-body"><ul>
+<li><strong>Scegliamo la distribuzione di $\hat{x}$ all&#x27;ingresso del canale affinché la distribuzione di uscita di $X$ sia quella specificata</strong></li>
+</ul>
+<ul>
+<li><strong>Sia $r=\text{Pr}(\hat{x}=1)$ cosicché</strong> $r(1-D) + (1-r)D = p,$ $\longrightarrow r = \frac{p-D}{1-2D}.$</li>
+</ul>
+<ul>
+<li><strong>Se $D \le p \le 1/2$, allora $\text{Pr}(\hat{x}=1) \ge 0$ e $\text{Pr}(\hat{x}=0) \ge 0$</strong></li>
+</ul>
+<p>$$I(X;\hat{x}) = H(X) - H(X|\hat{x}) = H(p) - H(D), \longrightarrow \text{Pr}(X \neq \hat{x}) = D.$$</p>
+<ul>
+<li><strong>Se $D \ge p$, possiamo ottenere $R(D)=0$ ponendo $\hat{x}=0$ con probabilità $1$</strong></li>
+<li><strong>In questo caso, $I(X;\hat{x})=0$ e $D=p$</strong></li>
+</ul>
+<ul>
+<li><strong>Analogamente, se $D \ge 1-p$, possiamo ottenere $R(D)=0$ ponendo $\hat{x}=1$ con probabilità $1$</strong></li>
+</ul>
+<p>$$R(D) = \begin{cases} H(p) - H(D), & 0 \le D \le \min\{p, 1-p\}, \\ 0, & D > \min\{p, 1-p\}. \end{cases}$$</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Scegliamo la distribuzione di $\hat{x}$ all&#x27;ingresso del canale in modo che la distribuzione di uscita di $X$ sia la distribuzione specificata
+Sia $r=\text{Pr}(\hat{x}=1)$ tale che ... allora ... e ...
+Due to high distortion, nearly all $1$&#x27;s are changed to $0$&#x27;s
+Se $D \ge p$, possiamo ottenere $R(D)=0$ lasciando $\hat{x}=0$ con prob. $1$
+In questo caso, $I(X;\hat{x})=0$ e $D=p$
+Allo stesso modo se $D \ge 1-p$, possiamo ottenere $R(D)=0$ ponendo $\hat{x}=1$ con probabilità $1$
+$R^* \ge R(D^*)$</div>
+          <div class="fig-wrap"><img src="assets/slides/slide_219.jpg" alt="Slide 219" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p220">
+          <div class="slide-header">
+            <h2 class="slide-title">Rate-Distortion of Gaussian source</h2>
+            <span class="slide-num">Pag. 220</span>
+          </div>
+          <div class="slide-body"><ul>
+<li><strong>Teorema: La funzione Rate-Distortion per una sorgente gaussiana $X \sim \mathcal{N}(0,\sigma^2)$ con distorsione per errore quadratico è</strong></li>
+</ul>
+<p>$$R(D) = \begin{cases} \frac{1}{2} \log \frac{\sigma^2}{D}, & 0 \le D \le \sigma^2, \\ 0, & D > \sigma^2. \end{cases}$$</p>
+<ul>
+<li><strong>Dimostrazione: Tramite il teorema Rate-Distortion esteso agli alfabeti continui, abbiamo</strong></li>
+</ul>
+<p>$$R(D) = \min_{f(\hat{x}|x): E(\hat{x}-X)^2 \le D} I(X;\hat{x}).$$</p>
+<ul>
+<li><strong>Come nell&#x27;esempio precedente, troviamo prima un limite inferiore per la funzione rate-distortion e dimostriamo poi che questo è raggiungibile</strong></li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> per una sorgente $X$ Gaussiana con distorsione quadratica (potenza dell&#x27;errore $E[(\hat{x}-X)^2]$)
+per il teorema RD esteso agli alfabeti continui, abbiamo
+For any quantization method with bounded distortion
+Come nell&#x27;esempio precedente, prima troviamo un limite inferiore per la funzione di rate distortion e poi dimostriamo che è realizzabile</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 220)</summary><img src="assets/slides/slide_220.jpg" alt="Slide 220" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p221">
+          <div class="slide-header">
+            <h2 class="slide-title">Rate-Distortion of Gaussian source (proof cont&#x27;d)</h2>
+            <span class="slide-num">Pag. 221</span>
+          </div>
+          <div class="slide-body"><ul>
+<li><strong>Poiché $E\{(X-\hat{x})^2\} \le D$</strong></li>
+</ul>
+<p>$$I(X;\hat{x}) = h(X) - h(X|\hat{x}) = \frac{1}{2}\log(2\pi e)\sigma^2 - h(X-\hat{x}|\hat{x})$$</p>
+<p>$$\ge \frac{1}{2}\log(2\pi e)\sigma^2 - h(X-\hat{x}) \ge \frac{1}{2}\log(2\pi e)\sigma^2 - h(\mathcal{N}(0, E(X-\hat{x})^2))$$</p>
+<p>$$= \frac{1}{2}\log(2\pi e)\sigma^2 - \frac{1}{2}\log(2\pi e)E(X-\hat{x})^2 \ge \frac{1}{2}\log(2\pi e)\sigma^2 - \frac{1}{2}\log(2\pi e)D$$</p>
+<p>$$= \frac{1}{2} \log \frac{\sigma^2}{D},$$</p>
+<ul>
+<li><strong>Abbiamo sfruttato il fatto che il condizionamento riduce l&#x27;entropia e che la pdf normale massimizza l&#x27;entropia a parità di momento secondario</strong></li>
+</ul>
+<ul>
+<li><strong>Pertanto</strong></li>
+</ul>
+<p>$$R(D) \ge \frac{1}{2} \log \frac{\sigma^2}{D}.$$</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Poiché $E\{(X-\hat{x})^2\} \le D$
+var. aleatorie Gaussiane
+La traslazione non cambia l&#x27;entropia differenziale, con il &quot;-&quot; diventa $\ge$
+l&#x27;entropia è già negativa
+Gaussiana
+Il condizionamento riduce l&#x27;entropia, massimizzata dall&#x27;entropia della Normal con stessa covarianza
+Abbiamo utilizzato il fatto che il condizionamento riduce l&#x27;entropia, e che la pdf normale massimizza l&#x27;entropia per un dato secondo momento
+Quindi</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 221)</summary><img src="assets/slides/slide_221.jpg" alt="Slide 221" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p222">
+          <div class="slide-header">
+            <h2 class="slide-title">Rate-Distortion di una sorgente gaussiana (continuazione dimostrazione)</h2>
+            <span class="slide-num">Pag. 222</span>
+          </div>
+          <div class="slide-body"><ul>
+<li><strong>Per trovare la pdf condizionata $f(\hat{x}|x)$ che raggiunge il limite inferiore, è più conveniente guardare la pdf condizionata $f(x|\hat{x})$, chiamata anche test channel</strong></li>
+<li><strong>Costruiamo $f(x|\hat{x})$ per ottenere l&#x27;uguaglianza nel limite</strong></li>
+</ul>
+<ul>
+<li><strong>Scegliamo la pdf congiunta</strong></li>
+</ul>
+<ul>
+<li><strong>Se $D \le \sigma^2$, scegliamo</strong></li>
+</ul>
+<p>$$X = \hat{x} + Z, \quad \hat{x} \sim \mathcal{N}(0, \sigma^2 - D),$$</p>
+<p>$$Z \sim \mathcal{N}(0, D),$$</p>
+<p><strong>dove $\hat{x}$ e $Z$ sono indipendenti</strong></p>
+<ul>
+<li><strong>Raggiunge il limite, poiché</strong></li>
+</ul>
+<p>$$I(X;\hat{x}) = \frac{1}{2} \log \frac{\sigma^2}{D}, \qquad E(X-\hat{x})^2 = D$$</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Per trovare la pdf condizionata che raggiunge il limite inferiore, è più conveniente guardare la pdf condizionata $f(x|\hat{x})$ detta anche (dualità tra RD e C)
+Costruiamo $f(x|\hat{x})$ per ottenere l&#x27;uguaglianza nel limite
+Scegliamo la pdf congiunta
+se $D \le \sigma^2$, scegliamo
+$Z \sim \mathcal{N}(0, D)$
+indipendenti
+dove $\hat{x}$ e $Z$ sono indipendenti
+Raggiunge il limite, poiché</div>
+          <div class="fig-wrap"><img src="assets/slides/slide_222.jpg" alt="Slide 222" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p223">
+          <div class="slide-header">
+            <h2 class="slide-title">Rate-Distortion di una sorgente gaussiana (continuazione dimostrazione)</h2>
+            <span class="slide-num">Pag. 223</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Se $D>\sigma^2$, scegliamo $\hat{X}=0$ con probabilità $1$, ottenendo $R(D)=0$</li>
+<li>Pertanto, la funzione RD con distorsione dell&#x27;errore quadratico è</li>
+</ul>
+<p>$$R(D) = \begin{cases} \frac{1}{2} \log \frac{\sigma^2}{D}, & 0 \le D \le \sigma^2, \\ 0, & D > \sigma^2, \end{cases}$$</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Se scegliamo con probabilità 1 ottenendo $\hat{X}=0$. Quindi, la funzione RD con distorsione dell&#x27;errore quadratico è. Quando la distorsione è zero, la rate schizza a infinito.</div>
+          <div class="fig-wrap"><img src="assets/slides/slide_223.jpg" alt="Slide 223" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p224">
+          <div class="slide-header">
+            <h2 class="slide-title">Distortion-Rate di una sorgente gaussiana</h2>
+            <span class="slide-num">Pag. 224</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Possiamo riscrivere la distorsione in termini di rate</li>
+</ul>
+<p>$$D(R) = \sigma^2 2^{-2R}.$$</p>
+<ul>
+<li>Ogni bit di descrizione riduce la distorsione di $4$ (regola dei $6\text{ dB/bit}$)</li>
+<li>Con una descrizione a $1$-bit, il miglior errore quadratico atteso è $\sigma^2/4$</li>
+<li>Consideriamo una semplice quantizzazione a $1$-bit di una v.a. $\mathcal{N}(0,\sigma^2)$</li>
+<li>Usando le due regioni corrispondenti alle semirette positive e negative e i punti di riproduzione come centroidi delle rispettive regioni, la distorsione attesa è $\sigma^2(\pi-2)/\pi = 0.3633 \sigma^2 > 0.25 \sigma^2$</li>
+<li>Come dimostreremo, il limite $R(D)$ considera lunghezze di blocco elevate</li>
+<li>Si ottiene una distorsione inferiore considerando diversi problemi di distorsione in successione, trattando ogni problema separatamente</li>
+<li>Questo è in qualche modo sorprendente perché stiamo quantizzando v.a. indipendenti</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Possiamo riscrivere la distorsione in termini di rate. Ogni bit di descrizione riduce la distorsione di. Con una descrizione a 1-bit, l&#x27;errore quadratico migliore previsto è. Ogni volta che aggiungo 1-bit nella mia descrizione faccio diminuire di 4 volte la distorsione. Considera la semplice quantizzazione a 1-bit di una var. el. Usando le due regioni corrispondenti alle linee reali positive e negative e ai punti di riproduzione come centroidi delle rispettive regioni, la distorsione attesa è. Come dimostreremo, il limite considera blocchi lunghi. Si ottiene una distorsione inferiore considerando diversi problemi di distorsione in successione, considerando ogni problema separatamente. Questo è in qualche modo sorprendente perché stiamo quantizzando var. el. indipendenti.</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 224)</summary><img src="assets/slides/slide_224.jpg" alt="Slide 224" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p225">
+          <div class="slide-header">
+            <h2 class="slide-title">Rate-Distortion di sorgenti gaussiane parallele</h2>
+            <span class="slide-num">Pag. 225</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Teorema: Siano $X_i \sim \mathcal{N}(0,\sigma_i^2)$, $i=1,2,...,m$, v.a. Gaussiane indipendenti, e sia la misura di distorsione $d(x^m,\hat{x}^m) = \sum_{i=1}^m (x_i-\hat{x}_i)^2$.</li>
+</ul>
+<p>Allora la funzione RD è data da</p>
+<p>$$R(D) = \sum_{i=1}^m \frac{1}{2} \log \frac{\sigma_i^2}{D_i}, \quad D_i = \begin{cases} \lambda & \text{se } \lambda < \sigma_i^2, \\ \sigma_i^2 & \text{se } \lambda \ge \sigma_i^2, \end{cases}$$</p>
+<p>where $\lambda$ è scelto in modo che $\sum_{i=1}^m D_i = D$</p>
+<ul>
+<li>Reverse water-filling</li>
+<li>Scegliamo una costante $\lambda$ e descriviamo solo quelle v.a. con varianze maggiori di $\lambda$</li>
+<li>Non vengono usati bit per descrivere v.a. con varianza inferiore a $\lambda$</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Siano var. el. Gaussiane indipendenti, e sia la misura della distorsione. Allora la funzione RD è data da dove $\lambda$ è scelto in modo che $\sum_{i=1}^m D_i = D$. In questo caso $\log 1$ e $R(D)=0$, non devo codificare la $i$-esima var. el. Rimbocco rovesciato. Scegliamo una costante $\lambda$ e descriviamo solo quelle var. el. con varianze maggiori di $\lambda$. Nessun bit viene utilizzato per descrivere var. el. con varianza inferiore a $\lambda$.</div>
+          <div class="fig-wrap"><img src="assets/slides/slide_225.jpg" alt="Slide 225" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p226">
+          <div class="slide-header">
+            <h2 class="slide-title">Separazione sorgente-canale con distorsione</h2>
+            <span class="slide-num">Pag. 226</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Teorema: Siano $V_1, V_2, ..., V_n$ una sorgente i.i.d. su alfabeto finito che viene codificata come una sequenza di $n$ simboli di input $X^n$ di un canale discreto senza memoria con capacità $C$</li>
+<li>L&#x27;uscita del canale $Y^n$ viene mappata sull&#x27;alfabeto di ricostruzione $\hat{V}^n = g(Y^n)$</li>
+<li>Sia $D = \mathbb{E}\{d(V^n, \hat{V}^n)\} = 1/n \sum_{i=1}^n \mathbb{E}\{d(V_i, \hat{V}_i)\}$ la distorsione media raggiunta da questo schema combinato di codifica di sorgente e canale</li>
+<li>Allora la distorsione $D$ è ottenibile se e solo se $C > R(D)$</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Siano fonte di un alfabeto finito i.i.d. che è codificata come una sequenza di $n$ simboli input di un canale discreto privo di memoria con capacità $C$. L&#x27;uscita del canale viene mappata nell&#x27;alfabeto ricostruito. Sia la distorsione media raggiunta ok, questo schema combinato di codifica sorgente e canale. Allora la distorsione $D$ è ottenibile se e solo se.</div>
+          <div class="fig-wrap"><img src="assets/slides/slide_226.jpg" alt="Slide 226" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p227">
+          <div class="slide-header">
+            <h2 class="slide-title">Quantizzazione vettoriale vs. quantizzazione scalare</h2>
+            <span class="slide-num">Pag. 227</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Non comprendiamo ancora bene come la codifica congiunta dei simboli di sorgente possa fornire un vantaggio rispetto alla codifica separata</li>
+<li>La risposta è la quantizzazione vettoriale, l&#x27;opposto della quantizzazione scalare già esplorata</li>
+<li>Per un dato rate, la quantizzazione vettoriale porta a una distorsione inferiore rispetto all&#x27;uso della quantizzazione scalare, per diverse ragioni</li>
+<li>Se l&#x27;output della sorgente è correlato, i vettori dei valori di output della sorgente tenderanno a raggrupparsi in cluster</li>
+<li>Osservare sequenze di input più lunghe fa emergere la struttura nell&#x27;output della sorgente: questo può quindi essere utilizzato per fornire rappresentazioni più efficienti</li>
+<li>Tuttavia, il quantizzatore vettoriale è più efficiente del quantizzatore scalare anche per valori di sorgente non correlati</li>
+<li>Osservando sequenze più lunghe di output della sorgente, abbiamo maggiore flessibilità in termini di design: questa flessibilità adatta il quantizzatore alla sorgente</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Non capiamo ancora bene come la codifica congiunta dei simboli sorgente possa fornire un vantaggio rispetto alla codifica separata. La risposta è la quantizzazione vettoriale, opposta alla già esplorata quantizzazione scalare. Per un dato rate, la quantizzazione vettoriale produce una distorsione inferiore rispetto a quando viene utilizzata la quantizzazione scalare, per diversi motivi. Se l&#x27;output di origine è correlato, i vettori dei valori di output di origine tenderanno a cadere nei cluster. Osservare sequenze di input più lunghe fa emergere la struttura nell&#x27;output sorgente: questo può quindi essere utilizzato per fornire rappresentazioni più efficienti. Tuttavia, il quantizzatore vettoriale è più efficiente del quantizzatore scalare anche per valori sorgente non correlati. Mentre osserviamo sequenze più lunghe di uscite sorgente, abbiamo una maggiore flessibilità in termini di design: questa flessibilità allinea il quantizzatore alla sorgente.</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 227)</summary><img src="assets/slides/slide_227.jpg" alt="Slide 227" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p228">
+          <div class="slide-header">
+            <h2 class="slide-title">Quantizzazione vettoriale per sorgenti correlate</h2>
+            <span class="slide-num">Pag. 228</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Supponiamo che l&#x27;altezza degli individui vari uniformemente tra $40$ e $80$ pollici, e il peso vari uniformemente tra $40$ e $240$ libbre</li>
+<li>Abbiamo a disposizione $6$ bit totali per rappresentare ogni coppia</li>
+<li>Potremmo usare $3$ bit per l&#x27;altezza e $3$ bit per il peso</li>
+<li>L&#x27;intervallo di peso tra $40$ e $240$ libbre verrebbe diviso in $8$ intervalli uguali di $25$ libbre, con valori di ricostruzione $\{52, 77, ..., 227\}$</li>
+<li>L&#x27;intervallo di altezza tra $40$ e $80$ pollici può essere diviso in $8$ intervalli larghi $5$ pollici, con livelli di ricostruzione $\{42, 47, ..., 77\}$</li>
+<li>Consideriamo questo schema di quantizzazione in due dimensioni</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Lascia che l&#x27;altezza degli individui vari uniformemente tra $102 \text{ cm}$ e $203 \text{ cm}$ e il peso vari uniformemente tra $18 \text{ kg}$ e $110 \text{ kg}$. Abbiamo $6$ bit totali per rappresentare ogni coppia. Potremmo usare 3 bit per l&#x27;altezza e 3 bit per il peso. L&#x27;intervallo di peso compreso tra 18 e 110 Kg verrebbe suddiviso in 8 intervalli uguali di $11 \text{ kg}$ con valori di ricostruzione. L&#x27;intervallo di altezza tra 102 e 203 centimetri può essere suddiviso in 8 intervalli larghi $13 \text{ cm}$ con livelli di ricostruzione. Considera questo schema di quantizzazione in due dimensioni.</div>
+          <div class="fig-wrap"><img src="assets/slides/slide_228.jpg" alt="Slide 228" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p229">
+          <div class="slide-header">
+            <h2 class="slide-title">Quantizzazione vettoriale per sorgenti correlate</h2>
+            <span class="slide-num">Pag. 229</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Stessi $8$ valori di altezza e $8$ valori di peso</li>
+<li>Abbiamo un punto per una persona alta $80$ pollici e che pesa $40$ libbre, così come un punto per un individuo la cui altezza è $42$ pollici ma pesa più di $200$ libbre</li>
+<li>Ovviamente, questi output non verranno mai utilizzati, come accade per molti degli altri output</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Stessi 8 valori di altezza e 8 valori di peso. Utilizzo tutti e 6 i bit insieme per attivare una piastrella, e il punto di ricostruzione è il centroide. Dirò a quale classe di peso e altezza appartiene.
+Abbiamo un punto per una persona alta 80 pollici e pesa 40 libbre, come abbiamo un punto per un individuo la cui altezza è 42 pollici ma pesa più di 200 libbre.
+Ovviamente, queste uscite non verranno mai utilizzate, come avviene per molte delle altre uscite.</div>
+          <div class="fig-wrap"><img src="assets/slides/slide_229.jpg" alt="Slide 229" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p230">
+          <div class="slide-header">
+            <h2 class="slide-title">Quantizzazione vettoriale per sorgenti correlate</h2>
+            <span class="slide-num">Pag. 230</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Considera la correlazione tra altezza e peso</li>
+<li>Questo quantizzatore ha lo stesso numero di punti, tuttavia, questi sono raggruppati nell&#x27;area più frequentemente occupata dall&#x27;input 2D</li>
+<li>Usando questo quantizzatore, non possiamo più quantizzare separatamente l&#x27;altezza e il peso</li>
+<li>Dobbiamo considerarli come le coordinate di un punto in 2D per trovare il punto di output del quantizzatore più vicino</li>
+<li>Tuttavia, questo metodo fornisce una quantizzazione molto più precisa dell&#x27;input</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Considera la correlazione tra altezza e peso.
+Questo quantizzatore ha lo stesso numero di punti, tuttavia, questi sono raggruppati nell&#x27;area più frequentemente occupata dall&#x27;input 2D.
+Usando questo quantizzatore, non possiamo più quantizzare separatamente l&#x27;altezza e il peso.
+Dobbiamo considerarli come le coordinate di un punto in 2D per trovare il punto di output del quantizzatore più vicino.
+Tuttavia, questo metodo fornisce una quantizzazione molto più precisa dell&#x27;input.</div>
+          <div class="fig-wrap"><img src="assets/slides/slide_230.jpg" alt="Slide 230" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p231">
+          <div class="slide-header">
+            <h2 class="slide-title">Quantizzazione vettoriale per sorgenti non correlate</h2>
+            <span class="slide-num">Pag. 231</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Quantizzatore uniforme scalare con 8 output per una pdf Laplaciana, $\Delta = 0.7309$</li>
+<li>La probabilità che l&#x27;output della sorgente cada nei diversi intervalli di quantizzazione non è la stessa</li>
+<li>Ad esempio, la probabilità che l&#x27;input cada in $[0, \Delta)$ è $0.3242$, mentre la probabilità di cadere in $[3\Delta, \infty)$ è $0.0225$</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Quantizzatore uniforme scalare con un esponenziale doppio (uscite per una pdf Laplaciana).
+La probabilità che l&#x27;output della sorgente rientri nei diversi intervalli di quantizzazione non sono gli stessi.
+Ad esempio, la probabilità che l&#x27;input cada in $[0, \Delta)$ è $0.3242$, mentre la probabilità che cada in $[3\Delta, \infty)$ è $0.0225$.
+8 partizioni, 3 bit per rappresentare un valore.</div>
+          <div class="fig-wrap"><img src="assets/slides/slide_231.jpg" alt="Slide 231" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p232">
+          <div class="slide-header">
+            <h2 class="slide-title">Quantizzazione vettoriale per sorgenti non correlate</h2>
+            <span class="slide-num">Pag. 232</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Pensa in 2D allo stesso processo di quantizzazione di prima</li>
+<li>Ad esempio, il cerchio più a destra in alto rappresenta i due punti ottenuti se avessimo 2 output consecutivi con un valore maggiore di $3\Delta$</li>
+<li>La probabilità di 2 output consecutivi $> 2.193$ è $0.0225 \times 0.0225 = 0.0005$</li>
+<li>Dato che non usiamo molto spesso questo punto, potremmo posizionarlo altrove</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Pensa in 2D allo stesso processo di quantizzazione di prima.
+Ad esempio, il cerchio in alto a destra rappresenta i due punti ottenuti se avessimo 2 uscite consecutive con valore maggiore di $3\Delta$.
+La probabilità di 2 uscite consecutive $&gt; 3\Delta$ è $0.0225$.
+Dato che non usiamo molto spesso questo punto, potremmo collocarlo da qualche altra parte.</div>
+          <div class="fig-wrap"><img src="assets/slides/slide_232.jpg" alt="Slide 232" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p233">
+          <div class="slide-header">
+            <h2 class="slide-title">Quantizzazione vettoriale per sorgenti non correlate</h2>
+            <span class="slide-num">Pag. 233</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Sposta questo punto all&#x27;origine</li>
+<li>Se otteniamo 2 valori consecutivi maggiori di $3\Delta$, l&#x27;output del quantizzatore corrispondente al secondo output della sorgente potrebbe non essere lo stesso del primo output della sorgente</li>
+<li>Se confrontiamo le prestazioni Rate-Distortion dei due quantizzatori vettoriali, l&#x27;MSE per il $1^{\text{st}}$ è di circa $0.3\text{ dB}$ superiore rispetto al $2^{\text{nd}}$</li>
+<li>Quando l&#x27;input è costituito da blocchi più grandi, queste dimensioni superiori offrono una flessibilità ancora maggiore e la promessa di ulteriori guadagni</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Spostiamo questo punto all&#x27;origine.
+Se otteniamo 2 valori consecutivi maggiori di $3\Delta$, l&#x27;uscita del quantizzatore corrispondente all&#x27;uscita della seconda sorgente potrebbe non essere la stessa dell&#x27;uscita della prima sorgente.
+Se confrontiamo le prestazioni Rate-Distortion dei due quantizzatori vettoriali, l&#x27;MSE per il $1^{\circ}$ è di circa $0.3\text{ dB}$ superiore a quello del secondo.
+Man mano che aumentiamo la dimensione dei blocchi, questo valore aumenta.
+Quando l&#x27;input è costituito da blocchi più grandi, queste dimensioni più elevate forniscono una flessibilità ancora maggiore e la promessa di ulteriori guadagni.</div>
+          <div class="fig-wrap"><img src="assets/slides/slide_233.jpg" alt="Slide 233" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+      <div class="nav-bar"><a href="cap07.html">← Capitolo 07</a><a href="index.html">🏠 Indice Generale</a><a href="cap09.html">Capitolo 09 →</a></div>
+    </main>
+  </div>
+  <div class="modal" id="zoomModal" onclick="this.classList.remove('open')"><img id="zoomImg" src="" /></div>
+  <script>function openZoom(src){document.getElementById('zoomImg').src=src;document.getElementById('zoomModal').classList.add('open');}</script>
+</body></html>

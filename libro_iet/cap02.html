@@ -1,0 +1,1349 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Capitolo 02 — Entropia, KLD, Informazione Mutua, DPI e Fano — Libro IET Italiano</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+  <style>
+    :root { --bg:#0f172a; --panel:#1e293b; --card:#162032; --text:#f1f5f9; --muted:#94a3b8; --accent:#38bdf8; --green:#4ade80; --amber:#fbbf24; --border:#334155; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; background:var(--bg); color:var(--text); line-height:1.65; }
+    a { color:var(--accent); text-decoration:none; }
+    a:hover { text-decoration:underline; }
+    .layout { display:flex; min-height:100vh; }
+    .sidebar { width:310px; flex-shrink:0; background:#0b1220; border-right:1px solid var(--border); padding:20px 16px; position:sticky; top:0; height:100vh; overflow-y:auto; }
+    .sidebar h2 { font-size:14px; text-transform:uppercase; letter-spacing:0.6px; color:var(--accent); margin:0 0 12px; }
+    .toc-link { display:block; padding:6px 10px; border-radius:6px; font-size:13px; color:var(--muted); margin-bottom:2px; }
+    .toc-link:hover { background:var(--panel); color:var(--text); text-decoration:none; }
+    .main { flex:1; max-width:1040px; margin:0 auto; padding:28px 32px 64px; }
+    .nav-bar { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:12px 16px; background:var(--panel); border:1px solid var(--border); border-radius:10px; margin-bottom:24px; flex-wrap:wrap; }
+    .slide-card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:22px 24px; margin-bottom:22px; }
+    .slide-header { display:flex; justify-content:space-between; align-items:baseline; gap:12px; border-bottom:1px solid var(--border); padding-bottom:10px; margin-bottom:14px; }
+    .slide-num { font-family:monospace; font-size:12px; font-weight:700; color:var(--accent); background:rgba(56,189,248,0.12); padding:3px 9px; border-radius:999px; }
+    .slide-title { margin:0; font-size:20px; color:#fff; flex:1; }
+    .slide-body ul { padding-left:22px; margin:8px 0; }
+    .slide-body li { margin:5px 0; }
+    .slide-body p { margin:8px 0; }
+    .note-box { margin-top:14px; padding:12px 14px; background:rgba(251,191,36,0.1); border-left:4px solid var(--amber); border-radius:6px; font-size:14px; color:#fde68a; }
+    .fig-wrap { margin-top:16px; text-align:center; }
+    .fig-wrap img { max-width:100%; max-height:460px; border-radius:8px; border:1px solid var(--border); cursor:zoom-in; }
+    details.orig-slide { margin-top:12px; }
+    details.orig-slide summary { cursor:pointer; font-size:13px; color:var(--muted); user-select:none; }
+    details.orig-slide img { max-width:100%; margin-top:10px; border-radius:8px; border:1px solid var(--border); cursor:zoom-in; }
+    .search-box { width:100%; padding:10px 14px; border-radius:8px; border:1px solid var(--border); background:var(--panel); color:var(--text); font-size:15px; margin-bottom:20px; }
+    .cap-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(300px,1fr)); gap:16px; }
+    .cap-card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:16px 18px; display:block; }
+    .cap-card:hover { border-color:var(--accent); text-decoration:none; }
+    .modal { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.88); z-index:999; align-items:center; justify-content:center; padding:20px; }
+    .modal.open { display:flex; }
+    .modal img { max-width:95vw; max-height:92vh; border-radius:8px; }
+    @media (max-width: 900px) { .sidebar { display:none; } .main { padding:16px; } }
+  </style>
+</head>
+<body>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <div style="margin-bottom:14px;"><a href="index.html"><b>📚 Indice del Libro</b></a></div>
+      <h2>Capitolo 02 — Entropia, KLD, Informazione Mutua, DPI e Fano</h2>
+      <a class="toc-link" href="#p11"><b>p.11</b> · Teoria della Stima e dell&#x27;Informazione - Lezione 02: Entropia e informazione</a><a class="toc-link" href="#p12"><b>p.12</b> · Entropia</a><a class="toc-link" href="#p13"><b>p.13</b> · Entropia</a><a class="toc-link" href="#p14"><b>p.14</b> · Entropia</a><a class="toc-link" href="#p15"><b>p.15</b> · Esempio</a><a class="toc-link" href="#p16"><b>p.16</b> · Esempio</a><a class="toc-link" href="#p17"><b>p.17</b> · Entropia congiunta</a><a class="toc-link" href="#p18"><b>p.18</b> · Entropia condizionata</a><a class="toc-link" href="#p19"><b>p.19</b> · Teorema della regola della catena (Chain rule)</a><a class="toc-link" href="#p20"><b>p.20</b> · Corollario della regola della catena (Chain rule)</a><a class="toc-link" href="#p21"><b>p.21</b> · Esempio</a><a class="toc-link" href="#p22"><b>p.22</b> · Entropia relativa</a><a class="toc-link" href="#p23"><b>p.23</b> · Distanza di Kullback-Leibler</a><a class="toc-link" href="#p24"><b>p.24</b> · Informazione mutua</a><a class="toc-link" href="#p25"><b>p.25</b> · Esempio</a><a class="toc-link" href="#p26"><b>p.26</b> · Relazione tra entropia relativa e informazione mutua</a><a class="toc-link" href="#p27"><b>p.27</b> · Relazione tra entropia relativa e informazione mutua</a><a class="toc-link" href="#p28"><b>p.28</b> · Teorema dell&#x27;informazione mutua e dell&#x27;entropia</a><a class="toc-link" href="#p29"><b>p.29</b> · Esempio</a><a class="toc-link" href="#p30"><b>p.30</b> · Regola della catena per l&#x27;entropia</a><a class="toc-link" href="#p31"><b>p.31</b> · Regola della catena per l&#x27;entropia</a><a class="toc-link" href="#p32"><b>p.32</b> · Informazione mutua condizionata</a><a class="toc-link" href="#p33"><b>p.33</b> · Regola della catena per l&#x27;informazione</a><a class="toc-link" href="#p34"><b>p.34</b> · Entropia relativa condizionata</a><a class="toc-link" href="#p35"><b>p.35</b> · Regola della catena per l&#x27;entropia relativa</a><a class="toc-link" href="#p36"><b>p.36</b> · Concavità e convessità</a><a class="toc-link" href="#p37"><b>p.37</b> · Teorema di convessità</a><a class="toc-link" href="#p38"><b>p.38</b> · Disuguaglianza di Jensen</a><a class="toc-link" href="#p39"><b>p.39</b> · Disuguaglianza dell&#x27;informazione</a><a class="toc-link" href="#p40"><b>p.40</b> · Corollari</a><a class="toc-link" href="#p41"><b>p.41</b> · Massima entropia della distribuzione uniforme</a><a class="toc-link" href="#p42"><b>p.42</b> · Il condizionamento riduce l&#x27;entropia</a><a class="toc-link" href="#p43"><b>p.43</b> · Esempio</a><a class="toc-link" href="#p44"><b>p.44</b> · Limite di indipendenza sull&#x27;entropia</a><a class="toc-link" href="#p45"><b>p.45</b> · Disuguaglianza della somma logaritmica (Log sum inequality)</a><a class="toc-link" href="#p46"><b>p.46</b> · Convessità dell&#x27;entropia relativa</a><a class="toc-link" href="#p47"><b>p.47</b> · Concavità dell&#x27;entropia</a><a class="toc-link" href="#p48"><b>p.48</b> · Concavità dell&#x27;informazione mutua</a><a class="toc-link" href="#p49"><b>p.49</b> · Concavità dell&#x27;informazione mutua (seguito dimostrazione)</a><a class="toc-link" href="#p50"><b>p.50</b> · Catene di Markov</a><a class="toc-link" href="#p51"><b>p.51</b> · Data Processing Inequality (DPI)</a><a class="toc-link" href="#p52"><b>p.52</b> · Corollari</a><a class="toc-link" href="#p53"><b>p.53</b> · Statistiche sufficienti</a><a class="toc-link" href="#p54"><b>p.54</b> · Statistiche sufficienti</a><a class="toc-link" href="#p55"><b>p.55</b> · Esempio</a><a class="toc-link" href="#p56"><b>p.56</b> · Esempio</a><a class="toc-link" href="#p57"><b>p.57</b> · Esempio</a><a class="toc-link" href="#p58"><b>p.58</b> · Statistica sufficiente minima</a><a class="toc-link" href="#p59"><b>p.59</b> · Disuguaglianza di Fano</a><a class="toc-link" href="#p60"><b>p.60</b> · Disuguaglianza di Fano</a><a class="toc-link" href="#p61"><b>p.61</b> · Disuguaglianza di Fano</a><a class="toc-link" href="#p62"><b>p.62</b> · Disuguaglianza di Fano (dimostrazione cont.)</a><a class="toc-link" href="#p63"><b>p.63</b> · Disuguaglianza di Fano (dimostrazione cont.)</a><a class="toc-link" href="#p64"><b>p.64</b> · Corollari</a><a class="toc-link" href="#p65"><b>p.65</b> · Osservazione</a><a class="toc-link" href="#p66"><b>p.66</b> · Lemma</a><a class="toc-link" href="#p67"><b>p.67</b> · Corollario</a>
+    </aside>
+    <main class="main">
+      <div class="nav-bar"><a href="cap01.html">← Capitolo 01</a><a href="index.html">🏠 Indice Generale</a><a href="cap03.html">Capitolo 03 →</a></div>
+      <h1 style="margin:0 0 6px;">Capitolo 02 — Entropia, KLD, Informazione Mutua, DPI e Fano</h1>
+      <p style="color:var(--muted); margin:0 0 24px;">Parte I · Prof. Baruffa (lec02) · Pagine 11–67</p>
+      
+        <article class="slide-card" id="p11">
+          <div class="slide-header">
+            <h2 class="slide-title">Teoria della Stima e dell&#x27;Informazione - Lezione 02: Entropia e informazione</h2>
+            <span class="slide-num">Pag. 11</span>
+          </div>
+          <div class="slide-body"><p># Estimation and Information Theory</p>
+<h3>Lecture 02: Entropy and information</h3>
+<p><strong>A.Y. 2022/23 (TIS2223)</strong></p>
+<p>Giuseppe Baruffa (Mod. IT)</p>
+<p><em>Computer Engineering and Robotics MD</em></p>
+<p>Università degli Studi di Perugia — Dipartimento di Ingegneria</p>
+<p>DSP Laboratory</p></div>
+          
+          <div class="fig-wrap"><img src="assets/slides/slide_011.jpg" alt="Slide 11" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p12">
+          <div class="slide-header">
+            <h2 class="slide-title">Entropia</h2>
+            <span class="slide-num">Pag. 12</span>
+          </div>
+          <div class="slide-body"><p>• L&#x27;entropia misura l&#x27;<strong>incertezza</strong> di una variabile casuale (RV)</p>
+<p>• Sia $X$ una RV discreta con alfabeto $\mathcal{X}$ e funzione di massa di probabilità (PMF) $p(x) = \Pr\{X=x\}$, $x \in \mathcal{X}$</p>
+<p>• La PMF $p(x)$ denota $f_X(x)$: quindi, $p(x)$ e $p(y)$ si riferiscono a due diverse RV e PMF</p>
+<p>• L&#x27;entropia $H(X)$ o $H(p)$ di una RV discreta $X$ è</p>
+<p>$$H(X) = -\sum_{x \in \mathcal{X}} p(x) \log p(x).$$</p>
+<p>• Se il logaritmo è in base $b$, denotiamo l&#x27;entropia come $H_b(X)$</p>
+<p>• Se non diversamente specificato, $b=2$ e l&#x27;entropia è misurata in bits</p>
+<ul>
+<li>Se $b=e$, è misurata in nats; quando $b=10$, abbiamo dits (o Hartleys)</li>
+</ul>
+<p>• Si noti che l&#x27;entropia è un funzionale della distribuzione di $X$</p>
+<ul>
+<li>Non dipende dai valori assunti da $X$, ma solo dalle probabilità</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Annotazioni manoscritte:
+- Sopra il 1° punto: &quot;L&#x27;entropia misura l&#x27;incertezza di una variabile casuale (RV)&quot;
+- Sopra il 2° punto: &quot;Sia X una RV discreta con alfabeto X e funzione di massa di probabilità&quot;
+- Sopra il 3° punto: &quot;denota&quot;, &quot;quindi&quot;, &quot;a due diversi RV e PMF&quot;, &quot;si riferiscono&quot;
+- Sopra il 4° punto: &quot;L&#x27;entropia H(X) o H(p) di una RV X discreta è&quot;
+- Sotto la formula: &quot;Se il logaritmo è in base b, definiamo l&#x27;entropia come $H_b(X)$&quot;
+- Sopra il 5° punto: &quot;Se non diversamente specificato e l&#x27;entropia è misurata in bits&quot;
+- Sotto il sub-bullet: &quot;Se è misurata in nats; quando abbiamo dits&quot;
+- Sopra il 6° punto: &quot;Si noti che l&#x27;entropia è un funzionale della distribuzione di X&quot;
+- Sotto l&#x27;ultimo sub-bullet: &quot;Non dipende dai valori assunti da x, ma solo dalle probabilità&quot;</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 12)</summary><img src="assets/slides/slide_012.jpg" alt="Slide 12" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p13">
+          <div class="slide-header">
+            <h2 class="slide-title">Entropia</h2>
+            <span class="slide-num">Pag. 13</span>
+          </div>
+          <div class="slide-body"><p>• Se $X \sim p(x)$, il valore atteso $E_p\{g(X)\}$ della RV $g(X)$ è</p>
+<p>$$E_p g(X) = \sum_{x \in \mathcal{X}} g(x)p(x),$$</p>
+<p>• L&#x27;entropia di $X$ può essere interpretata come il valore atteso della RV $\log[1/p(X)]$, dove $X$ è estratta secondo la PMF $p(x)$</p>
+<p>$$H(X) = E_p \log \frac{1}{p(X)}.$$</p>
+<p>• La definizione di entropia può essere derivata assiomaticamente definendo certe proprietà che deve soddisfare</p>
+<p>• Tuttavia, mostriamo che risponde a domande naturali come:</p>
+<p>&quot;Qual è la lunghezza media della descrizione più breve della variabile casuale?&quot;</p>
+<p>• Deriviamo alcune conseguenze della definizione</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Annotazioni manoscritte:
+- Sopra il 1° punto: &quot;Se&quot;, &quot;il valore atteso&quot;, &quot;della var. randomica&quot;, &quot;è&quot;
+- Sopra il 2° punto: &quot;L&#x27;entropia di X può essere interpretata come il valore atteso della var. randomica&quot;, &quot;dove X è scritta in accordo alla&quot;
+- Sopra il 3° punto: &quot;La definizione di entropia può essere derivata assiomaticamente definendo certe proprietà che deve soddisfare&quot;</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 13)</summary><img src="assets/slides/slide_013.jpg" alt="Slide 13" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p14">
+          <div class="slide-header">
+            <h2 class="slide-title">Entropia</h2>
+            <span class="slide-num">Pag. 14</span>
+          </div>
+          <div class="slide-body"><p>• <strong>Lemma</strong>: L&#x27;entropia è sempre non negativa, $H(X) \ge 0$.</p>
+<p>• <strong>Dimostrazione</strong>: $0 \le p(x) \le 1$ implica che $\log[1/p(x)] \ge 0$</p>
+<p>• <strong>Lemma</strong>: Cambio di base, $H_b(X) = (\log_b a) H_a(X)$.</p>
+<p>• <strong>Dimostrazione</strong>: $\log_b(p) = \log_b(a) \log_a(p)$</p>
+<p>• Il secondo lemma ci permette di cambiare la base del logaritmo nella definizione</p>
+<p>• L&#x27;entropia può essere modificata da una base all&#x27;altra moltiplicandola per il fattore appropriato</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Annotazioni manoscritte:
+- Sopra il 1° lemma: &quot;L&#x27;entropia è sempre non negativa&quot;
+- Sopra la 1° dimostrazione: &quot;implica che&quot;
+- Sopra il 2° lemma: &quot;Cambio di base&quot;
+- Sopra il 3° punto: &quot;Il secondo lemma ci permette di cambiare la base del logaritmo nella definizione.&quot;
+- Sopra il 4° punto: &quot;L&#x27;entropia può essere modificata da una base all&#x27;altra modificandola per il fattore appropriato&quot;</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 14)</summary><img src="assets/slides/slide_014.jpg" alt="Slide 14" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p15">
+          <div class="slide-header">
+            <h2 class="slide-title">Esempio</h2>
+            <span class="slide-num">Pag. 15</span>
+          </div>
+          <div class="slide-body"><p>• Sia $X = \begin{cases} 1 & \text{con probabilità } p, \\ 0 & \text{con probabilità } 1-p. \end{cases}$</p>
+<p>$$\boxed{H(X) = -\sum_{x \in \mathcal{X}} p(x) \log p(x)}$$</p>
+<p>• Allora $H(X) = -p \log p - (1-p) \log(1-p) \stackrel{\text{def}}{=} H(p)$.</p>
+<p>• $H(X) = 1\text{ bit}$ quando $p = 1/2$</p>
+<p>• È una funzione concava della distribuzione ed è uguale a $0$ quando $p = 0$ o $1$</p>
+<ul>
+<li>Questo ha senso, poiché quando $p = 0$ o $1$, la variabile non è casuale (nessuna incertezza)</li>
+</ul>
+<p>• L&#x27;incertezza è massima quando $p = 1/2$, che corrisponde al valore massimo dell&#x27;entropia</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Annotazioni manoscritte:
+- Accanto a &quot;Let&quot;: &quot;Sia&quot;
+- Sopra il punto sulla concavità: &quot;E&#x27; una funzione concava della distribuzione ed e&#x27; uguale a 0 quando&quot;
+- Accanto a &quot;no uncertainty&quot;: &quot;nessuna incertezza&quot;
+- Sotto/sopra l&#x27;ultimo punto: &quot;L&#x27;incertezza e&#x27; massima quando p = 1/2, che e&#x27; il massimo valore dell&#x27;entropia.&quot;</div>
+          <div class="fig-wrap"><img src="assets/slides/slide_015.jpg" alt="Slide 15" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p16">
+          <div class="slide-header">
+            <h2 class="slide-title">Esempio</h2>
+            <span class="slide-num">Pag. 16</span>
+          </div>
+          <div class="slide-body"><p>• Sia $X = \begin{cases} a & \text{con probabilità } \frac{1}{2}, \\ b & \text{con probabilità } \frac{1}{4}, \\ c & \text{con probabilità } \frac{1}{8}, \\ d & \text{con probabilità } \frac{1}{8}. \end{cases}$</p>
+<p>• Allora, $H(X) = -\frac{1}{2} \log \frac{1}{2} - \frac{1}{4} \log \frac{1}{4} - \frac{1}{8} \log \frac{1}{8} - \frac{1}{8} \log \frac{1}{8} = \frac{7}{4}\text{ bits}.$</p>
+<p>• Desideriamo trovare il valore di $X$ con il minimo numero di domande binarie (sì/no, vero/falso)</p>
+<p>• Una 1ª domanda &quot;È $X=a$?&quot; dimezza la probabilità</p>
+<p>• Se la risposta è no, la 2ª domanda può essere &quot;È $X=b$?&quot;</p>
+<p>• La 3ª domanda può essere &quot;È $X=c$?&quot;</p>
+<p>• In questo caso, il numero atteso di domande binarie è $1.75$</p>
+<ul>
+<li>Il numero minimo di domande binarie si avvicina a $H(X)$ dall&#x27;alto</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Annotazioni manoscritte:
+- Accanto a &quot;Let&quot;: &quot;Sia&quot;
+- Sopra &quot;We wish to find...&quot;: &quot;Desideriamo trovare il valore di X con il minimo numero di domande binarie&quot;
+- Sopra il sub-bullet: &quot;Il numero minimo di domande binarie si avvicina a H(x)&quot;</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 16)</summary><img src="assets/slides/slide_016.jpg" alt="Slide 16" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p17">
+          <div class="slide-header">
+            <h2 class="slide-title">Entropia congiunta</h2>
+            <span class="slide-num">Pag. 17</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Estendiamo ora la definizione a una coppia di variabili aleatorie (RV): si noti che $(X, Y)$ può essere considerata come una singola RV a valori vettoriali</li>
+<li>L&#x27;<strong>entropia congiunta</strong> $H(X, Y)$ di una coppia di RV discrete $(X, Y)$ con PMF congiunta $p(x, y)$ è</li>
+</ul>
+<p>$$H(X, Y) = - \sum_{x \in \mathcal{X}} \sum_{y \in \mathcal{Y}} p(x, y) \log p(x, y),$$</p>
+<ul>
+<li>scritta anche come $H(X, Y) = -E \log p(X, Y)$.</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> «Estendiamo la definizione a due var. aleatorie = notiamo che (X, Y) può essere considerata come un singolo valore vettoriale RV»
+«L&#x27;entropia congiunta H(X,Y) di due variabili aleat. discrete (X,Y) con probabilità PMF congiunta è»</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 17)</summary><img src="assets/slides/slide_017.jpg" alt="Slide 17" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p18">
+          <div class="slide-header">
+            <h2 class="slide-title">Entropia condizionata</h2>
+            <span class="slide-num">Pag. 18</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Definiamo l&#x27;<strong>entropia condizionata</strong> di una variabile aleatoria data un&#x27;altra come il valore atteso delle entropie delle PMF condizionate, mediato sulla RV condizionante</li>
+<li>Se $(X, Y) \sim p(x, y)$, l&#x27;<strong>entropia condizionata</strong> $H(Y|X)$ è definita come</li>
+</ul>
+<p>$$\begin{aligned}
+  H(Y|X) &= \sum_{x \in \mathcal{X}} p(x) H(Y|X = x) \\
+  &= - \sum_{x \in \mathcal{X}} p(x) \sum_{y \in \mathcal{Y}} p(y|x) \log p(y|x) \\
+  &= - \sum_{x \in \mathcal{X}} \sum_{y \in \mathcal{Y}} p(x, y) \log p(y|x) \\
+  &= - E \log p(Y|X).
+  \end{aligned}$$</p>
+<ul>
+<li>Si ricordi che $p(x, y) = p(x) p(y|x)$</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> «Definiamo l&#x27;entropia condizionata di una var. rand. data un&#x27;altra come il valore atteso delle entropie della PMF condizionata mediate sul condizionamento RV»</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 18)</summary><img src="assets/slides/slide_018.jpg" alt="Slide 18" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p19">
+          <div class="slide-header">
+            <h2 class="slide-title">Teorema della regola della catena (Chain rule)</h2>
+            <span class="slide-num">Pag. 19</span>
+          </div>
+          <div class="slide-body"><ul>
+<li><strong>Teorema:</strong> l&#x27;entropia di una coppia di RV è l&#x27;entropia di una più l&#x27;entropia condizionata dell&#x27;altra</li>
+<li><strong>Dimostrazione:</strong></li>
+</ul>
+<p>$$\begin{aligned}
+  H(X, Y) &= - \sum_{x \in \mathcal{X}} \sum_{y \in \mathcal{Y}} p(x, y) \log p(x, y) & (2.15) \\
+  &= - \sum_{x \in \mathcal{X}} \sum_{y \in \mathcal{Y}} p(x, y) \log p(x) p(y|x) & (2.16) \\
+  &= - \sum_{x \in \mathcal{X}} \sum_{y \in \mathcal{Y}} p(x, y) \log p(x) - \sum_{x \in \mathcal{X}} \sum_{y \in \mathcal{Y}} p(x, y) \log p(y|x) & (2.17) \\
+  &= - \sum_{x \in \mathcal{X}} p(x) \log p(x) - \sum_{x \in \mathcal{X}} \sum_{y \in \mathcal{Y}} p(x, y) \log p(y|x) & (2.18) \\
+  &= H(X) + H(Y|X). & (2.19)
+  \end{aligned}$$</p>
+<ul>
+<li>Equivalentemente, si usi $\log[p(X, Y)] = \log[p(X)] + \log[p(Y|X)]$ e si calcoli il valore atteso di entrambi i membri per ottenere il teorema.</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> «l&#x27;entropia di un paio di var. rand. è l&#x27;entropia di una più l&#x27;entropia condizionata dell&#x27;altra»</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 19)</summary><img src="assets/slides/slide_019.jpg" alt="Slide 19" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p20">
+          <div class="slide-header">
+            <h2 class="slide-title">Corollario della regola della catena (Chain rule)</h2>
+            <span class="slide-num">Pag. 20</span>
+          </div>
+          <div class="slide-body"><ul>
+<li><strong>Corollario:</strong> $H(X, Y|Z) = H(X|Z) + H(Y|X, Z)$.</li>
+<li><strong>Dimostrazione:</strong> segue le stesse linee del teorema.</li>
+</ul></div>
+          
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 20)</summary><img src="assets/slides/slide_020.jpg" alt="Slide 20" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p21">
+          <div class="slide-header">
+            <h2 class="slide-title">Esempio</h2>
+            <span class="slide-num">Pag. 21</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Sia $(X, Y)$ avente distribuzione congiunta:</li>
+</ul>
+<p>| $Y \backslash X$ | 1 | 2 | 3 | 4 |</p>
+<p>| :---: | :---: | :---: | :---: | :---: |</p>
+<p>| <strong>1</strong> | $\frac{1}{8}$ | $\frac{1}{16}$ | $\frac{1}{32}$ | $\frac{1}{32}$ |</p>
+<p>| <strong>2</strong> | $\frac{1}{16}$ | $\frac{1}{8}$ | $\frac{1}{32}$ | $\frac{1}{32}$ |</p>
+<p>| <strong>3</strong> | $\frac{1}{16}$ | $\frac{1}{16}$ | $\frac{1}{16}$ | $\frac{1}{16}$ |</p>
+<p>| <strong>4</strong> | $\frac{1}{4}$ | 0 | 0 | 0 |</p>
+<ul>
+<li>La PMF marginale di $X$ è $(1/2, 1/4, 1/8, 1/8)$ e la PMF marginale di $Y$ è $(1/4, 1/4, 1/4, 1/4)$</li>
+<li>$H(X) = 7/4 = 1.75\text{ bit}$ e $H(Y) = 2\text{ bit}$</li>
+<li>L&#x27;entropia condizionata è</li>
+</ul>
+<p>$$\begin{aligned}
+  H(X|Y) &= \sum_{i=1}^4 p(Y = i) H(X|Y = i) \\
+  &= \frac{1}{4} H\left(\frac{1}{2}, \frac{1}{4}, \frac{1}{8}, \frac{1}{8}\right) + \frac{1}{4} H\left(\frac{1}{4}, \frac{1}{2}, \frac{1}{8}, \frac{1}{8}\right) + \frac{1}{4} H\left(\frac{1}{4}, \frac{1}{4}, \frac{1}{4}, \frac{1}{4}\right) + \frac{1}{4} H(1, 0, 0, 0) \\
+  &= \frac{1}{4} \times \frac{7}{4} + \frac{1}{4} \times \frac{7}{4} + \frac{1}{4} \times 2 + \frac{1}{4} \times 0 \\
+  &= \frac{11}{8}\text{ bit}.
+  \end{aligned}$$</p>
+<ul>
+<li>Analogamente,</li>
+</ul>
+<p>$H(Y|X) = 13/8\text{ bit}$ e $H(X, Y) = 27/8 = 3.375\text{ bit}$</p>
+<ul>
+<li><strong>N.B.:</strong> $H(Y|X) \neq H(X|Y)$</li>
+<li>Tuttavia</li>
+</ul>
+<p>$$H(X) - H(X|Y) = H(Y) - H(Y|X)$$</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> «Avendo la distribuzione congiunta di (X,Y) =&gt;»
+«la PMF marginale di X è»
+«e la PMF marginale di Y è»
+«l&#x27;entropia condizionata è»</div>
+          <div class="fig-wrap"><img src="assets/slides/slide_021.jpg" alt="Slide 21" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p22">
+          <div class="slide-header">
+            <h2 class="slide-title">Entropia relativa</h2>
+            <span class="slide-num">Pag. 22</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>L&#x27;entropia di una RV è una misura dell&#x27;incertezza della RV</li>
+<li>Misura la quantità di informazione richiesta (in media) per descrivere la RV</li>
+<li>L&#x27;<strong>entropia relativa</strong> misura la distanza tra due PMF</li>
+</ul>
+<p><em> In statistica, nasce come logaritmo atteso del rapporto di verosimiglianza (</em>likelihood ratio*)</p>
+<ul>
+<li>L&#x27;entropia relativa $D(p||q)$ misura l&#x27;inefficienza di assumere che la PMF sia $q$ quando la vera PMF è $p$</li>
+<li>Se conoscessimo la vera PMF $p$ della RV, potremmo costruire un codice con lunghezza media di descrizione $H(p)$</li>
+<li>Se usassimo il codice per una distribuzione $q$, avremmo bisogno di $H(p) + D(p||q)$ bit (in media) per descrivere la RV</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> «L&#x27;entropia di una var. rand. è una misura dell&#x27;incertezza di RV»
+«Misura la quantità di informazioni richieste (in media) per descrivere la var. rand.»
+«L&#x27;entropia relativa misura la distanza fra due PMF»
+«In statistica, si presenta come un logaritmo atteso del rapporto di verosimiglianza»
+«L&#x27;entropia relativa D(p||q) misura l&#x27;inefficienza di assumere che il PMF sia q quando il vero PMF è p»
+«Se conoscessimo il vero... potremmo costruire un codice con lunghezza di descrizione media»
+«Se usiamo il codice per una distribuzione q, avremmo bisogno di (in media) per descrivere la RV»</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 22)</summary><img src="assets/slides/slide_022.jpg" alt="Slide 22" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p23">
+          <div class="slide-header">
+            <h2 class="slide-title">Distanza di Kullback-Leibler</h2>
+            <span class="slide-num">Pag. 23</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>L&#x27;entropia relativa o <strong>distanza di Kullback-Leibler (KLD)</strong> tra due PMF $p(x)$ e $q(x)$ è definita come</li>
+</ul>
+<p>$$D(p||q) = \sum_{x \in \mathcal{X}} p(x) \log \frac{p(x)}{q(x)} = E_p \log \frac{p(X)}{q(X)}.$$</p>
+<ul>
+<li>Si usa la convenzione che $0 \log(0/0) = 0$ e (in base ad argomenti di continuità) che $0 \log(0/q) = 0$ e $p \log(p/0) = \infty$.</li>
+<li>Quindi, per $x \in \mathcal{X}$ tale che $p(x) > 0$ e $q(x) = 0$, si ha $D(p||q) = \infty$.</li>
+<li>Mostreremo che l&#x27;<strong>entropia relativa è sempre non negativa</strong> ed è <strong>zero se e solo se $p = q$</strong>.</li>
+<li>Tuttavia, non è una vera distanza tra PMF poiché:</li>
+<li>a) non è simmetrica, cioè $D(q||p) \neq D(p||q)$;</li>
+<li>b) non soddisfa la disuguaglianza triangolare, cioè non vale $|A+B| \leq |A| + |B|$.</li>
+<li>Ciononostante, la si può pensare come una &quot;distanza&quot; tra PMF.</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Annotazioni in corsivo sopra il testo a chiarimento/traduzione: &quot;L&#x27;entropia relativa o distanza di Kullback-Leibler tra due PMF p(x) e q(x) è definita come&quot;, &quot;Usiamo la convenzione che&quot;, &quot;(basato su argomenti di continuità) e che&quot;, &quot;Quindi, per x in X tale che p(x)&gt;0 e q(x)=0 allora D(p||q)=inf&quot;, &quot;Mostreremo che&quot; &quot;ed è zero se e solo se p=q&quot;, &quot;Tuttavia, non è una vera distanza tra le PMF poiché&quot;, &quot;non è simmetrico&quot;, &quot;non soddisfa la disuguaglianza triangolare, cioè&quot;, &quot;Tuttavia, pensala come una &#x27;distanza&#x27; tra PMF&quot;. A destra, disegno di un triangolo rettangolo con cateti A, B e ipotenusa A+B per richiamare la disuguaglianza triangolare.</div>
+          <div class="fig-wrap"><img src="assets/slides/slide_023.jpg" alt="Slide 23" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p24">
+          <div class="slide-header">
+            <h2 class="slide-title">Informazione mutua</h2>
+            <span class="slide-num">Pag. 24</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>L&#x27;<strong>informazione mutua</strong> misura la quantità di informazione che una variabile aleatoria (RV) contiene riguardo a un&#x27;altra RV.</li>
+<li>È la riduzione dell&#x27;incertezza di una RV dovuta alla conoscenza dell&#x27;altra RV.</li>
+<li>Si considerino due RV $X$ e $Y$ con PMF congiunta $p(x, y)$ e PMF marginali $p(x)$ e $p(y)$.</li>
+<li>L&#x27;<strong>informazione mutua $I(X;Y)$</strong> è l&#x27;entropia relativa tra la PMF congiunta e la PMF prodotto $p(x)p(y)$:</li>
+</ul>
+<p>$$\begin{aligned}
+  I(X; Y) &= \sum_{x \in \mathcal{X}} \sum_{y \in \mathcal{Y}} p(x, y) \log \frac{p(x, y)}{p(x)p(y)} \\
+  &= D(p(x, y) \parallel p(x)p(y)) \\
+  &= E_{p(x,y)} \log \frac{p(X, Y)}{p(X)p(Y)}.
+  \end{aligned}$$</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Traduzioni manoscritte in italiano sopra il testo in inglese: &quot;L&#x27;informazione mutua misura la quantità di informazioni che un RV contiene rispetto ad un altro RV&quot;, &quot;È la riduzione dell&#x27;incertezza di un RV dovuta alla conoscenza dell&#x27;altro RV&quot;, &quot;Consideriamo due RV X e Y con PMF congiunta p(x,y) e PMF marginali&quot;, &quot;L&#x27;informazione mutua è l&#x27;entropia relativa tra PMF congiunto e il prodotto PMF&quot;.</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 24)</summary><img src="assets/slides/slide_024.jpg" alt="Slide 24" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p25">
+          <div class="slide-header">
+            <h2 class="slide-title">Esempio</h2>
+            <span class="slide-num">Pag. 25</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Sia $\mathcal{X} = \{0, 1\}$ e si considerino due PMF $p$ e $q$ su $\mathcal{X}$.</li>
+<li>Siano $p(0) = 1-r$, $p(1) = r$, $q(0) = 1-s$, $q(1) = s$.</li>
+<li>Le KLD sono:</li>
+</ul>
+<p>$$D(p||q) = (1 - r) \log \frac{1 - r}{1 - s} + r \log \frac{r}{s} \qquad D(q||p) = (1 - s) \log \frac{1 - s}{1 - r} + s \log \frac{s}{r}.$$</p>
+<ul>
+<li>Se $r = s$, allora $D(p||q) = D(q||p) = 0$. Se $r = 1/2$, $s = 1/4$ si ha:</li>
+</ul>
+<p>$$D(p||q) = \frac{1}{2} \log \frac{\frac{1}{2}}{\frac{3}{4}} + \frac{1}{2} \log \frac{\frac{1}{2}}{\frac{1}{4}} = 1 - \frac{1}{2} \log 3 = 0.2075 \text{ bit},$$</p>
+<p>$$D(q||p) = \frac{3}{4} \log \frac{\frac{3}{4}}{\frac{1}{2}} + \frac{1}{4} \log \frac{\frac{1}{4}}{\frac{1}{2}} = \frac{3}{4} \log 3 - 1 = 0.1887 \text{ bit}.$$</p>
+<ul>
+<li>Si noti che, come affermato in precedenza, $D(p||q) \neq D(q||p)$.</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Traduzioni e note manoscritte: &quot;Avendo&quot;, &quot;e considerando due f. di prob. p e q su&quot;, &quot;Considerando&quot;, &quot;La KL distance è&quot;, &quot;Se&quot;.</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 25)</summary><img src="assets/slides/slide_025.jpg" alt="Slide 25" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p26">
+          <div class="slide-header">
+            <h2 class="slide-title">Relazione tra entropia relativa e informazione mutua</h2>
+            <span class="slide-num">Pag. 26</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Riscriviamo la definizione di informazione mutua $I(X;Y)$ come:</li>
+</ul>
+<p>$$\begin{aligned}
+  I(X; Y) &= \sum_{x,y} p(x, y) \log \frac{p(x, y)}{p(x)p(y)} \\
+  &= \sum_{x,y} p(x, y) \log \frac{p(x|y)}{p(x)} \\
+  &= -\sum_{x,y} p(x, y) \log p(x) + \sum_{x,y} p(x, y) \log p(x|y) \\
+  &= -\sum_{x} p(x) \log p(x) - \left( -\sum_{x,y} p(x, y) \log p(x|y) \right) \\
+  &= H(X) - H(X|Y).
+  \end{aligned}$$</p>
+<ul>
+<li>Pertanto, l&#x27;informazione mutua $I(X;Y)$ è la riduzione nell&#x27;incertezza di $X$ dovuta alla conoscenza di $Y$.</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Note manoscritte in alto e in basso: &quot;Riscrivendo la definizione di informazione mutua I(X;Y)&quot;, &quot;Pertanto, l&#x27;informazione mutua è la riduzione dell&#x27;incertezza di X dovuta alla conoscenza di Y&quot;.</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 26)</summary><img src="assets/slides/slide_026.jpg" alt="Slide 26" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p27">
+          <div class="slide-header">
+            <h2 class="slide-title">Relazione tra entropia relativa e informazione mutua</h2>
+            <span class="slide-num">Pag. 27</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Simmetricamente, $I(X; Y) = H(Y) - H(Y|X)$.</li>
+<li>$X$ dice su $Y$ tanto quanto $Y$ dice su $X$.</li>
+<li>Poiché $H(X,Y) = H(X) + H(Y|X)$, si ha $I(X; Y) = H(X) + H(Y) - H(X, Y)$.</li>
+<li>Inoltre, $I(X; X) = H(X) - H(X|X) = H(X)$.</li>
+<li>L&#x27;informazione mutua di una RV con se stessa è l&#x27;entropia della RV.</li>
+<li>Questo spiega perché l&#x27;entropia è definita <em>autoinformazione</em> (<em>self-information</em>).</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Note manoscritte: &quot;Simmetricamente&quot;, &quot;X dice tanto su Y quanto Y dice su X&quot;, &quot;Poiché&quot; ... &quot;abbiamo&quot;, &quot;Inoltre,&quot;, &quot;L&#x27;informazione reciproca di un RV con se stesso è l&#x27;entropia di RV&quot;, &quot;Questo spiega perché l&#x27;entropia viene definita autoinformazione&quot;.</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 27)</summary><img src="assets/slides/slide_027.jpg" alt="Slide 27" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p28">
+          <div class="slide-header">
+            <h2 class="slide-title">Teorema dell&#x27;informazione mutua e dell&#x27;entropia</h2>
+            <span class="slide-num">Pag. 28</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Raccoglie le suddette uguaglianze (anche graficamente):</li>
+</ul>
+<p>$$\begin{aligned}
+  I(X; Y) &= H(X) - H(X|Y) \\
+  I(X; Y) &= H(Y) - H(Y|X) \\
+  I(X; Y) &= H(X) + H(Y) - H(X, Y) \\
+  I(X; Y) &= I(Y; X) \\
+  I(X; X) &= H(X).
+  \end{aligned}$$</p>
+<ul>
+<li>Si noti che l&#x27;informazione mutua $I(X;Y)$ corrisponde all&#x27;intersezione dell&#x27;informazione in $X$ con l&#x27;informazione in $Y$.</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Annotazioni manoscritte: &quot;Raccoglie le suddette uguaglianze (anche graficamente)&quot;, &quot;Da notare che&quot;, &quot;corrisponde all&#x27;intersezione dell&#x27;informazione in X con l&#x27;informazione in Y&quot;.</div>
+          <div class="fig-wrap"><img src="assets/slides/slide_028.jpg" alt="Slide 28" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p29">
+          <div class="slide-header">
+            <h2 class="slide-title">Esempio</h2>
+            <span class="slide-num">Pag. 29</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Per la distribuzione congiunta utilizzata in precedenza:</li>
+</ul>
+<p>| $Y \backslash X$ | 1 | 2 | 3 | 4 |</p>
+<p>|:---:|:---:|:---:|:---:|:---:|</p>
+<p>| <strong>1</strong> | $\frac{1}{8}$ | $\frac{1}{16}$ | $\frac{1}{32}$ | $\frac{1}{32}$ |</p>
+<p>| <strong>2</strong> | $\frac{1}{16}$ | $\frac{1}{8}$ | $\frac{1}{32}$ | $\frac{1}{32}$ |</p>
+<p>| <strong>3</strong> | $\frac{1}{16}$ | $\frac{1}{16}$ | $\frac{1}{16}$ | $\frac{1}{16}$ |</p>
+<p>| <strong>4</strong> | $\frac{1}{4}$ | $0$ | $0$ | $0$ |</p>
+<ul>
+<li>L&#x27;informazione mutua è:</li>
+</ul>
+<p>$$I(X; Y) = H(X) - H(X|Y) = H(Y) - H(Y|X) = 3/8 = 0.375 \text{ bit}$$</p></div>
+          
+          <div class="fig-wrap"><img src="assets/slides/slide_029.jpg" alt="Slide 29" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p30">
+          <div class="slide-header">
+            <h2 class="slide-title">Regola della catena per l&#x27;entropia</h2>
+            <span class="slide-num">Pag. 30</span>
+          </div>
+          <div class="slide-body"><ul>
+<li><strong>Teorema:</strong> l&#x27;entropia di una collezione di variabili aleatorie è la somma delle entropie condizionate:</li>
+</ul>
+<p>$$H(X_1, X_2, \dots, X_n) = \sum_{i=1}^n H(X_i | X_{i-1}, \dots, X_1).$$</p>
+<ul>
+<li><strong>Dimostrazione I:</strong> ripetere la regola di espansione per entropie di 2 variabili aleatorie:</li>
+</ul>
+<p>$$\begin{aligned}
+H(X_1, X_2) &= H(X_1) + H(X_2 | X_1), \\
+H(X_1, X_2, X_3) &= H(X_1) + H(X_2, X_3 | X_1) \\
+&= H(X_1) + H(X_2 | X_1) + H(X_3 | X_2, X_1), \quad (2.51) \\
+&\;\;\vdots \\
+H(X_1, X_2, \dots, X_n) &= H(X_1) + H(X_2 | X_1) + \dots + H(X_n | X_{n-1}, \dots, X_1) \quad (2.52) \\
+&= \sum_{i=1}^n H(X_i | X_{i-1}, \dots, X_1). \quad \square \quad (2.53)
+\end{aligned}$$</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Annotazioni scritte a mano sopra il testo:
+- &quot;var. rand.&quot; sopra &quot;RVs&quot;
+- &quot;è la somma&quot; sopra &quot;is the sum of the&quot;
+- &quot;delle entropie condizionate&quot; sotto &quot;conditional entropies&quot;
+- &quot;ripetere la regola di espansione per l&#x27;entropia di 2 var. rand.&quot; sopra &quot;repeat the expansion rule for 2-RV entropies&quot;</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 30)</summary><img src="assets/slides/slide_030.jpg" alt="Slide 30" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p31">
+          <div class="slide-header">
+            <h2 class="slide-title">Regola della catena per l&#x27;entropia</h2>
+            <span class="slide-num">Pag. 31</span>
+          </div>
+          <div class="slide-body"><ul>
+<li><strong>Dimostrazione II:</strong> scrivere e valutare $p(x_1, \dots, x_n) = \prod_{i=1}^n p(x_i | x_{i-1}, \dots, x_1)$:</li>
+</ul>
+<p>$$\begin{aligned}
+H(X_1, X_2, \dots, X_n) &= - \sum_{x_1, x_2, \dots, x_n} p(x_1, x_2, \dots, x_n) \log p(x_1, x_2, \dots, x_n) \\
+&= - \sum_{x_1, x_2, \dots, x_n} p(x_1, x_2, \dots, x_n) \log \prod_{i=1}^n p(x_i | x_{i-1}, \dots, x_1) \\
+&= - \sum_{x_1, x_2, \dots, x_n} \sum_{i=1}^n p(x_1, x_2, \dots, x_n) \log p(x_i | x_{i-1}, \dots, x_1) \\
+&= - \sum_{i=1}^n \sum_{x_1, x_2, \dots, x_n} p(x_1, x_2, \dots, x_n) \log p(x_i | x_{i-1}, \dots, x_1) \\
+&= - \sum_{i=1}^n \sum_{x_1, x_2, \dots, x_i} p(x_1, x_2, \dots, x_i) \log p(x_i | x_{i-1}, \dots, x_1) \\
+&= \sum_{i=1}^n H(X_i | X_{i-1}, \dots, X_1). \quad \square
+\end{aligned}$$</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Annotazione manoscritta sopra &quot;write and evaluate&quot;: &quot;scrivere e valutare&quot;.</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 31)</summary><img src="assets/slides/slide_031.jpg" alt="Slide 31" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p32">
+          <div class="slide-header">
+            <h2 class="slide-title">Informazione mutua condizionata</h2>
+            <span class="slide-num">Pag. 32</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>L&#x27;<strong>informazione mutua condizionata</strong> delle variabili aleatorie $X$ e $Y$ dato $Z$ è definita come la riduzione dell&#x27;incertezza su $X$ dovuta alla conoscenza di $Y$ quando $Z$ è assegnata:</li>
+</ul>
+<p>$$\begin{aligned}
+I(X; Y | Z) &= H(X | Z) - H(X | Y, Z) \\
+&= E_{p(x,y,z)} \log \frac{p(X, Y | Z)}{p(X | Z) p(Y | Z)}.
+\end{aligned}$$</p>
+<ul>
+<li>L&#x27;informazione mutua soddisfa la seguente regola della catena.</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Annotazioni manoscritte:
+- Sopra la prima definizione: &quot;L&#x27; informazione mutua condizionata delle var. rand. X e Y dato Z è definita come la riduzione dell&#x27; incertezza di X dovuta alla conoscenza di Y quando Z è dato&quot;
+- Sotto le formule: sottolineatura verde di &quot;I(X; Y|Z)&quot;, sottolineatura rossa di &quot;H(X|Z)&quot;, sottolineatura blu di &quot;H(X|Y, Z)&quot;
+- Sopra il secondo punto: &quot;L&#x27; informazione mutua soddisfa la chain rule&quot;
+- Diagramma di Venn con contorni evidenziati a mano in rosso, verde e blu.</div>
+          <div class="fig-wrap"><img src="assets/slides/slide_032.jpg" alt="Slide 32" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p33">
+          <div class="slide-header">
+            <h2 class="slide-title">Regola della catena per l&#x27;informazione</h2>
+            <span class="slide-num">Pag. 33</span>
+          </div>
+          <div class="slide-body"><ul>
+<li><strong>Teorema:</strong> Regola della catena per l&#x27;informazione:</li>
+</ul>
+<p>$$I(X_1, X_2, \dots, X_n; Y) = \sum_{i=1}^n I(X_i; Y | X_{i-1}, X_{i-2}, \dots, X_1).$$</p>
+<ul>
+<li><strong>Dimostrazione:</strong></li>
+</ul>
+<p>$$\begin{aligned}
+I(X_1, X_2, \dots, X_n; Y) &= H(X_1, X_2, \dots, X_n) - H(X_1, X_2, \dots, X_n | Y) \\
+&= \sum_{i=1}^n H(X_i | X_{i-1}, \dots, X_1) - \sum_{i=1}^n H(X_i | X_{i-1}, \dots, X_1, Y) \\
+&= \sum_{i=1}^n I(X_i; Y | X_1, X_2, \dots, X_{i-1}). \quad \square
+\end{aligned}$$</p></div>
+          
+          <div class="fig-wrap"><img src="assets/slides/slide_033.jpg" alt="Slide 33" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p34">
+          <div class="slide-header">
+            <h2 class="slide-title">Entropia relativa condizionata</h2>
+            <span class="slide-num">Pag. 34</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Per PMF congiunte $p(x,y)$ e $q(x,y)$, l&#x27;<strong>entropia relativa condizionata</strong> $D(p(y|x) \parallel q(y|x))$ è la media delle entropie relative tra le PMF condizionate $p(y|x)$ e $q(y|x)$ mediata rispetto alla PMF $p(x)$:</li>
+</ul>
+<p>$$\begin{aligned}
+D(p(y|x) \parallel q(y|x)) &= \sum_x p(x) \sum_y p(y|x) \log \frac{p(y|x)}{q(y|x)} \\
+&= E_{p(x,y)} \log \frac{p(Y|X)}{q(Y|X)}.
+\end{aligned}$$</p>
+<ul>
+<li>La notazione non è esplicita in quanto omette la PMF $p(x)$ della variabile aleatoria condizionante.</li>
+<li>Tuttavia, è normalmente compresa dal contesto.</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Annotazioni manoscritte:
+- &quot;Per f. di prob. congiunta&quot;
+- &quot;la relativa entropia condizionata&quot;
+- &quot;è la media delle relative entropie fra le prob. condizionate con media su&quot;
+- &quot;la notazione non è esplicita in quanto omette la prob. del condizionamento della var. rand. RV&quot;</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 34)</summary><img src="assets/slides/slide_034.jpg" alt="Slide 34" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p35">
+          <div class="slide-header">
+            <h2 class="slide-title">Regola della catena per l&#x27;entropia relativa</h2>
+            <span class="slide-num">Pag. 35</span>
+          </div>
+          <div class="slide-body"><h4>Teorema</h4>
+<p>L&#x27;entropia relativa tra due PMF congiunte su una coppia di variabili aleatorie può essere espansa come la somma di un&#x27;entropia relativa e un&#x27;entropia relativa condizionata:</p>
+<p>$$D(p(x, y) \parallel q(x, y)) = D(p(x) \parallel q(x)) + D(p(y|x) \parallel q(y|x))$$</p>
+<h4>Dimostrazione</h4>
+<p>$$\begin{aligned}
+D(p(x, y) \parallel q(x, y)) &= \sum_{x} \sum_{y} p(x, y) \log \frac{p(x, y)}{q(x, y)} \\
+&= \sum_{x} \sum_{y} p(x, y) \log \frac{p(x) p(y|x)}{q(x) q(y|x)} \\
+&= \sum_{x} \sum_{y} p(x, y) \log \frac{p(x)}{q(x)} + \sum_{x} \sum_{y} p(x, y) \log \frac{p(y|x)}{q(y|x)} \\
+&= D(p(x) \parallel q(x)) + D(p(y|x) \parallel q(y|x)). \quad \square
+\end{aligned}$$</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Sopra l&#x27;enunciato del teorema è annotata la traduzione: «l&#x27;entropia relativa tra due funz. di probabilità congiunte su una coppia di var. rand. può essere espansa come la somma di un&#x27;entropia relativa e un&#x27;entropia relativa condizionata».</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 35)</summary><img src="assets/slides/slide_035.jpg" alt="Slide 35" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p36">
+          <div class="slide-header">
+            <h2 class="slide-title">Concavità e convessità</h2>
+            <span class="slide-num">Pag. 36</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Una funzione $f(x)$ è <strong>convessa</strong> su un intervallo $(a,b)$ se per ogni $x_1, x_2 \in (a,b)$ e $0 \le \lambda \le 1$:</li>
+</ul>
+<p>$$f(\lambda x_1 + (1 - \lambda) x_2) \le \lambda f(x_1) + (1 - \lambda) f(x_2)$$</p>
+<ul>
+<li>Una funzione è convessa se giace sempre al di sotto di una qualsiasi corda.</li>
+</ul>
+<ul>
+<li>$f$ è <strong>strettamente convessa</strong> se l&#x27;uguaglianza vale solo se $\lambda = 0$ oppure $\lambda = 1$.</li>
+</ul>
+<ul>
+<li>$f$ è <strong>concava</strong> se $-f$ è convessa.</li>
+<li>Una funzione è concava se giace sempre al di sopra di una qualsiasi corda.</li>
+</ul>
+<ul>
+<li><strong>Convesse:</strong> $x^2$, $|x|$, $e^x$, $x \log(x)$ (per $x \ge 0$), ecc.</li>
+</ul>
+<ul>
+<li><strong>Concave:</strong> $\log(x)$ e $\sqrt{x}$ per $x \ge 0$.</li>
+</ul>
+<ul>
+<li>Si noti che le funzioni lineari $ax + b$ sono <strong>sia convesse che concave</strong>.</li>
+</ul>
+<ul>
+<li>Molte proprietà dell&#x27;entropia, della mutua informazione, ecc., sono alla base della convessità.</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Trascrizione delle annotazioni manoscritte a commento del testo:
+- «Una funzione è convessa su un intervallo (a,b) se per ogni»
+- «se giace al di sotto di una qualsiasi corda»
+- «se l&#x27;uguaglianza vale solo se»
+- «se si trova sempre al di sopra di una qualsiasi corda»
+- «Si noti che le funzioni lineari sono sia convesse che concave»
+- «Molte proprietà dell&#x27;entropia, dell&#x27;informazione mutua, sono alla base della convessità»</div>
+          <div class="fig-wrap"><img src="assets/slides/slide_036.jpg" alt="Slide 36" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p37">
+          <div class="slide-header">
+            <h2 class="slide-title">Teorema di convessità</h2>
+            <span class="slide-num">Pag. 37</span>
+          </div>
+          <div class="slide-body"><ul>
+<li><strong>Teorema:</strong> Se la funzione $f$ ammette una derivata seconda non negativa (positiva) su un intervallo, la funzione è convessa (strettamente convessa) su tale intervallo.</li>
+</ul>
+<ul>
+<li><strong>Dimostrazione:</strong> Sviluppo di Taylor attorno a $x_0$ con $x^*$ compreso tra $x_0$ e $x$ (con resto di Lagrange):</li>
+</ul>
+<p>$$f(x) = f(x_0) + f'(x_0)(x - x_0) + \frac{f''(x^*)}{2}(x - x_0)^2$$</p>
+<p>Per ipotesi, $f''(x^*) \ge 0$: l&#x27;ultimo termine è non negativo per ogni $x$. Sia $x_0 = \lambda x_1 + (1 - \lambda)x_2$ e si ponga $x = x_1$:</p>
+<p>$$f(x_1) \ge f(x_0) + f'(x_0)((1 - \lambda)(x_1 - x_2))$$</p>
+<p>Allo stesso modo, ponendo $x = x_2$ si ottiene:</p>
+<p>$$f(x_2) \ge f(x_0) + f'(x_0)(\lambda(x_2 - x_1))$$</p>
+<p>Moltiplicando per $\lambda$ e per $1 - \lambda$ e sommando, si ottiene la definizione di convessità.</p>
+<ul>
+<li>La dimostrazione per la <strong>stretta convessità</strong> è analoga.</li>
+<li>Stretta convessità di $x^2$, $e^x$, e $x \log(x)$ per $x \ge 0$.</li>
+<li>Stretta concavità di $\log(x)$ e $\sqrt{x}$ per $x \ge 0$.</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Annotazioni a penna a margine del testo in inglese con traduzioni/chiarimenti:
+- «se la funzione f ha una derivata seconda non negativa (positiva) su un intervallo, la funzione è convessa (rigorosamente convessa) su tale intervallo»
+- «Dimostrazione: (resto di Lagrange) intorno»
+- «Per ipotesi» / «l&#x27;ultimo termine è non negativo per ogni x.» / «Sia» / «è preso»
+- «Allo stesso modo» / «e sommando»
+- «La dimostrazione per ... è simile»</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 37)</summary><img src="assets/slides/slide_037.jpg" alt="Slide 37" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p38">
+          <div class="slide-header">
+            <h2 class="slide-title">Disuguaglianza di Jensen</h2>
+            <span class="slide-num">Pag. 38</span>
+          </div>
+          <div class="slide-body"><ul>
+<li><strong>Teorema:</strong> Se $f$ è una funzione convessa e $X$ è una variabile aleatoria:</li>
+</ul>
+<p>$$E[f(X)] \ge f(E[X])$$</p>
+<p>Se $f$ è strettamente convessa, l&#x27;uguaglianza implica che $X = E[X]$ (costante).</p>
+<ul>
+<li><strong>Dimostrazione:</strong> Per una PMF a 2 masse, la disuguaglianza coincide con la definizione di convessità:</li>
+</ul>
+<p>$$p_1 f(x_1) + p_2 f(x_2) \ge f(p_1 x_1 + p_2 x_2)$$</p>
+<p>Supponiamo che il teorema sia valido per PMF con $k-1$ punti massa. Ponendo $p'_i = p_i / (1 - p_k)$ per $i = 1, 2, \dots, k-1$, per induzione e per la definizione di convessità si ha:</p>
+<p>$$\begin{aligned}
+\sum_{i=1}^{k} p_i f(x_i) &= p_k f(x_k) + (1 - p_k) \sum_{i=1}^{k-1} p'_i f(x_i) \\
+&\ge p_k f(x_k) + (1 - p_k) f\left( \sum_{i=1}^{k-1} p'_i x_i \right) \\
+&\ge f\left( p_k x_k + (1 - p_k) \sum_{i=1}^{k-1} p'_i x_i \right) = f\left( \sum_{i=1}^{k} p_i x_i \right)
+\end{aligned}$$</p>
+<ul>
+<li>La dimostrazione può essere estesa a variabili aleatorie continue per continuità.</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Annotazioni manoscritte:
+- «se f è funz. convessa e X è var. al.»
+- «se f è strett. convessa, l&#x27;uguaglianza implica che»
+- «la disuguaglianza è»</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 38)</summary><img src="assets/slides/slide_038.jpg" alt="Slide 38" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p39">
+          <div class="slide-header">
+            <h2 class="slide-title">Disuguaglianza dell&#x27;informazione</h2>
+            <span class="slide-num">Pag. 39</span>
+          </div>
+          <div class="slide-body"><ul>
+<li><strong>Teorema:</strong> Siano $p(x), q(x)$ con $x \in \mathcal{X}$ due PMF. Allora:</li>
+</ul>
+<p>$$D(p \parallel q) \ge 0$$</p>
+<p>con uguaglianza se e solo se $p(x) = q(x)$ per ogni $x$.</p>
+<ul>
+<li><strong>Dimostrazione:</strong> Sia $A = \{x \mid p(x) > 0\}$ l&#x27;insieme di supporto di $p(x)$.</li>
+</ul>
+<p>$$\begin{aligned}
+-D(p \parallel q) &= -\sum_{x \in A} p(x) \log \frac{p(x)}{q(x)} = \sum_{x \in A} p(x) \log \frac{q(x)}{p(x)} \\
+&\le \log \sum_{x \in A} p(x) \frac{q(x)}{p(x)} \quad \text{(Disuguaglianza di Jensen dove } f() \text{ è } \log()\text{)} \\
+&= \log \sum_{x \in A} q(x) \le \log \sum_{x \in \mathcal{X}} q(x) = \log 1 = 0
+\end{aligned}$$</p>
+<p>Poiché $\log()$ è strettamente concavo, si ha l&#x27;uguaglianza se e solo se $q(x)/p(x)$ è costante, cioè $q(x) = c p(x)$. C&#x27;è un&#x27;altra uguaglianza se $c = 1$.</p>
+<p>Quindi, abbiamo $D(p \parallel q) = 0$ se e solo se $p(x) = q(x)$ per ogni $x$.</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Annotazioni manoscritte:
+- «Siano ... due ... Allora»
+- «con uguaglianza se e solo se ... per ogni x»
+- «Sia ... l&#x27;insieme di supporto di»
+- «ENTROPIA RELATIVA» indicata sopra a $-D(p||q)$
+- «Jensen&#x27;s inequality where f() is log()» evidenziato nel riquadro rosso
+- «Poiché ... è strettamente concavo, vi è uguaglianza se e solo se ... è costante cioè ... c&#x27;è un&#x27;altra uguaglianza se ... Quindi, abbiamo ... se e solo se ... per ogni x»</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 39)</summary><img src="assets/slides/slide_039.jpg" alt="Slide 39" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p40">
+          <div class="slide-header">
+            <h2 class="slide-title">Corollari</h2>
+            <span class="slide-num">Pag. 40</span>
+          </div>
+          <div class="slide-body"><ul>
+<li><strong>(Non-negatività della mutua informazione)</strong> Per due variabili aleatorie qualsiasi $X$ e $Y$:</li>
+</ul>
+<p>$$I(X; Y) \ge 0$$</p>
+<p>con uguaglianza se e solo se $X$ e $Y$ sono indipendenti.</p>
+<p><em> </em>Dimostrazione:* $I(X; Y) = D(p(x, y) \parallel p(x)p(y)) \ge 0$, con uguaglianza se e solo se $p(x, y) = p(x)p(y)$.</p>
+<ul>
+<li>$$D(p(y|x) \parallel q(y|x)) \ge 0$$</li>
+</ul>
+<p>con uguaglianza se e solo se $p(y|x) = q(y|x)$ per ogni $y$ e per ogni $x$ tale che $p(x) > 0$.</p>
+<ul>
+<li>$$I(X; Y \mid Z) \ge 0$$</li>
+</ul>
+<p>con uguaglianza se e solo se $X$ e $Y$ sono condizionalmente indipendenti dato $Z$.</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Annotazioni manoscritte:
+- «Per due var. rand. X e Y»
+- «con uguaglianza se e solo se X e Y sono indipendenti»
+- «Dim:»
+- «con uguaglianza se e solo se ... e tali che»
+- «sono condizionalmente indipendenti dato Z»</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 40)</summary><img src="assets/slides/slide_040.jpg" alt="Slide 40" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p41">
+          <div class="slide-header">
+            <h2 class="slide-title">Massima entropia della distribuzione uniforme</h2>
+            <span class="slide-num">Pag. 41</span>
+          </div>
+          <div class="slide-body"><ul>
+<li><strong>Teorema:</strong> $H(X) \le \log |\mathcal{X}|$, dove $|\mathcal{X}|$ denota il numero di elementi nel supporto (range) di $X$, con uguaglianza se e solo se $X$ ha una distribuzione uniforme su $\mathcal{X}$.</li>
+<li><strong>Dimostrazione:</strong> Sia $u(x) = 1/|\mathcal{X}|$ la PMF uniforme su $\mathcal{X}$, e sia $p(x)$ la funzione di massa di probabilità per $X$.</li>
+</ul>
+<p>$$D(p \parallel u) = \sum p(x) \log \frac{p(x)}{u(x)} = \log |\mathcal{X}| - H(X).$$</p>
+<p>Quindi, per la non-negatività dell&#x27;entropia relativa:</p>
+<p>$$0 \le D(p \parallel u) = \log |\mathcal{X}| - H(X).$$</p>
+<ul>
+<li>La PMF uniforme sull&#x27;insieme $\mathcal{X}$ è la distribuzione a massima entropia su tale supporto.</li>
+<li>Qualsiasi variabile aleatoria con questo intervallo ha un&#x27;entropia non superiore a $\log |\mathcal{X}|$.</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Annotazioni in verde/azzurro: sopra &#x27;|X|&#x27;: &#x27;cardinality&#x27;; sopra &#x27;where&#x27;: &#x27;dove&#x27;; sopra &#x27;denotes the number...&#x27;: &#x27;denota il numero di elementi nell&#x27;intervallo di X, con uguaglianza se e solo se X ha una distribuzione uniforme&#x27;; sopra &#x27;Proof: Let&#x27;: &#x27;Dim.: Sia&#x27;; sopra &#x27;u(x)=...&#x27;: &#x27;la prob. uniforme su X, e sia p(x) la funzione di massa di probabilità per X&#x27;; sopra &#x27;Hence by the nonnegativity...&#x27;: &#x27;Quindi per la non negatività dell&#x27;entropia relativa&#x27;; sopra &#x27;The uniform PMF...&#x27;: &#x27;La prob. unif. sull&#x27;intervallo X è la massima distribuzione di entropia in questo intervallo&#x27;; sopra &#x27;Any RV with this range...&#x27;: &#x27;Qualsiasi var. randomica con questo intervallo ha un&#x27;entropia non maggiore di log |X|&#x27;.</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 41)</summary><img src="assets/slides/slide_041.jpg" alt="Slide 41" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p42">
+          <div class="slide-header">
+            <h2 class="slide-title">Il condizionamento riduce l&#x27;entropia</h2>
+            <span class="slide-num">Pag. 42</span>
+          </div>
+          <div class="slide-body"><ul>
+<li><strong>Teorema:</strong> detto anche &quot;Information can&#x27;t hurt&quot; (L&#x27;informazione non può nuocere)</li>
+</ul>
+<p>$$H(X|Y) \le H(X)$$</p>
+<p>con uguaglianza se e solo se $X$ e $Y$ sono indipendenti.</p>
+<ul>
+<li><strong>Dimostrazione:</strong> $0 \le I(X; Y) = H(X) - H(X|Y)$.</li>
+<li>Conoscere un&#x27;altra variabile casuale $Y$ può solo ridurre l&#x27;incertezza su $X$, ma questo è vero solo in media.</li>
+<li>$H(X|Y=y)$ può essere maggiore, minore o uguale a $H(X)$, ma in media:</li>
+</ul>
+<p>$$H(X|Y) = \sum_y p(y) H(X|Y=y) \le H(X)$$</p>
+<ul>
+<li>Ad esempio, in tribunale, una nuova prova potrebbe aumentare l&#x27;incertezza, ma in media le prove riducono l&#x27;incertezza.</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Annotazioni in verde/azzurro: sopra &#x27;aka&#x27;: &#x27;noto anche come&#x27;; sopra &#x27;with equality iff X and Y are independent&#x27;: &#x27;con uguaglianza se e solo se X e Y sono indipendenti&#x27;; sopra &#x27;Proof:&#x27;: &#x27;Dim.:&#x27;; sopra &#x27;Knowing another random variable...&#x27;: &#x27;Conoscere un&#x27;altra var. casuale Y può solo ridurre l&#x27;incertezza in X, ma questo è vero solo in media&#x27;; sopra &#x27;may be greater than or less than or equal to&#x27;: &#x27;può essere mag. o min. o uguale a&#x27;; sopra &#x27;on the average&#x27;: &#x27;ma in media&#x27;.</div>
+          <div class="fig-wrap"><img src="assets/slides/slide_042.jpg" alt="Slide 42" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p43">
+          <div class="slide-header">
+            <h2 class="slide-title">Esempio</h2>
+            <span class="slide-num">Pag. 43</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Sia $(X, Y)$ avente la PMF congiunta:</li>
+</ul>
+<p>$$\begin{array}{c|cc} Y \backslash X & 1 & 2 \\ \hline 1 & 0 & 3/4 \\ 2 & 1/8 & 1/8 \end{array}$$</p>
+<ul>
+<li>Allora:</li>
+</ul>
+<p>$$H(X) = H(1/8, 7/8) = 0.544 \text{ bit}, \quad H(X|Y=1) = 0 \text{ bit}, \quad H(X|Y=2) = 1 \text{ bit}$$</p>
+<ul>
+<li>Calcoliamo:</li>
+</ul>
+<p>$$H(X|Y) = (3/4) H(X|Y=1) + (1/4) H(X|Y=2) = 0.25 \text{ bit}$$</p>
+<ul>
+<li>Dunque, l&#x27;incertezza su $X$:</li>
+<li>aumenta se si osserva $Y=2$</li>
+<li>diminuisce se si osserva $Y=1$</li>
+<li>L&#x27;incertezza diminuisce in media.</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Annotazioni in verde/azzurro: sopra &#x27;Let (X,Y) have the joint PMF&#x27;: &#x27;Avendo la prob. congiunta di (X,Y)&#x27;; sopra &#x27;Then&#x27;: &#x27;Allora&#x27;; tra le due formule di entropia condizionata c&#x27;è una &#x27;e&#x27;; sopra &#x27;Thus, uncertainty in X is&#x27;: &#x27;l&#x27;incertezza in X è&#x27;; sopra &#x27;increased&#x27;: &#x27;aumenta&#x27;; sopra &#x27;decreased&#x27;: &#x27;diminuisce&#x27;; sopra &#x27;Uncertainty decreases on the average&#x27;: &#x27;L&#x27;incertezza diminuisce in media&#x27;.</div>
+          <div class="fig-wrap"><img src="assets/slides/slide_043.jpg" alt="Slide 43" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p44">
+          <div class="slide-header">
+            <h2 class="slide-title">Limite di indipendenza sull&#x27;entropia</h2>
+            <span class="slide-num">Pag. 44</span>
+          </div>
+          <div class="slide-body"><ul>
+<li><strong>Teorema:</strong> Siano $X_1, X_2, \dots, X_n$ distribuiti secondo $p(x_1, x_2, \dots, x_n)$:</li>
+</ul>
+<p>$$H(X_1, X_2, \dots, X_n) \le \sum_{i=1}^n H(X_i)$$</p>
+<p>con uguaglianza se e solo se le $X_i$ sono indipendenti.</p>
+<ul>
+<li><strong>Dimostrazione:</strong> per la regola della catena per le entropie:</li>
+</ul>
+<p>$$\begin{aligned} H(X_1, X_2, \dots, X_n) &= \sum_{i=1}^n H(X_i | X_{i-1}, \dots, X_1) \\ &\le \sum_{i=1}^n H(X_i), \end{aligned}$$</p>
+<p>dove la disuguaglianza deriva da &quot;Information can&#x27;t hurt&quot;.</p>
+<ul>
+<li>L&#x27;uguaglianza vale se e solo se $X_i$ è indipendente da $X_{i-1}, \dots, X_1$ per ogni $i$ (ossia se e solo se le $X_i$ sono indipendenti).</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Annotazioni in verde/azzurro: sopra &#x27;Let X1,X2...&#x27;: &#x27;Siano tracciati&#x27;; sopra &#x27;according to&#x27;: &#x27;secondo&#x27;; sopra &#x27;with equality iff the Xi are independent&#x27;: &#x27;con uguaglianza se e solo se le sono indipendenti&#x27;; sopra &#x27;Proof: by the chain rule for entropies&#x27;: &#x27;Dim.: per la&#x27; e &#x27;per le entropie&#x27;; sopra &#x27;where the inequality follows from&#x27;: &#x27;dove la disuguaglianza segue da&#x27;; sopra &#x27;Equality holds iff...&#x27;: &#x27;L&#x27;uguaglianza vale se e solo se le Xi sono indipendenti da&#x27; e &#x27;per ogni i&#x27;.</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 44)</summary><img src="assets/slides/slide_044.jpg" alt="Slide 44" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p45">
+          <div class="slide-header">
+            <h2 class="slide-title">Disuguaglianza della somma logaritmica (Log sum inequality)</h2>
+            <span class="slide-num">Pag. 45</span>
+          </div>
+          <div class="slide-body"><ul>
+<li><strong>Teorema:</strong> Per numeri non negativi $a_1, a_2, \dots, a_n$ e $b_1, b_2, \dots, b_n$:</li>
+</ul>
+<p>$$\sum_{i=1}^n a_i \log \frac{a_i}{b_i} \ge \left( \sum_{i=1}^n a_i \right) \log \frac{\sum_{i=1}^n a_i}{\sum_{i=1}^n b_i}$$</p>
+<p>con uguaglianza se e solo se $a_i / b_i = \text{cost}$.</p>
+<ul>
+<li><strong>Dimostrazione:</strong> Si definisce per continuità $0 \log 0 = 0$, $a \log(a/0) = \infty$ se $a > 0$ e $0 \log(0/0) = 0$.</li>
+</ul>
+<p>Assumiamo (senza perdita di generalità) che $a_i > 0$ e $b_i > 0$. La funzione $f(t) = t \log(t)$ è strettamente convessa, poiché $f''(t) = (1/t) \log e > 0$ per ogni $t$ positivo. Per la disuguaglianza di Jensen:</p>
+<p>$$\sum \alpha_i f(t_i) \ge f\left( \sum \alpha_i t_i \right)$$</p>
+<p>per $\alpha_i \ge 0$, $\sum_i \alpha_i = 1$. Ponendo $\alpha_i = b_i / \sum_{j=1}^n b_j$ e $t_i = a_i / b_i$, otteniamo:</p>
+<p>$$\sum \frac{a_i}{\sum b_j} \log \frac{a_i}{b_i} \ge \sum \frac{a_i}{\sum b_j} \log \sum \frac{a_i}{\sum b_j},$$</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Annotazioni in verde/azzurro: sopra &#x27;For nonnegative numbers&#x27;: &#x27;Per i numeri non negativi&#x27;; sopra &#x27;and&#x27;: &#x27;e&#x27;; sopra &#x27;with equality iff&#x27;: &#x27;con uguaglianza se e solo se&#x27;; sopra &#x27;Proof:&#x27;: &#x27;Dim.:&#x27;; sopra &#x27;Assume (without loss of generality) that&#x27;: &#x27;Supponiamo (senza perdita di generalità) che&#x27;; sopra &#x27;The function...&#x27;: &#x27;La funzione&#x27; ... &#x27;è strettamente convessa poiché&#x27; ... &#x27;per ogni t positivo&#x27;; sopra &#x27;By Jensen&#x27;s inequality&#x27;: &#x27;Per la&#x27;; in rosso vicino alla formula di Jensen: &#x27;f(•)=(•)log(•)&#x27;; sopra &#x27;Setting...&#x27;: &#x27;Ponendo&#x27;, &#x27;e&#x27;, &#x27;otteniamo&#x27;.</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 45)</summary><img src="assets/slides/slide_045.jpg" alt="Slide 45" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p46">
+          <div class="slide-header">
+            <h2 class="slide-title">Convessità dell&#x27;entropia relativa</h2>
+            <span class="slide-num">Pag. 46</span>
+          </div>
+          <div class="slide-body"><ul>
+<li><strong>Teorema:</strong> $D(p \parallel q)$ è convessa nella coppia $(p, q)$; ossia, se $(p_1, q_1)$ e $(p_2, q_2)$ sono due coppie di PMF, allora per ogni $0 \le \lambda \le 1$:</li>
+</ul>
+<p>$$D(\lambda p_1 + (1-\lambda)p_2 \parallel \lambda q_1 + (1-\lambda)q_2) \le \lambda D(p_1 \parallel q_1) + (1-\lambda) D(p_2 \parallel q_2)$$</p>
+<ul>
+<li><strong>Dimostrazione:</strong> si applica la log sum inequality a un addendo del membro di sinistra:</li>
+</ul>
+<p>$$\begin{aligned} &(\lambda p_1(x) + (1-\lambda)p_2(x)) \log \frac{\lambda p_1(x) + (1-\lambda)p_2(x)}{\lambda q_1(x) + (1-\lambda)q_2(x)} \\ &\quad \le \lambda p_1(x) \log \frac{\lambda p_1(x)}{\lambda q_1(x)} + (1-\lambda)p_2(x) \log \frac{(1-\lambda)p_2(x)}{(1-\lambda)q_2(x)}. \end{aligned}$$</p>
+<p>Sommando su tutto $x$, otteniamo la proprietà desiderata.</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Annotazioni in verde/azzurro: &#x27;è convesso nella coppia&#x27;; &#x27;cioè, se&#x27;; &#x27;sono due paia di f. di prob., allora per ogni&#x27;; &#x27;Dim.: applicando la disuguaglianza della somma logaritmica a un addendo di sinistra&#x27;; &#x27;sommando su tutto x, otteniamo la proprietà desiderata&#x27;.
+Annotazioni in rosso che identificano i termini della Log Sum Inequality:
+- &#x27;Σ_{i=1}^2 a_i&#x27; associato a &#x27;λ p_1(x) + (1-λ) p_2(x)&#x27;
+- &#x27;Σ_{i=1}^2 a_i&#x27; associato al numeratore dell&#x27;argomento del logaritmo
+- &#x27;Σ_{i=1}^2 b_i&#x27; associato al denominatore dell&#x27;argomento del logaritmo
+- &#x27;a_1&#x27; sopra &#x27;λ p_1(x)&#x27; e sopra &#x27;λ p_1(x)&#x27; a numeratore
+- &#x27;b_1&#x27; sotto &#x27;λ q_1(x)&#x27; a denominatore
+- &#x27;a_2&#x27; sopra &#x27;(1-λ) p_2(x)&#x27; e sopra &#x27;(1-λ) p_2(x)&#x27; a numeratore
+- &#x27;b_2&#x27; sotto &#x27;(1-λ) q_2(x)&#x27; a denominatore.</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 46)</summary><img src="assets/slides/slide_046.jpg" alt="Slide 46" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p47">
+          <div class="slide-header">
+            <h2 class="slide-title">Concavità dell&#x27;entropia</h2>
+            <span class="slide-num">Pag. 47</span>
+          </div>
+          <div class="slide-body"><ul>
+<li><strong>Teorema</strong>: $H(p)$ è una funzione concava di $p$</li>
+<li><strong>Dimostrazione</strong>: $$H(p) = \log |\mathcal{X}| - D(p \parallel u),$$</li>
+</ul>
+<p>dove $u$ è la distribuzione uniforme sui possibili esiti in $|\mathcal{X}|$. La concavità di $H$ segue direttamente dalla convessità di $D$.</p>
+<ul>
+<li>Una conseguenza della concavità dell&#x27;entropia è che mescolando due gas aventi la medesima entropia si ottiene un gas con entropia maggiore:</li>
+</ul>
+<p>$$\lambda H(p) + (1-\lambda)H(q) \longrightarrow H(\lambda p + (1-\lambda)q)$$</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Trascrizioni in italiano appuntate a mano:
+- Sotto il teorema: &quot;è una funzione concava di p&quot;
+- Accanto a Proof: &quot;Dim.:&quot;
+- Sotto la formula: &quot;dove u è la distribuzione uniforme sui risultati. La concavità di H segue quindi direttamente dalla convessità di D&quot;
+- Sotto il bullet point dei gas: &quot;Una conseguenza della concavità dell&#x27;entropia è che mescolando due gas di uguale entropia si ottiene un gas con maggiore entropia&quot;</div>
+          <div class="fig-wrap"><img src="assets/slides/slide_047.jpg" alt="Slide 47" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p48">
+          <div class="slide-header">
+            <h2 class="slide-title">Concavità dell&#x27;informazione mutua</h2>
+            <span class="slide-num">Pag. 48</span>
+          </div>
+          <div class="slide-body"><ul>
+<li><strong>Teorema</strong>: Sia $(X,Y) \sim p(x,y) = p(x)p(y|x)$. L&#x27;informazione mutua $I(X;Y)$ è una funzione concava di $p(x)$ per $p(y|x)$ fissata e una funzione convessa di $p(y|x)$ per $p(x)$ fissata.</li>
+<li><strong>Dimostrazione</strong>: per la prima parte, espandiamo l&#x27;informazione mutua:</li>
+</ul>
+<p>$$I(X; Y) = H(Y) - H(Y|X) = H(Y) - \sum_x p(x) H(Y|X=x).$$</p>
+<p>Se $p(y|x)$ è fissata, allora $p(y)$ è una funzione lineare di $p(x)$. Di conseguenza $H(Y)$, essendo funzione concava di $p(y)$, è funzione concava di $p(x)$. Il secondo termine è una funzione lineare di $p(x)$. Pertanto, la differenza è una funzione concava di $p(x)$.</p>
+<ul>
+<li>Per la seconda parte, fissiamo $p(x)$ e consideriamo due differenti PMF condizionate $p_1(y|x)$ e $p_2(y|x)$, le loro PMF congiunte $p_1(x,y)=p(x)p_1(y|x)$ e $p_2(x,y)=p(x)p_2(y|x)$, e le rispettive PMF marginali $p(x), p_1(y)$ e $p(x), p_2(y)$. Consideriamo la PMF condizionata come combinazione convessa (mistura) di $p_1(y|x)$ e $p_2(y|x)$, con $0 \le \lambda \le 1$:</li>
+</ul>
+<p>$$p_\lambda(y|x) = \lambda p_1(y|x) + (1-\lambda) p_2(y|x),$$</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Annotazioni sopra il testo del teorema: &quot;Sia&quot;, &quot;L&#x27;informazione mutua&quot;, &quot;è una funzione concava di p(x) per p(y|x) fissata e una funzione convessa di p(y|x) per p(x) fissata.&quot;
+È presente una grande croce rossa tracciata su tutta la dimostrazione (segno che la dimostrazione non è da portare all&#x27;esame o è stata saltata).</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 48)</summary><img src="assets/slides/slide_048.jpg" alt="Slide 48" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p49">
+          <div class="slide-header">
+            <h2 class="slide-title">Concavità dell&#x27;informazione mutua (seguito dimostrazione)</h2>
+            <span class="slide-num">Pag. 49</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Anche la PMF congiunta è una mistura delle PMF congiunte:</li>
+</ul>
+<p>$$p_\lambda(x, y) = \lambda p_1(x, y) + (1 - \lambda) p_2(x, y),$$</p>
+<p>e la distribuzione di $Y$ è parimenti una mistura:</p>
+<p>$$p_\lambda(y) = \lambda p_1(y) + (1 - \lambda) p_2(y).$$</p>
+<ul>
+<li>Di conseguenza, se poniamo $q_\lambda(x,y) = p(x)p_\lambda(y)$ come il prodotto delle distribuzioni marginali, otteniamo:</li>
+</ul>
+<p>$$q_\lambda(x, y) = \lambda q_1(x, y) + (1 - \lambda) q_2(x, y).$$</p>
+<ul>
+<li>Poiché l&#x27;informazione mutua è l&#x27;entropia relativa tra la PMF congiunta e il prodotto delle marginali:</li>
+</ul>
+<p>$$I(X; Y) = D(p_\lambda(x, y) \parallel q_\lambda(x, y)),$$</p>
+<p>ed essendo l&#x27;entropia relativa $D(p \parallel q)$ una funzione convessa di $(p, q)$, ne segue che l&#x27;informazione mutua è una funzione convessa della PMF condizionata.</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Grande croce rossa su tutta la slide (dimostrazione saltata/omessa dal docente).</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 49)</summary><img src="assets/slides/slide_049.jpg" alt="Slide 49" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p50">
+          <div class="slide-header">
+            <h2 class="slide-title">Catene di Markov</h2>
+            <span class="slide-num">Pag. 50</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Le variabili aleatorie $X, Y, Z$ formano una <strong>catena di Markov</strong> nell&#x27;ordine $X \to Y \to Z$ se la PMF condizionata di $Z$ dipende solo da $Y$ ed è condizionalmente indipendente da $X$, in modo che la PMF congiunta soddisfi:</li>
+</ul>
+<p>$$p(x, y, z) = p(x)p(y|x)p(z|y).$$</p>
+<ul>
+<li>$X \to Y \to Z$ se e solo se $X$ e $Z$ sono condizionalmente indipendenti dato $Y$ (<strong>la markovianità implica l&#x27;indipendenza condizionale</strong>):</li>
+</ul>
+<p>$$p(x, z|y) = \frac{p(x, y, z)}{p(y)} = \frac{p(x, y)p(z|y)}{p(y)} = p(x|y)p(z|y).$$</p>
+<ul>
+<li>Le catene di Markov possono essere estese per definire i <strong>campi di Markov</strong> (Markov fields), che sono processi stocastici $n$-dimensionali in cui l&#x27;interno e l&#x27;esterno sono indipendenti dati i valori sul confine (boundary).</li>
+<li>$X \to Y \to Z$ implica $Z \to Y \to X$, indicato come $X \leftrightarrow Y \leftrightarrow Z$.</li>
+<li>Se $Z = f(Y)$, allora $X \to Y \to Z$.</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Note manoscritte in italiano:
+- In alto: &quot;Le var. rand. X, Y, Z formano una catena di Markov nell&#x27;ordine X-&gt;Y-&gt;Z se la f. di prob. condizionata di Z dipende solo da Y ed e&#x27; condizionalmente indipendente da X, tale che la f. di prob. congiunta soddisfa&quot;
+- Secondo punto: &quot;se e solo se X e Z sono condizionalmente indipendenti dato Y&quot;, con sottolineatura su &quot;indipendenza condizionale&quot;
+- Terzo punto: &quot;Le catene di Markov possono essere estese per definire i campi di Markov, che sono processi casuali n-dimensionali in cui l&#x27;interno e l&#x27;esterno sono indipendenti dati i valori sul confine&quot;</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 50)</summary><img src="assets/slides/slide_050.jpg" alt="Slide 50" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p51">
+          <div class="slide-header">
+            <h2 class="slide-title">Data Processing Inequality (DPI)</h2>
+            <span class="slide-num">Pag. 51</span>
+          </div>
+          <div class="slide-body"><ul>
+<li><strong>In parole povere (intuizione)</strong>:</li>
+<li>Nessun trattamento/elaborazione di $Y$, sia deterministico sia casuale, può incrementare l&#x27;informazione che $Y$ possiede riguardo a $X$.</li>
+<li>Nessuna elaborazione ingegnosa dei dati può migliorare le inferenze che possono essere estratte dai dati stessi.</li>
+<li><strong>Teorema</strong>: Se $X \to Y \to Z$, allora $I(X; Y) \ge I(X; Z)$.</li>
+<li><strong>Dimostrazione</strong>: Per la regola della catena dell&#x27;informazione mutua:</li>
+</ul>
+<p>$$I(X; Y, Z) = I(X; Z) + I(X; Y|Z) = I(X; Y) + I(X; Z|Y).$$</p>
+<p>Poiché $X$ e $Z$ sono condizionalmente indipendenti dato $Y$, si ha $I(X; Z|Y) = 0$.</p>
+<p>Dato che $I(X; Y|Z) \ge 0$, si ricava $I(X; Y) \ge I(X; Z)$.</p>
+<ul>
+<li>L&#x27;uguaglianza vale se e solo se $I(X; Y|Z) = 0$ (ovvero $X \to Z \to Y$). Analogamente, $I(Y; Z) \ge I(X; Z)$.</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> - Note sul primo punto: &quot;Nessun processo di Y, deterministico o randomico, può aumentare l&#x27;informazione che Y contiene di X&quot;
+- Note sul secondo punto: &quot;Nessuna manipolazione intelligente dei dati può migliorare l&#x27;inferenza che possono essere tratte dai dati&quot;
+- Dimostrazione: &quot;Dalla&quot;, &quot;sull&#x27;informazione mutua&quot;
+- &quot;sono condizionalmente indipendenti dato Y, quindi&quot;
+- &quot;Poiché&quot;, &quot;abbiamo&quot;
+- Vignetta comica (xkcd style) con dialogo: &quot;Hey, look, we have a bunch of data! I&#x27;m gonna analyze it.&quot; - &quot;No, you fool! That will only create more data!&quot;</div>
+          <div class="fig-wrap"><img src="assets/slides/slide_051.jpg" alt="Slide 51" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p52">
+          <div class="slide-header">
+            <h2 class="slide-title">Corollari</h2>
+            <span class="slide-num">Pag. 52</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Se $Z = g(Y)$, abbiamo $I(X; Y) \ge I(X; g(Y))$.</li>
+<li><em>Dimostrazione</em>: $X \to Y \to g(Y)$ forma una catena di Markov.</li>
+<li>Le funzioni dei dati $Y$ non possono aumentare l&#x27;informazione relativa a $X$.</li>
+<li>Se $X \to Y \to Z$, allora $I(X; Y|Z) \le I(X; Y)$.</li>
+<li><em>Dimostrazione</em>: Notiamo dalla data processing inequality che $I(X; Z|Y) = 0$ per la markovianità, e $I(X; Z) \ge 0$. Di conseguenza, $I(X; Y|Z) \le I(X; Y)$.</li>
+<li>La dipendenza tra $X$ e $Y$ diminuisce (o resta invariata) con l&#x27;osservazione di una variabile aleatoria $Z$ posta &quot;a valle&quot;.</li>
+<li>È altresì possibile che $I(X; Y|Z) > I(X; Y)$ quando $X, Y, Z$ non costituiscono una catena di Markov.</li>
+<li><em>Esempio</em>: siano $X$ e $Y$ variabili aleatorie binarie indipendenti ed eque (equiprobabili, $p=1/2$), e sia $Z = X + Y$.</li>
+</ul>
+<p>Allora $I(X; Y) = 0$, ma:</p>
+<p>$$I(X; Y|Z) = H(X|Z) - H(X|Y, Z) = H(X|Z) = P(Z=1) H(X|Z=1) = 1/2 \text{ bit}.$$</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Note a penna:
+- &quot;Se&quot;, &quot;abbiamo&quot;
+- &quot;le funzioni del dato Y non possono incrementare le informazioni su X&quot;
+- &quot;Se&quot;, &quot;allora&quot;
+- &quot;Notiamo nei dati proc. disugu. che&quot;, &quot;per&quot;, &quot;Quindi:&quot;
+- &quot;è diminuita (o rimane invariata) dall&#x27;osservazione di una var. al. &#x27;a valle&#x27; Z&quot;
+- Sull&#x27;esempio: combinazioni scritte a mano &quot;0+0=0&quot;, &quot;0+1=1&quot;, &quot;1+1=2&quot;, &quot;1+0=1&quot;
+- &quot;Siano&quot;, &quot;var. al. binarie indip. e&quot;
+- Valori delle entropie condizionate: &quot;H(X|Z=0)=0&quot;, &quot;H(X|Z=1)=1&quot;, &quot;H(X|Z=2)=0&quot;</div>
+          <div class="fig-wrap"><img src="assets/slides/slide_052.jpg" alt="Slide 52" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p53">
+          <div class="slide-header">
+            <h2 class="slide-title">Statistiche sufficienti</h2>
+            <span class="slide-num">Pag. 53</span>
+          </div>
+          <div class="slide-body"><p>• Supponiamo di avere una famiglia di PMF $\{f_\theta(x)\}$ indicizzata da $\theta$, e sia $X$ un campione proveniente da una PMF in questa famiglia</p>
+<p>• Sia $T(X)$ una qualsiasi statistica (cioè una funzione del campione), come la media campionaria o la varianza campionaria</p>
+<p>• Allora $\theta \to X \to T(X)$, e per la data-processing inequality (disuguaglianza di elaborazione dei dati),</p>
+<p>$$I(\theta; T(X)) \le I(\theta; X)$$</p>
+<p>per qualsiasi distribuzione su $\theta$</p>
+<p>• Tuttavia, se vale l&#x27;uguaglianza, nessuna informazione viene persa</p>
+<p>• Una statistica $T(X)$ è detta <em>sufficiente</em> per $\theta$ se contiene tutte le informazioni presenti in $X$ riguardo a $\theta$</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Annotazioni a mano:
+- sopra &quot;indexed by&quot;: &quot;indicizzata&quot;
+- sotto &quot;let X be a sample...&quot;: &quot;sia X un campione in questa famiglia di f. di prob.&quot;
+- sopra &quot;Let T(X) be any statistic&quot;: &quot;Sia T(X) una qualsiasi statistica (cioè funzione del campione) come&quot;
+- sotto &quot;sample mean or sample variance&quot;: &quot;media campionaria o varianza campionaria&quot;
+- sopra &quot;Then ... and by the data-processing inequality&quot;: &quot;Allora ... e dalla disuguaglianza&quot;
+- sopra &quot;for any distribution on $\theta$&quot;: &quot;per ogni distribuzione su $\theta$&quot;
+- sopra &quot;However, if equality holds, no information is lost&quot;: &quot;Tuttavia se vale l&#x27;uguaglianza, nessuna informazione viene persa&quot;
+- sopra l&#x27;ultimo punto: &quot;Una statistica è detta sufficiente per $\theta$ se contiene tutte le informazioni in X su $\theta$&quot;</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 53)</summary><img src="assets/slides/slide_053.jpg" alt="Slide 53" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p54">
+          <div class="slide-header">
+            <h2 class="slide-title">Statistiche sufficienti</h2>
+            <span class="slide-num">Pag. 54</span>
+          </div>
+          <div class="slide-body"><p>• Una funzione $T(X)$ si dice <strong>statistica sufficiente</strong> relativa alla famiglia $\{f_\theta(x)\}$ se $X$ è indipendente da $\theta$ dato $T(X)$ per ogni distribuzione su $\theta$: cioè, $\theta \to T(X) \to X$ forma una catena di Markov</p>
+<p>• Questa è la stessa condizione per l&#x27;uguaglianza nella disuguaglianza di elaborazione dei dati (data-processing inequality) per tutte le distribuzioni su $\theta$</p>
+<p>$$I(\theta; X) = I(\theta; T(X))$$</p>
+<p>• Quindi le statistiche sufficienti preservano l&#x27;informazione mutua e viceversa</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Annotazioni a mano:
+- &quot;Una funzione si dice statistica sufficiente relativa alla famiglia se X è indipendente da $\theta$ dato $T(X)$ per ogni distribuzione su $\theta$&quot;
+- &quot;E&#x27; la stessa condizione per l&#x27;uguaglianza nella disuguaglianza dell&#x27;elaborazione dei dati per tutte le distribuzioni su $\theta$&quot;
+- &quot;Quindi statistiche sufficienti preservano le informazioni mutue e viceversa&quot;</div>
+          <div class="fig-wrap"><img src="assets/slides/slide_054.jpg" alt="Slide 54" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p55">
+          <div class="slide-header">
+            <h2 class="slide-title">Esempio</h2>
+            <span class="slide-num">Pag. 55</span>
+          </div>
+          <div class="slide-body"><p>• Siano $X_1, X_2, \dots, X_n$, $X_i \in \{0, 1\}$, una sequenza indipendente e identicamente distribuita (i.i.d.) di lanci di una moneta con parametro sconosciuto $\theta = \Pr(X_i = 1)$</p>
+<p>• Dato $n$, il numero di 1 è una statistica sufficiente per $\theta$. Qui:</p>
+<p>$$T(X_1, X_2, \dots, X_n) = \sum_{i=1}^n X_i$$</p>
+<p>• Dato $T$, tutte le sequenze che hanno quel numero di 1 sono ugualmente probabili e indipendenti dal parametro $\theta$</p>
+<p>$$\Pr\left\{ (X_1, X_2, \dots, X_n) = (x_1, x_2, \dots, x_n) \;\middle|\; \sum_{i=1}^n X_i = k \right\} = \begin{cases} \frac{1}{\binom{n}{k}} & \text{se } \sum x_i = k, \\ 0 & \text{altrimenti.} \end{cases}$$</p>
+<p>• Quindi, $\theta \to \sum X_i \to (X_1, X_2, \dots, X_n)$ forma una catena di Markov, e $T$ è una statistica sufficiente per $\theta$</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Annotazioni a mano:
+- sopra il primo punto: &quot;Siano una sequenza i.i.d. di lanci di una moneta con parametro sconosciuto&quot;
+- sopra il secondo punto: &quot;Dato n il numero di 1 è una statistica sufficiente per $\theta$.&quot;
+- sopra il terzo punto: &quot;tutte le sequenze che hanno tanti 1 sono ugualmente probabili e indipendenti dal parametro&quot;
+- all&#x27;inizio dell&#x27;ultimo punto: &quot;Quindi:&quot;</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 55)</summary><img src="assets/slides/slide_055.jpg" alt="Slide 55" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p56">
+          <div class="slide-header">
+            <h2 class="slide-title">Esempio</h2>
+            <span class="slide-num">Pag. 56</span>
+          </div>
+          <div class="slide-body"><p>• Per una variabile aleatoria continua con funzione di densità di probabilità (pdf)</p>
+<p>• Se $X$ è distribuita normalmente con media $\theta$ e varianza 1; cioè se</p>
+<p>$$f_\theta(x) = \frac{1}{\sqrt{2\pi}} e^{-(x-\theta)^2/2} = \mathcal{N}(\theta, 1),$$</p>
+<p>e $X_1, X_2, \dots, X_n$ sono estratti indipendentemente secondo questa distribuzione, una statistica sufficiente per $\theta$ è la media campionaria</p>
+<p>$$\overline{X}_n = \frac{1}{n} \sum_{i=1}^n X_i$$</p>
+<p>• Si può verificare che la distribuzione condizionata di $X_1, X_2, \dots, X_n$, condizionata a $\overline{X}_n$ e $n$, non dipende da $\theta$</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Annotazioni a mano:
+- sopra &quot;continuous RV&quot;: &quot;var. al.&quot;
+- sopra &quot;if&quot;: &quot;se&quot;
+- sopra &quot;and $X_1, X_2, \dots, X_n$ are drawn...&quot;: &quot;e sono indipendenti rispetto a questa distribuzione, una statistica sufficiente per $\theta$ è la media dei campioni:&quot;
+- sopra l&#x27;ultimo punto: &quot;Si può verificare che la distribuzione condizionata di $X_1, X_2, \dots, X_n$ condizionata da $\overline{X}_n$ e $n$ non dipende da $\theta$&quot;</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 56)</summary><img src="assets/slides/slide_056.jpg" alt="Slide 56" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p57">
+          <div class="slide-header">
+            <h2 class="slide-title">Esempio</h2>
+            <span class="slide-num">Pag. 57</span>
+          </div>
+          <div class="slide-body"><p>• Per una pdf uniforme, $f_\theta = \mathcal{U}(\theta, \theta + 1)$, una statistica sufficiente per $\theta$ è</p>
+<p>$$T(X_1, X_2, \dots, X_n) = (\max\{X_1, X_2, \dots, X_n\}, \min\{X_1, X_2, \dots, X_n\}).$$</p>
+<p>• La dimostrazione è leggermente più complicata, ma si può mostrare che la distribuzione dei dati è indipendente dal parametro data la statistica $T$</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Annotazioni a mano:
+- sopra la seconda frase: &quot;si può dimostrare che la distribuzione dei dati è indipendente dal parametro data la statistica T&quot;</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 57)</summary><img src="assets/slides/slide_057.jpg" alt="Slide 57" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p58">
+          <div class="slide-header">
+            <h2 class="slide-title">Statistica sufficiente minima</h2>
+            <span class="slide-num">Pag. 58</span>
+          </div>
+          <div class="slide-body"><p>• Una statistica $T(X)$ è una <strong>statistica sufficiente minima</strong> relativa a $\{f_\theta(x)\}$ se è una funzione di ogni altra statistica sufficiente $U$</p>
+<p>• In termini di data-processing inequality, ciò implica che</p>
+<p>$$\theta \to T(X) \to U(X) \to X.$$</p>
+<p>• Una statistica sufficiente minima comprime al massimo l&#x27;informazione su $\theta$ presente nel campione</p>
+<p>• Altre statistiche sufficienti possono contenere informazioni irrilevanti aggiuntive</p>
+<p>• Ad es., per $\mathcal{N}(\theta, *)$, la coppia di funzioni che fornisce la media di tutti i campioni dispari e la media di tutti i campioni pari è una statistica sufficiente, ma non una statistica sufficiente minima</p>
+<p>• In questi esempi, le statistiche sufficienti sono anche minime</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Annotazioni a mano:
+- sopra il primo punto: &quot;Una statistica $T(X)$ è una statistica minima sufficiente relativa a $\{f_\theta(x)\}$ se è una funzione di ogni altra statistica sufficiente $U$&quot;
+- sopra il secondo punto: &quot;In termini di disuguaglianza nell&#x27;elaborazione dei dati, ciò implica che&quot;
+- sopra il terzo punto: &quot;Una statistica minima sufficiente comprime al massimo le informazioni relative a $\theta$ nel campione&quot;
+- sopra il quarto punto: &quot;possono contenere ulteriori informazioni irrilevanti&quot;
+- sopra il quinto punto: &quot;Ad es., per la coppia di funzioni che fornisce la media di tutti i campioni dispari e la media di tutti i campioni pari è una statistica sufficiente, ma non una statistica minima sufficiente&quot;
+- sopra l&#x27;ultimo punto: &quot;le statistiche sufficienti sono anche minime&quot;</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 58)</summary><img src="assets/slides/slide_058.jpg" alt="Slide 58" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p59">
+          <div class="slide-header">
+            <h2 class="slide-title">Disuguaglianza di Fano</h2>
+            <span class="slide-num">Pag. 59</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Conosciamo una variabile aleatoria $Y$ e desideriamo indovinare una variabile aleatoria correlata $X$</li>
+<li>La disuguaglianza di Fano mette in relazione la probabilità di errore nell&#x27;indovinare la variabile aleatoria $X$ con la sua entropia condizionata $H(X|Y)$</li>
+<li>Si può dimostrare che l&#x27;entropia condizionata di una variabile aleatoria $X$ data un&#x27;altra variabile aleatoria $Y$ è zero se e solo se $X$ è funzione unicamente di $Y$</li>
+<li>Possiamo stimare $X$ a partire da $Y$ con probabilità di errore pari a $0$ se e solo se $H(X|Y) = 0$</li>
+<li>Ci aspettiamo di poter stimare $X$ con una bassa probabilità di errore solo se l&#x27;entropia condizionata $H(X|Y)$ è piccola</li>
+<li>Questa è l&#x27;idea alla base della disuguaglianza di Fano</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Annotazioni in penna verde/blu che traducono i concetti riga per riga:
+- «una var. al. e vorremmo indovinare una var. al. X correlata»
+- «La disuguaglianza di Fano mette in relazione la probabilità di errore nell&#x27;indovinare la var. al. X con la sua entropia condizionata»
+- «Si può dimostrare che l&#x27;entropia condizionata di una var. al. X data un&#x27;altra var. al. Y è zero se e solo se X è una funzione di Y soltanto»
+- «con 0 probabilità di errore se e solo se»
+- «Ci aspettiamo di poter stimare X con una bassa probabilità di errore solo se l&#x27;entropia condizionata è piccola»</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 59)</summary><img src="assets/slides/slide_059.jpg" alt="Slide 59" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p60">
+          <div class="slide-header">
+            <h2 class="slide-title">Disuguaglianza di Fano</h2>
+            <span class="slide-num">Pag. 60</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Supponiamo di voler stimare il valore di una variabile aleatoria $X$ la cui distribuzione è $p(x)$</li>
+<li>Osserviamo una variabile aleatoria $Y$ correlata a $X$ tramite la distribuzione condizionata $p(y|x)$</li>
+<li>Da $Y$, calcoliamo una funzione $g(Y) = \hat{X}$, dove $\hat{X}$ è una stima di $X$ e assume valori in $\hat{\mathcal{X}}$</li>
+<li>Non vincoleremo l&#x27;alfabeto $\hat{\mathcal{X}}$ a essere uguale a $\mathcal{X}$, e consentiremo inoltre alla funzione $g(Y)$ di essere casuale</li>
+<li>Desideriamo limitare la probabilità che $\hat{X} \neq X$</li>
+<li>Osserviamo che $X \to Y \to \hat{X}$ forma una catena di Markov</li>
+<li>Definiamo la probabilità di errore:</li>
+</ul>
+<p>$$P_e = \Pr\{\hat{X} \neq X\}$$</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Traduzioni interlineari manoscritte in verde:
+- «Supponiamo di voler stimare il valore di una var. al. X la cui distribuzione è»
+- «Osserviamo una var. al. correlata ad dalla distrib. condizionata»
+- «Da calcoliamo una funzione», «è una stima di e assume valori in»
+- «Non limiteremo l&#x27;alfabeto ad essere uguale a e permetteremo anche che la funzione sia casuale»
+- «Vogliamo limitare la probabilità che»
+- «Osserviamo che»</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 60)</summary><img src="assets/slides/slide_060.jpg" alt="Slide 60" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p61">
+          <div class="slide-header">
+            <h2 class="slide-title">Disuguaglianza di Fano</h2>
+            <span class="slide-num">Pag. 61</span>
+          </div>
+          <div class="slide-body"><ul>
+<li><strong>Teorema:</strong> Per qualsiasi stimatore $\hat{X}$ tale che $X \to Y \to \hat{X}$, con $P_e = \Pr(X \neq \hat{X})$, abbiamo:</li>
+</ul>
+<p>$$H(P_e) + P_e \log |\mathcal{X}| \ge H(X|\hat{X}) \ge H(X|Y)$$</p>
+<p>Questa disuguaglianza può essere indebolita a:</p>
+<p>$$1 + P_e \log |\mathcal{X}| \ge H(X|Y) \quad \text{oppure} \quad P_e \ge \frac{H(X|Y) - 1}{\log |\mathcal{X}|}$$</p>
+<p>Si noti che $P_e = 0$ implica che $H(X|Y) = 0$, come suggerisce l&#x27;intuizione.</p>
+<ul>
+<li><em>Dimostrazione:</em> Ignoriamo inizialmente il ruolo di $Y$ e dimostriamo la prima disuguaglianza. Utilizzeremo quindi la Data Processing Inequality (DPI) per dimostrare la forma più tradizionale della disuguaglianza di Fano, fornita dalla seconda disuguaglianza.</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> - In alto: «Per ogni stimatore $\hat{X}$ tale che $X \to Y \to \hat{X}$, con abbiamo».
+- Sopra $H(P_e)$ nota rossa: «H of the error flag RV».
+- Sopra le disuguaglianze etichette: «1st» e «2nd».
+- Traduzione a mano: «Queste disuguaglianze può essere indebolita», «Si noti che implica che».
+- La sezione finale «Proof» è completamente barrata da una grande croce rossa (dimostrazione saltata).</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 61)</summary><img src="assets/slides/slide_061.jpg" alt="Slide 61" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p62">
+          <div class="slide-header">
+            <h2 class="slide-title">Disuguaglianza di Fano (dimostrazione cont.)</h2>
+            <span class="slide-num">Pag. 62</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Si definisca una variabile aleatoria di errore:</li>
+</ul>
+<p>$$E = \begin{cases} 1 & \text{se } \hat{X} \neq X, \\ 0 & \text{se } \hat{X} = X. \end{cases}$$</p>
+<p>Quindi, si utilizzi la regola della catena per le entropie per espandere $H(E, X|\hat{X})$:</p>
+<p>$$H(E, X|\hat{X}) = H(X|\hat{X}) + \underbrace{H(E|X, \hat{X})}_{=0} = \underbrace{H(E|\hat{X})}_{\le H(P_e)} + \underbrace{H(X|E, \hat{X})}_{\le P_e \log |\mathcal{X}|}$$</p>
+<p>Il condizionamento riduce l&#x27;entropia, quindi $H(E|\hat{X}) \le H(E) = H(P_e)$. Poiché $E$ è una funzione di $X$ e $\hat{X}$, l&#x27;entropia condizionata $H(E|X, \hat{X}) = 0$. Inoltre, poiché $E$ è una variabile aleatoria binaria, $H(E) = H(P_e)$. Il termine rimanente, $H(X|E, \hat{X})$, può essere limitato come:</p>
+<p>$$\begin{aligned}
+H(X|E, \hat{X}) &= \Pr(E = 0) H(X|\hat{X}, E = 0) + \Pr(E = 1) H(X|\hat{X}, E = 1) \\
+&\le (1 - P_e) \cdot 0 + P_e \log |\mathcal{X}|,
+\end{aligned}$$</p>
+<p>poiché dato $E = 0$, $X = \hat{X}$, e dato $E = 1$, possiamo limitare superiormente l&#x27;entropia condizionata con il logaritmo del numero di possibili esiti.</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> L&#x27;intera slide è barrata da una grande croce rossa (dimostrazione non richiesta/omessa nel programma).</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 62)</summary><img src="assets/slides/slide_062.jpg" alt="Slide 62" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p63">
+          <div class="slide-header">
+            <h2 class="slide-title">Disuguaglianza di Fano (dimostrazione cont.)</h2>
+            <span class="slide-num">Pag. 63</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Combinando i risultati precedenti, otteniamo:</li>
+</ul>
+<p>$$H(P_e) + P_e \log |\mathcal{X}| \ge H(X|\hat{X})$$</p>
+<p>Per la Data Processing Inequality (DPI), abbiamo $I(X; \hat{X}) \le I(X; Y)$ poiché $X \to Y \to \hat{X}$ è una catena di Markov, e di conseguenza $H(X|\hat{X}) \ge H(X|Y)$. Pertanto, si ha:</p>
+<p>$$H(P_e) + P_e \log |\mathcal{X}| \ge H(X|\hat{X}) \ge H(X|Y)$$</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> L&#x27;intera slide è barrata da una grande croce rossa (dimostrazione non richiesta/omessa nel programma).</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 63)</summary><img src="assets/slides/slide_063.jpg" alt="Slide 63" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p64">
+          <div class="slide-header">
+            <h2 class="slide-title">Corollari</h2>
+            <span class="slide-num">Pag. 64</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Per qualsiasi coppia di variabili aleatorie $X$ e $Y$, sia $p = \Pr(X \neq Y)$. Allora:</li>
+</ul>
+<p>$$H(p) + p \log |\mathcal{X}| \ge H(X|Y)$$</p>
+<ul>
+<li><em>Dimostrazione:</em> Si ponga $\hat{X} = Y$ nella disuguaglianza di Fano.</li>
+</ul>
+<ul>
+<li>Sia $P_e = \Pr(X \neq \hat{X})$, e sia lo stimatore $\hat{X} : \mathcal{Y} \to \mathcal{X}$; allora:</li>
+</ul>
+<p>$$H(P_e) + P_e \log (|\mathcal{X}| - 1) \ge H(X|Y)$$</p>
+<ul>
+<li><em>Dimostrazione:</em> si modifichi soltanto:</li>
+</ul>
+<p>$$\begin{aligned}
+    H(X|E, \hat{X}) &= \Pr(E = 0) H(X|\hat{X}, E = 0) + \Pr(E = 1) H(X|\hat{X}, E = 1) & (2.141) \\
+    &\le (1 - P_e) \cdot 0 + P_e \log (|\mathcal{X}| - 1), & (2.142)
+    \end{aligned}$$</p>
+<p>poiché dato $E = 0$, $X = \hat{X}$, e dato $E = 1$, l&#x27;insieme dei possibili esiti di $X$ è $|\mathcal{X}| - 1$, possiamo limitare superiormente l&#x27;entropia condizionata con $\log(|\mathcal{X}| - 1)$, il logaritmo del numero di esiti possibili.</p>
+<ul>
+<li>Per qualsiasi coppia di variabili aleatorie $X$ e $Y$, se lo stimatore $g(Y)$ assume valori nell&#x27;insieme $\mathcal{X}$, possiamo rafforzare leggermente la disuguaglianza sostituendo $\log |\mathcal{X}|$ con $\log (|\mathcal{X}| - 1)$.</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Note manoscritte in verde:
+- «Per ogni coppia di var. al. X e Y, sia», «Allora»
+- Sotto la prima dimostrazione: «Dim: Sia nella disuguaglianza di Fano»
+- Al secondo punto: «Sia», «e sia», annotazione rossa «Estimator RV», «allora»
+- Sotto l&#x27;equazione (2.142): «poiché dato $E=0, X=\hat{X}$, e dato $E=1$, l&#x27;intervallo di possibili esiti X è $|\mathcal{X}|-1$, possiamo limitare sopra l&#x27;entropia condizionata con il logaritmo del numero di risultati possibili»
+- Al terzo punto: «Per due variabili casuali qualsiasi X e Y, se lo stimatore $g(Y)$ assume valori nell&#x27;insieme $\mathcal{X}$, possiamo rafforzare leggermente la disuguaglianza sostituendo $\log|\mathcal{X}|$ con $\log(|\mathcal{X}|-1)$»</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 64)</summary><img src="assets/slides/slide_064.jpg" alt="Slide 64" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p65">
+          <div class="slide-header">
+            <h2 class="slide-title">Osservazione</h2>
+            <span class="slide-num">Pag. 65</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Supponiamo che non si abbia alcuna conoscenza di $Y$</li>
+<li>Pertanto, $X$ deve essere stimato (indovinato) senza informazioni. Siano $X \in \{1, 2, \dots, m\}$ e $p_1 \ge p_2 \ge \dots \ge p_m$. Allora la migliore stima di $X$ è $\hat{X} = 1$ e la risultante probabilità di errore è $P_e = 1 - p_1$. La disuguaglianza di Fano diventa</li>
+</ul>
+<p>$$H(P_e) + P_e \log(m - 1) \ge H(X).$$</p>
+<ul>
+<li>Questa PMF raggiunge questo limite con uguaglianza:</li>
+</ul>
+<p>$$(p_1, p_2, \dots, p_m) = \left( 1 - P_e, \frac{P_e}{m - 1}, \dots, \frac{P_e}{m - 1} \right)$$</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Annotazioni in penna/evidenziatore a supporto della traduzione del testo in italiano:
+- &quot;Supponiamo non si conosca Y&quot;
+- &quot;Pertanto, X deve essere indovinato senza informazioni. Siano&quot;
+- &quot;Quindi la migliore ipotesi di&quot;
+- &quot;e la probabilità di errore risultante è&quot;
+- &quot;raggiunge questo limite con l&#x27;uguaglianza&quot;</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 65)</summary><img src="assets/slides/slide_065.jpg" alt="Slide 65" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p66">
+          <div class="slide-header">
+            <h2 class="slide-title">Lemma</h2>
+            <span class="slide-num">Pag. 66</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Siano $X$ e $X'$ due variabili aleatorie i.i.d. con entropia $H(X)$. La probabilità che $X = X'$ è data da</li>
+</ul>
+<p>$$\Pr(X = X') = \sum_x p^2(x) \ge 2^{-H(X)},$$</p>
+<p>con uguaglianza se e solo se $X$ ha una distribuzione uniforme.</p>
+<ul>
+<li><strong>Dimostrazione:</strong> Supponiamo che $X \sim p(x)$. Per la disuguaglianza di Jensen, abbiamo</li>
+</ul>
+<p>$$2^{E \log p(X)} \le E 2^{\log p(X)},$$</p>
+<p>il che implica</p>
+<p>$$2^{-H(X)} = 2^{\sum p(x) \log p(x)} \le \sum p(x) 2^{\log p(x)} = \sum p^2(x).$$</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Annotazioni manoscritte per la traduzione delle frasi:
+- &quot;Siano due var. al. i.i.d con entropia&quot;
+- &quot;la prob. che&quot;
+- &quot;è data da&quot;
+- &quot;con uguaglianza&quot;
+- &quot;ha distrib. unif.&quot;
+- &quot;Dim. = Supponiamo&quot;
+- &quot;Per&quot;
+- &quot;abbiamo&quot;
+- &quot;che implica&quot;</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 66)</summary><img src="assets/slides/slide_066.jpg" alt="Slide 66" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p67">
+          <div class="slide-header">
+            <h2 class="slide-title">Corollario</h2>
+            <span class="slide-num">Pag. 67</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Siano $X, X'$ indipendenti con $X \sim p(x)$, $X' \sim r(x)$, $x, x' \in \mathcal{X}$. Allora</li>
+</ul>
+<p>$$\Pr(X = X') \ge 2^{-H(p) - D(p \parallel r)},$$</p>
+<p>$$\Pr(X = X') \ge 2^{-H(r) - D(r \parallel p)}.$$</p>
+<ul>
+<li><strong>Dimostrazione:</strong></li>
+</ul>
+<p>$$\begin{aligned}
+2^{-H(p) - D(p \parallel r)} &= 2^{\sum p(x) \log p(x) + \sum p(x) \log \frac{r(x)}{p(x)}} \\
+&= 2^{\sum p(x) \log r(x)} \le \sum p(x) 2^{\log r(x)} \\
+&= \sum p(x) r(x) = \Pr(X = X'),
+\end{aligned}$$</p>
+<p>dove la disuguaglianza segue dalla disuguaglianza di Jensen e dalla convessità della funzione $f(y) = 2^y$.</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Annotazioni manoscritte di traduzione:
+- &quot;Siano&quot;
+- &quot;indipendenti con&quot;
+- &quot;Allora&quot;
+- &quot;Dim. =&quot;
+- &quot;dove la disuguaglianza segue dalla&quot;
+- &quot;e&quot;
+- &quot;la convessità della funzione&quot;</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 67)</summary><img src="assets/slides/slide_067.jpg" alt="Slide 67" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+      <div class="nav-bar"><a href="cap01.html">← Capitolo 01</a><a href="index.html">🏠 Indice Generale</a><a href="cap03.html">Capitolo 03 →</a></div>
+    </main>
+  </div>
+  <div class="modal" id="zoomModal" onclick="this.classList.remove('open')"><img id="zoomImg" src="" /></div>
+  <script>function openZoom(src){document.getElementById('zoomImg').src=src;document.getElementById('zoomModal').classList.add('open');}</script>
+</body></html>

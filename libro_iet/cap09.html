@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Capitolo 09 — Codici Universali, Aritmetica e Lempel-Ziv — Libro IET Italiano</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+  <style>
+    :root { --bg:#0f172a; --panel:#1e293b; --card:#162032; --text:#f1f5f9; --muted:#94a3b8; --accent:#38bdf8; --green:#4ade80; --amber:#fbbf24; --border:#334155; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; background:var(--bg); color:var(--text); line-height:1.65; }
+    a { color:var(--accent); text-decoration:none; }
+    a:hover { text-decoration:underline; }
+    .layout { display:flex; min-height:100vh; }
+    .sidebar { width:310px; flex-shrink:0; background:#0b1220; border-right:1px solid var(--border); padding:20px 16px; position:sticky; top:0; height:100vh; overflow-y:auto; }
+    .sidebar h2 { font-size:14px; text-transform:uppercase; letter-spacing:0.6px; color:var(--accent); margin:0 0 12px; }
+    .toc-link { display:block; padding:6px 10px; border-radius:6px; font-size:13px; color:var(--muted); margin-bottom:2px; }
+    .toc-link:hover { background:var(--panel); color:var(--text); text-decoration:none; }
+    .main { flex:1; max-width:1040px; margin:0 auto; padding:28px 32px 64px; }
+    .nav-bar { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:12px 16px; background:var(--panel); border:1px solid var(--border); border-radius:10px; margin-bottom:24px; flex-wrap:wrap; }
+    .slide-card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:22px 24px; margin-bottom:22px; }
+    .slide-header { display:flex; justify-content:space-between; align-items:baseline; gap:12px; border-bottom:1px solid var(--border); padding-bottom:10px; margin-bottom:14px; }
+    .slide-num { font-family:monospace; font-size:12px; font-weight:700; color:var(--accent); background:rgba(56,189,248,0.12); padding:3px 9px; border-radius:999px; }
+    .slide-title { margin:0; font-size:20px; color:#fff; flex:1; }
+    .slide-body ul { padding-left:22px; margin:8px 0; }
+    .slide-body li { margin:5px 0; }
+    .slide-body p { margin:8px 0; }
+    .note-box { margin-top:14px; padding:12px 14px; background:rgba(251,191,36,0.1); border-left:4px solid var(--amber); border-radius:6px; font-size:14px; color:#fde68a; }
+    .fig-wrap { margin-top:16px; text-align:center; }
+    .fig-wrap img { max-width:100%; max-height:460px; border-radius:8px; border:1px solid var(--border); cursor:zoom-in; }
+    details.orig-slide { margin-top:12px; }
+    details.orig-slide summary { cursor:pointer; font-size:13px; color:var(--muted); user-select:none; }
+    details.orig-slide img { max-width:100%; margin-top:10px; border-radius:8px; border:1px solid var(--border); cursor:zoom-in; }
+    .search-box { width:100%; padding:10px 14px; border-radius:8px; border:1px solid var(--border); background:var(--panel); color:var(--text); font-size:15px; margin-bottom:20px; }
+    .cap-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(300px,1fr)); gap:16px; }
+    .cap-card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:16px 18px; display:block; }
+    .cap-card:hover { border-color:var(--accent); text-decoration:none; }
+    .modal { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.88); z-index:999; align-items:center; justify-content:center; padding:20px; }
+    .modal.open { display:flex; }
+    .modal img { max-width:95vw; max-height:92vh; border-radius:8px; }
+    @media (max-width: 900px) { .sidebar { display:none; } .main { padding:16px; } }
+  </style>
+</head>
+<body>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <div style="margin-bottom:14px;"><a href="index.html"><b>📚 Indice del Libro</b></a></div>
+      <h2>Capitolo 09 — Codici Universali, Aritmetica e Lempel-Ziv</h2>
+      <a class="toc-link" href="#p234"><b>p.234</b> · Teoria dell&#x27;Informazione e della Stima - Lezione 09: Codici Universali</a><a class="toc-link" href="#p235"><b>p.235</b> · Idea della codifica di sorgente universale</a><a class="toc-link" href="#p236"><b>p.236</b> · Idea della codifica di sorgente universale</a><a class="toc-link" href="#p237"><b>p.237</b> · Idea della codifica di sorgente universale</a><a class="toc-link" href="#p238"><b>p.238</b> · Idea della codifica di sorgente universale</a><a class="toc-link" href="#p239"><b>p.239</b> · Codici universali e capacità di canale</a><a class="toc-link" href="#p240"><b>p.240</b> · Codici universali e capacità di canale</a><a class="toc-link" href="#p241"><b>p.241</b> · Notazione: il simplesso di probabilità</a><a class="toc-link" href="#p242"><b>p.242</b> · Flashback: canali di comunicazione discreti</a><a class="toc-link" href="#p243"><b>p.243</b> · Flashback: canali di comunicazione discreti</a><a class="toc-link" href="#p244"><b>p.244</b> · Flashback: canali di comunicazione discreti</a><a class="toc-link" href="#p245"><b>p.245</b> · Codici universali e capacità di canale</a><a class="toc-link" href="#p246"><b>p.246</b> · Teorema di Gallager-Ryabko</a><a class="toc-link" href="#p247"><b>p.247</b> · Esempio</a><a class="toc-link" href="#p248"><b>p.248</b> · Codifica universale per sequenze binarie</a><a class="toc-link" href="#p249"><b>p.249</b> · Codifica universale per sequenze binarie</a><a class="toc-link" href="#p250"><b>p.250</b> · Codifica universale per sequenze binarie</a><a class="toc-link" href="#p251"><b>p.251</b> · Codifica universale per sequenze binarie</a><a class="toc-link" href="#p252"><b>p.252</b> · Codifica universale per sequenze binarie</a><a class="toc-link" href="#p253"><b>p.253</b> · Codifica universale per sequenze binarie</a><a class="toc-link" href="#p254"><b>p.254</b> · Codifica universale per sequenze binarie</a><a class="toc-link" href="#p255"><b>p.255</b> · DO NOT PRINT BEYOND THIS POINT</a><a class="toc-link" href="#p256"><b>p.256</b> · Codifica aritmetica</a><a class="toc-link" href="#p257"><b>p.257</b> · Codifica aritmetica</a><a class="toc-link" href="#p258"><b>p.258</b> · Codifica aritmetica</a><a class="toc-link" href="#p259"><b>p.259</b> · Esempio</a><a class="toc-link" href="#p260"><b>p.260</b> · Codifica aritmetica</a><a class="toc-link" href="#p261"><b>p.261</b> · Codifica aritmetica</a><a class="toc-link" href="#p262"><b>p.262</b> · Arithmetic coding</a><a class="toc-link" href="#p263"><b>p.263</b> · Example: Arithmetic coding for a 3ary input alphabet</a><a class="toc-link" href="#p264"><b>p.264</b> · Esempio: Codifica Aritmetica per un alfabeto di input ternario</a><a class="toc-link" href="#p265"><b>p.265</b> · Codifica Aritmetica</a><a class="toc-link" href="#p266"><b>p.266</b> · Codifica Lempel-Ziv</a><a class="toc-link" href="#p267"><b>p.267</b> · Codifica Aritmetica</a><a class="toc-link" href="#p268"><b>p.268</b> · Codifica Lempel-Ziv</a><a class="toc-link" href="#p269"><b>p.269</b> · Algoritmo Lempel-Ziv a Finestra Scorrevole (LZ77)</a><a class="toc-link" href="#p270"><b>p.270</b> · Algoritmo Lempel-Ziv a Finestra Scorrevole (LZ77)</a><a class="toc-link" href="#p271"><b>p.271</b> · Esempio di LZ77</a><a class="toc-link" href="#p272"><b>p.272</b> · Algoritmo Lempel-Ziv a Finestra Scorrevole (LZ77)</a><a class="toc-link" href="#p273"><b>p.273</b> · Algoritmi Lempel-Ziv Strutturati ad Albero</a><a class="toc-link" href="#p274"><b>p.274</b> · Esempio di LZ78</a><a class="toc-link" href="#p275"><b>p.275</b> · Esempio di LZ78</a><a class="toc-link" href="#p276"><b>p.276</b> · Esempio di LZW</a><a class="toc-link" href="#p277"><b>p.277</b> · Optimalità di LZ77 e LZ78</a><a class="toc-link" href="#p278"><b>p.278</b> · Optimalità di LZ77 e LZ78</a>
+    </aside>
+    <main class="main">
+      <div class="nav-bar"><a href="cap08.html">← Capitolo 08</a><a href="index.html">🏠 Indice Generale</a><a href="cap10.html">Capitolo 10 →</a></div>
+      <h1 style="margin:0 0 6px;">Capitolo 09 — Codici Universali, Aritmetica e Lempel-Ziv</h1>
+      <p style="color:var(--muted); margin:0 0 24px;">Parte I · Prof. Baruffa (lec09) · Pagine 234–278</p>
+      
+        <article class="slide-card" id="p234">
+          <div class="slide-header">
+            <h2 class="slide-title">Teoria dell&#x27;Informazione e della Stima - Lezione 09: Codici Universali</h2>
+            <span class="slide-num">Pag. 234</span>
+          </div>
+          <div class="slide-body"><p># Information and Estimation Theory</p>
+<h3>Lecture 09: Universal codes</h3>
+<p>A.Y. 2022/23 (TIS2223)</p>
+<p>Giuseppe Baruffa (Mod. IT)</p>
+<p>Computer Engineering and Robotics MD</p></div>
+          
+          <div class="fig-wrap"><img src="assets/slides/slide_234.jpg" alt="Slide 234" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p235">
+          <div class="slide-header">
+            <h2 class="slide-title">Idea della codifica di sorgente universale</h2>
+            <span class="slide-num">Pag. 235</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Abbiamo introdotto il problema di trovare la rappresentazione più breve di una sorgente</li>
+<li>Abbiamo dimostrato che l&#x27;entropia è il limite inferiore fondamentale sulla lunghezza attesa di qualsiasi rappresentazione univocamente decodificabile</li>
+<li>Abbiamo anche dimostrato che se conosciamo la PMF della sorgente, possiamo usare l&#x27;algoritmo di Huffman per costruire il codice ottimale (lunghezza attesa minima) per quella PMF</li>
+<li>Tuttavia, per molte situazioni pratiche, la distribuzione di probabilità sottostante la sorgente potrebbe essere sconosciuta e non possiamo applicare direttamente questi metodi</li>
+<li>Invece, tutto ciò che sappiamo è una classe di distribuzioni</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Introduciamo il problema di trovare la più corta rappresentazione di una fonte
+Abbiamo dimostrato che l&#x27;entropia è il limite inferiore fondamentale sulla lunghezza attesa di qualsiasi rappresentazione univocamente decodificabile
+Abbiamo mostrato che se conosciamo il PMF per la sorgente, possiamo usare l&#x27;algoritmo di Huffman per costruire il codice ottimale (lunghezza minima prevista) per quel PMF
+Per molte situazioni pratiche, tuttavia, la distribuzione di probabilità della fonte può essere sconosciuta e non è possibile applicare direttamente questi metodi
+Invece, tutto ciò che conosciamo è una classe di distribuzioni</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 235)</summary><img src="assets/slides/slide_235.jpg" alt="Slide 235" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p236">
+          <div class="slide-header">
+            <h2 class="slide-title">Idea della codifica di sorgente universale</h2>
+            <span class="slide-num">Pag. 236</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Un possibile approccio (con problemi) consiste nel</li>
+<li>attendere di avere tutti i dati (introduce latenza)</li>
+<li>stimare la PMF, ad esempio con l&#x27;istogramma (richiede molti campioni)</li>
+<li>usare la PMF stimata per costruire il codice migliore (divergenza rispetto al migliore)</li>
+<li>comprimere i dati usando questo codice (richiede tutti i passaggi precedenti)</li>
+<li>Questa procedura a 2 passaggi (offline) viene utilizzata in alcune applicazioni in cui vi è una piccola quantità di dati da comprimere</li>
+<li>Ma ci sono situazioni in cui non è fattibile effettuare due passaggi sui dati, ed è auspicabile avere un algoritmo a 1 passaggio (o online) per comprimere i dati che &quot;apprende&quot; la PMF e la usa per comprimere i simboli in arrivo</li>
+<li>Mostriamo l&#x27;esistenza di tali algoritmi che funzionano bene per qualsiasi distribuzione all&#x27;interno di una classe di distribuzioni</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Un possibile approccio (con problemi) è quello di:
+attendere di avere tutti i dati (introduce la latenza)
+stimare il PMF, ad esempio, con l&#x27;istogramma (richiede molti campioni)
+usare il PMF stimato per costruire il codice migliore (divergenza rispetto al migliore)
+comprimere i dati utilizzando questo codice (richiede tutti i passaggi precedenti)
+Questa procedura a 2 passaggi (offline) viene utilizzata in alcune applicazioni in cui è presente una piccola quantità di dati da comprimere
+Ma ci sono situazioni in cui non è fattibile fare due passaggi sui dati, ed è desiderabile avere un algoritmo a 1 passaggio (oppure online) per comprimere i dati che &quot;apprende&quot; il PMF e lo usa per comprimere i simboli in arrivo
+Mostriamo l&#x27;esistenza di tali algoritmi che funzionano bene per qualsiasi distribuzione all&#x27;interno di una classe di distribuzioni</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 236)</summary><img src="assets/slides/slide_236.jpg" alt="Slide 236" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p237">
+          <div class="slide-header">
+            <h2 class="slide-title">Idea della codifica di sorgente universale</h2>
+            <span class="slide-num">Pag. 237</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>In altri casi, non esiste una PMF sottostante ai dati</li>
+<li>Abbiamo solo una sequenza di risultati, ad esempio testo, musica, immagini</li>
+<li>Quanto bene possiamo comprimere la sequenza?</li>
+<li>Se non poniamo alcuna restrizione sulla classe degli algoritmi, otteniamo una risposta priva di significato</li>
+<li>Esiste sempre una funzione che comprime una particolare sequenza a 1 bit lasciando ogni altra sequenza non compressa</li>
+<li>Questa funzione è chiaramente &quot;sovradattata&quot; ai dati</li>
+<li>Tuttavia, se confrontiamo le nostre prestazioni con quelle ottenibili tramite assegnazioni di parole ottimali rispetto a PMF di Bernoulli o processi di Markov di $k$-esimo ordine, otteniamo risposte più interessanti</li>
+<li>La risposta definitiva per la comprimibilità di una singola sequenza è la complessità di Kolmogorov della sequenza</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> In altri casi, non c&#x27;è PMF alla base dei dati
+Abbiamo solo una sequenza di risultati, ad esempio testo, musica, immagini
+Quanto bene possiamo comprimere la sequenza?
+Se non poniamo alcuna restrizione sulla classe degli algoritmi, otteniamo una risposta priva di significato
+Esiste sempre una funzione che comprime una particolare sequenza a 1 bit lasciando tutte le altre sequenze non compresse
+Questa funzione è chiaramente &quot;sovradattata&quot; ai dati
+Tuttavia, se confrontiamo le nostre prestazioni con quelle ottenibili con assegnazioni di parole ottimali rispetto alle PMF di Bernoulli o ai PS di Markov del $k$-esimo ordine, otteniamo risposte più interessanti
+La risposta definitiva per la compressibilità per una singola sequenza è la complessità di Kolmogorov della sequenza</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 237)</summary><img src="assets/slides/slide_237.jpg" alt="Slide 237" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p238">
+          <div class="slide-header">
+            <h2 class="slide-title">Idea della codifica di sorgente universale</h2>
+            <span class="slide-num">Pag. 238</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Consideriamo il problema come un gioco in cui il codificatore sceglie un codice per minimizzare la lunghezza media della rappresentazione e la natura sceglie una distribuzione sulla sequenza sorgente</li>
+<li>Consideriamo poi algoritmi per codificare la sequenza sorgente data una distribuzione nota o &quot;stimata&quot; sulla sequenza</li>
+<li>Descriveremo la codifica aritmetica, un&#x27;estensione del codice di Shannon-Fano-Elias, che permette la codifica e la decodifica incrementale di sequenze di simboli sorgente</li>
+<li>Descriviamo quindi due versioni base della classe di algoritmi di compressione adattivi del dizionario chiamati Lempel-Ziv</li>
+<li>Ottimalità asintotica per questi algoritmi: al limite, raggiungono l&#x27;Entropy Rate per qualsiasi sorgente stazionaria ergodica</li>
+<li>Processo ergodico: le sue medie di insieme sono uguali alle medie campionarie, ad esempio,</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Consideriamo il problema come un gioco in cui il codificatore sceglie un codice per minimizzare la lunghezza media della rappresentazione e la natura sceglie una distribuzione sulla sequenza sorgente
+Consideriamo poi algoritmi per codificare la sequenza sorgente data una distribuzione nota o &quot;stimata&quot; sulla sequenza
+Descriveremo la codifica aritmetica, un&#x27;estensione del codice di Shannon-Fano-Elias, che permette la codifica e la decodifica incrementale di sequenze di simboli sorgente
+Descriviamo quindi due versioni base della classe di algoritmi di compressione adattivi del dizionario chiamati Lempel-Ziv
+Ottimalità asintotica per questi algoritmi: al limite, raggiungono il tasso di entropia per qualsiasi sorgente ergodica stazionaria
+Processo ergodico = le sue medie di insieme sono uguali alle medie campionarie, ad esempio
+Mean-ergodicity
+$$E\{X\} = \lim_{N\to\infty} \frac{1}{N}\sum_{i=1}^{N} x_i$$</div>
+          <div class="fig-wrap"><img src="assets/slides/slide_238.jpg" alt="Slide 238" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p239">
+          <div class="slide-header">
+            <h2 class="slide-title">Codici universali e capacità di canale</h2>
+            <span class="slide-num">Pag. 239</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Si assuma una RV $X$ estratta secondo una PMF dalla famiglia $\{p_\theta\}$, dove il parametro $\theta \in \{1, 2, \dots, m\}$ è sconosciuto</li>
+<li>Desideriamo trovare un codice efficiente per questa sorgente</li>
+<li>Se conosciamo $\theta$, il meglio che possiamo fare è creare un codice con lunghezze CW $l(x)=\log[1/p_\theta(x)]$, ottenendo una lunghezza CW media pari all&#x27;entropia $H_\theta(x)=-\sum_x p_\theta(x)\log[1/p_\theta(x)]$</li>
+<li>Ignoreremo i vincoli interi su $l(x)$, sapendo che l&#x27;applicazione del vincolo intero costerà al massimo $1$ bit nella lunghezza attesa</li>
+</ul>
+<p>$$\min_{l(x)} E_{p_\theta}[l(X)] = E_{p_\theta}\left[\log\frac{1}{p_\theta(X)}\right] = H(p_\theta).$$</p>
+<ul>
+<li>Esplora tutti i codici possibili</li>
+<li>Cosa succede se non conosciamo la vera distribuzione $p_\theta$, ma desideriamo codificare nel modo più efficiente possibile?</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Assumere una var. al. X disegnata secondo un PMF della famiglia $\{p_\theta\}$, dove il parametro $\theta \in \{1, 2, \dots, m\}$ è sconosciuto
+E.g., Binomial PMF with unknown $\theta$ prob. of 1
+Desideriamo trovare un codice efficiente per questa sorgente
+Se conosciamo $\theta$ il meglio che possiamo fare è creare un codice con lunghezze CW ottenendo una lunghezza CW media pari all&#x27;entropia
+This is not the binary entropy, it&#x27;s just a class of entropies
+- i vincoli interi su $l(x)$, sapendo che l&#x27;applicazione del vincolo intero costerà al massimo 1 bit nella lunghezza prevista
+Cosa succede se non conosciamo la vera distribuzione $p_\theta$, ma desideriamo codificare nel modo più efficiente possibile?</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 239)</summary><img src="assets/slides/slide_239.jpg" alt="Slide 239" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p240">
+          <div class="slide-header">
+            <h2 class="slide-title">Codici universali e capacità di canale</h2>
+            <span class="slide-num">Pag. 240</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Usando un codice con lunghezze CW $l(x)$ e PMF implicita $q(x) = 2^{-l(x)}$, definiamo la ridondanza del codice come la differenza tra la sua lunghezza attesa e il limite inferiore per la lunghezza attesa</li>
+</ul>
+<p>$$\begin{aligned}
+R(p_\theta, q) &= E_{p_\theta}[l(X)] - E_{p_\theta}\left[\log \frac{1}{p_\theta(X)}\right] = \sum_x p_\theta(x) \left( l(x) - \log \frac{1}{p_\theta(x)} \right) \\
+&= \sum_x p_\theta(x) \left( \log \frac{1}{q(x)} - \log \frac{1}{p_\theta(x)} \right) = \sum_x p_\theta(x) \log \frac{p_\theta(x)}{q(x)} = D(p_\theta \parallel q),
+\end{aligned}$$</p>
+<ul>
+<li>Desideriamo trovare un codice che funzioni bene indipendentemente dalla vera distribuzione $p_\theta$, e quindi definiamo la ridondanza minimax</li>
+</ul>
+<p>$$R^* = \min_q \max_{p_\theta} R(p_\theta, q) = \min_q \max_{p_\theta} D(p_\theta \parallel q).$$</p>
+<ul>
+<li>Trova il minimo dei massimi delle ridondanze al variare di $q$ e $p_\theta$.</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Usando un codice con lunghezze di CW $l(x)$ e PMF implicito $q(x) = 2^{-l(x)}$, definiamo ridondanza del codice la differenza tra la sua lunghezza attesa e il limite inferiore per la lunghezza prevista.
+PMF effettiva | PMF implicita
+Lunghezza media che attengo con il codice
+Vogliamo trovare un codice che funzioni bene indipendentemente dalla vera distribuzione $p_\theta$ e quindi definiamo la ridondanza minimax.
+Al variare di tutte le $p_\theta$, variando $\theta$ ho diverse distribuzioni, fissata una $q$ voglio trovare la $q$ che è al centro delle distribuzioni.</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 240)</summary><img src="assets/slides/slide_240.jpg" alt="Slide 240" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p241">
+          <div class="slide-header">
+            <h2 class="slide-title">Notazione: il simplesso di probabilità</h2>
+            <span class="slide-num">Pag. 241</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Il simplesso di probabilità in $\mathcal{R}^m$ è l&#x27;insieme dei punti $x^m = (x_1, x_2, \dots, x_m) \in \mathcal{R}^m$ tali che $x_i \geq 0$, $\sum_{i=1}^m x_i = 1$</li>
+<li>Il simplesso di probabilità è una varietà $(m-1)$-dimensionale in uno spazio a $m$ dimensioni</li>
+<li>Per $m=3$, è</li>
+</ul>
+<p>$$\{x^3 = (x_1, x_2, x_3): x_1 \geq 0, x_2 \geq 0, x_3 \geq 0, x_1 + x_2 + x_3 = 1\}$$</p>
+<ul>
+<li>Poiché si tratta di un triangolo bidimensionale piatto in $\mathcal{R}^3$, viene spesso utilizzato un semplice triangolo</li>
+<li>Un punto sul simplesso di prob. identifica una particolare PMF</li>
+<li>Ad es., $p(x) = \{0.2, 0.2, 0.6\}$ e $q(x) = \{0.5, 0.4, 0.1\}$</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Il simplesso di probabilità in $\mathcal{R}^m$ è l&#x27;insieme dei punti $x^m$ tale che...
+Il simplesso di probabilità è una varietà $(m-1)$-dimensionale nello spazio $m$-dimensionale.
+IT: varietà o spazio topologico.
+Per $m=3$
+Poiché si tratta di un triangolo bidimensionale viene spesso utilizzato un triangolo semplice.
+Un punto sul simplesso di prob. identifica una particolare PMF.
+Un punto su questo triangolo rappresenta una densità di probabilità.</div>
+          <div class="fig-wrap"><img src="assets/slides/slide_241.jpg" alt="Slide 241" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p242">
+          <div class="slide-header">
+            <h2 class="slide-title">Flashback: canali di comunicazione discreti</h2>
+            <span class="slide-num">Pag. 242</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Un indice di messaggio $W \in \{1, 2, \dots, M\}$, che risulta nella sequenza $X^n(W)$, viene ricevuto come sequenza casuale $Y^n \sim p(y^n|x^n)$</li>
+<li>Il ricevitore indovina $W$ tramite un&#x27;appropriata regola di decodifica $\hat{W} = g(Y^n)$</li>
+<li>Si ha errore se il $\hat{W}$ ricevuto è diverso dal $W$ trasmesso</li>
+</ul>
+<p>$$\text{Message } W \xrightarrow{\text{Encoder}} X^n \xrightarrow[p(y|x)]{\text{Channel}} Y^n \xrightarrow{\text{Decoder}} \hat{W} \text{ Estimate of Message}$$</p>
+<ul>
+<li>Un canale discreto, denotato da $(\mathcal{X}, p(y|x), \mathcal{Y})$, consiste di due insiemi finiti $\mathcal{X}$ e $\mathcal{Y}$ e di una collezione di PMF $p(y|x)$, una per ciascun $x \in \mathcal{X}$, tali che per ogni $x$ e $y$, $p(y|x) \geq 0$, e per ogni $x$, $\sum_y p(y|x) = 1$, con l&#x27;interpretazione che $X$ è la RV di ingresso e $Y$ è la RV di uscita del canale</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Un indice di messaggio $W \in \{1, 2, \dots, M\}$ risultante nella sequenza $X^n(W)$ viene ricevuto come sequenza casuale.
+Il ricevente indovina $W$ con un&#x27;appropriata regola di decodifica $\hat{W} = g(Y^n)$.
+Si ha errore se $\hat{W}$ ricevuta è differente da $W$ trasmesso.
+Tende a trasformare i messaggi che passano attraverso, perché vi è un fenomeno aleatorio indipendente, probabilmente del fenomeno che produce il messaggio che lo altera.
+Un canale discreto, indicato con $(\mathcal{X}, p(y|x), \mathcal{Y})$, consiste di due insiemi finiti $\mathcal{X}$ e $\mathcal{Y}$ e di una collezione di PMF $p(y|x)$, una per ogni $x \in \mathcal{X}$, tale che per ogni $x$ e $y$, $p(y|x) \geq 0$, e per ogni $x$, $\sum_y p(y|x) = 1$, con l&#x27;interpretazione che $X$ è la var. al. di ingresso e $Y$ è la var. al. di uscita del canale.</div>
+          <div class="fig-wrap"><img src="assets/slides/slide_242.jpg" alt="Slide 242" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p243">
+          <div class="slide-header">
+            <h2 class="slide-title">Flashback: canali di comunicazione discreti</h2>
+            <span class="slide-num">Pag. 243</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Matrice di transizione di probabilità</li>
+</ul>
+<p>$$p(y|x) = \begin{bmatrix} 0.3 & 0.2 & 0.5 \\ 0.5 & 0.3 & 0.2 \\ 0.2 & 0.5 & 0.3 \end{bmatrix}$$</p>
+<ul>
+<li>L&#x27;elemento nella $x$-esima riga e nella $y$-esima colonna denota la probabilità condizionata $p(y|x)$ che $y$ venga ricevuto quando viene inviato $x$</li>
+<li>In questo canale, tutte le righe della matrice di transizione di probabilità sono permutazioni l&#x27;una dell&#x27;altra e lo stesso vale per le colonne</li>
+<li>Un canale si dice simmetrico se le righe della matrice di transizione del canale $p(y|x)$ sono permutazioni l&#x27;una dell&#x27;altra e le colonne sono permutazioni l&#x27;una dell&#x27;altra</li>
+<li>Un canale si dice debolmente simmetrico se ogni riga della matrice di transizione è una permutazione di ogni altra riga e tutte le somme lungo ciascuna colonna sono uguali</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Matrice di transizione di probabilità
+La voce nella riga $x$ e nella colonna $y$ denota la probabilità condizionata $p(y|x)$ che $y$ viene ricevuto quando $x$ viene inviato.
+In questo canale, tutte le righe della matrice di transizione di probabilità sono permutazioni l&#x27;una dell&#x27;altra, così come le colonne.
+Un canale si dice simmetrico se le righe della matrice di transizione del canale $p(y|x)$ sono permutazioni l&#x27;una dell&#x27;altra e le colonne sono permutazioni l&#x27;una dell&#x27;altra.
+Un canale si dice debolmente simmetrico se ogni riga della matrice di transizione è una permutazione di ogni altra riga e tutte le somme lungo ciascuna colonna sono uguali.</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 243)</summary><img src="assets/slides/slide_243.jpg" alt="Slide 243" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p244">
+          <div class="slide-header">
+            <h2 class="slide-title">Flashback: canali di comunicazione discreti</h2>
+            <span class="slide-num">Pag. 244</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Espressione esplicita per la capacità di questi canali</li>
+<li>Sia $\mathbf{r}$ una riga della matrice di transizione, abbiamo</li>
+</ul>
+<p>$$I(X; Y) = H(Y) - H(Y|X) = H(Y) - H(\mathbf{r}) \leq \log |\mathcal{Y}| - H(\mathbf{r})$$</p>
+<p>con uguaglianza se la PMF di uscita è uniforme</p>
+<ul>
+<li>Ma $p(x) = 1/|\mathcal{X}|$ ottiene una distribuzione uniforme su $Y$</li>
+</ul>
+<p>$$p(y) = \sum_{x \in \mathcal{X}} p(y|x)p(x) = \frac{1}{|\mathcal{X}|} \sum_{x} p(y|x) = c \frac{1}{|\mathcal{X}|} = \frac{1}{|\mathcal{Y}|},$$</p>
+<p>essendo $c$ la somma di una colonna della matrice di transizione di probabilità</p>
+<ul>
+<li>Nell&#x27;esempio, $C = \max_{p(x)} I(X;Y) = \log(3) - H(0.5, 0.3, 0.2) = 0.099$ bit, è ottenuto da una distribuzione di ingresso uniforme $\{1/3, 1/3, 1/3\}$</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Espressione esplicita per la capacità di questi canali.
+Posta $\mathbf{r}$ una riga della matrice di transizione, si ha...
+con uguaglianza se il PMF di uscita è uniforme.
+Per trovare una distribuzione uniforme in uscita basta avere una distribuzione uniforme in ingresso.
+Ma ottiene una distribuzione uniforme su $Y$
+$c$ essendo la somma di una colonna della matrice di transizione di probabilità.
+Nell&#x27;esempio, $C = \max_{p(x)} I(X;Y) = \log(3) - H(0.5, 0.3, 0.2) = 0.099$ bit, è ottenuto da una distribuzione uniforme degli input, solo quando in ingresso ho una distribuzione equiprobabile pari a $33\%$.</div>
+          <div class="fig-wrap"><img src="assets/slides/slide_244.jpg" alt="Slide 244" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p245">
+          <div class="slide-header">
+            <h2 class="slide-title">Codici universali e capacità di canale</h2>
+            <span class="slide-num">Pag. 245</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>La ridondanza minimax è ottenuta da una PMF $q$ che si trova al &quot;centro&quot; della sfera informativa contenente le PMF $p_\theta$: la sua distanza massima da una qualsiasi delle $p_\theta$ è minimizzata</li>
+<li>Per trovare la PMF $q$ che sia il più vicina possibile a tutte le possibili $p_\theta$ (in entropia relativa), si consideri il seguente canale</li>
+</ul>
+<p>$$\theta \to \begin{bmatrix} \dots p_1 \dots \\ \dots p_2 \dots \\ \vdots \\ \dots p_\theta \dots \\ \vdots \\ \dots p_m \dots \end{bmatrix} \to X.$$</p>
+<ul>
+<li>Il canale $(\theta, p_\theta(x), \mathcal{X})$ ha le righe della matrice di transizione uguali alle possibili $p_\theta$</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> La ridondanza minimax è ottenuta da una PMF $q$ che si trova al &quot;centro&quot; della sfera informativa contenente i PMF $p_\theta$: la sua massima distanza da uno qualsiasi dei $p_\theta$ è minimizzata.
+Per trovare il PMF $q$ che sia il più vicino possibile a tutti i possibili $p_\theta$ (in relativa entropia), si consideri il seguente canale.
+Voglio trovare un $q^*$ per cui la massima distanza sia ridotta al minimo.
+Il canale $(\theta, p_\theta(x), \mathcal{X})$ ha le righe della matrice di transizione uguali ai possibili $p_\theta$.</div>
+          <div class="fig-wrap"><img src="assets/slides/slide_245.jpg" alt="Slide 245" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p246">
+          <div class="slide-header">
+            <h2 class="slide-title">Teorema di Gallager-Ryabko</h2>
+            <span class="slide-num">Pag. 246</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>La ridondanza minimax $R^*$ è pari alla capacità di questo canale</li>
+</ul>
+<p>$$C = \max_{\pi(\theta)} I(\theta; X) = \max_{\pi(\theta)} \sum_{\theta} \pi(\theta) p_{\theta}(x) \log \frac{p_{\theta}(x)}{q_{\pi}(x)}, \quad q_{\pi}(x) = \sum_{\theta} \pi(\theta) p_{\theta}(x).$$</p>
+<p>e il PMF di codifica ottimale corrispondente è il PMF di uscita di questo canale indotto dal PMF di ingresso che raggiunge la capacità</p>
+<ul>
+<li><strong>Teorema:</strong> La capacità del canale $p(x|\theta)$ con $p_1, p_2, \dots, p_m$ è</li>
+</ul>
+<p>$$C = R^* = \min_q \max_{\theta} D(p_{\theta} || q).$$</p>
+<p>Il PMF $q$ che raggiunge il minimo è il PMF di output $q^*(x)$ indotto dal PMF di input che raggiunge la capacità $\pi^*(	heta)$</p>
+<p>$$q^*(x) = q_{\pi^*}(x) = \sum_{\theta} \pi^*(	heta) p_{\theta}(x).$$</p>
+<p><em>(Non necessariamente uniforme; potrebbe essere difficile da trovare)</em></p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> La ridondanza minimax $R^*$ è pari alla capacità di questo canale.
+PMF of $\theta$
+e il corrispondente PMF di codifica ottimale è il PMF di uscita di questo canale indotto dal PMF di ingresso che raggiunge la capacità.
+la capacità del canale è
+Il PMF $q$ che raggiunge il minimo è il PMF di output indotto dal PMF di input di capacità, di raggiungimento.
+C&#x27;è una sorgente di cui non conosco la distribuzione, se riesco a trovare $q^*$ posso creare un codice per $q^*$ che sarà ottimale.</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 246)</summary><img src="assets/slides/slide_246.jpg" alt="Slide 246" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p247">
+          <div class="slide-header">
+            <h2 class="slide-title">Esempio</h2>
+            <span class="slide-num">Pag. 247</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Consideriamo $\mathcal{X} = \{1, 2, 3\}$ e $\theta \in \{1, 2\}$, e i PMF corrispondenti sono $p_1 = \{1-\alpha, \alpha, 0\}$ e $p_2 = \{0, \alpha, 1-\alpha\}$</li>
+<li>Vogliamo codificare i simboli da $\mathcal{X}$ senza sapere se il PMF sia $p_1$ o $p_2$</li>
+<li>Dal teorema, il codice ottimale nel caso peggiore utilizza le lunghezze CW corrispondenti al PMF con distanza minima (entropia relativa) da entrambi i PMF</li>
+<li>In questo caso, il punto medio delle due distribuzioni, ovvero $q = \left\{\frac{1-\alpha}{2}, \alpha, \frac{1-\alpha}{2}\right\}$</li>
+<li>Usando $q$, la ridondanza diventa</li>
+</ul>
+<p>$$D(p_1||q) = D(p_2||q) = (1-\alpha) \log \frac{1-\alpha}{(1-\alpha)/2} + \alpha \log \frac{\alpha}{\alpha} + 0 = 1-\alpha.$$</p>
+<ul>
+<li>Pertanto, codifichiamo usando $q$ anziché $p_1$ o $p_2$, e incorriamo in un costo aggiuntivo di $1-\alpha$ bit per simbolo sorgente (superiore al limite di entropia ideale)</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Consideriamo $\mathcal{X}$ e $\theta$ e le PMF corrispondenti sono
+Vogliamo codificare simboli da $\mathcal{X}$ senza sapere se il PMF è $p_1$ o $p_2$
+Dal teorema, il codice ottimale nel caso peggiore utilizza le lunghezze CW corrispondenti al PMF con distanze minime (entropia relativa) da entrambi i PMF.
+In questo caso, il punto medio delle due distribuzioni, cioè
+Usando $q$, la ridondanza diventa
+Pertanto, codifichiamo utilizzando $q$ anziché $p_1$ o $p_2$ e inviamo in un costo aggiuntivo di $1-\alpha$ bit per simbolo sorgente (superiore al limite di entropia ideale).</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 247)</summary><img src="assets/slides/slide_247.jpg" alt="Slide 247" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p248">
+          <div class="slide-header">
+            <h2 class="slide-title">Codifica universale per sequenze binarie</h2>
+            <span class="slide-num">Pag. 248</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Consideriamo una sequenza binaria $x^n \in \{0, 1\}^n$</li>
+<li>Non facciamo alcuna assunzione sul PMF per $x_1, x_2, \dots, x_n$</li>
+<li>Un primo algoritmo offline (a passaggi multipli) per descrivere la sequenza</li>
+<li>Conta il numero di &quot;1&quot; e invia una descrizione a 2 stadi della sequenza</li>
+<li>Il primo stadio è il conteggio degli &quot;1&quot;, cioè $k = \sum_i x_i$, usando $\lceil \log(n+1) \rceil$ bit ($k \in \{0, 1, \dots, n\}$)</li>
+<li>Il secondo stadio è l&#x27;indice di questa sequenza tra tutte le sequenze che hanno $k$ uni, usando $\lceil \log \binom{n}{k} \rceil$ bit</li>
+<li>La lunghezza richiesta è</li>
+</ul>
+<p>$$l(x^n) \le \log(n+1) + \log \binom{n}{k} + 2$$</p>
+<p>$$\le \log n + nH\left(\frac{k}{n}\right) - \frac{1}{2} \log n - \frac{1}{2} \log \left( \pi \frac{k}{n} \frac{n-k}{n} \right) + 3$$</p>
+<p>$$= nH\left(\frac{k}{n}\right) + \frac{1}{2} \log n - \frac{1}{2} \log \left( \pi \frac{k}{n} \frac{n-k}{n} \right) + 3.$$</p>
+<p><em>(Bernoulli con $p=k/n$)</em></p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Si consideri una sequenza binaria
+Non facciamo alcune ipotesi sul PMF per $x_1, x_2, \dots, x_n$
+Un primo algoritmo per descrivere la sequenza
+Conta il numero &quot;1&quot; e invia una descrizione in 2-fasi della sequenza
+Il primo stadio è il conteggio di &quot;1&quot; cioè $k = \sum x_i$ usando $\lceil \log(n+1) \rceil$ bit
+Il secondo stadio è l&#x27;indice di questa sequenza tra tutte le sequenze che hanno $k$ uni usando $\lceil \log \binom{n}{k} \rceil$ bit
+La lunghezza richiesta è
+2 times $|a| \le a+1$
+$\log(n+1) \le \log(2n) = \log(n)+1$
+multiply and divide by $n$
+Wozencraft-Reiffen bound
+$\sqrt{\frac{n}{8k(n-k)}} \le \binom{n}{k} 2^{-nH(k/n)} \le \sqrt{\frac{n}{\pi k(n-k)}}$
+Watch that
+maggiore è $n$ e più grande è il termine di ridondanza</div>
+          <div class="fig-wrap"><img src="assets/slides/slide_248.jpg" alt="Slide 248" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p249">
+          <div class="slide-header">
+            <h2 class="slide-title">Codifica universale per sequenze binarie</h2>
+            <span class="slide-num">Pag. 249</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Pertanto, il costo per descrivere la sequenza è di circa $\frac{1}{2} \log(n)$ bit al di sopra del costo ottimale con il codice di Shannon per un PMF di Bernoulli corrispondente a $k/n$</li>
+<li>L&#x27;ultimo termine non è limitato per $k=0$ o $k=n$</li>
+<li>La lunghezza di descrizione effettiva è $\log(n+1)$ bit, mentre l&#x27;entropia è $H(k/n)=0$ quando $k=0$ o $k=n$</li>
+<li>Questo approccio richiede di attendere la fine della sequenza</li>
+<li>Un secondo approccio utilizza un PMF di miscela che ottiene lo stesso risultato al volo</li>
+<li>Scegliere il PMF di codifica $q(x_1, x_2, \dots, x_n) = 2^{-l(x_1, x_2, \dots, x_n)}$ come una miscela uniforme di tutti i PMF $\text{Bern}(\theta)$ su $x_1, x_2, \dots, x_n$</li>
+<li>Analizziamo ora le prestazioni di un codice che utilizza questo PMF e mostriamo che tali codici funzionano bene per tutte le sequenze di input</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Pertanto, il costo della descrizione della sequenza è approssimativamente di $\frac{1}{2} \log(n)$ sopra il costo ottimale con il codice di Shannon per un PMF di Bernoulli corrispondente a $k/n$
+l&#x27;ultimo termine è illimitato in $k=0$ o $k=n$
+La lunghezza effettiva della descrizione No need to send sequence index mentre l&#x27;entropia $H(k/n)=0$ quando $k=0$ o $k=n$
+Questo approccio richiede di attendere fino alla fine della sequenza.
+Un secondo approccio utilizza una miscela PMF che ottiene lo stesso risultato al volo.
+Scegli la codifica che sia una miscela uniforme di tutti i PMF $q(x_1, x_2, \dots, x_n) = 2^{-l(x_1, x_2, \dots, x_n)}$
+Analizziamo ora le prestazioni di un codice utilizzando questo PMF e mostriamo che tali codici funzionano bene per tutte le sequenze di input.</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 249)</summary><img src="assets/slides/slide_249.jpg" alt="Slide 249" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p250">
+          <div class="slide-header">
+            <h2 class="slide-title">Codifica universale per sequenze binarie</h2>
+            <span class="slide-num">Pag. 250</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Supponiamo che il parametro di Bernoulli sia $\theta \sim \mathcal{U}(0, 1)$</li>
+<li>La probabilità di una sequenza $x_1, x_2, \dots, x_n$ con $k$ uni è $\theta^k (1-\theta)^{n-k}$ sotto il PMF $\text{Bern}(\theta)$</li>
+<li>Pertanto, il PMF di miscela della sequenza è</li>
+</ul>
+<p>$$p(x_1, x_2, \dots, x_n) = \int_0^1 \theta^k (1-\theta)^{n-k} d\theta \triangleq A(n, k).$$</p>
+<ul>
+<li>Ma (integrazione per parti)</li>
+</ul>
+<p>$$\int_0^1 \theta^k (1-\theta)^{n-k} d\theta = \left[ \frac{1}{k+1} \theta^{k+1} (1-\theta)^{n-k} \right]_0^1 + \frac{n-k}{k+1} \int_0^1 \theta^{k+1} (1-\theta)^{n-k-1} d\theta,$$</p>
+<ul>
+<li>Quindi</li>
+</ul>
+<p>$$A(n, k) = \frac{n-k}{k+1} A(n, k+1).$</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Assumiamo che il parametro di Bernoulli è $\theta \sim \mathcal{U}(0, 1)$
+La probabilità di una sequenza $x_1, x_2, \dots, x_n$ con $k$ uni è $\theta^k (1-\theta)^{n-k}$ sotto la PMF $\text{Bern}(\theta)$
+Pertanto, la miscela PMF della sequenza è
+Stiamo considerando l&#x27;indipendenza
+$\int_0^1 p(\theta) \theta^k (1-\theta)^{n-k}$
+$p(x^n) = \int_0^1 \theta^k (1-\theta)^{n-k} d\theta = A(n, k)$
+Ma (integrazione per parti)
+FD
+FF
+$0 - 0$</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 250)</summary><img src="assets/slides/slide_250.jpg" alt="Slide 250" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p251">
+          <div class="slide-header">
+            <h2 class="slide-title">Codifica universale per sequenze binarie</h2>
+            <span class="slide-num">Pag. 251</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Poiché $A(n, n) = \int_0^1 \theta^n d\theta = 1/(n+1)$, procedendo per ricorrenza verifichiamo che</li>
+</ul>
+<p>$$p(x_1, x_2, \dots, x_n) = A(n, k) = \frac{1}{n+1} \frac{1}{\binom{n}{k}}.$$</p>
+<p>$$l(x^n) = \left\lceil \log \frac{1}{q(x^n)} \right\rceil = \left\lceil \log \left[ (n+1) \binom{n}{k} \right] \right\rceil = \left\lceil \log (n+1) + \log \binom{n}{k} \right\rceil$$</p>
+<ul>
+<li>La lunghezza della codeword rispetto al PMF di miscela rientra in un bit rispetto alla lunghezza della descrizione a due stadi precedente</li>
+</ul>
+<p>$$\left\lceil \log \frac{1}{q(x^n)} \right\rceil \le \log(n+1) + \log \binom{n}{k} + 1,$$</p>
+<ul>
+<li>Pertanto, abbiamo un limite simile sulla lunghezza CW per tutte le sequenze $x_1, x_2, \dots, x_n$</li>
+</ul>
+<p>$$l(x_1, x_2, \dots, x_n) \le nH\left(\frac{k}{n}\right) + \frac{1}{2} \log n - \frac{1}{2} \log \left( \pi \frac{k}{n} \frac{n-k}{n} \right) + 2$$</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Poiché $A(n, n) = \int_0^1 \theta^n d\theta = 1/(n+1)$, ricorrendo verifichiamo che
+La lunghezza della codeword rispetto alla combinazione PMF è all&#x27;interno di un bit della lunghezza della descrizione a due stadi di cui sopra.
+Pertanto, abbiamo un limite sulle lunghezza di CW per tutte le sequenze $x_1, x_2, \dots, x_n$</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 251)</summary><img src="assets/slides/slide_251.jpg" alt="Slide 251" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p252">
+          <div class="slide-header">
+            <h2 class="slide-title">Codifica universale per sequenze binarie</h2>
+            <span class="slide-num">Pag. 252</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Questo PMF di miscela raggiunge una lunghezza CW entro $\frac{1}{2}\log(n)$ bit dalla lunghezza del codice ottimale $nH(k/n)$ che sarebbe richiesta se la sorgente fosse realmente $\text{Bern}(k/n)$, senza assumere nulla sul PMF della sorgente</li>
+<li>Questo PMF di miscela fornisce una bella probabilità condizionata del simbolo successivo dati i simboli precedenti di $x_1, x_2, \dots, x_n$</li>
+<li>Se $k_i$ è il numero di 1 nei primi $i$ simboli di $x_1, x_2, \dots, x_n$, la probabilità a posteriori bayesiana di 1 data la priori uniforme su $\theta$, chiamata stima di Laplace per la probabilità del simbolo successivo, è</li>
+</ul>
+<p>$$\begin{aligned}
+q(x_{i+1} = 1 | x^i) &= \frac{q(x^i, 1)}{q(x^i)} = \left( \frac{1}{i+2} \frac{1}{\binom{i+1}{k_i+1}} \right) \left/ \left( \frac{1}{i+1} \frac{1}{\binom{i}{k_i}} \right) \right. \\ &= \frac{1}{i+2} \frac{(k_i+1)!(i-k_i)!}{(i+1)!} (i+1) \left/ \frac{k_i!(i-k_i)!}{i!} \right. = \frac{k_i+1}{i+2}
+\end{aligned}$$</p>
+<p>$$\binom{n}{k} = \frac{n!}{k!(n-k)!}$$</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Questa combinazione PMF raggiunge una lunghezza CW entro della lunghezza ottimale del codice che sarebbe richiesta se la sorgente fosse davvero $\text{Bern}(k/n)$, senza presupposti sulla sorgente PMF. Questa combinazione PMF fornisce una buona probabilità condizionata del simbolo successivo, dati i simboli precedenti, di. Se $k_i$ è il num. di 1 nei primi $i$ simboli di $x_1, x_2, \dots, x_n$, la prob. posteriore Bayesiana di 1 data la prior uniforme su $\theta$, chiamata stima di Laplace per la probabilità del simbolo successivo, è:
+Sopra a $q(x_{i+1} = 1 | x^i)$: &quot;bit che deve arrivare&quot;
+Sopra a $x^i$: &quot;dato $x^i$ vettore di bit già arrivati&quot;</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 252)</summary><img src="assets/slides/slide_252.jpg" alt="Slide 252" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p253">
+          <div class="slide-header">
+            <h2 class="slide-title">Codifica universale per sequenze binarie</h2>
+            <span class="slide-num">Pag. 253</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Possiamo usare questa probabilità a posteriori come probabilità del simbolo successivo (ad esempio, per la codifica aritmetica) e raggiungere la lunghezza CW $\log[1/q(x^n)]$ in modo sequenziale con aritmetica a precisione finita</li>
+<li>Questa procedura non dipende dalla lunghezza della sequenza</li>
+<li>Un problema dell&#x27;approccio con miscela uniforme o dell&#x27;approccio a 2 stadi è che il limite non si applica per $k=0$ o $k=n$</li>
+<li>L&#x27;unico limite uniforme che possiamo fornire sulla ridondanza extra è $\log(n)$, che possiamo ottenere usando il seguente limite derivato dall&#x27;approssimazione di Stirling</li>
+</ul>
+<p>$$\frac{1}{n+1} 2^{n H\left(\frac{k}{n}\right)} \le \binom{n}{k} \le 2^{n H\left(\frac{k}{n}\right)}.$$</p>
+<ul>
+<li>Il problema è che non stiamo assegnando abbastanza probabilità alle sequenze con $k=0$ o $k=n$</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Possiamo utilizzare questa posterior come la prob. del simbolo successivo (ad esempio, per la codifica aritmetica) e ottenere la lunghezza CW in modo sequenziale con aritmetica a precisione finita.
+Questa procedura non dipende dalla lunghezza della sequenza.
+Un problema con l&#x27;approccio della miscela uniforme o l&#x27;approccio a 2-stadi è che il limite non si applica per $k=0$ o $k=n$.
+L&#x27;unico limite uniforme che possiamo dare sulla ridondanza extra è $\log(n)$, che possiamo ottenere utilizzando il seguente limite derivato dall&#x27;approssimazione di Stirling.
+Il problema è che non stiamo assegnando abbastanza probabilità alle sequenze con $k=0$ o $k=n$.</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 253)</summary><img src="assets/slides/slide_253.jpg" alt="Slide 253" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p254">
+          <div class="slide-header">
+            <h2 class="slide-title">Codifica universale per sequenze binarie</h2>
+            <span class="slide-num">Pag. 254</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Se invece di usare una distribuzione uniforme su $\theta$, usiamo la PMF $\text{Dirichlet}(\frac{1}{2},\frac{1}{2})$, chiamata anche PMF $\text{Beta}(\frac{1}{2},\frac{1}{2})$, la prob. di una sequenza $x_1, x_2, \dots, x_n$ diventa</li>
+</ul>
+<p>$$q_{\frac{1}{2}}(x^n) = \int_0^1 \theta^k (1-\theta)^{n-k} \frac{1}{\pi\sqrt{\theta(1-\theta)}} \, d\theta$$</p>
+<p>che ottiene un limite uniforme e una lunghezza di descrizione per tutti gli $x^n \in \{0,1\}^n$</p>
+<p>$$\log \frac{1}{q_{\frac{1}{2}}(x^n)} \le H(k/n) + \frac{1}{2}\log n + \log \frac{\pi}{8}$$</p>
+<ul>
+<li>Come nel caso del prior uniforme, calcoliamo la PMF condizionale del simbolo successivo, date le osservazioni precedenti, come</li>
+</ul>
+<p>$$q_{\frac{1}{2}}(x_{i+1} = 1 | x^i) = \frac{k_i + \frac{1}{2}}{i + 1},$$</p>
+<p>$$\beta_{m,n}(x) = \frac{1}{B(m,n)} x^{m-1} (1-x)^{n-1}, \quad B(1/2, 1/2) = \pi$$</p>
+<p>$$B(m,n) = \int_0^1 x^{m-1} (1-x)^{n-1} \, dx = \frac{\Gamma(m)\Gamma(n)}{\Gamma(m+n)}$$</p>
+<p>$$\Gamma(z) = \int_0^8 x^{z-1} e^{-x} \, dx$$</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Se invece di usare una distribuzione uniforme su $\theta$, usiamo la $\text{Dirichlet}(\frac{1}{2},\frac{1}{2})$ PMF, detta anche la $\text{Beta}(\frac{1}{2},\frac{1}{2})$ PMF, la prob. di una successione $x_1, x_2, \dots, x_n$ diventa...
+che raggiunge un limite uniforme e una lunghezza di descrizione per tutti gli $x^n \in \{0,1\}^n$.
+Come nel caso di prior uniforme, calcoliamo la PMF condizionale del simbolo successivo, date le osservazioni precedenti, come...</div>
+          <div class="fig-wrap"><img src="assets/slides/slide_254.jpg" alt="Slide 254" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p255">
+          <div class="slide-header">
+            <h2 class="slide-title">DO NOT PRINT BEYOND THIS POINT</h2>
+            <span class="slide-num">Pag. 255</span>
+          </div>
+          <div class="slide-body"><p>DO NOT PRINT BEYOND THIS POINT</p></div>
+          
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 255)</summary><img src="assets/slides/slide_255.jpg" alt="Slide 255" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p256">
+          <div class="slide-header">
+            <h2 class="slide-title">Codifica aritmetica</h2>
+            <span class="slide-num">Pag. 256</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>La codifica di Huffman è ottimale per codificare una RV con una PMF nota che deve essere codificata simbolo per simbolo</li>
+<li>Tuttavia, a causa della restrizione sulla lunghezza CW integrale, potrebbe esserci una perdita fino a 1 bit per simbolo nell&#x27;efficienza di codifica</li>
+<li>Potremmo attenuare questa perdita usando blocchi di simboli di input</li>
+<li>La complessità di questo approccio aumenta esponenzialmente con la lunghezza del blocco</li>
+<li>Nella codifica aritmetica, invece di una sequenza di bit, rappresentiamo un simbolo tramite un sottointervallo dell&#x27;intervallo unitario</li>
+<li>Il codice per una sequenza di simboli è un intervallo la cui lunghezza diminuisce man mano che aggiungiamo altri simboli alla sequenza</li>
+<li>Questo schema di codifica è incrementale (il codice per un&#x27;estensione può essere calcolato semplicemente a partire dal codice per la sequenza originale) e ha lunghezze CW non necessariamente integrali</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> La codifica di Huffman è ottimale per codificare una var. al. con un PMF noto che deve essere codificato simbolo per simbolo.
+Tuttavia, a causa della limitazione della lunghezza CW integrale, potrebbe verificarsi una perdita fino a 1 bit per simbolo nell&#x27;efficienza della codifica.
+Potremmo alleviare questa perdita utilizzando blocchi di simboli di input.
+La complessità di questo approccio aumenta esponenzialmente con la lunghezza del blocco.
+Nella codifica aritmetica, invece di una sequenza di bit, rappresentiamo un simbolo con un sottointervallo dell&#x27;intervallo unitario $[0,1]$.
+Il codice per una sequenza di simboli è un intervallo la cui lunghezza diminuisce man mano che aggiungiamo più simboli alla sequenza.
+Questo schema di codifica è incrementale (il codice per un&#x27;estensione può essere calcolato semplicemente dal codice per la sequenza originale) e ha lunghezze CW non limitate per essere integrali.</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 256)</summary><img src="assets/slides/slide_256.jpg" alt="Slide 256" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p257">
+          <div class="slide-header">
+            <h2 class="slide-title">Codifica aritmetica</h2>
+            <span class="slide-num">Pag. 257</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Lemma: Sia $Y \sim F(y)$ una RV continua. Sia $U = F(Y)$ (cioè, $U$ è una funzione di $Y$ definita dalla sua pdf). Allora $U$ è distribuita uniformemente su $[0,1]$, $U \sim \mathcal{U}[0,1]$</li>
+<li>Dimostrazione: poiché $F(y) \in [0,1]$, l&#x27;intervallo di $U$ è $[0,1]$. Inoltre, per $u \in [0,1]$,</li>
+</ul>
+<p>$$F_U(u) = \Pr(U \le u) = \Pr(F(Y) \le u) = \Pr(Y \le F^{-1}(u)) = F(F^{-1}(u)) = u,$$</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Sia $Y$ una var. al. continua e $F$ la CDF (cioè, $U$ è una funzione di $Y$ definita dalla sua CDF). Allora $U$ è distribuito uniformemente su $[0,1]$, $U \sim \mathcal{U}[0,1]$.
+Utilizzo come trasformazione esattamente la distribuzione $F$.
+Dim = poiché l&#x27;intervallo di $U$ è $[0,1]$, inoltre, per $u \in [0,1]$...</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 257)</summary><img src="assets/slides/slide_257.jpg" alt="Slide 257" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p258">
+          <div class="slide-header">
+            <h2 class="slide-title">Codifica aritmetica</h2>
+            <span class="slide-num">Pag. 258</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Prendi una seq. infinita di RV $X_1, X_2, \dots$ da un alfabeto finito $\mathcal{X} = 0, 1, 2, \dots, m$</li>
+<li>Per qualsiasi sequenza $x_1, x_2, \dots$, possiamo mettere $0.$ all&#x27;inizio e considerarla come un numero reale (in base $m+1$) compreso tra $0$ e $1$</li>
+<li>Sia $X$ la RV a valori reali $X = 0.X_1 X_2 \dots$, allora $X$ ha la CDF</li>
+</ul>
+<p>$$F_X(x) = \Pr\{X \le x = 0.x_1 x_2 \dots\} = \Pr\{0.X_1 X_2 \dots \le 0.x_1 x_2 \dots\}$$</p>
+<p>$$= \Pr\{X_1 \le x_1\} + \Pr\{X_1 = x_1, X_2 < x_2\} + \dots$$</p>
+<ul>
+<li>Sia $U = F_X(X) = F_X(0.X_1 X_2 \dots) = 0.F_1 F_2 \dots$</li>
+<li>Se la PMF su sequenze infinite $X^\infty$ non ha atomi (cioè, non può essere ulteriormente suddivisa), allora, per il lemma, $U \sim \mathcal{U}[0, 1]$ e i bit $F_1 F_2 \dots \sim \text{Bernoulli}(1/2)$ e i.i.d.</li>
+<li>Sono indipendenti e distribuiti uniformemente su $\{0, 1\}$</li>
+<li>Questi bit sono quindi incomprimibili e formano una rappresentazione compressa della sequenza $0.X_1 X_2 \dots$</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Prendi una sequenza infinita di var. al. da un alfabeto finito. Per ogni successione possiamo mettere 0. all&#x27;inizio e considerarlo come un numero reale compreso 0 e 1. Sia X var. al. a valori reali, allora X ha come CDF (cumulative distribution function). notare $\le$ &lt; &lt;. Sia. Se la CDF su sequenze infinite non ha atomi (cioè, è praticamente continua), allora, per il precedente lemma, $U \sim \mathcal{U}[0, 1]$ e i bit $F_1 F_2 \dots$ Sono indipendenti e uniformemente distribuiti sul set $1$ e $0$ equiprobabili. Ricordare che l&#x27;entropia è 1 bit. Questi bit sono quindi incomprimibili e formano una rappresentazione compressa della sequenza $0.X_1 X_2 \dots$.</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 258)</summary><img src="assets/slides/slide_258.jpg" alt="Slide 258" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p259">
+          <div class="slide-header">
+            <h2 class="slide-title">Esempio</h2>
+            <span class="slide-num">Pag. 259</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Siano $X_1, X_2, \dots, X_n \sim \text{Bernoulli}(p)$</li>
+<li>Allora la sequenza $x^n = 110101$ viene mappata in</li>
+</ul>
+<p>$$F(x^n) = \Pr(X_1 < 1) + \Pr(X_1 = 1, X_2 < 1)$$</p>
+<p>$$+ \Pr(X_1 = 1, X_2 = 1, X_3 < 0)$$</p>
+<p>$$+ \Pr(X_1 = 1, X_2 = 1, X_3 = 0, X_4 < 1)$$</p>
+<p>$$+ \Pr(X_1 = 1, X_2 = 1, X_3 = 0, X_4 = 1, X_5 < 0)$$</p>
+<p>$$+ \Pr(X_1 = 1, X_2 = 1, X_3 = 0, X_4 = 1, X_5 = 0, X_6 < 1) \quad (13.56)$$</p>
+<p>$$= q + pq + p^2 \cdot 0 + p^2 q \cdot q + p^2 qp \cdot 0 + p^2 qpqq \quad (13.57)$$</p>
+<p>$$= q + pq + p^2 q^2 + p^3 q^3 \quad (13.58)$$</p>
+<ul>
+<li>dove ogni termine è facilmente calcolabile dai termini precedenti</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Siano. Allora la sequenza è mappata in. $X_1$ può solo essere 0, quindi $q$. $X_1$ è 1 con probab. $p$. Questo è chiaramente impossibile. dove ogni termine è facilmente calcolabile dai termini precedenti.</div>
+          <div class="fig-wrap"><img src="assets/slides/slide_259.jpg" alt="Slide 259" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p260">
+          <div class="slide-header">
+            <h2 class="slide-title">Codifica aritmetica</h2>
+            <span class="slide-num">Pag. 260</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>In generale, per un processo binario arbitrario $\{X_i\}$</li>
+</ul>
+<p>$$F(x^n) = \sum_{k=1}^{n} p(x^{k-1}) x_k$$</p>
+<ul>
+<li>La trasformazione di probabilità forma quindi una mappatura invertibile da sequenze sorgente infinite a sequenze binarie infinite incomprimibili</li>
+<li>Compressione ottenuta tramite trasformazione su sequenze finite?</li>
+<li>Siano $X_1, X_2, \dots, X_n$ una sequenza di RV binarie di lunghezza $n$, e siano $x_1, x_2, \dots, x_n$ un particolare esito</li>
+<li>Trattiamo questa sequenza come rappresentante di un intervallo $[0.x_1 x_2 \dots x_n 000 \dots, 0.x_1 x_2 \dots x_n 111 \dots)$, o equivalentemente, $[0.x_1 x_2 \dots x_n, 0.x_1 x_2 \dots x_n + (1/2)^n)$</li>
+<li>Questo è l&#x27;insieme delle sequenze infinite che iniziano con $0.x_1 x_2 \dots x_n$</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> In generale, per un processo binario arbitrario. $F(110101) = p(0) \cdot 1 + p(10) \cdot 1 + p(110) \cdot 0 + p(1100) \cdot 1 + p(11010) \cdot 0 + p(110109) \cdot 1$. La trasformazione di probabilità forma quindi una mappatura invertibile da infinite sequenze sorgente a infinite sequenze binarie incomprimibili. Cosa succede sulle sequenze finite? Compressione ottenuta mediante trasformazione su sequenze finite? Sia una successione di var. al. binarie di lunghezza $n$, e sia $x_1, x_2, \dots, x_n$ un risultato particolare. Considera questa sequenza come rappresentante un intervallo. o equivalentemente. Questo è l&#x27;insieme delle sequenze infinite che iniziano con $0.x_1 x_2 \dots x_n$.</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 260)</summary><img src="assets/slides/slide_260.jpg" alt="Slide 260" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p261">
+          <div class="slide-header">
+            <h2 class="slide-title">Codifica aritmetica</h2>
+            <span class="slide-num">Pag. 261</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Sotto la trasformazione di probabilità, questo intervallo viene mappato in un altro intervallo, $[F_Y(0.x_1 x_2 \dots x_n), F_Y(0.x_1 x_2 \dots x_n + (1/2)^n))$, la cui lunghezza è pari a $P_X(x_1, x_2, \dots, x_n)$, la somma delle probabilità di tutte le sequenze infinite che iniziano con $0.x_1 x_2 \dots x_n$</li>
+<li>Sotto la trasformazione inversa di probabilità, qualsiasi numero reale $u$ all&#x27;interno di questo intervallo viene mappato in una sequenza che inizia con $x_1 x_2 \dots x_n$ e, pertanto, dati $u$ e $n$, possiamo ricostruire $x_1 x_2 \dots x_n$</li>
+<li>Lo schema di codifica di Shannon–Fano–Elias consente di creare un codice prefix-free di lunghezza $\log[1/p(x_1, x_2, \dots, x_n)] + 2$ bit, ed è quindi possibile codificare la sequenza $x_1, x_2, \dots, x_n$ con questa lunghezza</li>
+<li>Nota che $\log[1/p(x_1, x_2, \dots, x_n)]$ è la lunghezza CW ideale per $x^n$</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Sotto la trasformazione di probabilità, questo intervallo viene mappato in un altro intervallo la cui lunghezza è uguale a $P_X(x_1, x_2, \dots, x_n)$, la somma delle probabilità di tutte le sequenze infinite che iniziano con $0.x_1 x_2 \dots x_n$. Sotto la formata inversa di probabilità, qualsiasi numero reale $u$ all&#x27;interno di questo intervallo si mappa in una sequenza che inizia con $x_1 x_2 \dots x_n$, e quindi dati $u$ e $n$, possiamo ricostruire. $\lceil \log[1/p(x_1, x_2, \dots, x_n)] \rceil + 1 \approx \log[1/p(x_1, x_2, \dots, x_n)] + 2 \text{ bits}$. Lo schema di codifica di Shannon–Fano–Elias permette di creare un codice senza prefisso di lunghezza. e quindi è possibile codificare la sequenza $x_1, x_2, \dots, x_n$ con questa lunghezza. Nota che è la lunghezza CW ideale per $x^n$.</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 261)</summary><img src="assets/slides/slide_261.jpg" alt="Slide 261" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p262">
+          <div class="slide-header">
+            <h2 class="slide-title">Arithmetic coding</h2>
+            <span class="slide-num">Pag. 262</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>La codifica della sequenza con la CDF descritta sopra presuppone un&#x27;accuratezza arbitraria per il calcolo</li>
+<li>In pratica, implementiamo tutti i numeri con precisione finita</li>
+<li>L&#x27;obiettivo dell&#x27;algoritmo pratico di arithmetic coding è rappresentare una sequenza di RV da un sottointervallo in $[0,1]$</li>
+<li>Man mano che l&#x27;algoritmo osserva più simboli di input, la lunghezza del sottointervallo corrispondente alla sequenza di input diminuisce</li>
+<li>Quando l&#x27;estremità superiore dell&#x27;intervallo e l&#x27;estremità inferiore dell&#x27;intervallo si avvicinano, iniziano ad concordare nei primi bit</li>
+<li>Questi saranno i primi bit della sequenza di output</li>
+<li>Non appena le due estremità concordano, emettiamo i bit corrispondenti</li>
+<li>Possiamo quindi spostare questi bit fuori dal calcolo e ridimensionare gli intervalli rimanenti in modo che l&#x27;intero calcolo possa essere eseguito con precisione finita</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> La codifica della sequenza con la CDF sopra descritta presuppone un&#x27;accuratezza arbitraria per il calcolo. In pratica, implementiamo tutti i numeri con precisione finita. L&#x27;obiettivo dell&#x27;algoritmo pratico di codifica aritmetica è rappresentare una sequenza di var. al. mediante un sottointervallo in $[0,1]$. Man mano che l&#x27;algoritmo osserva più simboli di input, la lunghezza del sottointervallo corrispondente alla sequenza di input diminuisce. Come l&#x27;estremità superiore dell&#x27;intervallo e l&#x27;estremità inferiore dell&#x27;intervallo si avvicinano, iniziano ad essere d&#x27;accordo nei primi bit. Questi saranno i primi bit della sequenza di output. Non appena le due estremità concordano, emettiamo i bit corrispondenti. Possiamo quindi spostare questi bit fuori dal calcolo e ridimensionare gli intervalli rimanenti in modo che l&#x27;intero calcolo possa essere eseguito con precisione finita.</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 262)</summary><img src="assets/slides/slide_262.jpg" alt="Slide 262" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p263">
+          <div class="slide-header">
+            <h2 class="slide-title">Example: Arithmetic coding for a 3ary input alphabet</h2>
+            <span class="slide-num">Pag. 263</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>RV $X$ con un alfabeto ternario $\{A, B, C\}$, con probabilità $0.4$, $0.4$ e $0.2$</li>
+<li>La sequenza da codificare è &quot;ACAA&quot;</li>
+<li>Pertanto, $F_l(\cdot) = (0, 0.4, 0.8)$ e $F_h(\cdot) = (0.4, 0.8, 1.0)$</li>
+<li>Inizialmente, la sequenza di input è vuota e l&#x27;intervallo corrispondente è $[0,1)$</li>
+<li>La CDF dopo il primo simbolo di input è $\to$</li>
+<li>È facile calcolare che l&#x27;intervallo nell&#x27;algoritmo senza ridimensionamento dopo il primo simbolo, $A$, è $[0, 0.4)$</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Var. al. $X$ con alfabeto ternario con PMF. La sequenza da codificare è. Quindi LOW LIMITS e UPPER LIMITS. Inizialmente, la sequenza di input è vuota e l&#x27;intervallo corrispondente è. La CDF dopo il primo simbolo di input è. E&#x27; facile calcolare che l&#x27;intervallo nell&#x27;algoritmo senza ridimensionamento dopo il primo simbolo, $A$, è $[0, 0.4)$. 1st, 2nd, 3rd. Tutte le sequenze che iniziano con A sono rappresentate in questo intervallo.</div>
+          <div class="fig-wrap"><img src="assets/slides/slide_263.jpg" alt="Slide 263" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p264">
+          <div class="slide-header">
+            <h2 class="slide-title">Esempio: Codifica Aritmetica per un alfabeto di input ternario</h2>
+            <span class="slide-num">Pag. 264</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Dopo il secondo simbolo, C, è $[0.32, 0.4) \rightarrow$</li>
+<li>Dopo il terzo simbolo, A, è $[0.32, 0.352)$</li>
+<li>Dopo il quarto simbolo, A, è $[0.32, 0.3328)$</li>
+<li>Poiché la probabilità di questa sequenza è $0.0128$, useremo $\log(1/0.0128)+2$ (cioè $9$ bit) per codificare il punto medio della sequenza di intervalli usando la codifica Shannon-Fano-Elias</li>
+<li>$0.3264$, che è $0.010100111 = (0.32 + 0.3328)/2$</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Dopo il secondo simbolo: C è nel top $20\%$, subintervallo del secondo $1^{\text{st}}$ intervallo, cioè inizia all&#x27;$80\%$ del parent $\rightarrow 0.4 \times 0.8 = 0.32$. All sequences starting with AC are represented within this interval.
+Dopo il terzo simbolo: A è nel primo $40\%$ del parent interval $[0.32, 0.4)$, i.e., it ends at $(0.32 - 0.4) \times 0.4 = 0.032$ after $0.32$.
+Dopo il quarto simbolo: A è nel primo $40\%$ del parent interval $[0.32, 0.352)$, i.e., it ends at $[0.352 - 0.32] \times 0.4 = 0.0128$ after $0.32$.
+Poiché la probabilità di questa sequenza è $0.0128$, useremo ovvero per codificare il punto medio della sequenza di intervalli usando la codifica Shannon-Fano-Elias, che è $(0.32 + 0.3328)/2$.
+La lunghezza di questo intervallo rappresenta la probabilità di una sequenza, per come è stata costruita utilizzando la distribuzione. La funz. di distr. ci ha permesso di trovare un intervallo la cui lunghezza è proprio la probabilità della sequenza. E questa lunghezza è $0.128$.</div>
+          <div class="fig-wrap"><img src="assets/slides/slide_264.jpg" alt="Slide 264" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p265">
+          <div class="slide-header">
+            <h2 class="slide-title">Codifica Aritmetica</h2>
+            <span class="slide-num">Pag. 265</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>In sintesi, la procedura di arithmetic coding, data una qualsiasi lunghezza $n$ e PMF $q(x_1 x_2 \cdots x_n)$, consente di codificare la sequenza $x_1 x_2 \cdots x_n$ in un codice di lunghezza $\log[1/q(x_1 x_2 \cdots x_n)]+2$ bit</li>
+<li>Se la sorgente è i.i.d. e la distribuzione presunta $q$ è uguale alla vera distribuzione $p$ dei dati, questa procedura raggiunge una lunghezza media per il blocco che si trova entro $2$ bit dall&#x27;Entropy</li>
+<li>Sebbene questo non sia necessariamente ottimale per qualsiasi lunghezza di blocco fissa (un codice Huffman progettato per la PMF potrebbe avere una lunghezza CW media inferiore), la procedura è incrementale e può essere utilizzata per qualsiasi lunghezza di blocco</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> In sintesi, la procedura di codifica aritmetica, data una qualsiasi lunghezza $n$ e PMF $q(x_1 x_2 \cdots x_n)$, permette di codificare la sequenza $x_1 x_2 \cdots x_n$ in un codice di lunghezza $\log[1/q(x_1 x_2 \cdots x_n)]+2$ bits.
+Se la sorgente è i.i.d. e la distribuzione presunta $q$ è uguale alla vera distribuzione $p$ dei dati, questa procedura raggiunge una lunghezza media per il blocco che si trova entro $2$ bit dall&#x27;entropia.
+Sebbene questo non sia necessariamente ottimale per qualsiasi lunghezza di blocco fissa (un codice Huffman progettato per il PMF potrebbe avere una lunghezza CW media inferiore), la procedura è incrementale e può essere utilizzata per qualsiasi lunghezza di blocco.</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 265)</summary><img src="assets/slides/slide_265.jpg" alt="Slide 265" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p266">
+          <div class="slide-header">
+            <h2 class="slide-title">Codifica Lempel-Ziv</h2>
+            <span class="slide-num">Pag. 266</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Discutiamo ora una popolare classe di tecniche per SC che sono universalmente ottimali (il loro tasso di compressione asintotico si avvicina all&#x27;Entropy Rate della sorgente per qualsiasi sorgente ergodica stazionaria) e semplici da implementare</li>
+<li>Questa classe di algoritmi è denominata Lempel-Ziv, dal nome degli autori di due articoli fondamentali</li>
+<li>Gli algoritmi potrebbero anche essere descritti come algoritmi di compressione a dizionario adattivo</li>
+<li>Esempi di dizionari per la compressione</li>
+<li>Era del telegrafo: il costo dipendeva dal numero di lettere e le grandi aziende utilizzavano CW da un codebook per le frasi frequentemente utilizzate</li>
+<li>Telegrammi di auguri nell&#x27;India moderna: ad esempio, &quot;25:Merry Christmas&quot;, una persona invia un augurio specificando un numero, che viene utilizzato per generare l&#x27;augurio effettivo a destinazione</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Discutiamo ora una popolare classe di tecniche per SC che sono universalmente ottimali (il loro tasso di compressione asintotico si avvicina al tasso di entropia della sorgente per qualsiasi sorgente ergodica stazionaria), e semplici da implementare.
+Questa classe di algoritmi è chiamata Lempel-Ziv, dal nome degli autori di due articoli fondamentali.
+Gli algoritmi potrebbero anche essere descritti come algoritmi di compressione del dizionario adattivo.
+Era del telegrafo: il costo dipendeva dal numero di lettere, e le grandi aziende utilizzavano CW di un codebook per le frasi usate di frequente.
+Telegrammi di auguri nell&#x27;India moderna: ad esempio, una persona invia un saluto specificando un numero, che è utilizzato per generare l&#x27;effettivo messaggio di saluto a destinazione.</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 266)</summary><img src="assets/slides/slide_266.jpg" alt="Slide 266" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p267">
+          <div class="slide-header">
+            <h2 class="slide-title">Codifica Aritmetica</h2>
+            <span class="slide-num">Pag. 267</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>In sintesi, la procedura di arithmetic coding, data una qualsiasi lunghezza $n$ e PMF $q(x_1 x_2 \cdots x_n)$, consente di codificare la sequenza $x_1 x_2 \cdots x_n$ in un codice di lunghezza $\log[1/q(x_1 x_2 \cdots x_n)]+2$ bit</li>
+<li>Se la sorgente è i.i.d. e la distribuzione presunta $q$ è uguale alla vera distribuzione $p$ dei dati, questa procedura raggiunge una lunghezza media per il blocco che si trova entro $2$ bit dall&#x27;Entropy</li>
+<li>Sebbene ciò non sia necessariamente ottimale per qualsiasi lunghezza di blocco fissa, la procedura è incrementale e può essere utilizzata per qualsiasi lunghezza di blocco</li>
+<li>I codici Huffman progettati per la PMF potrebbero avere una lunghezza CW media inferiore</li>
+<li>L&#x27;arithmetic coding è vincente quando la PMF è fortemente asimmetrica (cioè c&#x27;è un simbolo molto più probabile del resto), perché evita la generazione di tabelle di Huffman di grandi dimensioni (cioè raggruppare i simboli per avvicinarsi all&#x27;Entropy)</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> In sintesi, la procedura di codifica aritmetica, data una qualsiasi lunghezza $n$ e PMF $q(x_1 x_2 \cdots x_n)$, permette di codificare la sequenza $x_1 x_2 \cdots x_n$ in un codice di lunghezza $\log[1/q(x_1 x_2 \cdots x_n)]+2$ bits.
+Se la sorgente è i.i.d. e la distribuzione presunta $q$ è uguale alla vera distribuzione $p$ dei dati, questa procedura raggiunge una lunghezza media per il blocco che si trova entro $2$ bit dall&#x27;entropia.
+Sebbene ciò non sia necessariamente ottimale per qualsiasi lunghezza di blocco fissa, la procedura è incrementale e può essere utilizzata per qualsiasi lunghezza di blocco.
+I codici di Huffman progettati per il PMF potrebbero avere una lunghezza CW media inferiore.
+La codifica aritmetica è vincente quando il PMF è molto distorto (cioè c&#x27;è un simbolo molto più probabile degli altri), perché evita la generazione di tabelle di Huffman di grandi dimensioni (cioè simboli di gruppo per avvicinarsi all&#x27;entropia).</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 267)</summary><img src="assets/slides/slide_267.jpg" alt="Slide 267" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p268">
+          <div class="slide-header">
+            <h2 class="slide-title">Codifica Lempel-Ziv</h2>
+            <span class="slide-num">Pag. 268</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>L&#x27;idea di schemi basati su dizionario adattivo non è stata esplorata fino a quando Ziv e Lempel non scrissero i loro articoli nel 1977 e nel 1978</li>
+<li>I due articoli descrivono due versioni distinte dell&#x27;algoritmo</li>
+<li><strong>LZ77</strong> (sliding window Lempel-Ziv) o <strong>LZ1</strong></li>
+<li><strong>LZ78</strong> (tree-structured Lempel-Ziv) o <strong>LZ2</strong></li>
+<li>L&#x27;idea chiave dell&#x27;algoritmo Lempel-Ziv è analizzare la stringa in frasi e sostituire le frasi con puntatori a dove la stessa stringa si è verificata in passato</li>
+<li>Le differenze tra gli algoritmi si basano sulle differenze nell&#x27;insieme di possibili posizioni di corrispondenza (e lunghezze di corrispondenza) consentite dall&#x27;algoritmo</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> L&#x27;idea di schemi adattivi basati su dizionario non è stata esplorata fino a quando Ziv e Lempel hanno scritto i loro articoli nel 1977 e 1978.
+I due articoli descrivono due versioni distinte dell&#x27;algoritmo.
+(troncare) L&#x27;idea chiave dell&#x27;algoritmo di Lempel-Ziv è analizzare la stringa e comprimerla in frasi e sostituire le frasi con puntatori a dove la stessa stringa si è verificata in passato.
+Le differenze tra gli algoritmi si basano sulle differenze nell&#x27;insieme di possibili posizioni di corrispondenza (e le lunghezze di corrispondenza) consentite dall&#x27;algoritmo.</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 268)</summary><img src="assets/slides/slide_268.jpg" alt="Slide 268" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p269">
+          <div class="slide-header">
+            <h2 class="slide-title">Algoritmo Lempel-Ziv a Finestra Scorrevole (LZ77)</h2>
+            <span class="slide-num">Pag. 269</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>L&#x27;algoritmo nell&#x27;articolo del 1977 codifica una stringa trovando la corrispondenza più lunga ovunque all&#x27;interno di una finestra di simboli passati e rappresenta la stringa mediante un puntatore alla posizione della corrispondenza (all&#x27;interno della finestra) e alla lunghezza della corrispondenza</li>
+<li>Molte varianti, descriviamo la versione di Storer-Szymanski</li>
+<li>Si supponga una stringa $x_1 x_2 \cdots$ da un alfabeto finito</li>
+<li>Un parsing $S$ divide $x_1 x_2 \cdots x_n$ in frasi separate da virgole</li>
+<li>Sia $W$ la lunghezza della finestra</li>
+<li>Supponiamo di aver compresso la stringa fino al tempo $i-1$</li>
+<li>Per trovare la frase successiva, trovare il $k$ più grande tale che per qualche $j$, $i-1-W \le j \le i-1$, la stringa di lunghezza $k$ che inizia in $x_j$ sia uguale alla stringa (di lunghezza $k$) che inizia in $x_i$ (cioè $x_{j+l} = x_{i+l}$ per ogni $0 \le l < k$)</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> L&#x27;algoritmo nel documento del 1977 codifica una stringa trovando la corrispondenza più lunga in qualsiasi punto all&#x27;interno di una finestra di simboli passati e rappresenta la stringa mediante un puntatore alla posizione della corrispondenza (all&#x27;interno della finestra) e alla lunghezza della corrispondenza.
+Molte varianti, descriviamo la Storer-Szymanski flavour.
+Assumi una stringa da un alfabeto finito.
+Una S di analisi divide in frasi separate da virgole.
+Sia W la lunghezza della finestra.
+Supponiamo di aver compresso la stringa fino al tempo $i-1$.
+Per trovare la frase successiva, trova il $k$ più grande tale che per qualche $j$, $i-1-W \le j \le i-1$, la stringa di lunghezza $k$ che inizia in $x_j$ sia uguale alla stringa (di lunghezza $k$) che inizia in $x_i$ (cioè $x_{j+l} = x_{i+l}$ per tutti $0 \le l &lt; k$).
+[Disegno in basso a sinistra ed equazioni:] $x_{i-W} \dots x_{i-1} \; x_i \; x_{i+1} \dots x_{i+j}$. Metto un puntatore $P$. Guardando se $x_{i+l}$ è uguale a $x_{i-l}$, se sono diversi mi fermo, finisce il match. Se sono uguali vuol dire che c&#x27;è un match anche del simbolo succ. ed estendo la lunghezza della corrispondenza. Guardo anche per $x_i$ e $x_{i+2}$ se uguali: estendo.</div>
+          <div class="fig-wrap"><img src="assets/slides/slide_269.jpg" alt="Slide 269" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p270">
+          <div class="slide-header">
+            <h2 class="slide-title">Algoritmo Lempel-Ziv a Finestra Scorrevole (LZ77)</h2>
+            <span class="slide-num">Pag. 270</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>La frase successiva è quindi di lunghezza $k$ (cioè $x_i \cdots x_{i+k-1}$) ed è rappresentata dalla coppia $(P, L)$, dove $P$ è la posizione dell&#x27;inizio della corrispondenza e $L$ è la lunghezza della corrispondenza</li>
+<li>Se non viene trovata una corrispondenza nella finestra, il carattere successivo viene inviato non compresso</li>
+<li>Per distinguere tra questi due casi, è necessario un bit di flag, e quindi le frasi sono di due tipi: $(F, P, L)$ oppure $(F, C)$, dove $C$ rappresenta un carattere non compresso</li>
+<li>Si noti che la destinazione di una coppia $(pointer, length)$ potrebbe estendersi oltre la finestra $W$, sovrapponendosi così alla nuova frase</li>
+<li>In teoria, questa corrispondenza potrebbe essere arbitrariamente lunga</li>
+<li>In pratica, la lunghezza massima della frase è limitata</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> La frase successiva è quindi di lunghezza $k$ (cioè $k$) ed è rappresentata dalla coppia $(P,L)$, dove $P$ è la posizione dell&#x27;inizio della corrispondenza e $L$ è la lunghezza della corrispondenza.
+Se non viene trovata una corrispondenza nella finestra, viene inviato il carattere successivo non compresso.
+Per distinguere tra questi due casi è necessario un flag bit, e quindi le frasi sono di due tipi (dove $C$ rappresenta un carattere non compresso).
+Si noti che l&#x27;obiettivo di una coppia (puntatore, lunghezza) potrebbe estendersi oltre la finestra $W$, in modo che si sovrapponga alla nuova frase.
+In teoria, questa corrispondenza potrebbe essere arbitrariamente lunga.
+In pratica, la lunghezza massima della frase è limitata.</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 270)</summary><img src="assets/slides/slide_270.jpg" alt="Slide 270" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p271">
+          <div class="slide-header">
+            <h2 class="slide-title">Esempio di LZ77</h2>
+            <span class="slide-num">Pag. 271</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Se $W=4$ e la stringa è &quot;ABBABBABBBAABABABA&quot; e la finestra iniziale è vuota, la stringa verrà analizzata come segue</li>
+<li>$	ext{A}, 	ext{B}, 	ext{B}, 	ext{ABBABB}, 	ext{BA}, 	ext{A}, 	ext{BA}, 	ext{BA}$</li>
+<li>Viene quindi rappresentata dalla sequenza di &quot;puntatori&quot;</li>
+<li>$(0, 	ext{A}), (0, 	ext{B}), (1, 1, 1), (1, 3, 6), (1, 4, 2), (1, 1, 1), (1, 3, 2), (1, 2, 2)$</li>
+<li>La bitstream ($40$ bit) è $00\ 01\ 100000\ 110101\ 111001\ 100000\ 110001\ 101001$</li>
+<li>Il bit di flag è $F=0$ se non c&#x27;è corrispondenza e $1$ se c&#x27;è corrispondenza, e la posizione della corrispondenza viene misurata all&#x27;indietro dalla fine della finestra</li>
+<li>In questo esempio, abbiamo rappresentato ogni corrispondenza all&#x27;interno della finestra utilizzando la coppia $(P, L)$</li>
+<li>Tuttavia, potrebbe essere più efficiente rappresentare le corrispondenze brevi come caratteri non compressi</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Se $W=4$ e la stringa è &quot;ABBABBABBBAABABABA&quot; e la finestra iniziale è vuota, la stringa verrà analizzata come segue.
+Viene quindi rappresentato dalla sequenza di &quot;puntatori&quot;.
+No match, No match, Match, go back 1 length 1, Match, go back 3 length 6 (repeat), Match, go back 4 length 2, Match, go back 1 length 1, Match, go back 3 length 2, Match, go back 2 length 2.
+Il flag bit è $0$ se non c&#x27;è corrispondenza e $1$ se c&#x27;è una corrispondenza, e la posizione $P$ della corrispondenza è misurata a ritroso dalla fine della finestra, la lunghezza $L$ può includere l&#x27;estensione oltre l&#x27;estremità $W$.
+In questo esempio, abbiamo rappresentato ogni corrispondenza all&#x27;interno della finestra utilizzando la $(F, P, L)$.
+Tuttavia, potrebbe essere più efficiente rappresentare le corrispondenze brevi come caratteri non compressi, cioè $(0, 	ext{A})$ invece di $(1, 1, 1)$.</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 271)</summary><img src="assets/slides/slide_271.jpg" alt="Slide 271" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p272">
+          <div class="slide-header">
+            <h2 class="slide-title">Algoritmo Lempel-Ziv a Finestra Scorrevole (LZ77)</h2>
+            <span class="slide-num">Pag. 272</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Possiamo considerare questo algoritmo come l&#x27;utilizzo di un dizionario costituito da tutte le sottostringhe della stringa nella finestra $W$ e da tutti i singoli caratteri</li>
+<li>L&#x27;algoritmo trova la corrispondenza più lunga all&#x27;interno del dizionario e invia un puntatore a tale corrispondenza</li>
+<li>Questa semplice variante di LZ77 è asintoticamente ottimale</li>
+<li>La maggior parte delle implementazioni pratiche di LZ77, come gzip e pkzip, si basa anch&#x27;essa su questa versione di LZ77</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Possiamo vedere questo algoritmo come se utilizzasse un dizionario che consiste di tutte le sottostringhe della stringa nella finestra $W$ e di tutti i singoli caratteri.
+L&#x27;algoritmo trova la corrispondenza più lunga all&#x27;interno del dizionario e invia un puntatore a tale corrispondenza.
+Questa semplice variazione di LZ77 è asintoticamente ottimale.
+Anche la maggior parte delle implementazioni pratiche di LZ77, come gzip e pkzip, sono basate su questa versione di LZ77.
+gzip e PNG usano LZ77 con coding di lunghezza variabile.</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 272)</summary><img src="assets/slides/slide_272.jpg" alt="Slide 272" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p273">
+          <div class="slide-header">
+            <h2 class="slide-title">Algoritmi Lempel-Ziv Strutturati ad Albero</h2>
+            <span class="slide-num">Pag. 273</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Nel documento del 1978, l&#x27;algoritmo analizza una stringa in frasi, dove ogni frase è la frase più breve non vista in precedenza</li>
+<li>Può essere visto come la costruzione di un dizionario sotto forma di albero, in cui i nodi corrispondono alle frasi viste</li>
+<li>L&#x27;algoritmo è semplice da implementare ed è popolare per la compressione di file sui computer grazie alla sua velocità ed efficienza</li>
+<li>È stato utilizzato anche per la compressione dei dati nei modem ad alta velocità</li>
+<li>La sequenza di origine viene analizzata sequenzialmente in stringhe che non sono ancora comparse</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Nel documento del 1978, l&#x27;algoritmo analizza una stringa in frasi, dove ogni frase è la frase più breve mai vista prima.
+Può essere visto come la costruzione di un dizionario a forma di albero, dove i nodi corrispondono a frasi viste.
+L&#x27;algoritmo è semplice da implementare e diffuso per la compressione dei file sui computer grazie alla sua velocità ed efficienza.
+È stato utilizzato anche per la compressione dei dati nei modem ad alta velocità.
+La sequenza di origine viene analizzata sequenzialmente in stringhe che non sono apparse finora.</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 273)</summary><img src="assets/slides/slide_273.jpg" alt="Slide 273" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p274">
+          <div class="slide-header">
+            <h2 class="slide-title">Esempio di LZ78</h2>
+            <span class="slide-num">Pag. 274</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>La stringa è $\text{ABBABBABBBAABABABA}$</li>
+<li>La analizziamo come $\text{A}, \text{B}, \text{BA}, \text{BB}, \text{AB}, \text{BBA}, \text{ABA}, \text{BAA}$</li>
+<li>Dopo ogni virgola, esaminiamo la sequenza di input fino a raggiungere la stringa più breve che non è stata precedentemente contrassegnata</li>
+<li>Poiché si tratta della stringa più breve di questo tipo, tutti i suoi prefissi devono essere già comparsi in precedenza</li>
+<li>Pertanto, possiamo costruire un albero di queste frasi</li>
+<li>In particolare, la stringa costituita da tutti i bit tranne l&#x27;ultimo di questa stringa deve essere comparsa in precedenza</li>
+<li>Codifichiamo questa frase fornendo la posizione del prefisso e il valore dell&#x27;ultimo simbolo</li>
+<li>Di conseguenza, la stringa precedente verrebbe rappresentata come</li>
+</ul>
+<p>$(0, \text{A}), (0, \text{B}), (2, \text{A}), (2, \text{B}), (1, \text{B}), (4, \text{A}), (5, \text{A}), (3, \text{A})$</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> La stringa: A, B, BA, BB, AB, BBA, ABA, BAA.
+Lo analizziamo: A, B, BA, BB, AB, BBA, ABA, BAA.
+Dopo ogni virgola, osserviamo la sequenza di input finché non arriviamo alla stringa più breve che non è stata contrassegnata in precedenza.
+Poiché questa è la stringa di questo tipo più breve, tutti i suoi prefissi devono essersi verificati in precedenza.
+Quindi, possiamo costruire un albero di queste frasi.
+In particolare, la stringa composta da tutto tranne l&#x27;ultimo bit di questa stringa deve essersi verificata in precedenza.
+Codifichiamo questa frase fornendo la posizione del prefisso e il valore dell&#x27;ultimo simbolo.
+Pertanto, la stringa sopra sarebbe rappresentata come $(0,\text{A}),(0,\text{B}),(2,\text{A}),(2,\text{B}),(1,\text{B}),(4,\text{A}),(5,\text{A}),(3,\text{A})$.
+0000 0001 0100 0101 0011 1000 1010 0110.
+Indice massimo nel dizionario è $5 \implies 3 \text{ bit}$.</div>
+          <div class="fig-wrap"><img src="assets/slides/slide_274.jpg" alt="Slide 274" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p275">
+          <div class="slide-header">
+            <h2 class="slide-title">Esempio di LZ78</h2>
+            <span class="slide-num">Pag. 275</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>L&#x27;invio di un carattere non compresso in ogni frase comporta una perdita di efficienza</li>
+<li>In un primo passaggio, analizziamo la stringa e calcoliamo $c(n)$ sottostringhe</li>
+<li>Alleghiamo $\log[c(n)]$ bit ai puntatori nell&#x27;algoritmo</li>
+<li>In un secondo passaggio, calcoliamo i puntatori e produciamo la stringa codificata</li>
+<li>L&#x27;algoritmo può essere modificato in modo da richiedere un solo passaggio sulla stringa e utilizzare anche meno bit per i puntatori iniziali</li>
+<li>Questa variante, dovuta a Welch (LZW), è alla base della maggior parte delle implementazioni pratiche di LZ78, come compress su Unix, nella compressione dati nei modem e nel formato di file immagine GIF</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> L&#x27;invio di un carattere non compresso in ogni frase comporta una perdita di efficienza.
+In un primo passaggio, analizziamo la stringa e calcoliamo $c(n)$ sottostringhe.
+Assegniamo bit ai puntatori nell&#x27;algoritmo.
+In un secondo passaggio, calcoliamo i puntatori e produciamo la stringa codificata.
+L&#x27;algoritmo può essere modificato in modo che richieda un solo passaggio sulla stringa e utilizzi anche meno bit per i puntatori iniziali.
+Questa variazione, dovuta a Welch (LZW), è alla base delle implementazioni più pratiche di LZ78, come è compresso sul Unix, nella compressione nei modem, e nel formato di file immagine GIF.</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 275)</summary><img src="assets/slides/slide_275.jpg" alt="Slide 275" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p276">
+          <div class="slide-header">
+            <h2 class="slide-title">Esempio di LZW</h2>
+            <span class="slide-num">Pag. 276</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Prepopola il dizionario e inserisci nuovi pattern ogni volta</li>
+<li>Codifica il pattern già presente nel dizionario</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Prepopoliamo il dizionario e inseriamo nuovi pattern ogni volta
+Codifico il pattern già presente nel dizionario</div>
+          <div class="fig-wrap"><img src="assets/slides/slide_276.jpg" alt="Slide 276" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p277">
+          <div class="slide-header">
+            <h2 class="slide-title">Optimalità di LZ77 e LZ78</h2>
+            <span class="slide-num">Pag. 277</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Gli autori hanno dimostrato che LZ77 comprime qualsiasi stringa tanto quanto qualsiasi compressore a stati finiti che agisce su quella stringa</li>
+<li>Tuttavia, non hanno dimostrato che LZ77 raggiunge l&#x27;ottimalità asintotica</li>
+<li>cioè che il rapporto di compressione converge all&#x27;entropia per una sorgente ergodica</li>
+<li>Questo risultato è stato dimostrato da Wyner e Ziv, basandosi su un semplice lemma dovuto a Kac</li>
+<li>Il tempo medio di attesa necessario per osservare un particolare simbolo è il reciproco della probabilità del simbolo</li>
+<li>Di conseguenza, è probabile che vedremo le stringhe ad alta probabilità all&#x27;interno della finestra e codificheremo queste stringhe in modo efficiente</li>
+<li>Le stringhe che non troviamo all&#x27;interno della finestra hanno una bassa probabilità, quindi, asintoticamente, non influenzano la compressione ottenuta</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Gli autori hanno dimostrato che LZ77 comprimeva qualsiasi stringa così come qualsiasi compressore a stati finiti che agisce su quella stringa
+Tuttavia, non hanno dimostrato che LZ77 ha raggiunto l&#x27;ottimalità asintotica, cioè, che il rapporto di compressione converge all&#x27;entropia per una sorgente ergodica
+Questo risultato è stato dimostrato da Wyner e Ziv, basandosi su un semplice lemma dovuto a Kac
+il tempo medio di attesa per vedere un particolare simbolo è il reciproco della probabilità di un simbolo
+Pertanto, è probabile che vedremo le stringhe ad alta probabilità all&#x27;interno della finestra e codificheremo queste stringhe in modo efficiente
+Le stringhe che non troviamo all&#x27;interno della finestra hanno bassa probabilità, quindi asintoticamente non influenzano la compressione raggiunta</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 277)</summary><img src="assets/slides/slide_277.jpg" alt="Slide 277" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p278">
+          <div class="slide-header">
+            <h2 class="slide-title">Optimalità di LZ77 e LZ78</h2>
+            <span class="slide-num">Pag. 278</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>In LZ78 the input sequence is parsed into phrases, each phrase being the shortest string that has not been seen so far</li>
+<li>The proof of the optimality of LZ78 is very different from the proof for LZ77</li>
+<li>The essence is that</li>
+<li>the number of parsed phrases $c(n)$ cannot be too large if they are all distinct</li>
+<li>the probability of any sequence of symbols can be bounded by a function of the number of distinct phrases in the parsing of the sequence</li>
+<li>The Lempel-Ziv codes are simple examples of a universal code (i.e., a code that does not depend on the pdf of the source)</li>
+<li>This code can be used without knowledge of the source pdf and yet will achieve an asymptotic compression equal to the entropy rate of the source</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> In LZ78 la sequenza di input viene analizzata in frasi, ciascuna frase essendo la stringa più breve mai vista finora
+La dimostrazione dell&#x27;ottimalità di LZ78 è molto diversa dalla dimostrazione per LZ77
+l&#x27;essenza è quella
+il numero di frasi analizzate $c(n)$ non può essere troppo grande se sono tutte distinte
+la probabilità di qualsiasi sequenza di simboli può essere limitata da una funzione del numero di frasi distinte nell&#x27;analisi della sequenza
+Se $l(x^n)$ è la lunghezza di descrizione della lunghezza analizzata, allora $\limsup (1/n) l(x^n) \le H(X)$ con prob. 1 per ogni SP ergodico stazionario $\{X_i\}$
+1 codici Lempel-Ziv sono semplici esempi di un codice universale (cioè, un codice che non dipende dalla pdf della sorgente)
+Questo codice può essere utilizzato senza conoscere il pdf sorgente e tuttavia raggiungerà una compressione asintotica pari al tasso di entropia della sorgente</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 278)</summary><img src="assets/slides/slide_278.jpg" alt="Slide 278" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+      <div class="nav-bar"><a href="cap08.html">← Capitolo 08</a><a href="index.html">🏠 Indice Generale</a><a href="cap10.html">Capitolo 10 →</a></div>
+    </main>
+  </div>
+  <div class="modal" id="zoomModal" onclick="this.classList.remove('open')"><img id="zoomImg" src="" /></div>
+  <script>function openZoom(src){document.getElementById('zoomImg').src=src;document.getElementById('zoomModal').classList.add('open');}</script>
+</body></html>

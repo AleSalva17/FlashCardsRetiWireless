@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Capitolo 03 — Asymptotic Equipartition Property (AEP) — Libro IET Italiano</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+  <style>
+    :root { --bg:#0f172a; --panel:#1e293b; --card:#162032; --text:#f1f5f9; --muted:#94a3b8; --accent:#38bdf8; --green:#4ade80; --amber:#fbbf24; --border:#334155; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; background:var(--bg); color:var(--text); line-height:1.65; }
+    a { color:var(--accent); text-decoration:none; }
+    a:hover { text-decoration:underline; }
+    .layout { display:flex; min-height:100vh; }
+    .sidebar { width:310px; flex-shrink:0; background:#0b1220; border-right:1px solid var(--border); padding:20px 16px; position:sticky; top:0; height:100vh; overflow-y:auto; }
+    .sidebar h2 { font-size:14px; text-transform:uppercase; letter-spacing:0.6px; color:var(--accent); margin:0 0 12px; }
+    .toc-link { display:block; padding:6px 10px; border-radius:6px; font-size:13px; color:var(--muted); margin-bottom:2px; }
+    .toc-link:hover { background:var(--panel); color:var(--text); text-decoration:none; }
+    .main { flex:1; max-width:1040px; margin:0 auto; padding:28px 32px 64px; }
+    .nav-bar { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:12px 16px; background:var(--panel); border:1px solid var(--border); border-radius:10px; margin-bottom:24px; flex-wrap:wrap; }
+    .slide-card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:22px 24px; margin-bottom:22px; }
+    .slide-header { display:flex; justify-content:space-between; align-items:baseline; gap:12px; border-bottom:1px solid var(--border); padding-bottom:10px; margin-bottom:14px; }
+    .slide-num { font-family:monospace; font-size:12px; font-weight:700; color:var(--accent); background:rgba(56,189,248,0.12); padding:3px 9px; border-radius:999px; }
+    .slide-title { margin:0; font-size:20px; color:#fff; flex:1; }
+    .slide-body ul { padding-left:22px; margin:8px 0; }
+    .slide-body li { margin:5px 0; }
+    .slide-body p { margin:8px 0; }
+    .note-box { margin-top:14px; padding:12px 14px; background:rgba(251,191,36,0.1); border-left:4px solid var(--amber); border-radius:6px; font-size:14px; color:#fde68a; }
+    .fig-wrap { margin-top:16px; text-align:center; }
+    .fig-wrap img { max-width:100%; max-height:460px; border-radius:8px; border:1px solid var(--border); cursor:zoom-in; }
+    details.orig-slide { margin-top:12px; }
+    details.orig-slide summary { cursor:pointer; font-size:13px; color:var(--muted); user-select:none; }
+    details.orig-slide img { max-width:100%; margin-top:10px; border-radius:8px; border:1px solid var(--border); cursor:zoom-in; }
+    .search-box { width:100%; padding:10px 14px; border-radius:8px; border:1px solid var(--border); background:var(--panel); color:var(--text); font-size:15px; margin-bottom:20px; }
+    .cap-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(300px,1fr)); gap:16px; }
+    .cap-card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:16px 18px; display:block; }
+    .cap-card:hover { border-color:var(--accent); text-decoration:none; }
+    .modal { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.88); z-index:999; align-items:center; justify-content:center; padding:20px; }
+    .modal.open { display:flex; }
+    .modal img { max-width:95vw; max-height:92vh; border-radius:8px; }
+    @media (max-width: 900px) { .sidebar { display:none; } .main { padding:16px; } }
+  </style>
+</head>
+<body>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <div style="margin-bottom:14px;"><a href="index.html"><b>📚 Indice del Libro</b></a></div>
+      <h2>Capitolo 03 — Asymptotic Equipartition Property (AEP)</h2>
+      <a class="toc-link" href="#p68"><b>p.68</b> · Estimation and Information Theory</a><a class="toc-link" href="#p69"><b>p.69</b> · Asymptotic Equipartition Property</a><a class="toc-link" href="#p70"><b>p.70</b> · Esempio</a><a class="toc-link" href="#p71"><b>p.71</b> · Convergenza di RV</a><a class="toc-link" href="#p72"><b>p.72</b> · Teorema AEP</a><a class="toc-link" href="#p73"><b>p.73</b> · Insieme tipico</a><a class="toc-link" href="#p74"><b>p.74</b> · Insieme tipico (continuazione dimostrazione)</a><a class="toc-link" href="#p75"><b>p.75</b> · Conseguenza dell&#x27;AEP: Compressione dei dati</a><a class="toc-link" href="#p76"><b>p.76</b> · Conseguenza dell&#x27;AEP: Compressione dei dati</a><a class="toc-link" href="#p77"><b>p.77</b> · Conseguenza dell&#x27;AEP: Compressione dei dati</a><a class="toc-link" href="#p78"><b>p.78</b> · Conseguenza dell&#x27;AEP: Compressione dei dati</a><a class="toc-link" href="#p79"><b>p.79</b> · Teorema di compressione dei dati</a><a class="toc-link" href="#p80"><b>p.80</b> · Insiemi ad alta probabilità</a><a class="toc-link" href="#p81"><b>p.81</b> · Primo ordine nell&#x27;esponente</a>
+    </aside>
+    <main class="main">
+      <div class="nav-bar"><a href="cap02.html">← Capitolo 02</a><a href="index.html">🏠 Indice Generale</a><a href="cap04.html">Capitolo 04 →</a></div>
+      <h1 style="margin:0 0 6px;">Capitolo 03 — Asymptotic Equipartition Property (AEP)</h1>
+      <p style="color:var(--muted); margin:0 0 24px;">Parte I · Prof. Baruffa (lec03) · Pagine 68–81</p>
+      
+        <article class="slide-card" id="p68">
+          <div class="slide-header">
+            <h2 class="slide-title">Estimation and Information Theory</h2>
+            <span class="slide-num">Pag. 68</span>
+          </div>
+          <div class="slide-body"><p># Estimation and Information Theory</p>
+<h3>Lezione 03: Asymptotic equipartition property</h3>
+<p>A.A. 2022/23 (TIS2223)</p>
+<p>Giuseppe Baruffa (Mod. IT)</p>
+<p>Laurea Magistrale in Ingegneria Informatica e Robotica</p></div>
+          
+          <div class="fig-wrap"><img src="assets/slides/slide_068.jpg" alt="Slide 68" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p69">
+          <div class="slide-header">
+            <h2 class="slide-title">Asymptotic Equipartition Property</h2>
+            <span class="slide-num">Pag. 69</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Nella IT, l&#x27;analogo della legge dei grandi numeri è la AEP (Asymptotic Equipartition Property)</li>
+<li>La legge (debole) dei grandi numeri afferma che per RV i.i.d., $(1/n)\sum_{i=1}^n X_i$ è vicino al suo valore atteso $E\{X\}$ per valori elevati di $n$</li>
+<li>La AEP afferma che $(1/n)\log[1/p(X_1, X_2, ..., X_n)]$ è vicino all&#x27;entropia $H$, dove $X_1, X_2, ..., X_n$ sono RV i.i.d. e $p(X_1, X_2, ..., X_n)$ è la probabilità di osservare la sequenza $X_1, X_2, ..., X_n$</li>
+<li>Pertanto, $p(X_1, X_2, ..., X_n)$ di una sequenza osservata sarà vicina a $2^{-nH}$</li>
+<li>Questo divide tutte le sequenze in due insiemi: l&#x27;insieme tipico, dove l&#x27;entropia campionaria è vicina all&#x27;entropia reale, e l&#x27;insieme non tipico, che contiene le altre sequenze</li>
+<li>Qualsiasi proprietà dimostrata per le sequenze tipiche sarà quindi vera con alta probabilità e determinerà il comportamento medio di un campione ampio</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> l&#x27;analogo della legge dei grandi numeri è la proprietà di equipartizione asintotica
+La legge (debole) dei grandi numeri afferma che per var. al. i.i.d., $(1/n)\sum_{i=1}^n X_i$ è vicino al suo valore atteso (per valori elevati di $n$)
+afferma che $(1/n)\log[1/p(X_1,X_2,...,X_n)]$ è vicino all&#x27;entropia $H$, dove $X_1,X_2,...,X_n$ sono var. al. i.i.d. e $p(X_1,X_2,...,X_n)$ è la probabilità di osservare la successione $X_1,X_2,...,X_n$
+Quindi: $p(X_1,X_2,...,X_n)$ di una sequenza osservata sarà vicina a $2^{-nH}$
+in due insiemi
+dove l&#x27;entropia campionaria è vicina all&#x27;entropia reale
+Qualsiasi proprietà dimostrata per le sequenze tipiche sarà quindi vera con alta probabilità e determinerà il comportamento medio di un campione ampio</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 69)</summary><img src="assets/slides/slide_069.jpg" alt="Slide 69" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p70">
+          <div class="slide-header">
+            <h2 class="slide-title">Esempio</h2>
+            <span class="slide-num">Pag. 70</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Sia la RV $X \in \{0, 1\}$ con una PMF definita da $p(1)=p$ e $p(0)=q$</li>
+<li>Se $X_1, X_2, ..., X_n$ sono i.i.d. secondo $p(x)$, la probabilità di una sequenza $x_1, x_2, ..., x_n$ è $\prod_{i=1}^n p(x_i)$</li>
+<li>Es., la probabilità della sequenza $(1,0,1,1,0,1)$ è $p^{\sum X_i} q^{n - \sum X_i} = p^4 q^2$</li>
+<li>Chiaramente, non tutte le $2^n$ sequenze di lunghezza $n$ sono equiprobabili</li>
+<li>Vogliamo predire la probabilità della sequenza osservata</li>
+<li>È la probabilità $p(X_1, X_2, ..., X_n)$ degli esiti $X_1, X_2, ..., X_n$, dove $X_1, X_2, ..., X_n$ sono i.i.d. $\sim p(x)$</li>
+<li>Autoreferenziale, ma ben definito: stiamo chiedendo la probabilità di un evento estratto secondo la stessa distribuzione di probabilità</li>
+<li>Risulta che $p(X_1, X_2, ..., X_n)$ è vicina a $2^{-nH}$ con alta probabilità</li>
+<li>&quot;Quasi tutti gli eventi sono quasi ugualmente sorprendenti&quot;, ovvero</li>
+</ul>
+<p>$$\Pr\{ (X_1, X_2, ..., X_n) : p(X_1, X_2, ..., X_n) = 2^{-n(H\pm\epsilon)} \} \approx 1$$</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Siano con
+secondo
+Ad esempio,
+Chiaramente, di lunghezza $n$ sono equiprobabili
+Vogliamo predire la probabilità della sequenza osservata
+degli esiti
+Autoreferenziale, ma ben definito = chiediamo la probabilità di un evento estratto secondo la stessa distribuzione di probabilità
+Risulta che per $p(X_1, X_2, ..., X_n)$ è vicino a $2^{-nH}$ con alta probabilità
+&quot;Quasi tutti gli eventi sono quasi ugualmente sorprendenti&quot;, cioè</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 70)</summary><img src="assets/slides/slide_070.jpg" alt="Slide 70" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p71">
+          <div class="slide-header">
+            <h2 class="slide-title">Convergenza di RV</h2>
+            <span class="slide-num">Pag. 71</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Nell&#x27;esempio stiamo semplicemente dicendo che il numero di $1$ nella sequenza è vicino a $np$ (con alta probabilità), e tutte queste sequenze hanno (approssimativamente) la stessa probabilità $2^{-nH(p)}$</li>
+</ul>
+<ul>
+<li>Convergenza di RV: Data una sequenza di RV, $X_1, X_2, ...,$ diciamo che converge ad una RV $X$</li>
+</ul>
+<p>1. in probabilità se per ogni $\epsilon>0$, $\lim_{\varepsilon\to 0} \Pr\{|X_n-X|>\varepsilon\}=0$</p>
+<p>2. in media quadratica se $\lim_{n\to\infty} E(X_n-X)^2=0$</p>
+<p>3. con probabilità 1 (anche quasi certamente) se $\Pr\{\lim_{n\to\infty} X_n=X\}=1$</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Nell&#x27;esempio stiamo dicendo che il numero di $1$ nella sequenza
+è vicino a $np$ (con alta probabilità), e tutte queste sequenze hanno (approssimativamente) la stessa probabilità $2^{-nH(p)}$
+diciamo
+che converge ad una var. al.
+se per ogni
+in media quadratica se
+quasi sicuramente</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 71)</summary><img src="assets/slides/slide_071.jpg" alt="Slide 71" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p72">
+          <div class="slide-header">
+            <h2 class="slide-title">Teorema AEP</h2>
+            <span class="slide-num">Pag. 72</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Teorema: Se $X_1, X_2, ...$ sono i.i.d. $\sim p(x)$, allora</li>
+</ul>
+<p>$$-\frac{1}{n} \log p(X_1, X_2, ..., X_n) \to H(X) \quad \text{in probabilità.}$$</p>
+<ul>
+<li>Dimostrazione: Le funzioni di RV indipendenti sono anch&#x27;esse RV indipendenti.</li>
+</ul>
+<p>Quindi, poiché le $X_i$ sono i.i.d., lo sono anche $\log p(X_i)$.</p>
+<p>Di conseguenza, per la legge debole dei grandi numeri,</p>
+<p>$$-\frac{1}{n} \log p(X_1, X_2, ..., X_n) = -\frac{1}{n} \sum_i \log p(X_i)$$</p>
+<p>$$\to -E \log p(X) \quad \text{in probabilità}$$</p>
+<p>$$= H(X),$$</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Funzioni di var. al. indipendenti sono anch&#x27;esse var. al. indip. 
+Quindi, poiché le $X_i$ sono i.i.d., lo sono anche $\log p(X_i)$.
+Quindi, per la legge debole dei grandi numeri,</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 72)</summary><img src="assets/slides/slide_072.jpg" alt="Slide 72" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p73">
+          <div class="slide-header">
+            <h2 class="slide-title">Insieme tipico</h2>
+            <span class="slide-num">Pag. 73</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>L&#x27;insieme tipico $A_\varepsilon^{(n)}$ rispetto a $p(x)$ è l&#x27;insieme delle sequenze $(X_1, X_2, ..., X_n) \in \mathcal{X}^n$ con la proprietà</li>
+</ul>
+<p>$$2^{-n(H(X)+\epsilon)} \leq p(x_1, x_2, ..., x_n) \leq 2^{-n(H(X)-\epsilon)}.$$</p>
+<ul>
+<li>Teorema: l&#x27;insieme tipico $A_\varepsilon^{(n)}$ ha le seguenti proprietà</li>
+</ul>
+<p>1. Se $(X_1, X_2, ..., X_n) \in A_\varepsilon^{(n)}$, allora $H(X)-\varepsilon \leq -(1/n)\log p(X_1, X_2, ..., X_n) \leq H(X)+\varepsilon$</p>
+<p>2. $\Pr\{A_\varepsilon^{(n)}\} > 1-\varepsilon$ per $n$ sufficientemente grande</p>
+<p>3. $|A_\varepsilon^{(n)}| \leq 2^{n(H(X)+\varepsilon)}$, dove $|A|$ indica il numero di elementi nell&#x27;insieme $A$</p>
+<p>4. $|A_\varepsilon^{(n)}| \geq (1-\varepsilon) 2^{n(H(X)+\varepsilon)}$ per $n$ sufficientemente grande</p>
+<p>Pertanto, l&#x27;insieme tipico ha probabilità quasi 1, tutti i suoi elementi sono quasi equiprobabili e il numero dei suoi elementi è quasi $2^{nH}$</p>
+<ul>
+<li>Dimostrazione: (1) è immediata dalla definizione di $A_\varepsilon^{(n)}$</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> rispetto a $p(x)$ è l&#x27;insieme delle successioni
+l&#x27;insieme tipico
+se $A_\varepsilon^{(n)}$ allora
+sufficientemente grande
+indica il numero
+sufficientemente grandi
+Pertanto, l&#x27;insieme tipico ha probabilità quasi $1$, tutti i suoi elementi
+sono quasi equiprobabili e il numero dei suoi elementi è quasi $2^{nH}$</div>
+          <div class="fig-wrap"><img src="assets/slides/slide_073.jpg" alt="Slide 73" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p74">
+          <div class="slide-header">
+            <h2 class="slide-title">Insieme tipico (continuazione dimostrazione)</h2>
+            <span class="slide-num">Pag. 74</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>(2) segue dal Teorema AEP, poiché $\Pr[(X_1, X_2, \dots, X_n) \in A_\epsilon^{(n)}]$ tende a $1$ per $n \to \infty$. Quindi, per ogni $\delta > 0$, esiste un $n_0$ tale che per tutti gli $n \ge n_0$, si ha</li>
+</ul>
+<p>$$\Pr \left\{ \left| -\frac{1}{n} \log p(X_1, X_2, \dots, X_n) - H(X) \right| < \epsilon \right\} > 1 - \delta.$$</p>
+<p>Ponendo $\delta = \epsilon$, si ottiene la seconda parte del teorema.</p>
+<ul>
+<li>Per dimostrare (3)</li>
+</ul>
+<p>$$1 = \sum_{\mathbf{x} \in \mathcal{X}^n} p(\mathbf{x}) \ge \sum_{\mathbf{x} \in A_\epsilon^{(n)}} p(\mathbf{x}) \ge \sum_{\mathbf{x} \in A_\epsilon^{(n)}} 2^{-n(H(X) + \epsilon)} = 2^{-n(H(X) + \epsilon)} |A_\epsilon^{(n)}|, \implies |A_\epsilon^{(n)}| \le 2^{n(H(X) + \epsilon)}.$$</p>
+<ul>
+<li>Per (4), per $n$ sufficientemente grande, $\Pr\{A_\epsilon^{(n)}\} > 1 - \epsilon$, cosicché</li>
+</ul>
+<p>$$1 - \epsilon < \Pr\{A_\epsilon^{(n)}\} \le \sum_{\mathbf{x} \in A_\epsilon^{(n)}} 2^{-n(H(X) - \epsilon)} = 2^{-n(H(X) - \epsilon)} |A_\epsilon^{(n)}|, \implies |A_\epsilon^{(n)}| \ge (1 - \epsilon) 2^{n(H(X) - \epsilon)}.$$</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Trascrizione delle annotazioni manoscritte:
+- &quot;segue dal teorema AEP,&quot;
+- &quot;poiché&quot;
+- &quot;per&quot;
+- &quot;Quindi,&quot;
+- &quot;tale che&quot;
+- &quot;per ogni&quot;
+- &quot;Posto&quot;
+- &quot;si ottiene la seconda parte del teorema&quot;
+- &quot;Per dimostrare&quot;
+- box verde con etichetta: &quot;from definition of typical set&quot;
+- &quot;per n sufficientemente grandi&quot;
+- &quot;cosicché&quot;
+- secondo box verde con etichetta: &quot;from definition of typical set&quot;</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 74)</summary><img src="assets/slides/slide_074.jpg" alt="Slide 74" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p75">
+          <div class="slide-header">
+            <h2 class="slide-title">Conseguenza dell&#x27;AEP: Compressione dei dati</h2>
+            <span class="slide-num">Pag. 75</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Siano $X_1, X_2, \dots, X_n$ v.a. i.i.d. $\sim p(x)$</li>
+<li>Desideriamo trovare brevi descrizioni per tali sequenze di v.a.</li>
+<li>Dividiamo in 2 insiemi: l&#x27;insieme tipico $A_\epsilon^{(n)}$ e il suo complementare $A_\epsilon^{(n)c}$</li>
+</ul>
+<p><em>(Diagramma che rappresenta l&#x27;intero spazio $\mathcal{X}^n$ di $|\mathcal{X}|^n$ elementi, suddiviso nell&#x27;insieme non tipico e nell&#x27;insieme tipico $A_\epsilon^{(n)}$ contenente $2^{n(H+\epsilon)}$ elementi)</em></p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Annotazioni manoscritte:
+- &quot;Siano&quot;
+- &quot;Desideriamo trovare brevi descrizioni per tali sequenze di var. al.&quot;</div>
+          <div class="fig-wrap"><img src="assets/slides/slide_075.jpg" alt="Slide 75" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p76">
+          <div class="slide-header">
+            <h2 class="slide-title">Conseguenza dell&#x27;AEP: Compressione dei dati</h2>
+            <span class="slide-num">Pag. 76</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Ordinare tutti gli elementi in ogni insieme secondo un certo ordine (ad es. lessicografico)</li>
+<li>Rappresentare ogni sequenza di $A_\epsilon^{(n)}$ con il suo indice nell&#x27;insieme</li>
+<li>Poiché ci sono $\le 2^{n(H+\epsilon)}$ sequenze in $A_\epsilon^{(n)}$, l&#x27;indicizzazione non richiede più di $n(H+\epsilon)+1$ bit</li>
+<li>Il bit in più potrebbe essere necessario poiché $n(H+\epsilon)$ potrebbe non essere un intero</li>
+<li>Prefissiamo tutte queste sequenze con uno &quot;0&quot;, dando una lunghezza totale $\le n(H+\epsilon)+2$ bit per rappresentare ogni sequenza in $A_\epsilon^{(n)}$</li>
+</ul>
+<p>*(Rappresentazione grafica degli insiemi con le rispettive descrizioni:</p>
+<ul>
+<li>Insieme non tipico: lunghezza di descrizione $n \log |\mathcal{X}| + 2$ bit</li>
+<li>Insieme tipico: lunghezza di descrizione $n(H + \epsilon) + 2$ bit)*</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Annotazioni manoscritte:
+- &quot;Ordinare tutti gli elementi in ogni insieme in un certo ordine (es. lessicografico)&quot;
+- &quot;Rappresentare ogni sequenza&quot;
+- &quot;con il suo indice nell&#x27;insieme&quot;
+- &quot;Poiché ci sono&quot;
+- &quot;sequenze in&quot;
+- &quot;l&#x27;indicizzazione non richiede più&quot;
+- &quot;Il bit in più potrebbe essere necessario poiché&quot;
+- &quot;potrebbe non essere un numero intero&quot;
+- &quot;Prefissiamo tutte le sequenze con uno 0&quot;
+- &quot;per rappresentare ogni sequenza in&quot;</div>
+          <div class="fig-wrap"><img src="assets/slides/slide_076.jpg" alt="Slide 76" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p77">
+          <div class="slide-header">
+            <h2 class="slide-title">Conseguenza dell&#x27;AEP: Compressione dei dati</h2>
+            <span class="slide-num">Pag. 77</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Indicizziamo ogni sequenza non in $A_\epsilon^{(n)}$ utilizzando $\le n \log |\mathcal{X}| + 1$ bit</li>
+<li>Prefissando questi indici con &quot;1&quot;, abbiamo un codice per le sequenze in $\mathcal{X}^n$</li>
+<li>Notare le seguenti caratteristiche dello schema di codifica sopra descritto:</li>
+<li>Il codice è <strong>biunivoco (one-to-one)</strong> e facilmente decodificabile</li>
+<li>Il bit iniziale funge da bit di flag per indicare la lunghezza della codeword che segue</li>
+<li>L&#x27;enumerazione a forza bruta dell&#x27;<strong>insieme atipico</strong> $A_\epsilon^{(n)c}$, senza considerare $|A_\epsilon^{(n)c}| < |\mathcal{X}^n|$, sorprendentemente fornisce una descrizione efficiente</li>
+<li>Le sequenze tipiche hanno descrizioni brevi di lunghezza $\approx nH$</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Annotazioni manoscritte:
+- &quot;Indicizziamo ogni sequenza non in&quot;
+- &quot;utilizzando&quot;
+- &quot;Prefissando questi indici con&quot;
+- &quot;abbiamo un codice per le seq. in&quot;
+- &quot;Notare le seguenti caratteristiche dello schema di codifica di cui sopra&quot;
+- &quot;e facilmente codificabile&quot;
+- &quot;Il bit iniziale funge da flag per indicare la lunghezza della codeword che segue&quot;
+- &quot;l&#x27;enumerazione Brute-force&quot;
+- &quot;senza considerare&quot;
+- &quot;fornisce una descrizione sufficiente&quot;
+- &quot;Le sequenze tipiche hanno brevi descrizioni di lunghezza $\approx nH$&quot;</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 77)</summary><img src="assets/slides/slide_077.jpg" alt="Slide 77" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p78">
+          <div class="slide-header">
+            <h2 class="slide-title">Conseguenza dell&#x27;AEP: Compressione dei dati</h2>
+            <span class="slide-num">Pag. 78</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>$x^n$ è la sequenza $x_1, x_2, \dots, x_n$, $l(x^n)$ è la lunghezza della codeword corrispondente</li>
+<li>Se $n$ è sufficientemente grande tale che $\Pr\{A_\epsilon^{(n)}\} \ge 1 - \epsilon$, il valore atteso $E(l(X^n))$ è</li>
+</ul>
+<p>$$\begin{aligned}
+E(l(X^n)) &= \sum_{x^n} p(x^n) l(x^n) = \sum_{x^n \in A_\epsilon^{(n)}} p(x^n) l(x^n) + \sum_{x^n \in A_\epsilon^{(n)c}} p(x^n) l(x^n) \\
+&\le \sum_{x^n \in A_\epsilon^{(n)}} p(x^n)(n(H + \epsilon) + 2) + \sum_{x^n \in A_\epsilon^{(n)c}} p(x^n)(n \log |\mathcal{X}| + 2) \\
+&= \Pr\{A_\epsilon^{(n)}\} (n(H + \epsilon) + 2) + \Pr\{A_\epsilon^{(n)c}\} (n \log |\mathcal{X}| + 2) \\
+&\le n(H + \epsilon) + \epsilon n(\log |\mathcal{X}|) + 2 = n(H + \epsilon'),
+\end{aligned}$$</p>
+<ul>
+<li>$\epsilon' = \epsilon + \epsilon \log |\mathcal{X}| + 2/n$ può essere reso arbitrariamente piccolo da una scelta appropriata di $\epsilon$ seguita da un&#x27;appropriata scelta di $n$</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Annotazioni manoscritte:
+- &quot;è la seq.&quot;
+- &quot;è la lunghezza corrisp. della codeword&quot;
+- &quot;è suff. grande in modo che&quot;
+- freccia verso $\sum_{x^n \in A_\epsilon^{(n)}} p(x^n)$: &quot;somma delle prob. del set tipico&quot;
+- freccia verso $|\mathcal{X}|$: &quot;cardinalità di X&quot;
+- correzione su $\Pr\{A_\epsilon^{(n)c}\}$: corretto/indicato come $\epsilon$ (invece di $1-\epsilon$)
+- nota in rosso: &quot;per n grande, trascura il piccolo $2\epsilon$ / For n large, neglect small $2\epsilon$&quot;
+- &quot;può essere reso arbitrariamente piccolo da una scelta appropriata di $\epsilon$ seguita da una scelta appropriata di $n$&quot;</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 78)</summary><img src="assets/slides/slide_078.jpg" alt="Slide 78" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p79">
+          <div class="slide-header">
+            <h2 class="slide-title">Teorema di compressione dei dati</h2>
+            <span class="slide-num">Pag. 79</span>
+          </div>
+          <div class="slide-body"><ul>
+<li><strong>Teorema:</strong> Sia $X^n$ i.i.d. $\sim p(x)$ e $\epsilon > 0$. Allora esiste un codice che mappa sequenze $x^n$ di lunghezza $n$ in stringhe binarie tali che la mappatura sia <strong>biunivoca (one-to-one)</strong> (e quindi invertibile) e, per $n$ sufficientemente grande,</li>
+</ul>
+<p>$$E\left[ \frac{1}{n} l(X^n) \right] \le H(X) + \epsilon$$</p>
+<ul>
+<li><strong>Dimostrazione:</strong> Appena provata nelle slide precedenti</li>
+</ul>
+<ul>
+<li>Quindi, possiamo rappresentare le sequenze $X^n$ usando $nH(X)$ bit (in media)</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Annotazioni manoscritte:
+- &quot;Sia&quot;
+- &quot;Allora esiste un codice che&quot;
+- &quot;mappa sequenze $x^n$ di lunghezza $n$ in stringhe binarie tali che la mappatura sia&quot;
+- &quot;(e quindi invertibile)&quot;
+- &quot;e, per $n$ sufficientemente grande,&quot;
+- &quot;Possiamo rappresentare le sequenze $X^n$ utilizzando $n H(X)$ bits (in media)&quot;</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 79)</summary><img src="assets/slides/slide_079.jpg" alt="Slide 79" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p80">
+          <div class="slide-header">
+            <h2 class="slide-title">Insiemi ad alta probabilità</h2>
+            <span class="slide-num">Pag. 80</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Dalla definizione di $A_\epsilon^{(n)}$, esso è un piccolo insieme che contiene la maggior parte della probabilità</li>
+<li>Ma non è chiaro se sia il più piccolo insieme con tale proprietà</li>
+<li>$\forall n=1,2,\dots$, sia $B_\delta^{(n)} \subset \mathcal{X}^n$ il più piccolo insieme tale che $\Pr\{B_\delta^{(n)}\} \ge 1-\delta$</li>
+<li>$B_\delta^{(n)}$ deve avere un&#x27;intersezione significativa con $A_\epsilon^{(n)}$ e pertanto deve contenere all&#x27;incirca lo stesso numero di elementi</li>
+</ul>
+<ul>
+<li><strong>Teorema</strong>: Siano $X_1, X_2, \dots, X_n$ i.i.d. $\sim p(x)$. Per $\delta < 1/2$ e per qualsiasi $\delta' > 0$, se $\Pr\{B_\delta^{(n)}\} > 1-\delta$, allora</li>
+</ul>
+<p>$$\frac{1}{n} \log |B_\delta^{(n)}| > H - \delta' \quad \text{per } n \text{ sufficientemente grande.}$$</p>
+<p>Quindi, $B_\delta^{(n)}$ deve contenere almeno $2^{nH}$ elementi, <em>al primo ordine nell&#x27;esponente</em></p>
+<ul>
+<li>Ma $A_\epsilon^{(n)}$ ha $2^{n(H \pm \epsilon)}$ elementi, quindi ha all&#x27;incirca la stessa dimensione del più piccolo insieme ad alta probabilità</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Note a margine e sopra il testo:
+- &quot;Dalla def. di: è un piccolo insieme che contiene la maggior parte della probabilità&quot;
+- &quot;Ma non è chiaro se sia il set più piccolo di questo tipo&quot;
+- &quot;sia l&#x27;insieme più piccolo con&quot;
+- &quot;deve avere intersezione significativa con e quindi deve avere all&#x27;incirca altrettanti elementi&quot;
+- &quot;Siano&quot;, &quot;Per e qualsiasi&quot;, &quot;allora&quot;
+- &quot;Quindi, deve avere almeno al primo ordine nell&#x27;esponente&quot;
+- &quot;quindi all&#x27;incirca ha le stesse dim. del set più piccolo ad alta prob.&quot;</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 80)</summary><img src="assets/slides/slide_080.jpg" alt="Slide 80" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p81">
+          <div class="slide-header">
+            <h2 class="slide-title">Primo ordine nell&#x27;esponente</h2>
+            <span class="slide-num">Pag. 81</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>La notazione $a_n \doteq b_n$ indica che $\lim_{n \to \infty} \frac{1}{n} \log \frac{a_n}{b_n} = 0$.</li>
+<li>Quindi, $a_n$ e $b_n$ sono uguali al primo ordine nell&#x27;esponente</li>
+<li>Dunque, ribadiamo che se $\delta_n \to 0$ ed $\epsilon_n \to 0$, allora</li>
+</ul>
+<p>$$|B_{\delta_n}^{(n)}| \doteq |A_{\epsilon_n}^{(n)}| \doteq 2^{nH}$$</p>
+<ul>
+<li>Ad esempio, per illustrare la differenza tra $A_\epsilon^{(n)}$ e $B_\delta^{(n)}$, consideriamo una sequenza di Bernoulli $X_1, X_2, \dots, X_n$ con parametro $p = 0.9$</li>
+<li>Una variabile aleatoria di Bernoulli($\vartheta$) è una variabile aleatoria binaria che vale 1 con probabilità $\vartheta$, ossia $p(1) = \vartheta$</li>
+<li>Le sequenze tipiche in questo caso sono quelle in cui il numero di 1 è prossimo al 90%</li>
+<li>Tuttavia, questo non include la singola sequenza più probabile in assoluto, che è la sequenza composta da soli 1</li>
+<li>L&#x27;insieme $B_\delta^{(n)}$ include tutte le sequenze più probabili e pertanto include la sequenza di soli 1</li>
+<li>Il Teorema implica che $A_\epsilon^{(n)}$ e $B_\delta^{(n)}$ devono entrambi contenere le sequenze con circa il 90% di 1, e i due insiemi hanno dimensioni quasi uguali</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Annotazioni manoscritte:
+- &quot;Quindi, sono uguali&quot;
+- &quot;Quindi, ribadiamo che&quot;
+- &quot;per illustrare la differenza tra&quot;, &quot;consideriamo una successione di Bernoulli&quot;
+- &quot;Una v.a.&quot;, &quot;è una var. al. bin&quot;, &quot;$p(1) = \vartheta$&quot;
+- &quot;Tuttavia, questo non include la sequenza tipica più probabile, che è la seq. di tutti 1&quot;
+- &quot;L&#x27;insieme comprende tutte le successioni più probabili e quindi include le sequenze di tutti gli 1&quot;
+- &quot;Il teorema implica che&quot;, &quot;devono entrambi contenere le successioni che hanno il 90% degli 1, e i due insiemi hanno dimensioni quasi uguali&quot;</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 81)</summary><img src="assets/slides/slide_081.jpg" alt="Slide 81" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+      <div class="nav-bar"><a href="cap02.html">← Capitolo 02</a><a href="index.html">🏠 Indice Generale</a><a href="cap04.html">Capitolo 04 →</a></div>
+    </main>
+  </div>
+  <div class="modal" id="zoomModal" onclick="this.classList.remove('open')"><img id="zoomImg" src="" /></div>
+  <script>function openZoom(src){document.getElementById('zoomImg').src=src;document.getElementById('zoomModal').classList.add('open');}</script>
+</body></html>

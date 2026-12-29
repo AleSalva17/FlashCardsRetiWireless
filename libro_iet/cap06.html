@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Capitolo 06 — Codes: Huffman, Fano e Shannon-Fano-Elias — Libro IET Italiano</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+  <style>
+    :root { --bg:#0f172a; --panel:#1e293b; --card:#162032; --text:#f1f5f9; --muted:#94a3b8; --accent:#38bdf8; --green:#4ade80; --amber:#fbbf24; --border:#334155; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; background:var(--bg); color:var(--text); line-height:1.65; }
+    a { color:var(--accent); text-decoration:none; }
+    a:hover { text-decoration:underline; }
+    .layout { display:flex; min-height:100vh; }
+    .sidebar { width:310px; flex-shrink:0; background:#0b1220; border-right:1px solid var(--border); padding:20px 16px; position:sticky; top:0; height:100vh; overflow-y:auto; }
+    .sidebar h2 { font-size:14px; text-transform:uppercase; letter-spacing:0.6px; color:var(--accent); margin:0 0 12px; }
+    .toc-link { display:block; padding:6px 10px; border-radius:6px; font-size:13px; color:var(--muted); margin-bottom:2px; }
+    .toc-link:hover { background:var(--panel); color:var(--text); text-decoration:none; }
+    .main { flex:1; max-width:1040px; margin:0 auto; padding:28px 32px 64px; }
+    .nav-bar { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:12px 16px; background:var(--panel); border:1px solid var(--border); border-radius:10px; margin-bottom:24px; flex-wrap:wrap; }
+    .slide-card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:22px 24px; margin-bottom:22px; }
+    .slide-header { display:flex; justify-content:space-between; align-items:baseline; gap:12px; border-bottom:1px solid var(--border); padding-bottom:10px; margin-bottom:14px; }
+    .slide-num { font-family:monospace; font-size:12px; font-weight:700; color:var(--accent); background:rgba(56,189,248,0.12); padding:3px 9px; border-radius:999px; }
+    .slide-title { margin:0; font-size:20px; color:#fff; flex:1; }
+    .slide-body ul { padding-left:22px; margin:8px 0; }
+    .slide-body li { margin:5px 0; }
+    .slide-body p { margin:8px 0; }
+    .note-box { margin-top:14px; padding:12px 14px; background:rgba(251,191,36,0.1); border-left:4px solid var(--amber); border-radius:6px; font-size:14px; color:#fde68a; }
+    .fig-wrap { margin-top:16px; text-align:center; }
+    .fig-wrap img { max-width:100%; max-height:460px; border-radius:8px; border:1px solid var(--border); cursor:zoom-in; }
+    details.orig-slide { margin-top:12px; }
+    details.orig-slide summary { cursor:pointer; font-size:13px; color:var(--muted); user-select:none; }
+    details.orig-slide img { max-width:100%; margin-top:10px; border-radius:8px; border:1px solid var(--border); cursor:zoom-in; }
+    .search-box { width:100%; padding:10px 14px; border-radius:8px; border:1px solid var(--border); background:var(--panel); color:var(--text); font-size:15px; margin-bottom:20px; }
+    .cap-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(300px,1fr)); gap:16px; }
+    .cap-card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:16px 18px; display:block; }
+    .cap-card:hover { border-color:var(--accent); text-decoration:none; }
+    .modal { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.88); z-index:999; align-items:center; justify-content:center; padding:20px; }
+    .modal.open { display:flex; }
+    .modal img { max-width:95vw; max-height:92vh; border-radius:8px; }
+    @media (max-width: 900px) { .sidebar { display:none; } .main { padding:16px; } }
+  </style>
+</head>
+<body>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <div style="margin-bottom:14px;"><a href="index.html"><b>📚 Indice del Libro</b></a></div>
+      <h2>Capitolo 06 — Codes: Huffman, Fano e Shannon-Fano-Elias</h2>
+      <a class="toc-link" href="#p148"><b>p.148</b> · Estimation and Information Theory - Lezione 06: Codici</a><a class="toc-link" href="#p149"><b>p.149</b> · Codici di Huffman</a><a class="toc-link" href="#p150"><b>p.150</b> · Esempio</a><a class="toc-link" href="#p151"><b>p.151</b> · Esempio</a><a class="toc-link" href="#p152"><b>p.152</b> · Esempio</a><a class="toc-link" href="#p153"><b>p.153</b> · Equivalenza tra Source Coding e &quot;20 questions&quot;</a><a class="toc-link" href="#p154"><b>p.154</b> · Equivalence of source coding and &quot;20 questions&quot;</a><a class="toc-link" href="#p155"><b>p.155</b> · Codifica di Huffman per codeword pesate</a><a class="toc-link" href="#p156"><b>p.156</b> · Codici di Huffman e domande &quot;slice&quot; (codici alfabetici)</a><a class="toc-link" href="#p157"><b>p.157</b> · Esempio</a><a class="toc-link" href="#p158"><b>p.158</b> · Codici di Huffman e codici di Shannon</a><a class="toc-link" href="#p159"><b>p.159</b> · Esempio</a><a class="toc-link" href="#p160"><b>p.160</b> · Codici di Fano</a><a class="toc-link" href="#p161"><b>p.161</b> · Ottimalità dei codici di Huffman</a><a class="toc-link" href="#p162"><b>p.162</b> · Codici canonici</a><a class="toc-link" href="#p163"><b>p.163</b> · Dimostrazione (continua)</a><a class="toc-link" href="#p164"><b>p.164</b> · Codici canonici e riduzioni</a><a class="toc-link" href="#p165"><b>p.165</b> · Teorema sull&#x27;ottimalità</a><a class="toc-link" href="#p166"><b>p.166</b> · Codice Shannon-Fano-Elias</a><a class="toc-link" href="#p167"><b>p.167</b> · Codice Shannon-Fano-Elias</a><a class="toc-link" href="#p168"><b>p.168</b> · Codice Shannon-Fano-Elias</a><a class="toc-link" href="#p169"><b>p.169</b> · Esempio: caso diadico</a><a class="toc-link" href="#p170"><b>p.170</b> · Esempio: caso non diadico</a><a class="toc-link" href="#p171"><b>p.171</b> · Ottimalità dei codici di Shannon</a>
+    </aside>
+    <main class="main">
+      <div class="nav-bar"><a href="cap05.html">← Capitolo 05</a><a href="index.html">🏠 Indice Generale</a><a href="cap07.html">Capitolo 07 →</a></div>
+      <h1 style="margin:0 0 6px;">Capitolo 06 — Codes: Huffman, Fano e Shannon-Fano-Elias</h1>
+      <p style="color:var(--muted); margin:0 0 24px;">Parte I · Prof. Baruffa (lec06) · Pagine 148–171</p>
+      
+        <article class="slide-card" id="p148">
+          <div class="slide-header">
+            <h2 class="slide-title">Estimation and Information Theory - Lezione 06: Codici</h2>
+            <span class="slide-num">Pag. 148</span>
+          </div>
+          <div class="slide-body"><p>Estimation and Information Theory</p>
+<p>Lezione 06: Codici</p>
+<p>A.Y. 2022/23 (TIS2223)</p>
+<p>Giuseppe Baruffa (Mod. IT)</p>
+<p>Computer Engineering and Robotics MD</p></div>
+          
+          <div class="fig-wrap"><img src="assets/slides/slide_148.jpg" alt="Slide 148" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p149">
+          <div class="slide-header">
+            <h2 class="slide-title">Codici di Huffman</h2>
+            <span class="slide-num">Pag. 149</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Un codice prefisso ottimale (lunghezza attesa minima) per una data PMF può essere costruito mediante un semplice algoritmo scoperto da David Huffman negli anni &#x27;50</li>
+<li>Dimostreremo che nessun altro codice per lo stesso alfabeto può avere una lunghezza attesa inferiore a questo codice</li>
+<li>Prima di fornire qualsiasi dimostrazione formale, introduciamo i codici di Huffman con alcuni esempi</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Un codice prefisso ottimale (lunghezza minima prevista) per una data PMF può essere costruito mediante un semplice algoritmo scoperto da David Huffman negli anni &#x27;50
+Dimostreremo che qualsiasi altro codice per lo stesso alfabeto non può avere una lunghezza attesa inferiore a questo codice
+L&#x27;ottimalità è dal punto di vista della lunghezza, vogliamo un codice che comprime.</div>
+          <div class="fig-wrap"><img src="assets/slides/slide_149.jpg" alt="Slide 149" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p150">
+          <div class="slide-header">
+            <h2 class="slide-title">Esempio</h2>
+            <span class="slide-num">Pag. 150</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Consideriamo una RV $X \in \mathcal{X} = \{1, 2, 3, 4, 5\}$ con PMF $(0.25, 0.25, 0.2, 0.15, 0.15)$</li>
+<li>Il codice binario ottimale ha i CW più lunghi per i simboli 4 e 5</li>
+<li>Queste due lunghezze devono essere uguali, altrimenti potremmo cancellare un bit da quella più lunga e ottenere un codice prefisso con una lunghezza inferiore</li>
+<li>Possiamo ottenere un codice in cui i due CW più lunghi differiscono solo nell&#x27;ultimo bit</li>
+<li>Combiniamo i simboli 4 e 5 insieme, con una probabilità totale di $0.30$</li>
+<li>Procediamo in questo modo, combinando i due simboli meno probabili in un unico simbolo finché non rimane infine un solo simbolo</li>
+<li>Assegnamo i CW ai simboli</li>
+<li>Questo codice ha una lunghezza media di $2.3$ bits</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> variabile aleatoria che produce numeri interi; densità di probabilità (discreta)
+Huffman considera le probabilità a coppie; ha i CW più lunghi per i simboli 4 e 5
+Queste due lunghezze devono essere uguali, altrimenti potremmo cancellare un bit da quello più lungo e avere un codice prefisso di lunghezza minore
+Possiamo ottenere un codice con i due CW più lunghi che differiscono solo nell&#x27;ultimo bit
+Combinare i simboli 4 e 5 insieme, con una prob. totale
+Si procede in questo modo, combinandolo i due simboli meno probabili in un unico simbolo finché alla fine non si rimarrà con un solo simbolo
+Assegna CW ai simboli
+$E[l(x)] = 2 \cdot 0.25 + 2 \cdot 0.25 + 2 \cdot 0.2 + 3 \cdot 0.15 + 3 \cdot 0.15 = 2.3$
+procedo iterativamente
+Questo codice ha lunghezza media di $2.3$ bits
+prob. cumulativa 45 con prob. 0.3 -&gt; riordino le prob.</div>
+          <div class="fig-wrap"><img src="assets/slides/slide_150.jpg" alt="Slide 150" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p151">
+          <div class="slide-header">
+            <h2 class="slide-title">Esempio</h2>
+            <span class="slide-num">Pag. 151</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Consideriamo un codice ternario per la stessa RV</li>
+<li>Ora combiniamo i tre simboli meno probabili in un supersimbolo e otteniamo la tabella</li>
+<li>Questo codice ha una lunghezza media di $1.5$ cifre ternarie (trits)</li>
+<li>$1 \text{ trit} = \log 3 = 1.585 \text{ bits}$</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Si consideri un codice ternario per la stessa var. al.
+Ora combiniamo i tre simboli meno probabili in un solo supersimbolo e otteniamo la tabella
+lunghezza media di 1,5 cifre ternarie</div>
+          <div class="fig-wrap"><img src="assets/slides/slide_151.jpg" alt="Slide 151" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p152">
+          <div class="slide-header">
+            <h2 class="slide-title">Esempio</h2>
+            <span class="slide-num">Pag. 152</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Se $D \geq 3$, potremmo non avere un numero sufficiente di simboli per poterli combinare a gruppi di $D$ alla volta</li>
+<li>In tal caso, aggiungiamo simboli &quot;fittizi&quot; (dummy) alla fine dell&#x27;insieme</li>
+<li>I simboli fittizi hanno probabilità $0$ e vengono inseriti per riempire l&#x27;albero</li>
+<li>Ad ogni fase di riduzione, il numero di simboli si riduce di $D-1$</li>
+<li>Vogliamo $1+k(D-1)$ simboli totali, con $k$ il numero di fusioni</li>
+<li>Aggiungiamo un numero sufficiente di simboli fittizi (lunghezza media $=1.7$ cifre ternarie)</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Se $D \geq 3$ potremmo non avere un numero sufficiente di simboli in modo da poterne combinare $D$ alla volta
+In tal caso, aggiungiamo simboli &quot;fittizi&quot; alla fine del set
+I simboli fittizi hanno prob. 0 e vengono inseriti per riempire l&#x27;albero
+Ad ogni fase di riduzione, il numero di simboli si riduce di $D-1$
+Vogliamo simboli totali, con $K$ il numero di fusioni
+Aggiungiamo abbastanza simboli fittizi (lunghezza media = 1.7 cifre ternarie)
+trits</div>
+          <div class="fig-wrap"><img src="assets/slides/slide_152.jpg" alt="Slide 152" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p153">
+          <div class="slide-header">
+            <h2 class="slide-title">Equivalenza tra Source Coding e &quot;20 questions&quot;</h2>
+            <span class="slide-num">Pag. 153</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Vogliamo trovare la serie più efficiente di domande &quot;sì-no&quot; per determinare un oggetto da una classe di oggetti</li>
+<li>Conosciamo la PMF degli oggetti, possiamo trovare la sequenza più efficiente di $Q$ domande?</li>
+<li>Per determinare un oggetto, dobbiamo assicurarci che le risposte alle $Q$ domande lo identifichino in modo univoco dall&#x27;insieme dei possibili oggetti</li>
+<li>non è necessario che l&#x27;ultima risposta sia &quot;sì&quot;</li>
+<li>Qualsiasi domanda dipende esclusivamente dalle risposte alle domande precedenti</li>
+<li>La sequenza di risposte determina univocamente l&#x27;oggetto, ogni oggetto ha una sequenza diversa e, se assegniamo &quot;sì&quot;$=1$ e &quot;no&quot;$=0$, otteniamo un codice binario per l&#x27;insieme degli oggetti</li>
+<li>La lunghezza media di questo codice è il numero medio di domande $E\{Q\}$</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Desideriamo trovare la serie più efficiente di domande &quot;sì - no&quot; per determinare un oggetto da una classe di oggetti
+conosciamo gli oggetti: PMF
+Per determinare un oggetto, dobbiamo assicurare che le risposte alle domande $Q$ lo identifichino in modo univoco dell&#x27;insieme dei possibili oggetti
+Qualsiasi domanda dipende solo dalle risposte alle domande che lo precedono
+La sequenza di risposte determina univocamente l&#x27;oggetto, ogni oggetto ha una sequenza diversa, e se assegniamo &quot;yes&quot;=1 e &quot;no&quot;=0, abbiamo un codice binario per l&#x27;insieme di oggetti
+La lungh. media di questo codice è il numero medio di domande $E\{Q\}$</div>
+          <div class="fig-wrap"><img src="assets/slides/slide_153.jpg" alt="Slide 153" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p154">
+          <div class="slide-header">
+            <h2 class="slide-title">Equivalence of source coding and &quot;20 questions&quot;</h2>
+            <span class="slide-num">Pag. 154</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Inoltre, a partire da un codice binario per l&#x27;insieme, possiamo trovare una sequenza di domande in cui il numero medio di domande è uguale alla lunghezza attesa del CW</li>
+<li>La prima domanda in questo schema diventa:</li>
+<li>Il primo bit del codeword dell&#x27;oggetto è uguale a 1?</li>
+<li>Poiché il codice di Huffman è il miglior codice sorgente per una RV, la serie ottimale di domande è determinata dal codice di Huffman</li>
+<li>Per il precedente esempio binario:</li>
+<li>La $1^{\text{a}}$ domanda ottimale è &quot;$X$ è uguale a 2 o 3?&quot;. La risposta determina il $1^{\circ}$ bit del codice di Huffman</li>
+<li>Se la risposta è &quot;sì&quot;, la domanda successiva dovrebbe essere &quot;$X=3$?&quot;</li>
+<li>Se la risposta è &quot;no&quot;, la domanda successiva dovrebbe essere &quot;$X=1$?&quot;</li>
+<li>Possiamo porre la nostra $2^{\text{a}}$ domanda &quot;$X=1$ o $X=3$?&quot; prima di conoscere la risposta alla prima: il $2^{\circ}$ bit è indipendente dal $1^{\circ}$</li>
+</ul>
+<p>$$
+H(X) \le EQ < H(X) + 1
+$$</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Inoltre, da un codice binario per l&#x27;insieme possiamo trovare una seq. di domande, con numero medio di domande uguali alla lunghezza CW attesa. La prima domanda in questo schema diventa: il primo bit è uguale a 1 nel codeword dell&#x27;oggetto? Poiché il codice di Huffman è il miglior codice sorgente per una var. al., la serie ottimale di domande è determinata dal codice di Huffman. La prima domanda ottimale. La risposta determina il primo bit del codice Huffman. Se la risposta è &quot;yes&quot;, la domanda successiva potrebbe essere. Se la risposta è &quot;no&quot;, la domanda successiva potrebbe essere &quot;Is X=3?&quot;. Questo det. il secondo bit.</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 154)</summary><img src="assets/slides/slide_154.jpg" alt="Slide 154" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p155">
+          <div class="slide-header">
+            <h2 class="slide-title">Codifica di Huffman per codeword pesate</h2>
+            <span class="slide-num">Pag. 155</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>L&#x27;algoritmo di Huffman per minimizzare $\sum p_i l_i$ può essere applicato a qualsiasi insieme di numeri $p_i \ge 0$, indipendentemente da $\sum p_i$</li>
+<li>In questo caso, il codice di Huffman minimizza la somma delle lunghezze di codice pesate $\sum w_i l_i$ piuttosto che la lunghezza media del codice</li>
+</ul>
+<p>| $X$ | Codeword | Pesi |</p>
+<p>| :--- | :--- | :--- |</p>
+<p>| 1 | 00 | 5 |</p>
+<p>| 2 | 01 | 5 |</p>
+<p>| 3 | 10 | 4 |</p>
+<p>| 4 | 11 | 4 |</p>
+<ul>
+<li>In questo caso il codice minimizza la somma pesata delle lunghezze dei CW, e la somma pesata minima è 36</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> L&#x27;algoritmo di Huffman per minimizzare $\sum p_i l_i$ può essere applicato ad ogni insieme di numeri $p_i \ge 0$, indipendentemente da $\sum p_i$. In questo caso, il codice di Huffman minimizza la somma delle lunghezze di codice pesate piuttosto che la lunghezza media del codice. CW e la somma ponderata minima è 36.</div>
+          <div class="fig-wrap"><img src="assets/slides/slide_155.jpg" alt="Slide 155" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p156">
+          <div class="slide-header">
+            <h2 class="slide-title">Codici di Huffman e domande &quot;slice&quot; (codici alfabetici)</h2>
+            <span class="slide-num">Pag. 156</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Con riferimento al gioco dei 20 quesiti, i codici di Huffman pongono domande arbitrarie della forma &quot;È $X \in \mathcal{A}$?&quot; $\forall$ insieme $\mathcal{A} \subseteq \{1,2,...,m\}$</li>
+<li>Consideriamo lo stesso gioco con un insieme ristretto di domande</li>
+<li>Nello specifico, assumiamo che gli elementi di $\mathcal{X}=\{1,2,...,m\}$ siano ordinati in modo che $p_1 \ge p_2 \ge \dots \ge p_m$ e che le uniche domande consentite siano della forma &quot;È $X>a$?&quot; per un certo $a$</li>
+<li>Il codice costruito dall&#x27;algoritmo di Huffman potrebbe non corrispondere a &quot;fette&quot; (slice), ovvero insiemi come $\{x: x<a\}$</li>
+<li>Se prendiamo le lunghezze CW $(l_1 \le l_2 \le \dots \le l_m)$ dal codice di Huffman e le usiamo per assegnare i simboli all&#x27;albero del codice prendendo il primo nodo disponibile al livello corrispondente, costruiremo un altro codice ottimo</li>
+<li>Tuttavia, questo è uno slice code, poiché ogni domanda (ogni bit del codice) divide l&#x27;albero in insiemi della forma $\{x: x>a\}$ e $\{x: x<a\}$</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> I codici di Huffman pongono domande arbitrarie della forma &quot;Is X \in A?&quot; con un insieme ristretto di domande. Nello specifico, assumiamo che gli elementi di X={1,2,...,m} siano ordinati in modo tale che p_1 \ge p_2 \ge ... \ge p_m e che le uniche domande consentite siano nella forma &quot;Is X&gt;a?&quot; per alcuni a. Il codice costruito dall&#x27;algoritmo di Huffman potrebbe non corrispondere a fette, cioè, insiemi come {x: x&lt;a}. Se prendiamo le lunghezze CW del codice di Huffman e le usiamo per assegnare i simboli all&#x27;albero del codice prendendo la prima hoplin (nodo) disponibile al livello corrispondente, costruiremo un altro codice ottimo. Tuttavia, questo è uno slice code, poiché ogni domanda (ogni bit di codice) divide l&#x27;albero in insiemi della forma {x: x&gt;a} e {x: x&lt;a}.</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 156)</summary><img src="assets/slides/slide_156.jpg" alt="Slide 156" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p157">
+          <div class="slide-header">
+            <h2 class="slide-title">Esempio</h2>
+            <span class="slide-num">Pag. 157</span>
+          </div>
+          <div class="slide-body"><p>| Lunghezza Codeword | Codeword | $X$ | Probabilità |</p>
+<p>| :--- | :--- | :--- | :--- |</p>
+<p>| 2 | 01 | 1 | 0.25 |</p>
+<p>| 2 | 10 | 2 | 0.25 |</p>
+<p>| 2 | 11 | 3 | 0.2 |</p>
+<p>| 3 | 000 | 4 | 0.15 |</p>
+<p>| 3 | 001 | 5 | 0.15 |</p>
+<ul>
+<li>Il codice costruito dalla procedura di codifica di Huffman non è uno slice code</li>
+<li>Ma usando le lunghezze CW della procedura di Huffman, ovvero $\{2,2,2,3,3\}$, e assegnando i simboli al primo nodo disponibile sull&#x27;albero, otteniamo il seguente codice per questa var. al.</li>
+</ul>
+<p>$$1 \to 00, \quad 2 \to 01, \quad 3 \to 10, \quad 4 \to 110, \quad 5 \to 111$$</p>
+<ul>
+<li>Questo codice è uno slice code, noto come codice alfabetico, poiché le codeword sono ordinate alfabeticamente</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Il codice costruito dalla procedura di codifica di Huffman non è uno slice code. Usando le lunghezze CW della procedura di Huffman, cioè, {2,2,2,3,3}, e assegnando i simboli al primo nodo disponibile sull&#x27;albero, otteniamo il seguente codice per questa var. al. Questo codice è uno slice code, conosciuto come codice alfabetico, perché i codewords sono ordinati alfabeticamente.</div>
+          <div class="fig-wrap"><img src="assets/slides/slide_157.jpg" alt="Slide 157" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p158">
+          <div class="slide-header">
+            <h2 class="slide-title">Codici di Huffman e codici di Shannon</h2>
+            <span class="slide-num">Pag. 158</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>L&#x27;uso di lunghezze CW pari a $\lceil \log(1/p_i) \rceil$ (codifica Shannon) può essere molto peggiore del codice ottimo per alcuni simboli specifici</li>
+<li>Es. consideriamo 2 simboli con probabilità 0.9999 e 0.0001</li>
+<li>L&#x27;uso di lunghezze CW pari a $\lceil \log(1/p_i) \rceil$ fornisce 1 bit e 14 bit</li>
+<li>La lunghezza CW ottima è ovviamente 1 bit per entrambi i simboli</li>
+<li>Pertanto, la CW per il simbolo poco frequente è molto più lunga nel codice di Shannon rispetto al codice ottimo</li>
+<li>È vero che le lunghezze CW per un codice ottimo sono sempre minori di $\lceil \log(1/p_i) \rceil$? Non sempre</li>
+<li>Sebbene sia lo Shannon che l&#x27;Huffman possano essere più brevi per singoli simboli, l&#x27;Huffman è più corto in media</li>
+<li>Inoltre, Shannon e Huffman differiscono per meno di 1 bit nella lunghezza attesa del codice (poiché entrambi si trovano tra $H$ e $H+1$)</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> L&#x27;uso di lunghezze CW di $\lceil \log(1/p_i) \rceil$ (codifica Shannon) può essere molto peggiore del codice ottimale per un particolare simbolo. Ad esempio, considera 2 simboli con probabilità 0.9999 e 0.0001. Fornisce 1 bit e 14 bits. La lunghezza CW ottimale è ovviamente 1 bit per entrambi i simboli. Quindi, la CW per il simbolo poco frequente è molto più lungo nel codice di Shannon che nel codice ottimale. È vero che le lunghezze CW per un codice ottimo sono sempre minori di $\lceil \log(1/p_i) \rceil$? Non sempre. Sebbene lo Shannon o l&#x27;Huffman possano essere più brevi per i singoli simboli, l&#x27;Huffman è in media più corto. Inoltre, Shannon e Huffman differiscono di meno di 1 bit nella lunghezza del codice prevista (poiché entrambi si trovano tra $H$ e $H+1$).</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 158)</summary><img src="assets/slides/slide_158.jpg" alt="Slide 158" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p159">
+          <div class="slide-header">
+            <h2 class="slide-title">Esempio</h2>
+            <span class="slide-num">Pag. 159</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Consideriamo una var. al. $X$ con una PMF $(1/3, 1/3, 1/4, 1/12)$</li>
+<li>La procedura di codifica di Huffman risulta in lunghezze CW di $(2,2,2,2)$ o $(1,2,3,3)$, a seconda di come si esegue l&#x27;unione</li>
+<li>Entrambi questi codici raggiungono la stessa lunghezza CW attesa</li>
+<li>Nel secondo codice, il terzo simbolo ha lunghezza 3, che è maggiore di $\lceil \log(1/p_3) \rceil$</li>
+<li>Pertanto, la lunghezza CW per uno Shannon potrebbe essere inferiore alla lunghezza CW del simbolo corrispondente di un codice di Huffman (ottimo)</li>
+<li>Questo esempio illustra anche il fatto che l&#x27;insieme di lunghezze CW per un codice ottimo non è unico (potrebbe esserci più di un insieme di lunghezze con lo stesso valore atteso)</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Consideriamo una var. al. $X$ con una densità prob. (discreta). La procedura di codifica di Huffman produce lunghezze CW di $(2,2,2,2)$ o $(1,2,3,3)$, a seconda di come si uniscono. Entrambi questi codici raggiungono la stessa lunghezza CW prevista che è maggiore. Pertanto, la lunghezza CW per uno Shannon potrebbe essere inferiore alla lunghezza CW del simbolo corrispondente di un codice di Huffman (ottimale). Questo esempio illustra anche il fatto che l&#x27;insieme di lunghezze CW per un codice ottimale non è univoco (potrebbe esserci più di un insieme di lunghezze con lo stesso valore atteso).</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 159)</summary><img src="assets/slides/slide_159.jpg" alt="Slide 159" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p160">
+          <div class="slide-header">
+            <h2 class="slide-title">Codici di Fano</h2>
+            <span class="slide-num">Pag. 160</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Fano ha proposto una procedura subottimale per costruire un codice sorgente, simile all&#x27;idea degli slice code</li>
+<li>Nel suo metodo, ordiniamo prima le probabilità in ordine decrescente</li>
+<li>Quindi scegliamo $k$ tale che $\left| \sum_{i=1}^{k} p_i - \sum_{i=k+1}^{m} p_i \right|$ sia minimizzato</li>
+<li>Questo punto divide i simboli della sorgente in due insiemi di probabilità quasi uguale</li>
+<li>Assegniamo $0$ per il primo bit dell&#x27;insieme superiore e $1$ per quello inferiore</li>
+<li>Ripetiamo questo processo per ogni sottoinsieme</li>
+<li>Tramite procedura ricorsiva, otteniamo un codice per ogni simbolo della sorgente</li>
+<li>Questo schema, sebbene non ottimo in generale, raggiunge</li>
+</ul>
+<p>$$L(C) \le H(X) + 2$$</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Fano ha proposto una procedura subottimale per costruire un codice sorgente,
+che è simile all&#x27;idea dei codici slice.
+Con il suo metodo ordiniamo prima le probabilità in ordine decrescente.
+Quindi scegliamo $k$ tale che $\left| \sum_{i=1}^{k} p_i - \sum_{i=k+1}^{m} p_i \right|$ sia minimizzato.
+Questo punto divide i simboli sorgente in due insiemi di quasi uguale probabilità.
+Assegnare $0$ per il primo bit del set superiore e $1$ per il set inferiore.
+Ripetere per ogni sottoinsieme.
+Mediante procedura ricorsiva, si ottiene un codice per ogni simbolo sorgente.
+Sebbene non ottimale in generale, raggiunge</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 160)</summary><img src="assets/slides/slide_160.jpg" alt="Slide 160" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p161">
+          <div class="slide-header">
+            <h2 class="slide-title">Ottimalità dei codici di Huffman</h2>
+            <span class="slide-num">Pag. 161</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Esistono molti codici ottimi: invertire tutti i bit o scambiare due CW della stessa lunghezza fornisce un codice ottimo</li>
+<li>Per dimostrare l&#x27;ottimalità dei codici di Huffman, dimostriamo prima alcune proprietà di un particolare codice ottimo</li>
+<li>Senza perdita di generalità, assumeremo che le PMF siano ordinate, in modo che $p_1 \ge p_2 \ge \dots \ge p_m$</li>
+<li>Un codice è ottimo se $\sum p_i l_i$ è minimo</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Esistono molti codici ottimali: invertendo tutti i bit o
+scambiando due CWs della stessa lunghezza, si ottiene un codice ottimale.
+Per dimostrare l&#x27;ottimalità dei codici di Huffman, prima dimostriamo alcune
+proprietà di un particolare codice ottimale.
+Senza perdita di generalità, assumeremo che le PMF siano ordinate,
+in modo che $p_1 \ge p_2 \ge \dots \ge p_m$.
+Un codice è ottimale se $\sum p_i l_i$ è minimo.</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 161)</summary><img src="assets/slides/slide_161.jpg" alt="Slide 161" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p162">
+          <div class="slide-header">
+            <h2 class="slide-title">Codici canonici</h2>
+            <span class="slide-num">Pag. 162</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Lemma: Per ogni PMF, esiste un codice canonico istantaneo ottimo (con lunghezza attesa minima) che soddisfa:</li>
+</ul>
+<p>1. le lunghezze sono ordinate inversamente rispetto alle probabilità (ovvero, se $p_j > p_k$, allora $l_j \le l_k$)</p>
+<p>2. le due codeword più lunghe hanno la stessa lunghezza</p>
+<p>3. due delle codeword più lunghe differiscono solo nell&#x27;ultimo bit e corrispondono ai due simboli meno probabili</p>
+<ul>
+<li>Dimostrazione: La dimostrazione consiste nello scambiare, ritagliare e riordinare. Consideriamo un codice ottimo $C_m$</li>
+<li>Se $p_j > p_k$, allora $l_j \le l_k \to$ Qui scambiamo le CW</li>
+<li>Le due CW più lunghe hanno la stessa lunghezza $\to$ Qui ritagliamo le CW</li>
+<li>Le due CW più lunghe differiscono solo nell&#x27;ultimo bit e corrispondono ai due simboli meno probabili $\to$ Non tutti i codici ottimi soddisfano questa proprietà, ma riordinando, possiamo trovare un codice ottimo che lo fa</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Per ogni PMF, esiste un codice canonico istantaneo ottimale
+(con lunghezza minima attesa) che soddisfa:
+le lunghezze sono ordinate inversamente con le prob.
+le due codeword più lunghe hanno la stessa lunghezza
+due delle codeword più lunghe differiscono solo per l&#x27;ultimo bit e corrispondono ai due simboli meno probabili.
+Dim. = La dim. equivale a scambiare, ritagliare e riordinare.
+Consideriamo un codice ottimale $C_m$
+se $p_j &gt; p_k$, allora $l_j \le l_k \to$ Qui scambiamo le codewords.
+Le due codewords più lunghe sono della stessa lunghezza $\to$ Qui tagliamo le codewords.
+Le due codewords più lunghe differiscono nell&#x27;ultimo bit e corrispondono ai due simboli meno probabili $\to$ Non tutti i codici ottimali soddisfano questa proprietà, ma riordinando, possiamo trovare un codice ottimale che fa.</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 162)</summary><img src="assets/slides/slide_162.jpg" alt="Slide 162" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p163">
+          <div class="slide-header">
+            <h2 class="slide-title">Dimostrazione (continua)</h2>
+            <span class="slide-num">Pag. 163</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>a) possibile codice istantaneo</li>
+<li>b) migliorare il codice ritagliando i rami senza fratelli</li>
+<li>c) riordinare in modo che le lunghezze siano ordinate dall&#x27;alto (corte) al basso (lunghe)</li>
+<li>d) scambiare le assegnazioni di probabilità per migliorare la profondità attesa dell&#x27;albero</li>
+<li>Ogni codice ottimo può essere riordinato e scambiato nella forma canonica come in (d), dove $l_1 \le l_2 \le \dots \le l_m$, $l_{m-1} = l_m$, e le ultime due codeword differiscono solo nell&#x27;ultimo bit</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> eventuale codice ist. 
+migliorare il codice tagliando i rami senza fratelli
+riorganizzare in modo che le lunghezze siano ordinate dall&#x27;alto (corte) al basso (lunghe)
+scambiare assegnazioni di probabilità per migliorare la profondità attesa dell&#x27;albero
+Ogni codice ottimale può essere riorganizzato e scambiato in
+forma canonica come in (d), dove $l_1 \le l_2 \le \dots \le l_m$, $l_{m-1} = l_m$, e le ultime due codewords differiscono solo in l&#x27;ultimo bit</div>
+          <div class="fig-wrap"><img src="assets/slides/slide_163.jpg" alt="Slide 163" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p164">
+          <div class="slide-header">
+            <h2 class="slide-title">Codici canonici e riduzioni</h2>
+            <span class="slide-num">Pag. 164</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Per qualsiasi PMF per un alfabeto di dimensione $m$, $p = (p_1, p_2, \dots, p_m)$ con $p_1 \ge p_2 \ge \dots \ge p_m$, definiamo la riduzione di Huffman $p' = (p_1, p_2, \dots, p_{m-2}, p_{m-1} + p_m)$ su un alfabeto di dimensione $m-1$</li>
+<li>a) Codice ottimo canonico</li>
+<li>b) combinazione delle due probabilità più basse</li>
+<li>c) codice canonico per $m-1$ simboli riorganizzando le probabilità in ordine decrescente</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Per ogni PMF per un alfabeto di grandezza $m$ con $p_1 \ge p_2 \ge \dots \ge p_m$, definiamo la riduzione di Huffman su un alfabeto di grandezza $m-1$ $p&#x27; = (p_1, p_2, \dots, p_{m-2}, p_{m-1} + p_m)$.
+codice ottimo canonico
+combinando le due probabilità più basse
+codice canonico per simboli $m-1$ riorganizzando le probabilità in ordine decrescente</div>
+          <div class="fig-wrap"><img src="assets/slides/slide_164.jpg" alt="Slide 164" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p165">
+          <div class="slide-header">
+            <h2 class="slide-title">Teorema sull&#x27;ottimalità</h2>
+            <span class="slide-num">Pag. 165</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Teorema: la codifica di Huffman è ottimale; ovvero, se $C^*$ è un codice di Huffman e $C'$ è un qualsiasi altro codice univocamente decodificabile, $L(C^*) \le L(C')$</li>
+<li>Dimostrazione: Prima espandiamo un codice ottimo per $p'$ per costruire un codice per $p$, e poi condensiamo un codice canonico ottimo per $p$ per costruire un codice per la riduzione di Huffman $p'$</li>
+<li>Analogamente, dal codice canonico per $p$, costruiamo un codice per $p'$ unendo le codewords per i due simboli a probabilità più bassa $m-1$ e $m$ con probabilità $p_{m-1}$ e $p_m$</li>
+<li>Il teorema è valido anche per un alfabeto $D$-ario</li>
+<li>La codifica di Huffman è un algoritmo &quot;greedy&quot; poiché unisce i due simboli meno probabili in ogni fase</li>
+<li>L&#x27;ottimalità locale garantisce l&#x27;ottimalità globale del codice</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> La codifica di Huffman è ottimale; cioè, se $C^*$ è un codice di Huffman e $C&#x27;$ è un qualsiasi altro codice univocamente decodificabile, $L(C^*) \le L(C&#x27;)$.
+Dim. prima, espandiamo un codice ottimale per $p&#x27;$ per costruire un codice per $p$, e poi consideriamo un codice canonico ottimale per $p$ per costruire un codice per la rid. di Huffman $p&#x27;$.
+ Allo stesso modo, dal codice canonico per $p$, costruiamo un codice per $p&#x27;$ unendo le codewords per i due simboli di probabilità più bassa $m-1$ e $m$ con probabilità $p_{m-1}$ e $p_m$.
+Il teorema è valido anche per un alfabeto $D$-ario.
+La codifica di Huffman è un algoritmo &quot;avido&quot; in quanto unisce i due simboli meno probabili in ogni fase.
+L&#x27;ottimalità locale garantisce l&#x27;ottimalità globale del codice.</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 165)</summary><img src="assets/slides/slide_165.jpg" alt="Slide 165" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p166">
+          <div class="slide-header">
+            <h2 class="slide-title">Codice Shannon-Fano-Elias</h2>
+            <span class="slide-num">Pag. 166</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Le lunghezze delle CW $l(x) = \lceil \log \frac{1}{p(x)} \rceil$ soddisfano la disuguaglianza di Kraft e possono quindi essere utilizzate per costruire un codice univocamente decodificabile</li>
+<li>Una procedura semplice utilizza la funzione di distribuzione cumulativa (CDF)</li>
+<li>Sia $\mathcal{X} = \{1, 2, \dots, m\}$ e $p(x) > 0 \ \forall x$, con CDF $F(x) = \sum_{a \le x} p(a)$</li>
+</ul>
+<p>e CDF modificata</p>
+<p>$$\bar{F}(x) = \sum_{a < x} p(a) + \frac{1}{2}p(x)$$</p>
+<ul>
+<li>Punto medio tra 2 passaggi lungo l&#x27;asse verticale della CDF</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> le lunghezze CW soddisfano la diseguaglianza di Kraft e possono quindi essere utilizzate per costruire un codice decodificabile in modo univoco
+Una semplice procedura utilizza la funzione di distribuzione cumulativa (CDF)
+Sia $\mathcal{X} = \{1, 2, \dots, m\}$ e $p(x) &gt; 0 \ \forall x$, con CDF e modificata CDF
+Punto medio tra 2 step lungo l&#x27;asse verticale della CDF</div>
+          <div class="fig-wrap"><img src="assets/slides/slide_166.jpg" alt="Slide 166" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p167">
+          <div class="slide-header">
+            <h2 class="slide-title">Codice Shannon-Fano-Elias</h2>
+            <span class="slide-num">Pag. 167</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Poiché $p(x)>0$, $\bar{F}(a) \neq \bar{F}(b)$ se $a \neq b$, quindi otteniamo $x$ se conosciamo $\bar{F}(x)$</li>
+<li>Di conseguenza, $\bar{F}(x)$ può essere usato come codice per $x$</li>
+<li>Ma $\bar{F}(x)$ è reale e richiede un numero infinito di bit</li>
+<li>Con quale accuratezza approssimare?</li>
+<li>Tronchiamo $\bar{F}(x)$ a $l(x)$ bit, $\lfloor \bar{F}(x) \rfloor_{l(x)}$, e usiamoli come codice per $x$, in modo che si collochi all&#x27;interno del gradino corrispondente a $x$</li>
+<li>Pertanto, $l(x)$ bit sono sufficienti per descrivere $x$</li>
+</ul>
+<p>$$\bar{F}(x) - \lfloor \bar{F}(x) \rfloor_{l(x)} < \frac{1}{2^{l(x)}}, \qquad l(x) = \left\lceil \log \frac{1}{p(x)} \right\rceil + 1$$</p>
+<p>$$\frac{1}{2^{l(x)}} < \frac{p(x)}{2} = \bar{F}(x) - F(x-1),$$</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Poiché $p(x)&gt;0$, $\bar{F}(a) \neq \bar{F}(b)$ se $a \neq b$, quindi abbiamo $x$ se conosciamo $\bar{F}(x)$
+Pertanto, $\bar{F}(x)$ può essere utilizzato come codice per $x$
+Ma $\bar{F}(x)$ è reale, necessita di infiniti bit
+Approssima con quanta accuratezza?
+Tronca $\bar{F}(x)$ in $l(x)$ bit, $\lfloor \bar{F}(x) \rfloor_{l(x)}$ e li utilizza come codice per $x$ in modo che si trovi all&#x27;interno del passo corrispondente a $x$
+Quindi $l(x)$ bit sono sufficienti per descrivere $x$</div>
+          <div class="fig-wrap"><img src="assets/slides/slide_167.jpg" alt="Slide 167" onclick="openZoom(this.src)" loading="lazy" /></div>
+        </article>
+        <article class="slide-card" id="p168">
+          <div class="slide-header">
+            <h2 class="slide-title">Codice Shannon-Fano-Elias</h2>
+            <span class="slide-num">Pag. 168</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Per verificare che il codice sia prefix-free, consideriamo ogni CW $z_1 z_2 \dots z_l$ come rappresentazione dell&#x27;intervallo $[0.z_1 z_2 \dots z_l, 0.z_1 z_2 \dots z_l + 1/2^l)$</li>
+<li>È prefix-free se e solo se gli intervalli delle CW sono disgiunti</li>
+<li>Un intervallo di lunghezza $2^{-l(x)}$ è inferiore a $\frac{1}{2}$ dell&#x27;altezza del gradino di $x$</li>
+<li>L&#x27;estremità inferiore dell&#x27;intervallo si trova nella metà inferiore del gradino</li>
+<li>L&#x27;estremità superiore si trova al di sotto della sommità del gradino</li>
+<li>Qualsiasi intervallo si trova interamente all&#x27;interno del gradino di quel simbolo nella CDF</li>
+<li>Pertanto, gli intervalli corrispondenti a diverse codewords sono disgiunti e il codice è prefix-free</li>
+<li>Ciò non richiede che i simboli siano ordinati per probabilità</li>
+<li>Lunghezza media delle CW entro 2 bit dall&#x27;Entropy</li>
+</ul>
+<p>$$L = \sum_x p(x)l(x) = \sum_x p(x) \left( \left\lceil \log \frac{1}{p(x)} \right\rceil + 1 \right) < H(X) + 2$$</p></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Per verificare che il codice sia privo di prefisso, considera ogni CW $z_1 z_2 \dots z_l$ per rappresentare l&#x27;intervallo $[0.z_1 z_2 \dots z_l, 0.z_1 z_2 \dots z_l + 1/2^l)$
+È privo di prefisso se e solo se gli intervalli delle codewords sono disgiunti:
+Un intervallo di lunghezza $2^{-l(x)}$ è minore di $\frac{1}{2}$ dell&#x27;altezza di $x$
+L&#x27;estremità inferiore dell&#x27;intervallo si trova nella metà inferiore dello step
+L&#x27;estremità superiore si trova sotto la sommità dello step
+Qualsiasi intervallo si trova interamente all&#x27;interno dello step di quel simbolo nella CDF
+Pertanto, gli intervalli corrispondenti a diverse codewords sono disgiunti, e il codice è privo di prefisso
+Ciò non richiede che i simboli siano ordinati in probabilità
+La lunghezza media di CW entro 2 bit dell&#x27;entropia</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 168)</summary><img src="assets/slides/slide_168.jpg" alt="Slide 168" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p169">
+          <div class="slide-header">
+            <h2 class="slide-title">Esempio: caso diadico</h2>
+            <span class="slide-num">Pag. 169</span>
+          </div>
+          <div class="slide-body"><p>| $x$ | $p(x)$ | $F(x)$ | $\bar{F}(x)$ | $\bar{F}(x)$ in Binario | $l(x) = \left\lceil \log \frac{1}{p(x)} \right\rceil + 1$ | Codeword |</p>
+<p>|---|---|---|---|---|---|---|</p>
+<p>| 1 | 0.25 | 0.25 | 0.125 | 0.001 | 3 | 001 |</p>
+<p>| 2 | 0.5 | 0.75 | 0.5 | 0.10 | 2 | 10 |</p>
+<p>| 3 | 0.125 | 0.875 | 0.8125 | 0.1101 | 4 | 1101 |</p>
+<p>| 4 | 0.125 | 1.0 | 0.9375 | 0.1111 | 4 | 1111 |</p>
+<ul>
+<li>La lunghezza media della CW è $2.75$ bit e l&#x27;Entropy è $1.75$ bit</li>
+<li>Il codice di Huffman per questo caso raggiunge il limite dell&#x27;Entropy</li>
+<li>Osservando le CW, è evidente che vi sia una certa inefficienza</li>
+<li>Ad es., l&#x27;ultimo bit delle ultime due CW può essere omesso</li>
+<li>Ma se rimuoviamo l&#x27;ultimo bit da tutte le codewords, il codice non è più prefix-free</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> La lunghezza media di CW è $2.75$ e l&#x27;entropia è $1.75$ bit
+Il codice di Huffman per questo caso raggiunge il limite di entropia
+Guardando alle codewords, è ovvio che c&#x27;è inefficienza
+Ad es., l&#x27;ultimo bit delle ultime due codewords può essere omesso
+Ma se togliamo l&#x27;ultimo bit da tutte le codewords, il codice non c&#x27;è più senza prefisso</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 169)</summary><img src="assets/slides/slide_169.jpg" alt="Slide 169" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p170">
+          <div class="slide-header">
+            <h2 class="slide-title">Esempio: caso non diadico</h2>
+            <span class="slide-num">Pag. 170</span>
+          </div>
+          <div class="slide-body"><p>| $x$ | $p(x)$ | $F(x)$ | $\bar{F}(x)$ | $\bar{F}(x)$ in Binario | $l(x) = \left\lceil \log \frac{1}{p(x)} \right\rceil + 1$ | Codeword |</p>
+<p>|---|---|---|---|---|---|---|</p>
+<p>| 1 | 0.25 | 0.25 | 0.125 | 0.001 | 3 | 001 |</p>
+<p>| 2 | 0.25 | 0.5 | 0.375 | 0.011 | 3 | 011 |</p>
+<p>| 3 | 0.2 | 0.7 | 0.6 | $0.10\overline{011}$ | 4 | 1001 |</p>
+<p>| 4 | 0.15 | 0.85 | 0.775 | $0.1100\overline{011}$ | 4 | 1100 |</p>
+<p>| 5 | 0.15 | 1.0 | 0.925 | $0.1110\overline{10}$ | 4 | 1110 |</p>
+<ul>
+<li>Poiché la distribuzione non è diadica, la rappresentazione di $\bar{F}(x)$ in binario può avere un numero infinito di bit</li>
+<li>Indichiamo $0.01010101 \dots$ con $0.01$</li>
+<li>Il codice precedente è in media più lungo di $1.2$ bit rispetto al codice di Huffman per questa sorgente</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Poiché la distrib. non è diadica, la rappresentazione di $\bar{F}(x)$ in binario può avere un numero infinito di bit
+il codice precedente è in media più lungo rispetto al codice di Huffman per questa sorgente</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 170)</summary><img src="assets/slides/slide_170.jpg" alt="Slide 170" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+        <article class="slide-card" id="p171">
+          <div class="slide-header">
+            <h2 class="slide-title">Ottimalità dei codici di Shannon</h2>
+            <span class="slide-num">Pag. 171</span>
+          </div>
+          <div class="slide-body"><ul>
+<li>Si può dimostrare che i codici di Shannon sono ottimali secondo una varietà di criteri</li>
+<li>Ottimalità competitiva (un gioco a somma zero)</li>
+<li>A due persone viene fornita una PMF e viene chiesto di progettare un codice istantaneo</li>
+<li>Viene quindi estratto un simbolo di sorgente da questa PMF e il payoff è $1$ o $-1$, a seconda che la CW di un giocatore sia più corta o più lunga di quella dell&#x27;altro</li>
+<li>Il payoff è $0$ in caso di parità</li>
+<li>I codici di Shannon sono competitivamente ottimali $\Pr(l(x) \ge l'(x) + c) \le \frac{1}{2^{c-1}}$</li>
+<li>Di conseguenza, nessun altro codice può fare molto meglio del codice di Shannon nella maggior parte dei casi</li>
+<li>L&#x27;altro giocatore vince di $5$ bit in meno di $1/16$ delle partite</li>
+<li>Vedremo che un&#x27;estensione dei codici di Shannon, i codici aritmetici, viene oggi utilizzata in molti sistemi di compressione</li>
+</ul></div>
+          <div class="note-box"><strong>Annotazione dagli appunti:</strong> Si può dimostrare che il codice di Shannon è ottimale sotto una varietà di criteri
+Ottimalità competitiva
+A due persone viene data una PMF e viene chiesto di scrivere un codice istantaneo
+Quindi viene estratto un simbolo sorgente da questa PMF, e il payoff è $1$ o $-1$, a seconda se la CW di un giocatore è più corta o più lunga delle altre
+il payoff (vincita) è zero per i pareggi
+I codici di Shannon (with length $l(x)$) sono ottimali competitivamente
+Quindi, nessun altro codice può fare meglio del codice di Shannon la maggior parte delle volte
+Vedremo che un&#x27;estensione dei codici di Shannon, i codici aritmetici, sono oggi utilizzati in molti sistemi di compressione</div>
+          <details class="orig-slide"><summary>Mostra slide originale (pag. 171)</summary><img src="assets/slides/slide_171.jpg" alt="Slide 171" onclick="openZoom(this.src)" loading="lazy" /></details>
+        </article>
+      <div class="nav-bar"><a href="cap05.html">← Capitolo 05</a><a href="index.html">🏠 Indice Generale</a><a href="cap07.html">Capitolo 07 →</a></div>
+    </main>
+  </div>
+  <div class="modal" id="zoomModal" onclick="this.classList.remove('open')"><img id="zoomImg" src="" /></div>
+  <script>function openZoom(src){document.getElementById('zoomImg').src=src;document.getElementById('zoomModal').classList.add('open');}</script>
+</body></html>
