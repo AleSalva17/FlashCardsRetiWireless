@@ -1109,6 +1109,103 @@
       color: var(--accent);
     }
 
+    /* Parole Chiave (3 stati: none -> yellow -> green -> none) */
+    .keyword-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--surface-border);
+      background: var(--surface-elevated);
+      cursor: pointer;
+      transition: background 0.18s ease, border-color 0.18s ease, transform 0.1s ease;
+      user-select: none;
+    }
+    .keyword-row:hover {
+      border-color: var(--accent);
+    }
+    .keyword-row[data-status="yellow"] {
+      background: rgba(250, 204, 21, 0.16);
+      border-color: #eab308;
+    }
+    .keyword-row[data-status="green"] {
+      background: rgba(34, 197, 94, 0.16);
+      border-color: #22c55e;
+    }
+    .keyword-row-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .keyword-title {
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--text);
+      flex: 1;
+      line-height: 1.4;
+    }
+    .keyword-meta {
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+    .keyword-status-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.15);
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+    .keyword-row[data-status="yellow"] .keyword-status-pill {
+      background: rgba(250, 204, 21, 0.25);
+      color: #fde047;
+    }
+    .keyword-row[data-status="green"] .keyword-status-pill {
+      background: rgba(34, 197, 94, 0.25);
+      color: #86efac;
+    }
+    .keyword-mini-btn {
+      background: rgba(15, 23, 42, 0.45);
+      border: 1px solid var(--surface-border);
+      color: var(--text-muted);
+      border-radius: 6px;
+      padding: 4px 8px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .keyword-mini-btn:hover {
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .keyword-preview {
+      margin-top: 6px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid var(--surface-border);
+      font-size: 13px;
+      color: #e2e8f0;
+      line-height: 1.5;
+    }
+    .topic-kw-btn {
+      background: none;
+      border: 1px solid transparent;
+      border-radius: 6px;
+      padding: 2px 6px;
+      font-size: 13px;
+      cursor: pointer;
+      opacity: 0.55;
+      transition: all 0.15s;
+    }
+    .topic-kw-btn:hover, .topic-kw-btn.active {
+      opacity: 1;
+      background: rgba(250, 204, 21, 0.15);
+      border-color: rgba(250, 204, 21, 0.45);
+    }
+
     .review-doc-card {
       background: var(--surface);
       border: 1px solid var(--surface-border);
@@ -1746,6 +1843,9 @@
         <button class="mode-tab-btn" id="tabModeExercises" onclick="selectAppMode('exercises')">
           ✏️ Esercizi
         </button>
+        <button class="mode-tab-btn" id="tabModeKeywords" onclick="selectAppMode('keywords')">
+          🔑 Parole Chiave <span id="tabKeywordsCount" style="font-size:11px; opacity:0.85;"></span>
+        </button>
         <button class="mode-tab-btn" id="tabModeQuestions" onclick="selectAppMode('questions')">
           🎯 Domande
         </button>
@@ -1814,6 +1914,30 @@
         
         <div class="exercises-grid" id="exercisesContainer">
           <!-- Popolato via JS da exercises.js -->
+        </div>
+      </div>
+
+      <!-- SEZIONE 2B: PAROLE CHIAVE & STATO STUDIO -->
+      <div id="setupKeywordsBox" class="setup-card" style="display: none;">
+        <div class="section-header-row" style="margin-bottom: 12px;">
+          <h2 class="setup-title" style="margin-bottom: 4px;">🔑 Parole Chiave &amp; Argomenti Checkati</h2>
+          <p class="setup-desc">Segna gli argomenti o le flashcard mentre studi (con il tasto 🔑) oppure aggiungili qui. <strong>Clicca su una riga</strong> per cambiarne lo stato: non colorata → 🟡 gialla (da ripassare) → 🟢 verde (imparata) → non colorata.</p>
+        </div>
+
+        <div style="display:flex; gap:8px; margin-bottom:12px; flex-wrap:wrap;">
+          <input type="text" id="customKeywordInput" class="formula-search-input" style="flex:1; min-width:200px; margin-bottom:0;" placeholder="➕ Aggiungi parola chiave o argomento al volo..." onkeydown="if(event.key==='Enter'){addCustomKeyword();}">
+          <button type="button" class="btn-primary" style="padding:10px 16px; border-radius:10px; font-weight:700;" onclick="addCustomKeyword()">+ Aggiungi</button>
+        </div>
+
+        <div class="filter-chips-row" id="keywordsFilterChips" style="margin-bottom:12px;">
+          <button type="button" class="filter-chip active" data-kwfilter="all" onclick="setKeywordFilter('all')">Tutti (<span id="kwCountAll">0</span>)</button>
+          <button type="button" class="filter-chip" data-kwfilter="none" onclick="setKeywordFilter('none')">⬜ Da valutare (<span id="kwCountNone">0</span>)</button>
+          <button type="button" class="filter-chip" data-kwfilter="yellow" onclick="setKeywordFilter('yellow')">🟡 Gialli (<span id="kwCountYellow">0</span>)</button>
+          <button type="button" class="filter-chip" data-kwfilter="green" onclick="setKeywordFilter('green')">🟢 Verdi (<span id="kwCountGreen">0</span>)</button>
+        </div>
+
+        <div id="keywordsListContainer" style="display:flex; flex-direction:column; gap:10px;">
+          <!-- Popolato via JS -->
         </div>
       </div>
       <!-- SEZIONE 3: FORMULARIO COMPLETO D'ESAME -->
@@ -1994,6 +2118,9 @@
       <div class="controls-bar" style="display: flex; gap: 8px;">
         <button class="nav-btn" id="btnPrev" onclick="prevCard()">
           <span>← Prec</span>
+        </button>
+        <button class="nav-btn" id="btnKeywordCard" style="background: rgba(250, 204, 21, 0.14); color: #fde047; border: 1px solid rgba(250, 204, 21, 0.32); font-size: 13px; font-weight: 600;" onclick="toggleCurrentCardKeyword()" title="Aggiungi o rimuovi questa card da Parole Chiave">
+          <span>🔑 Segna</span>
         </button>
         <button class="nav-btn" style="background: rgba(239, 68, 68, 0.15); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.3); font-size: 13px; font-weight: 600;" onclick="discardCurrentCard()" title="Scarta questa domanda escludendola dalle future esercitazioni">
           <span>🗑️ Scarta</span>
@@ -2213,6 +2340,7 @@
     let STORAGE_KEY_TOPICS = "rw_flashcards_custom_topics";
     let STORAGE_KEY_REVIEW = "rw_flashcards_da_ripassare";
     let STORAGE_KEY_DISCARDED = "rw_flashcards_discarded";
+    let STORAGE_KEY_KEYWORDS = "rw_flashcards_keywords";
     let STORAGE_KEY_GH_TOKEN = "rw_flashcards_gh_token";
     let STORAGE_KEY_GH_GIST = "rw_flashcards_gh_gist";
 
@@ -2221,24 +2349,28 @@
         STORAGE_KEY_TOPICS = "vn_flashcards_custom_topics";
         STORAGE_KEY_REVIEW = "vn_flashcards_da_ripassare";
         STORAGE_KEY_DISCARDED = "vn_flashcards_discarded";
+        STORAGE_KEY_KEYWORDS = "vn_flashcards_keywords";
         STORAGE_KEY_GH_TOKEN = "vn_flashcards_gh_token";
         STORAGE_KEY_GH_GIST = "vn_flashcards_gh_gist";
       } else if (currentExam === 'iet') {
         STORAGE_KEY_TOPICS = "iet_flashcards_custom_topics";
         STORAGE_KEY_REVIEW = "iet_flashcards_da_ripassare";
         STORAGE_KEY_DISCARDED = "iet_flashcards_discarded";
+        STORAGE_KEY_KEYWORDS = "iet_flashcards_keywords";
         STORAGE_KEY_GH_TOKEN = "iet_flashcards_gh_token";
         STORAGE_KEY_GH_GIST = "iet_flashcards_gh_gist";
       } else if (currentExam === 'et') {
         STORAGE_KEY_TOPICS = "et_flashcards_custom_topics";
         STORAGE_KEY_REVIEW = "et_flashcards_da_ripassare";
         STORAGE_KEY_DISCARDED = "et_flashcards_discarded";
+        STORAGE_KEY_KEYWORDS = "et_flashcards_keywords";
         STORAGE_KEY_GH_TOKEN = "et_flashcards_gh_token";
         STORAGE_KEY_GH_GIST = "et_flashcards_gh_gist";
       } else {
         STORAGE_KEY_TOPICS = "rw_flashcards_custom_topics";
         STORAGE_KEY_REVIEW = "rw_flashcards_da_ripassare";
         STORAGE_KEY_DISCARDED = "rw_flashcards_discarded";
+        STORAGE_KEY_KEYWORDS = "rw_flashcards_keywords";
         STORAGE_KEY_GH_TOKEN = "rw_flashcards_gh_token";
         STORAGE_KEY_GH_GIST = "rw_flashcards_gh_gist";
       }
@@ -2402,6 +2534,7 @@
       if (typeof initQuestionsSection === 'function') initQuestionsSection();
       if (typeof initFormulasSection === 'function') initFormulasSection();
       if (typeof initReviewsSection === 'function') initReviewsSection();
+      if (typeof renderKeywordsList === 'function') renderKeywordsList();
       updateHeaderBadge();
       initSyncSettings();
       triggerHaptic('medium');
@@ -2701,6 +2834,228 @@
       const discCount = Object.keys(disc || {}).length;
       const discBadge = document.getElementById('headerDiscardedCount');
       if (discBadge) discBadge.textContent = discCount;
+      const kwData = getKeywordsData();
+      const kwCount = Object.keys(kwData.items || {}).length;
+      const kwBadge = document.getElementById('tabKeywordsCount');
+      if (kwBadge) kwBadge.textContent = kwCount > 0 ? `(${kwCount})` : '';
+    }
+
+    let currentKeywordFilter = 'all';
+    const openKeywordPreviews = new Set();
+
+    function escapeHtmlStr(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function getKeywordsData() {
+      const raw = localStorage.getItem(STORAGE_KEY_KEYWORDS);
+      if (raw) {
+        try { return JSON.parse(raw); } catch (e) {}
+      }
+      return { items: {} };
+    }
+
+    function saveKeywordsData(data) {
+      localStorage.setItem(STORAGE_KEY_KEYWORDS, JSON.stringify(data));
+      updateHeaderBadge();
+    }
+
+    function toggleTopicKeyword(topicId, event) {
+      if (event) event.stopPropagation();
+      const t = allTopics.find(x => String(x.topic_id) === String(topicId));
+      if (!t) return;
+      const data = getKeywordsData();
+      if (!data.items) data.items = {};
+      const key = `topic_${t.topic_id}`;
+      if (data.items[key]) {
+        delete data.items[key];
+      } else {
+        data.items[key] = {
+          id: key,
+          title: t.topic_name,
+          subtitle: `Argomento · ${(t.cards || []).length} card`,
+          back: '',
+          status: 'none',
+          createdAt: Date.now()
+        };
+      }
+      saveKeywordsData(data);
+      renderTopics();
+      if (document.getElementById('setupKeywordsBox')?.style.display === 'block') {
+        renderKeywordsList();
+      }
+      triggerHaptic('light');
+    }
+
+    function updateKeywordCardBtn() {
+      const btn = document.getElementById('btnKeywordCard');
+      if (!btn || !sessionCards || !sessionCards[currentIndex]) return;
+      const card = sessionCards[currentIndex];
+      const data = getKeywordsData();
+      const key = `card_${card.id}`;
+      const exists = !!(data.items && data.items[key]);
+      btn.innerHTML = exists ? '<span>🔑 Salvata</span>' : '<span>🔑 Segna</span>';
+      btn.style.background = exists ? 'rgba(34, 197, 94, 0.2)' : 'rgba(250, 204, 21, 0.14)';
+      btn.style.color = exists ? '#86efac' : '#fde047';
+      btn.style.borderColor = exists ? 'rgba(34, 197, 94, 0.45)' : 'rgba(250, 204, 21, 0.32)';
+    }
+
+    function toggleCurrentCardKeyword() {
+      if (!sessionCards || !sessionCards[currentIndex]) return;
+      const card = sessionCards[currentIndex];
+      const data = getKeywordsData();
+      if (!data.items) data.items = {};
+      const key = `card_${card.id}`;
+      if (data.items[key]) {
+        delete data.items[key];
+      } else {
+        data.items[key] = {
+          id: key,
+          title: card.front,
+          subtitle: card.topicName || 'Flashcard',
+          back: card.back || '',
+          status: 'none',
+          createdAt: Date.now()
+        };
+      }
+      saveKeywordsData(data);
+      updateKeywordCardBtn();
+      triggerHaptic('light');
+    }
+
+    function addCustomKeyword() {
+      const inp = document.getElementById('customKeywordInput');
+      if (!inp) return;
+      const txt = inp.value.trim();
+      if (!txt) return;
+      const data = getKeywordsData();
+      if (!data.items) data.items = {};
+      const key = `custom_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+      data.items[key] = {
+        id: key,
+        title: txt,
+        subtitle: 'Parola chiave personale',
+        back: '',
+        status: 'none',
+        createdAt: Date.now()
+      };
+      saveKeywordsData(data);
+      inp.value = '';
+      renderKeywordsList();
+      triggerHaptic('light');
+    }
+
+    function setKeywordFilter(f) {
+      currentKeywordFilter = f;
+      document.querySelectorAll('#keywordsFilterChips .filter-chip').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.kwfilter === f);
+      });
+      renderKeywordsList();
+    }
+
+    function cycleKeywordStatus(id) {
+      const data = getKeywordsData();
+      if (!data.items || !data.items[id]) return;
+      const cur = data.items[id].status || 'none';
+      const next = cur === 'none' ? 'yellow' : (cur === 'yellow' ? 'green' : 'none');
+      data.items[id].status = next;
+      saveKeywordsData(data);
+      renderKeywordsList();
+      triggerHaptic('light');
+    }
+
+    function removeKeywordItem(id, event) {
+      if (event) event.stopPropagation();
+      const data = getKeywordsData();
+      if (data.items && data.items[id]) {
+        delete data.items[id];
+        openKeywordPreviews.delete(id);
+        saveKeywordsData(data);
+        renderKeywordsList();
+        renderTopics();
+      }
+    }
+
+    function toggleKeywordPreview(id, event) {
+      if (event) event.stopPropagation();
+      if (openKeywordPreviews.has(id)) openKeywordPreviews.delete(id);
+      else openKeywordPreviews.add(id);
+      renderKeywordsList();
+    }
+
+    function renderKeywordsList() {
+      const container = document.getElementById('keywordsListContainer');
+      if (!container) return;
+      const data = getKeywordsData();
+      const allItems = Object.values(data.items || {}).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+
+      const cntAll = allItems.length;
+      const cntNone = allItems.filter(x => !x.status || x.status === 'none').length;
+      const cntYellow = allItems.filter(x => x.status === 'yellow').length;
+      const cntGreen = allItems.filter(x => x.status === 'green').length;
+
+      const elAll = document.getElementById('kwCountAll'); if (elAll) elAll.textContent = cntAll;
+      const elNone = document.getElementById('kwCountNone'); if (elNone) elNone.textContent = cntNone;
+      const elYellow = document.getElementById('kwCountYellow'); if (elYellow) elYellow.textContent = cntYellow;
+      const elGreen = document.getElementById('kwCountGreen'); if (elGreen) elGreen.textContent = cntGreen;
+
+      const filtered = allItems.filter(x => {
+        const st = x.status || 'none';
+        return currentKeywordFilter === 'all' || st === currentKeywordFilter;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div style="text-align:center; padding:28px 16px; color:var(--text-muted); border:1px dashed var(--surface-border); border-radius:10px;">
+          ${cntAll === 0
+            ? 'Nessuna parola chiave salvata per questo esame.<br>Premi <strong>🔑</strong> su un argomento o <strong>🔑 Segna</strong> durante le flashcard per aggiungerle qui!'
+            : 'Nessun elemento con questo filtro.'}
+        </div>`;
+        return;
+      }
+
+      container.innerHTML = '';
+      filtered.forEach(item => {
+        const st = item.status || 'none';
+        const statusLabel = st === 'yellow' ? '🟡 Da ripassare' : (st === 'green' ? '🟢 Imparata' : '⬜ Da valutare');
+        const row = document.createElement('div');
+        row.className = 'keyword-row';
+        row.dataset.status = st;
+        row.onclick = () => cycleKeywordStatus(item.id);
+
+        const hasBack = !!(item.back && item.back.trim());
+        const isOpen = openKeywordPreviews.has(item.id);
+        row.innerHTML = `
+          <div class="keyword-row-top">
+            <div class="keyword-title">${escapeHtmlStr(item.title)}</div>
+            <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
+              <span class="keyword-status-pill">${statusLabel}</span>
+              ${hasBack ? `<button type="button" class="keyword-mini-btn kw-prev-btn" title="Mostra/nascondi risposta">${isOpen ? '🙈' : '📖'}</button>` : ''}
+              <button type="button" class="keyword-mini-btn kw-del-btn" title="Rimuovi">✕</button>
+            </div>
+          </div>
+          <div class="keyword-meta">${escapeHtmlStr(item.subtitle || '')}</div>
+          ${hasBack && isOpen ? `<div class="keyword-preview">${escapeHtmlStr(item.back).replace(/\n/g, '<br>')}</div>` : ''}
+        `;
+        const prevBtn = row.querySelector('.kw-prev-btn');
+        if (prevBtn) prevBtn.addEventListener('click', (e) => toggleKeywordPreview(item.id, e));
+        const delBtn = row.querySelector('.kw-del-btn');
+        if (delBtn) delBtn.addEventListener('click', (e) => removeKeywordItem(item.id, e));
+        container.appendChild(row);
+      });
+
+      if (window.renderMathInElement) {
+        try {
+          renderMathInElement(container, {
+            delimiters: [{ left: '$$', right: '$$', display: true }, { left: '$', right: '$', display: false }],
+            throwOnError: false
+          });
+        } catch (e) {}
+      }
     }
 
     function renderTopics() {
@@ -2723,12 +3078,17 @@
         const discardedCount = (t.cards || []).length - activeCount;
         const discBadge = discardedCount > 0 ? `<span style="font-size:10px; color:var(--text-muted); margin-left:4px;">(${discardedCount} scartate)</span>` : '';
 
+        const kwData = getKeywordsData();
+        const isKw = !!(kwData.items && kwData.items[`topic_${t.topic_id}`]);
         item.innerHTML = `
           <div class="topic-info">
             <input type="checkbox" class="topic-checkbox">
             <div class="topic-name">${t.topic_name}</div>
           </div>
-          <div class="topic-count">${activeCount} card${discBadge}</div>
+          <div style="display:flex; align-items:center; gap:6px;">
+            <button type="button" class="topic-kw-btn ${isKw ? 'active' : ''}" onclick="toggleTopicKeyword('${t.topic_id}', event)" title="Segna argomento in Parole Chiave">🔑</button>
+            <div class="topic-count">${activeCount} card${discBadge}</div>
+          </div>
         `;
         container.appendChild(item);
       });
@@ -2934,6 +3294,7 @@
 
       const isMarked = !!cardResults[card.id];
       updateMarkWrongUI(isMarked);
+      updateKeywordCardBtn();
 
       document.getElementById('btnPrev').disabled = currentIndex === 0;
       document.getElementById('btnNext').textContent = currentIndex === sessionCards.length - 1 ? 'Concludi →' : 'Succ →';
@@ -3540,18 +3901,20 @@
       
       const tabTheory = document.getElementById('tabModeTheory');
       const tabEx = document.getElementById('tabModeExercises');
+      const tabKw = document.getElementById('tabModeKeywords');
       const tabQuest = document.getElementById('tabModeQuestions');
       const tabForm = document.getElementById('tabModeFormulas');
       const tabRev = document.getElementById('tabModeReviews');
 
       const boxTheory = document.getElementById('setupTheoryBox');
       const boxEx = document.getElementById('setupExercisesBox');
+      const boxKw = document.getElementById('setupKeywordsBox');
       const boxQuest = document.getElementById('setupQuestionsBox');
       const boxForm = document.getElementById('setupFormulasBox');
       const boxRev = document.getElementById('setupReviewsBox');
 
-      [tabTheory, tabEx, tabQuest, tabForm, tabRev].forEach(t => t?.classList.remove('active'));
-      [boxTheory, boxEx, boxQuest, boxForm, boxRev].forEach(b => { if(b) b.style.display = 'none'; });
+      [tabTheory, tabEx, tabKw, tabQuest, tabForm, tabRev].forEach(t => t?.classList.remove('active'));
+      [boxTheory, boxEx, boxKw, boxQuest, boxForm, boxRev].forEach(b => { if(b) b.style.display = 'none'; });
 
       if (mode === 'theory') {
         tabTheory.classList.add('active');
@@ -3560,6 +3923,10 @@
         tabEx.classList.add('active');
         boxEx.style.display = 'block';
         renderExercisesList();
+      } else if (mode === 'keywords') {
+        tabKw.classList.add('active');
+        boxKw.style.display = 'block';
+        renderKeywordsList();
       } else if (mode === 'questions') {
         tabQuest.classList.add('active');
         boxQuest.style.display = 'block';
