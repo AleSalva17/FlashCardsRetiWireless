@@ -1432,6 +1432,79 @@
       line-height: 1.35;
     }
     .doc-section-card {
+      background: var(--surface);
+      border: 1px solid var(--surface-border);
+      border-radius: 12px;
+      margin-bottom: 14px;
+      overflow: hidden;
+      max-width: 100%;
+    }
+    .doc-section-body {
+      padding: 14px 18px;
+      overflow-x: auto;
+      max-width: 100%;
+    }
+    .doc-formula-box,
+    .summary-body .katex-display {
+      background: #090d16;
+      border: 1px solid #1e293b;
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin: 12px 0;
+      text-align: center;
+      overflow-x: auto;
+      overflow-y: hidden;
+      max-width: 100%;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+    }
+    .doc-formula-box .katex-display {
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      padding: 0 !important;
+      margin: 0 !important;
+    }
+    .doc-subhead {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #93c5fd;
+      margin: 14px 0 6px 0;
+    }
+    .doc-subhead-sm {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #cbd5e1;
+      margin: 10px 0 4px 0;
+    }
+    .doc-quote {
+      margin: 10px 0;
+      padding: 10px 14px;
+      border-left: 3px solid var(--accent);
+      background: rgba(59, 130, 246, 0.08);
+      border-radius: 6px;
+      color: #cbd5e1;
+      font-size: 13.5px;
+    }
+    .doc-table-wrap {
+      overflow-x: auto;
+      max-width: 100%;
+      margin: 10px 0;
+    }
+    .doc-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    .doc-table th, .doc-table td {
+      border: 1px solid var(--surface-border);
+      padding: 7px 10px;
+      text-align: left;
+    }
+    .doc-table th {
+      background: rgba(59, 130, 246, 0.14);
+      color: #fff;
+      font-weight: 700;
+    }
       background: #131b28;
       border: 1px solid #243247;
       border-radius: 12px;
@@ -2865,6 +2938,50 @@
       updateHeaderBadge();
     }
 
+    function toggleFormulaKeyword(f, btnEl) {
+      const data = getKeywordsData();
+      if (!data.items) data.items = {};
+      const key = `formula_${f.id}`;
+      if (data.items[key]) {
+        delete data.items[key];
+        if (btnEl) btnEl.classList.remove('active');
+      } else {
+        const mathClean = (f.math || '').replace(/\r?\n/g, ' ');
+        data.items[key] = {
+          id: key,
+          title: f.title,
+          subtitle: `Formula · ${f.code || f.category || ''}`,
+          back: mathClean ? `$$${mathClean}$$\n\nA cosa serve: ${f.purpose || ''}` : (f.purpose || ''),
+          status: 'none',
+          createdAt: Date.now()
+        };
+        if (btnEl) btnEl.classList.add('active');
+      }
+      saveKeywordsData(data);
+      triggerHaptic('light');
+    }
+
+    function toggleSectionKeyword(secKey, secTitle, docTitle, btnEl) {
+      const data = getKeywordsData();
+      if (!data.items) data.items = {};
+      if (data.items[secKey]) {
+        delete data.items[secKey];
+        if (btnEl) btnEl.classList.remove('active');
+      } else {
+        data.items[secKey] = {
+          id: secKey,
+          title: secTitle,
+          subtitle: `Riassunto · ${docTitle}`,
+          back: '',
+          status: 'none',
+          createdAt: Date.now()
+        };
+        if (btnEl) btnEl.classList.add('active');
+      }
+      saveKeywordsData(data);
+      triggerHaptic('light');
+    }
+
     function toggleTopicKeyword(topicId, event) {
       if (event) event.stopPropagation();
       const t = allTopics.find(x => String(x.topic_id) === String(topicId));
@@ -4132,6 +4249,13 @@
 
         body.innerHTML = htmlContent;
         card.appendChild(body);
+        const kwFormulaBtn = card.querySelector('.formula-kw-btn');
+        if (kwFormulaBtn) {
+          kwFormulaBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            toggleFormulaKeyword(f, kwFormulaBtn);
+          });
+        }
         container.appendChild(card);
 
         if (isOpen) {
@@ -4315,14 +4439,19 @@
           `;
         }
 
+        const kwData = getKeywordsData();
+        const isFormulaKw = !!(kwData.items && kwData.items[`formula_${f.id}`]);
         card.innerHTML = `
           <div class="formula-header">
-            <div>
+            <div style="flex:1;">
               <div class="formula-badges">
                 <span class="formula-code-pill">${f.code}</span>
                 <span class="formula-cat-pill">${f.category.split('. ')[1] || f.category}</span>
               </div>
-              <div class="formula-title">${f.title}</div>
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+                <div class="formula-title">${f.title}</div>
+                <button type="button" class="topic-kw-btn formula-kw-btn ${isFormulaKw ? 'active' : ''}" title="Segna formula in Parole Chiave">🔑</button>
+              </div>
             </div>
           </div>
           
@@ -4342,6 +4471,13 @@
             <span>✏️ ${f.exercises || 'Esercizi correlati'}</span>
           </div>
         `;
+        const kwFormulaBtn = card.querySelector('.formula-kw-btn');
+        if (kwFormulaBtn) {
+          kwFormulaBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            toggleFormulaKeyword(f, kwFormulaBtn);
+          });
+        }
         container.appendChild(card);
       });
 
@@ -4882,7 +5018,26 @@
         <div class="summary-body ${oralRecallMode ? 'oral-recall-mode' : ''}">${bodyHtml}</div>
       `;
 
-      container.querySelectorAll('.doc-section-card').forEach(card => {
+      container.querySelectorAll('.doc-section-card').forEach((card, secIdx) => {
+        const header = card.querySelector('.doc-section-header');
+        const titleEl = card.querySelector('.doc-sec-title');
+        if (header && titleEl) {
+          const secTitle = titleEl.textContent.trim();
+          const secKey = `sec_${docId}_${secIdx}`;
+          const kwData = getKeywordsData();
+          const isKw = !!(kwData.items && kwData.items[secKey]);
+          const kwBtn = document.createElement('button');
+          kwBtn.type = 'button';
+          kwBtn.className = `topic-kw-btn ${isKw ? 'active' : ''}`;
+          kwBtn.textContent = '🔑';
+          kwBtn.title = 'Segna questa sezione/formula in Parole Chiave';
+          kwBtn.style.marginLeft = 'auto';
+          kwBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            toggleSectionKeyword(secKey, secTitle, d.title || d.badge || 'Riassunto', kwBtn);
+          });
+          header.appendChild(kwBtn);
+        }
         card.addEventListener('click', () => {
           if (!oralRecallMode) return;
           card.classList.toggle('revealed');
@@ -4971,6 +5126,13 @@
             <span>Risolvi passo-passo →</span>
           </div>
         `;
+        const kwFormulaBtn = card.querySelector('.formula-kw-btn');
+        if (kwFormulaBtn) {
+          kwFormulaBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            toggleFormulaKeyword(f, kwFormulaBtn);
+          });
+        }
         container.appendChild(card);
       });
     }
